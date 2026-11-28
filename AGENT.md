@@ -9,6 +9,12 @@ Hard constraints cho mọi AI Agent (Claude Code / Antigravity / Codex). `CLAUDE
   (3) `video_editor` tự kéo dài tới ≥ 61.5s rồi `ffprobe` gate; (4) `tiktok_uploader` từ chối file < 61s.
 - Test hồi quy: `tests/regression/test_regression_duration_rule.py` phải luôn xanh.
 
+## 0b. Đồng bộ repo TRƯỚC KHI làm việc (bắt buộc)
+- Mở đầu mỗi phiên/task: `git fetch --all --prune` rồi `git pull --ff-only` trên nhánh đang làm (và kiểm tra `git status` sạch).
+- Nếu nhánh có commit mới từ máy khác (ví dụ ảnh/hậu kỳ sinh trên máy local), phải pull về trước khi sửa code để tránh xung đột.
+- Nếu `pull --ff-only` thất bại: dừng lại, `git fetch` + `git merge --no-edit origin/<nhánh>` rồi chạy lại toàn bộ CI gate; không force-push.
+- Trước khi push: fetch lại một lần nữa, đảm bảo không bị lệch với remote.
+
 ## 1. Thực thi cô lập
 Cài đặt/test/render chạy trong container `devapp` (`scripts/devapp-exec.sh`). Không cài GPU lib lên host.
 (Môi trường cloud không GPU: dùng venv CPU `/opt/vcu-venv`, adapter GPU được fake.)

@@ -11,3 +11,4 @@ description: Kỹ năng git-cicd-release của dự án VCU Studio (Anh em Vư�
 ## Evolution Log & Pitfalls
 - (khởi tạo Phase 0)
 - Bundle = `packaging/build_mcp_bundle.sh X.Y.Z` (env `VCU_DIST_DIR`, `VCU_PYTHON`); needs hatchling in the venv because it builds with `--no-build-isolation`.
+- Rule: always `git fetch --all --prune && git pull --ff-only` before starting work and fetch again before pushing (assets may be pushed from the local RTX 3060 machine).
