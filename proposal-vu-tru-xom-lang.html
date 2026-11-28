@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal: Vũ Trụ Điện Ảnh Xóm Làng (VCU) - World Bible & Lore Framework</title>
+    <style>
+        :root {
+            --primary: #1b4332;
+            --primary-light: #2d6a4f;
+            --accent: #d97706;
+            --accent-soft: #fef3c7;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --tag-tea: #0369a1;
+            --tag-land: #b45309;
+            --tag-labor: #4338ca;
+            --tag-livestream: #be185d;
+            --tag-order: #15803d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 0;
+        }
+
+        /* Header / Cover */
+        header {
+            background: linear-gradient(135deg, #0f291e 0%, #1b4332 60%, #2d6a4f 100%);
+            color: #ffffff;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 5px solid var(--accent);
+        }
+
+        .badge-top {
+            display: inline-block;
+            background: rgba(217, 119, 6, 0.25);
+            border: 1px solid var(--accent);
+            color: #fcd34d;
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.75rem;
+        }
+
+        header p.subtitle {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            max-width: 780px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .meta-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        nav {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            list-style: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.75rem 1rem;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        nav a:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Cards & Grids */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+
+        .char-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+            gap: 0.5rem;
+        }
+
+        .char-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .char-species {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .faction-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .f-tea { background-color: var(--tag-tea); }
+        .f-land { background-color: var(--tag-land); }
+        .f-labor { background-color: var(--tag-labor); }
+        .f-live { background-color: var(--tag-livestream); }
+        .f-order { background-color: var(--tag-order); }
+
+        .char-field {
+            margin-top: 0.65rem;
+            font-size: 0.93rem;
+        }
+
+        .char-field strong {
+            color: #334155;
+        }
+
+        .prompt-box {
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+
+        .prompt-code {
+            background: #f1f5f9;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #334155;
+            margin-top: 0.4rem;
+        }
+
+        /* Relationship Matrix */
+        .rel-card {
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .rel-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Locations */
+        .loc-badge {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #334155;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.93rem;
+        }
+
+        th {
+            background: var(--primary);
+            color: #fff;
+            padding: 0.9rem 1rem;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        /* JSON Block */
+        pre.json-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 640px) {
+            header h1 { font-size: 1.9rem; }
+            .container { padding: 1.5rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge-top">Creative & Automation Proposal • World Bible v1.0</div>
+    <h1>VŨ TRỤ ĐIỆN ẢNH XÓM LÀNG (VCU)</h1>
+    <p class="subtitle">Khung sườn hệ thống nhân vật meme nhân hóa, mạng lưới xung đột kiểu "Làng Trong Phố" và kiến trúc bối cảnh mở rộng ngàn tập tự động hóa trên Nous Hermes Agent.</p>
+    <div class="meta-bar">
+        <span><strong>Định dạng:</strong> TikTok 9:16 (45s – 60s)</span>
+        <span><strong>Tần suất:</strong> 1 Tập / Tuần</span>
+        <span><strong>Phong cách:</strong> Châm biếm thời sự • Đời sống nông thôn đô thị hóa</span>
+        <span><strong>Engine:</strong> Hermes Agent + Lore State JSON</span>
+    </div>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#concept">1. Tầm Nhìn & Công Thức</a></li>
+        <li><a href="#characters">2. Hệ Thống 10 Nhân Vật</a></li>
+        <li><a href="#relationships">3. Mạng Lưới Quan Hệ & Drama</a></li>
+        <li><a href="#locations">4. Bản Đồ 7 Địa Điểm Làng</a></li>
+        <li><a href="#phases">5. Lộ Trình Các Phase (MCU)</a></li>
+        <li><a href="#hermes-schema">6. Dữ Liệu Lore Cho Hermes</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <!-- SECTION 1: CONCEPT -->
+    <section id="concept">
+        <div class="section-header">
+            <h2>1. Tầm Nhìn Sáng Tạo & Công Thức "Vi Mô Hóa Vĩ Mô"</h2>
+            <p>Cách biến mỗi video ngắn 60 giây thành một mảnh ghép độc lập nhưng liên kết thành đại tự sự.</p>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Triết lý Nội dung</h3>
+                <p>Lấy bối cảnh một ngôi làng ven đô đang trong cơn lốc đô thị hóa (tinh thần <em>Làng trong phố</em>). Mọi biến động lớn ngoài xã hội (giá vàng, sốt đất, AI thay thế lao động, trào lưu chữa lành, livestream chốt đơn...) đều được thu nhỏ qua lăng kính hài hước của dàn thú cưng nhân hóa tại quán trà đá đầu ngõ.</p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Cấu trúc Kịch bản 4 Lớp (60 Giây)</h3>
+                <ul style="padding-left: 1.2rem; font-size: 0.94rem;">
+                    <li><strong>0–5s (Hook):</strong> Mở thẳng vào cú sốc thời sự tuần dưới góc nhìn xóm làng.</li>
+                    <li><strong>5–40s (Tung hứng):</strong> Đối thoại châm biếm giữa 2–3 nhân vật + cài 1 <em>Easter Egg</em> nhắc lại nợ nần/sự kiện tập cũ.</li>
+                    <li><strong>40–52s (Plot Twist):</strong> Cú bẻ lái bóc mẽ thói sĩ diện hoặc sự thật phũ phàng.</li>
+                    <li><strong>52–60s (Post-Credit):</strong> Hé lộ sự kiện tuần sau hoặc nhân vật tuyến phụ xuất hiện từ xa.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: CHARACTERS -->
+    <section id="characters">
+        <div class="section-header">
+            <h2>2. Hệ Thống 10 Nhân Vật Cốt Lõi (Cast & Seed Prompts)</h2>
+            <p>Chia làm 5 phe phái đối lập để tạo ma sát kịch bản tự nhiên. Mỗi nhân vật có ngoại hình và giọng đọc cố định.</p>
+        </div>
+
+        <h3 style="margin: 1.5rem 0 1rem; color: var(--primary-light);">A. Nhóm Nòng Cốt Vỉa Hè & Điều Hành Xóm</h3>
+        <div class="grid-3">
+            <!-- Cậu Vàng -->
+            <div class="card">
+                <div class="char-header">
+                    <div>
+                        <div class="char-name">1. Cậu Vàng</div>
+                        <div class="char-species">Chó Chihuahua • Bình luận viên vỉa hè</div>
+                    </div>
+                    <span class="faction-tag f-tea">Phe Trà Đá</span>
+                </div>
+                <div class="char-field"><strong>Tạo hình:</strong> Áo ba lỗ trắng, quần đùi xanh đậm, dép tổ ong xanh, tóc đen rẽ ngôi giữa chải mượt.</div>
+                <div class="char-field"><strong>Tính cách:</strong> "Trưởng ban thông tấn xóm", hay triết lý kinh tế vĩ mô dù trong túi chỉ có 5k tiền trà đá. Sĩ diện nhưng tốt bụng.</div>
+                <div class="char-field"><strong>Điểm yếu / Running Gag:</strong> Cực kỳ sợ vợ; mỗi lần chém gió quá đà là ghế nhựa đỏ dưới mông lại kêu rắc.</div>
+                <div class="prompt-box">
+                    <strong>Seed Prompt (Ảnh gốc):</strong>
+                    <div class="prompt-code">Anthropomorphic Chihuahua dog with neat middle-parted black hair, wearing white tank top, dark blue shorts, blue honeycomb sandals, sitting on red plastic stool at Vietnamese sidewalk iced tea stall, photorealistic cinematic 9:16</div>
+                </div>
+            </div>
+
+            <!-- Mèo Mướp -->
+            <div class="card">
+                <div class="char-header">
+                    <div>
+                        <div class="char-name">2. Mèo Mướp</div>
+                        <div class="char-species">Mèo Cam (Tabby) • Thánh chốt hạ</div>
+                    </div>
+                    <span class="faction-tag f-tea">Phe Trà Đá</span>
+                </div>
+                <div class="char-field"><strong>Tạo hình:</strong> Tóc đầu nấm (bowl cut) đen nhánh, áo ba lỗ xanh rêu, quần kaki lửng, dép quai ngang nâu.</div>
+                <div class="char-field"><strong>Tính cách:</strong> Hệ tâm linh kết hợp thực dụng. Ngây thơ vô số tội nhưng câu nào chốt câu đấy chí mạng, chuyên bóc mẽ Cậu Vàng.</div>
+                <div class="char-field"><strong>Điểm yếu / Running Gag:</strong> Nghiện săn sale 0đ trên mạng và rất dễ bị dụ tham gia các dự án "khởi nghiệp làm giàu nhanh".</div>
+                <div class="prompt-box">
+                    <strong>Seed Prompt (Ảnh gốc):</strong>
+                    <div class="prompt-code">Anthropomorphic ginger tabby cat with black bowl-cut hair, wearing olive green tank top, beige shorts, brown slide sandals, sitting at stainless steel sidewalk table with iced tea and sunflower seeds, Vietnamese village alley, 9:16</div>
+                </div>
+            </div>
+
+            <!-- Bà Tám Tạp Hóa -->
+            <div class="card">
+                <div class="char-header">
+                    <div>
+                        <div class="char-name">3. Bà Tám Tạp Hóa</div>
+                        <div class="char-species">Chó Corgi mũm mĩm • Trùm tài chính</div>
+                    </div>
+                    <span class="faction-tag f-order">Phe Kỷ Cương</span>
+                </div>
+                <div class="char-field"><strong>Tạo hình:</strong> Mặc đồ bộ lanh hoa nhí kiểu phụ nữ trung niên Việt Nam, đeo tạp dề kẻ sọc, tay cầm cuốn sổ nợ dày cộp và bút bi buộc dây.</div>
+                <div class="char-field"><strong>Tính cách:</strong> Người nắm giữ "dữ liệu lớn" (Big Data) của cả làng thông qua cuốn sổ ghi nợ. Miệng mắng nhưng vẫn cho nợ mì tôm lúc cuối tháng.</div>
+                <div class="char-field"><strong>Điểm yếu / Running Gag:</strong> Nghe tiếng loa thông báo chuyển khoản ting-ting là mắt sáng rực; sẵn sàng cắt nguồn cung cấp nước mắm nếu ai nợ quá 3 tuần.</div>
+                <div class="prompt-box">
+                    <strong>Seed Prompt (Ảnh gốc):</strong>
+                    <div class="prompt-code">Anthropomorphic chubby Corgi wearing traditional Vietnamese floral cotton pajama set and apron, holding a thick handwritten debt ledger notebook, standing in front of a nostalgic rural Vietnamese grocery store, photorealistic 9:16</div>
+                </div>
+            </div>
+
+            <!-- Bác Trưởng Thôn -->
+            <div class="card">
+                <div class="char-header">
+                    <div>
+                        <div class="char-name">4. Bác Trưởng Thôn</div>
+                        <div class="char-species">Chó Pug già • Đại diện hệ thống</div>
+                    </div>
+                    <span class="faction-tag f-order">Phe Kỷ Cương</span>
+                </div>
+                <div class="char-field"><strong>Tạo hình:</strong> Áo sơ mi cộc tay màu be đóng thùng, quần âu xám, đeo kính lão trễ sống mũi, tay cầm micro loa phát thanh hoặc cốc nước chè.</div>
+                <div class="char-field"><strong>Tính cách:</strong> Nguyên tắc, thích dùng từ ngữ hành chính cồng kềnh để mô tả những việc cỏn con trong làng.</div>
+                <div class="char-field"><strong>Điểm yếu / Running Gag:</strong> Luôn hoảng hốt mỗi khi nghe tin có đoàn kiểm tra nông thôn mới từ trên huyện về đột xuất.</div>
+                <div class="prompt-box">
+                    <strong>Seed Prompt (Ảnh gốc):</strong>
+                    <div class="prompt-code">Anthropomorphic senior Pug dog with reading glasses perched on nose, wearing tucked-in beige short-sleeve button-up shirt, holding a vintage megaphone at Vietnamese village community gate, natural sunlight, photorealistic 9:16</div>
+                </div>
+            </div>
+
+            <!-- Anh Ba Shiper -->
+            <div class="card">
+                <div class="char-header">
+                    <div>
+                        <div class="char-name">5. Anh Ba Shiper</div>
+                        <div class="char-species">Chó Husky • Sứ giả đa vũ trụ</div>
+                    </div>
+                    <span class="faction-tag f-labor">Phe Lao Động</span>
+                </div>
+                <div class="char-field"><strong>Tạo hình:</strong> Đội mũ bảo hiểm xe ôm công nghệ xanh bạc màu, áo khoác chống nắng kéo khóa, đeo túi giao hàng sau lưng, mặt ngáo ngơ.</div>
+                <div class="char-field"><strong>Tính cách:</strong> Cầu nối giữa phố và làng. Chạy đơn khắp nơi nên mang mọi tin đồn từ thành phố về quán trà đá.</div>
+                <div class="char-field"><strong>Điểm yếu / Running Gag:</strong> Ám ảnh tiếng chuông nhận đơn và nỗi đau bị khách bom hàng giữa trưa nắng 40 độ.</div>
+                <div class="prompt-box">
+                    <strong>Seed Prompt (Ảnh gốc):</strong>
+                    <div class="prompt-code">Anthropomorphic Husky dog with goofy expression, wearing faded green delivery driver helmet and sun-protection jacket, standing next to an old motorbike loaded with parcels in a Vietnamese alley, photorealistic 9:16</div>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="margin: 2rem 0 1rem; color: var(--primary-light);">B. Tuyến Trai Làng & Con Gái Trong Làng (Chất Liệu "Làng Trong Phố")</h3>
+        <div class="grid-3">
+            <!-- Thằng Đen Đất Đai -->
+            <div class="card">
+                <div class="char-header">
+                    <div>
+                        <div class="char-name">6. Thằng Đen "Đất Đai"</div>
+                        <div class="char-species">Chó Mực tai cụp • Trưởng giả mới phất</div>
+                    </div>
+                    <span class="faction-tag f-land">Phe Tiền Đền Bù</span>
+                </div>
+                <div class="char-field"><strong>Tạo hình:</strong> Áo polo ôm sát in logo hàng hiệu nhái cỡ lớn, đeo dây chuyền vàng to bản, tóc vuốt keo bóng lộn, đi dép lê Gucci pha-ke.</div>
+                <div class="char-field"><strong>Tính cách:</strong> Trai làng vừa bán được ruộng đền bù dự án. Mở miệng ra là <em>"tỷ nọ, quỹ đất kia"</em>, hay ra quán trà đá bao cả bàn để lấy le với gái làng.</div>
+                <div class="char-field"><strong>Điểm yếu / Running Gag:</strong> Kiến thức tài chính bằng 0 nên rất dễ sập bẫy các hội thảo tiền ảo hoặc mua phải đất dự án ma.</div>
+                <div class="prompt-box">
+                    <strong>Seed Prompt (Ảnh gốc):</strong>
+                    <div class="prompt-code">Anthropomorphic black Vietnamese village dog with slicked-back shiny hair, wearing tight counterfeit designer polo shirt, thick gold chain necklace, flashy sunglasses, sitting arrogantly at village tea stall, photorealistic 9:16</div>
+                </div>
+            </div>
+
+            <!-- Cu Tí Thợ Hàn -->
+            <div class="card">
+                <div class="char-header">
+                    <div>
+                        <div class="char-name">7. Cu Tí "Thợ Hàn"</div>
+                        <div class="char-species">Chó Vàng Ta • Trai làng chân chất</div>
+                    </div>
+                    <span class="faction-tag f-labor">Phe Lao Động</span>
+                </div>
+                <div class="char-field"><strong>Tạo hình:</strong> Dáng gầy, mặc áo bảo hộ lao động xanh công nhân lấm lem vết dầu mỡ, quấn khăn rằn quanh cổ, mặt dính chút nhọ nhưng ánh mắt chân thành.</div>
+                <div class="char-field"><strong>Tính cách:</strong> Hình mẫu thanh niên lao động thuần chất (kiểu Hiếu/Mến trong <em>Làng trong phố</em>). Ít nói, cục tính, trọng tình nghĩa, yêu thầm Bé Na nhưng tự ti vì nghèo.</div>
+                <div class="char-field"><strong>Điểm yếu / Running Gag:</strong> Hay ghen tuông mù quáng mỗi khi thấy Đen "Đất Đai" mang quà sang xưởng livestream của Bé Na.</div>
+                <div class="prompt-box">
+                    <strong>Seed Prompt (Ảnh gốc):</strong>
+                    <div class="prompt-code">Anthropomorphic lean Vietnamese yellow dog wearing oil-stained blue mechanic workwear, checkered scarf around neck, honest earnest expression, sitting in a rural welding workshop, warm afternoon light, photorealistic 9:16</div>
+                </div>
+            </div>
+
+            <!-- Thầy Giáo Hùng -->
+            <div class="card">
+                <div class="char-header">
+                    <div>
+                        <div class="char-name">8. Thầy Giáo Hùng</div>
+                        <div class="char-species">Mèo Xiêm • Trí thức bỏ phố về quê</div>
+                    </div>
+                    <span class="faction-tag f-labor">Phe Lao Động</span>
+                </div>
+                <div class="char-field"><strong>Tạo hình:</strong> Kính gọng tròn trí thức, sơ mi trắng cũ xắn tay áo, quần âu sờn gấu, tay luôn ôm chiếc laptop cũ dán đầy sticker công nghệ.</div>
+                <div class="char-field"><strong>Tính cách:</strong> Tốt nghiệp đại học trên phố, bỏ phố về làng khởi nghiệp nông nghiệp sạch kết hợp làm content giáo dục. Nói chuyện hay dùng thuật ngữ tiếng Anh.</div>
+                <div class="char-field"><strong>Điểm yếu / Running Gag:</strong> Lý thuyết suông, nuôi con gì trồng cây gì cũng lỗ vì rớt giá, hay bị Cậu Vàng trêu là <em>"kỹ sư giấy"</em>.</div>
+                <div class="prompt-box">
+                    <strong>Seed Prompt (Ảnh gốc):</strong>
+                    <div class="prompt-code">Anthropomorphic Siamese cat wearing round wire-rimmed glasses, slightly worn white button-up shirt with rolled sleeves, holding an old sticker-covered laptop in a Vietnamese vegetable garden, photorealistic 9:16</div>
+                </div>
+            </div>
+
+            <!-- Bé Na Livestream -->
+            <div class="card">
+                <div class="char-header">
+                    <div>
+                        <div class="char-name">9. Bé Na "Livestream"</div>
+                        <div class="char-species">Mèo Anh Lông Ngắn Trắng • Hot girl xóm</div>
+                    </div>
+                    <span class="faction-tag f-live">Phe Sống Ảo</span>
+                </div>
+                <div class="char-field"><strong>Tạo hình:</strong> Mũm mĩm, cài băng đô tai thỏ màu hồng, mặc váy hoa nhí kiểu Hàn Quốc, tay cầm gậy selfie gắn đèn ring-light mini.</div>
+                <div class="char-field"><strong>Tính cách:</strong> Từng đi làm công nhân trên phố rồi về quê mở kho chốt đơn mỹ phẩm, quần áo. Nói nhanh như bắn rap, bắt trend mạng xã hội cực nhạy.</div>
+                <div class="char-field"><strong>Điểm yếu / Running Gag:</strong> Nghiện tương tác, hễ trong làng có biến là bật livestream ngay lập tức, vô tình làm lộ bí mật của cả xóm lên mạng.</div>
+                <div class="prompt-box">
+                    <strong>Seed Prompt (Ảnh gốc):</strong>
+                    <div class="prompt-code">Anthropomorphic chubby white British Shorthair cat wearing pink bunny-ear headband and floral Korean-style dress, holding a smartphone on a mini ring-light selfie stick inside a room stacked with shipping boxes, photorealistic 9:16</div>
+                </div>
+            </div>
+
+            <!-- Chị Dậu Tổ Trưởng -->
+            <div class="card">
+                <div class="char-header">
+                    <div>
+                        <div class="char-name">10. Chị Dậu "Tổ Trưởng"</div>
+                        <div class="char-species">Mèo Tam Thể trẻ • Cán bộ văn hóa xã</div>
+                    </div>
+                    <span class="faction-tag f-order">Phe Kỷ Cương</span>
+                </div>
+                <div class="char-field"><strong>Tạo hình:</strong> Buộc tóc đuôi ngựa gọn gàng, mặc áo chống nắng kéo khóa nửa chừng lộ áo đoàn thanh niên bên trong, đeo túi chéo đựng sổ sách.</div>
+                <div class="char-field"><strong>Tính cách:</strong> Nghiêm túc, thẳng thắn, là người duy nhất dám chấn chỉnh thói khoe của của Đen "Đất Đai" và giải tán tụ điểm trà đá lấn chiếm vỉa hè.</div>
+                <div class="char-field"><strong>Điểm yếu / Running Gag:</strong> Ngoài mặt cứng rắn nhưng bên trong áp lực chuyện "ế" vì trai làng toàn ông ham chơi; hay âm thầm giúp đỡ Cu Tí "Thợ Hàn".</div>
+                <div class="prompt-box">
+                    <strong>Seed Prompt (Ảnh gốc):</strong>
+                    <div class="prompt-code">Anthropomorphic young Calico cat with neat ponytail, wearing light blue youth union shirt under a partially zipped sun jacket, crossbody canvas bag with documents, standing on a clean Vietnamese village road, photorealistic 9:16</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: RELATIONSHIPS -->
+    <section id="relationships">
+        <div class="section-header">
+            <h2>3. Mạng Lưới Quan Hệ & 5 Tuyến Xung Đột Cốt Lõi</h2>
+            <p>Động cơ tự động tạo kịch bản cho Hermes Agent khi ghép cặp ngẫu nhiên các nhân vật.</p>
+        </div>
+        <div class="grid-2">
+            <div class="card rel-card">
+                <div class="rel-title">💘 Tuyến 1: Tam giác Tình – Tiền Làng Quê</div>
+                <p><strong>Nhân vật:</strong> Cu Tí "Thợ Hàn" ↔ Bé Na "Livestream" ↔ Thằng Đen "Đất Đai"</p>
+                <p style="margin-top: 0.4rem;">Cu Tí yêu thầm Bé Na nhưng chỉ biết cặm cụi làm việc chân tay. Đen "Đất Đai" dùng tiền đền bù ruộng để tài trợ vốn nhập hàng cho Bé Na nhằm lấy lòng. Cậu Vàng và Mèo Mướp đóng vai "quân sư quạt mo" bên bàn trà đá, xúi Cu Tí những màn tỏ tình dở khóc dở cười.</p>
+            </div>
+
+            <div class="card rel-card">
+                <div class="rel-title">🏗️ Tuyến 2: Xung Đột Tư Duy Làng & Phố</div>
+                <p><strong>Nhân vật:</strong> Thầy Giáo Hùng ↔ Thằng Đen "Đất Đai"</p>
+                <p style="margin-top: 0.4rem;">Một bên đại diện cho tri thức muốn làm nông nghiệp sạch bền vững; một bên đại diện cho tư duy ăn xổi, chỉ muốn phân lô bán nền và tiêu tiền xả láng. Mọi tin tức xã hội về bất động sản, nông sản hay công nghệ đều biến thành cuộc tranh luận nảy lửa giữa hai người.</p>
+            </div>
+
+            <div class="card rel-card">
+                <div class="rel-title">📱 Tuyến 3: Mỏ Neo Truyền Thông Bẩn Xóm Nhỏ</div>
+                <p><strong>Nhân vật:</strong> Bé Na "Livestream" + Mèo Mướp + Anh Ba Shiper</p>
+                <p style="margin-top: 0.4rem;">Anh Ba Shiper mang tin đồn từ phố về, Mèo Mướp thêu dệt thêm thuyết âm mưu, còn Bé Na bật livestream "bóc phốt" câu view. Bộ ba này chuyên biến những chuyện nhỏ như con thỏ thành khủng hoảng truyền thông cấp xã.</p>
+            </div>
+
+            <div class="card rel-card">
+                <div class="rel-title">⚖️ Tuyến 4: Cán Cân Trật Tự & Sổ Nợ</div>
+                <p><strong>Nhân vật:</strong> Bà Tám Tạp Hóa + Chị Dậu "Tổ Trưởng" + Bác Trưởng Thôn</p>
+                <p style="margin-top: 0.4rem;">Quyền lực mềm (sổ nợ của Bà Tám) kết hợp với quyền lực cứng (quy định văn hóa của Chị Dậu và loa phường của Bác Trưởng Thôn) luôn xuất hiện ở phút chót để dập tắt các phi vụ làm ăn phi pháp hoặc trò lố của đám trai làng.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: LOCATIONS -->
+    <section id="locations">
+        <div class="section-header">
+            <h2>4. Bản Đồ 7 Địa Điểm Cố Định Trong Làng (Master Backgrounds)</h2>
+            <p>Tạo sẵn 7 ảnh nền chuẩn 9:16 để tái sử dụng xuyên suốt hàng ngàn tập, giúp khán giả cảm nhận không gian sống chân thực.</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <span class="loc-badge">Bối cảnh #01 • Tần suất 50%</span>
+                <h3 style="color: var(--primary);">Quán Trà Đá Đầu Ngõ</h3>
+                <p style="font-size: 0.92rem; margin-top: 0.4rem;">Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.</p>
+            </div>
+
+            <div class="card">
+                <span class="loc-badge">Bối cảnh #02 • Tần suất 15%</span>
+                <h3 style="color: var(--primary);">Tạp Hóa Bà Tám (Ngã Ba Làng)</h3>
+                <p style="font-size: 0.92rem; margin-top: 0.4rem;">Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.</p>
+            </div>
+
+            <div class="card">
+                <span class="loc-badge">Bối cảnh #03 • Tần suất 10%</span>
+                <h3 style="color: var(--primary);">Cổng Làng & Bảng Tin Văn Hóa</h3>
+                <p style="font-size: 0.92rem; margin-top: 0.4rem;">Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.</p>
+            </div>
+
+            <div class="card">
+                <span class="loc-badge">Bối cảnh #04 • Tần suất 10%</span>
+                <h3 style="color: var(--primary);">Kho Hàng Livestream Nhà Bé Na</h3>
+                <p style="font-size: 0.92rem; margin-top: 0.4rem;">Căn phòng cải tạo từ nhà kho cũ, chất đầy thùng carton đóng hàng, đèn livestream sáng trưng và phông nền rèm hồng. Nơi Bé Na chốt đơn và tạo drama mạng xã hội.</p>
+            </div>
+
+            <div class="card">
+                <span class="loc-badge">Bối cảnh #05 • Tần suất 5%</span>
+                <h3 style="color: var(--primary);">Xưởng Cơ Khí Cu Tí & Vườn Thầy Hùng</h3>
+                <p style="font-size: 0.92rem; margin-top: 0.4rem;">Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.</p>
+            </div>
+
+            <div class="card">
+                <span class="loc-badge">Bối cảnh #06 • Tần suất 5%</span>
+                <h3 style="color: var(--primary);">Bờ Đê / Khu Đất Quy Hoạch Cuối Làng</h3>
+                <p style="font-size: 0.92rem; margin-top: 0.4rem;">Bãi đất trống cắm cọc bê tông phân lô nhìn ra cánh đồng hoàng hôn. Nơi Đen "Đất Đai" dắt khách đi xem đất ảo hoặc nơi cả xóm ra hóng gió "chữa lành" cuối tuần.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: PHASES -->
+    <section id="phases">
+        <div class="section-header">
+            <h2>5. Lộ Trình Đại Tự Sự Kiểu Marvel (Phase 1 – Phase 3)</h2>
+            <p>Mỗi Phase kéo dài 12 tập (1 Quý = 3 tháng), kết thúc bằng một tập "Crossover" quy tụ toàn bộ dàn nhân vật.</p>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 16%;">Giai đoạn</th>
+                        <th style="width: 22%;">Tên Chiến Dịch (Arc)</th>
+                        <th style="width: 40%;">Diễn Biến Xuyên Suốt</th>
+                        <th style="width: 22%;">Sự Kiện Chốt Phase (Tập 12)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Phase 1</strong><br>(Tập 1 – 12)</td>
+                        <td><strong>Khởi Nguyên Vỉa Hè</strong></td>
+                        <td>Giới thiệu từng nhân vật qua các vấn đề thời sự nóng (giá cả, KPI, săn sale). Thiết lập sổ nợ Bà Tám và mối tình đơn phương của Cu Tí với Bé Na.</td>
+                        <td><strong>Đại hội Họp Xóm:</strong> Tranh cãi nảy lửa về việc cấm bán trà đá lấn chiếm vỉa hè cổng làng.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Phase 2</strong><br>(Tập 13 – 24)</td>
+                        <td><strong>Cơn Sốt Đất & Livestream</strong></td>
+                        <td>Dự án đường lớn chạy qua làng. Đen "Đất Đai" phất lên, tài trợ vốn cho Bé Na mở phiên livestream giải cứu nông sản cho Thầy Giáo Hùng nhưng bị Cậu Vàng bóc phốt hàng kém chất lượng.</td>
+                        <td><strong>Vỡ Bong Bóng Đất Làng:</strong> Đen mất trắng tiền cọc vì dự án ma, phải quay lại xin nợ trà đá Bà Tám.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Phase 3</strong><br>(Tập 25 – 36)</td>
+                        <td><strong>Kỷ Nguyên AI & Xóm Trên</strong></td>
+                        <td>Làn sóng AI tràn về nông thôn; xuất hiện đối thủ cạnh tranh từ "Xóm Trên" sang giành mối livestream và khách trà đá của xóm.</td>
+                        <td><strong>Liên Minh Xóm Dưới:</strong> Toàn bộ 10 nhân vật hợp sức bảo vệ thương hiệu đặc sản làng trước đối thủ Xóm Trên.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 6: HERMES SCHEMA -->
+    <section id="hermes-schema">
+        <div class="section-header">
+            <h2>6. Cấu Trúc Dữ Liệu <code>universe_state.json</code> Cho Hermes Agent</h2>
+            <p>File trạng thái giúp Hermes Agent duy trì trí nhớ dài hạn (Lore Memory) và tự động cài cắm Easter Eggs qua hàng ngàn tập.</p>
+        </div>
+        <pre class="json-block">{
+  "universe_name": "Vũ Trụ Điện Ảnh Xóm Làng (VCU)",
+  "current_phase": 1,
+  "episode_count": 0,
+  "locations": [
+    "quan_tra_da_dau_ngo",
+    "tap_hoa_ba_tam",
+    "cong_lang_bang_tin",
+    "kho_livestream_be_na",
+    "xuong_han_cu_ti",
+    "vuon_rau_thay_hung",
+    "bai_dat_quy_hoach_bo_de"
+  ],
+  "characters": {
+    "cau_vang": { "faction": "tra_da", "debt_to_ba_tam": 15000, "status": "Đang thất nghiệp, hay chém gió kinh tế" },
+    "meo_muop": { "faction": "tra_da", "debt_to_ba_tam": 5000, "status": "Chờ đơn hàng săn sale 0đ" },
+    "ba_tam": { "faction": "ky_cuong", "status": "Giữ sổ nợ toàn xóm" },
+    "bac_truong_thon": { "faction": "ky_cuong", "status": "Chuẩn bị phát loa thông báo tuần mới" },
+    "anh_ba_shiper": { "faction": "lao_dong", "status": "Vừa bị bom 2 ly trà sữa trên phố" },
+    "den_dat_dai": { "faction": "tien_den_bu", "status": "Mới bán được 1 sào ruộng, đang tán Bé Na" },
+    "cu_ti": { "faction": "lao_dong", "status": "Yêu thầm Bé Na, đang tiết kiệm tiền" },
+    "thay_giao_hung": { "faction": "lao_dong", "status": "Đang tìm đầu ra cho lứa rau sạch" },
+    "be_na": { "faction": "song_ao", "status": "Chuẩn bị mở phiên mega-livestream cuối tuần" },
+    "chi_dau": { "faction": "ky_cuong", "status": "Đi kiểm tra trật tự đường làng" }
+  },
+  "active_arcs": [
+    "Đen Đất Đai dùng tiền đền bù mua quà tặng Bé Na khiến Cu Tí ghen tuông.",
+    "Cậu Vàng đang tìm cách xù 15k tiền trà đá của Bà Tám."
+  ],
+  "episode_history_summary": []
+}</pre>
+    </section>
+
+</div>
+
+<footer>
+    <p>Tài liệu Proposal Khung Sườn Vũ Trụ Nội Dung Tự Động Hóa • Thiết kế cho hệ thống Nous Hermes Agent</p>
+</footer>
+
+</body>
+</html>

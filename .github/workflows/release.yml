@@ -1,0 +1,17 @@
+name: Release
+on:
+  push: { tags: ["v*.*.*"] }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto
+      - run: pip install -e ".[dev]"
+      - run: pytest tests/unit tests/integration tests/regression
+      - run: packaging/build_mcp_bundle.sh "${GITHUB_REF_NAME#v}"
+      - uses: softprops/action-gh-release@v2
+        with: { files: "dist/vcu-mcp-bundle-*.tar.gz" }
