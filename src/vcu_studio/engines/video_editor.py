@@ -32,6 +32,17 @@ AMBIENT_BY_LOCATION = {
 }
 
 
+BASE_VOCAL = (
+    "highpass=f=90,equalizer=f=250:t=q:w=1.5:g=-3,equalizer=f=3200:t=q:w=1.2:g=3.5,"
+    "acompressor=threshold=-18dB:ratio=3:attack=5:release=50"
+)
+VOCAL_FX = {
+    "megaphone": "highpass=f=500,lowpass=f=3200,acrusher=level_in=1:level_out=1:bits=12:mode=log:aa=1,aecho=0.8:0.88:60:0.35",
+    "phone_call": "highpass=f=350,lowpass=f=3000,acompressor=threshold=-16dB:ratio=4",
+}
+OUTDOOR_LOUDSPEAKER = "cong_lang_bang_tin"
+
+
 class EditorError(Exception):
     pass
 
@@ -52,6 +63,24 @@ class Aligner(Protocol):
 
 def ambient_for(location_id: str) -> list[str]:
     return AMBIENT_BY_LOCATION.get(location_id, DEFAULT_AMBIENT)
+
+
+# ------------------------------------------------------------------- vocal chain
+def build_vocal_filter_chain(character_id: str, location_id: str, emotion: str, vocal_fx: str | None = None) -> str:
+    """Phone-speaker mastering for every line, plus Loa Phường (megaphone) or phone-call colouring."""
+    if vocal_fx is not None and vocal_fx not in VOCAL_FX:
+        raise EditorError(f"unknown vocal_fx '{vocal_fx}' (use megaphone | phone_call)")
+    fx = vocal_fx or ("megaphone" if character_id == "bac_truong_thon" and emotion == "official" else None)
+    if fx is None:
+        return BASE_VOCAL
+    body = VOCAL_FX[fx]
+    if fx == "megaphone" and location_id != OUTDOOR_LOUDSPEAKER:
+        body = body.replace("aecho=0.8:0.88:60:0.35", "aecho=0.8:0.88:40:0.2")
+    return f"{BASE_VOCAL},{body}"
+
+
+def build_vocal_cmd(src: Path, dst: Path, chain: str) -> list[str]:
+    return ["ffmpeg", "-y", "-i", str(src), "-af", chain, "-ar", "24000", "-ac", "1", str(dst)]
 
 
 # --------------------------------------------------------------------- subtitles

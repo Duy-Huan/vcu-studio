@@ -14,30 +14,15 @@ from vcu_studio.core.models import (
     Location,
     Phase,
     UniverseState,
-    Voice,
     WorldBible,
 )
+from vcu_studio.core.voice_profiles import DEFAULT_PROFILES, fallback_profile, voice_from_profile
 
 
 class ParseError(Exception):
     pass
 
 
-_NAM = "vi-VN-NamMinhNeural"
-_HOAI = "vi-VN-HoaiMyNeural"
-_FALLBACK_VOICE = (_NAM, "+0Hz", "+0%")
-DEFAULT_VOICES: dict[str, tuple[str, str, str]] = {
-    "cau_vang": (_NAM, "+4Hz", "+8%"),
-    "meo_muop": (_NAM, "+10Hz", "+0%"),
-    "ba_tam": (_HOAI, "-4Hz", "+0%"),
-    "bac_truong_thon": (_NAM, "-8Hz", "-10%"),
-    "anh_ba_shiper": (_NAM, "+0Hz", "+5%"),
-    "den_dat_dai": (_NAM, "-3Hz", "+10%"),
-    "cu_ti": (_NAM, "-6Hz", "-5%"),
-    "thay_giao_hung": (_NAM, "+2Hz", "+0%"),
-    "be_na": (_HOAI, "+8Hz", "+20%"),
-    "chi_dau": (_HOAI, "+0Hz", "+0%"),
-}
 DEFAULT_CROPS: dict[str, list[int]] = {
     "left": [40, 760, 520, 1560],
     "center": [300, 700, 780, 1560],
@@ -95,7 +80,6 @@ def _parse_characters(section: Tag, state: UniverseState) -> list[Character]:
     for cid, card in zip(ids, cards, strict=True):
         name = re.sub(r"^\d+\.\s*", "", _text(card, ".char-name"))
         species, _, role = _text(card, ".char-species").partition(" • ")
-        voice, pitch, rate = DEFAULT_VOICES.get(cid, _FALLBACK_VOICE)
         out.append(
             Character(
                 id=cid,
@@ -108,7 +92,7 @@ def _parse_characters(section: Tag, state: UniverseState) -> list[Character]:
                 personality=_field(card, "Tính cách"),
                 running_gag=_field(card, "Điểm yếu"),
                 seed_prompt=_text(card, ".prompt-code"),
-                voice=Voice(edge_voice=voice, pitch=pitch, rate=rate, ref_wav=f"assets/voices/{cid}.wav"),
+                voice=voice_from_profile(DEFAULT_PROFILES.get(cid, fallback_profile(cid))),
                 image=f"assets/characters/{cid}.png",
             )
         )

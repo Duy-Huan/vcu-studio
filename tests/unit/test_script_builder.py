@@ -277,3 +277,18 @@ def test_brief_scene_present_but_character_image_missing(lore: LoreManager, root
     (root / "assets/scenes/tap_hoa_ba_tam.png").write_bytes(b"x")
     b = brief(lore, characters=["cau_vang"], root=root, scene_id="tap_hoa_ba_tam")
     assert b.missing_assets == ["character image: cau_vang (assets/characters/cau_vang.png)"]
+
+
+def test_brief_carries_dialect_and_vocal_tics(lore: LoreManager) -> None:
+    b = brief(lore, characters=["ba_tam", "cau_vang"])
+    assert any("răng" in n and "rứa" in n for n in b.dialect_notes)
+    ba_tam = next(c for c in b.characters if c.id == "ba_tam")
+    assert "Mi liệu hồn" in ba_tam.vocal_tics and "Quảng Nam" in ba_tam.region
+    assert any("vocal tics" in r.lower() or "phương ngữ" in r.lower() for r in b.rules)
+    assert "Mi liệu hồn" in render_brief_prompt(b)
+
+
+def test_validation_counts_spoken_words(lore: LoreManager, sample_script: dict[str, Any]) -> None:
+    base = val(lore, sample_script).word_count
+    sample_script["hook"][0]["text"] += " Nợ 15k nha"  # 3 written tokens, 5 spoken words
+    assert val(lore, sample_script).word_count == base + 5

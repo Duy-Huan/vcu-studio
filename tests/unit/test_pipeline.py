@@ -1,4 +1,5 @@
 import json
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -25,7 +26,9 @@ class FakeRunner:
             return self.duration
         if "h264_nvenc" in cmd and not self.nvenc_ok:
             raise CommandError("no nvenc")
-        if cmd[0] == "ffmpeg" and "-f" not in cmd[1:3]:
+        if "-af" in cmd:
+            shutil.copyfile(cmd[cmd.index("-i") + 1], cmd[-1])
+        elif cmd[0] == "ffmpeg" and "-f" not in cmd[1:3]:
             Path(cmd[-1]).write_bytes(b"x")
         return ""
 

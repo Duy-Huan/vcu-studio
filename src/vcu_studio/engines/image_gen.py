@@ -343,9 +343,13 @@ class ComfyUIBackend:
 def make_backend(name: str, root: Path, cfg: StudioConfig) -> ImageBackend:
     if name == "placeholder":
         return PlaceholderBackend(root)
+    if name == "illustrated":
+        from vcu_studio.engines.illustrator import IllustratedBackend
+
+        return IllustratedBackend(root)
     if name == "comfyui":
         return ComfyUIBackend(root, cfg.comfyui_url, HttpxClient(), checkpoint=cfg.comfyui_checkpoint)
-    raise ImageGenError(f"unknown backend '{name}' (use placeholder|comfyui)")
+    raise ImageGenError(f"unknown backend '{name}' (use illustrated|placeholder|comfyui)")
 
 
 def generate_assets(

@@ -30,7 +30,7 @@ def test_characters(proposal_html: str) -> None:
     assert c.look and c.personality and c.running_gag
     assert c.voice.edge_voice.startswith("vi-VN-") and c.image == "assets/characters/cau_vang.png"
     assert bible.characters[5].name == 'Thằng Đen "Đất Đai"'
-    assert all(ch.voice.ref_wav == f"assets/voices/{ch.id}.wav" for ch in bible.characters)
+    assert all(ch.voice.ref_wav == f"assets/voices/{ch.id}/normal.wav" for ch in bible.characters)
 
 
 def test_branding(proposal_html: str) -> None:

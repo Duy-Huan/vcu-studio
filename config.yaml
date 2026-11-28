@@ -8,8 +8,11 @@ duration:
   target_max_sec: 78.0
   words_per_sec: 2.9
 tts_engine: edge_tts        # edge_tts | f5_tts
+f5:
+  nfe_step: 32
+  cross_fade_duration: 0.15
 lipsync_engine: static_zoom # static_zoom | liveportrait | echomimic
-image_backend: placeholder  # placeholder | comfyui
+image_backend: illustrated  # illustrated | placeholder | comfyui
 comfyui_url: "http://127.0.0.1:8188"
 tiktok_visibility: private  # private | public
 mcp_port: 8766

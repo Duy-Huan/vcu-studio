@@ -12,6 +12,8 @@ class Voice(BaseModel):
     pitch: str = "+0Hz"
     rate: str = "+0%"
     ref_wav: str
+    ref_text: str = ""
+    speed: float = 1.0
 
 
 class Character(BaseModel):

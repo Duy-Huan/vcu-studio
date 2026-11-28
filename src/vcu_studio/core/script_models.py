@@ -16,7 +16,8 @@ class DialogueLine(BaseModel):
     character_id: str
     text: str = Field(min_length=1)
     pause_after_sec: float = Field(default=0.4, ge=0.0, le=3.0)
-    emotion: str = "neutral"
+    emotion: str = "normal"
+    vocal_fx: Literal["megaphone", "phone_call"] | None = None
 
 
 class EpisodeScript(BaseModel):

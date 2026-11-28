@@ -16,3 +16,5 @@ description: Kỹ năng local-gpu-pipeline của dự án VCU Studio (Anh em Vư
 - Look: preset `vuon_cua_warm_film` (eq+vignette+noise+unsharp) applied in the final pass only; audio = voice 0dB / foley -8 / music -22 / ambient -26, then loudnorm -14 LUFS.
 - zoompan on a single input frame (`-i img`, `d=frames`) is cheap; never use `-loop 1` + zoompan (re-decodes every frame).
 - UNVERIFIED on real hardware: F5-TTS CLI flags, LivePortrait/EchoMimic invocations, NVENC encode. Confirm on `devapp` with `vcu stage tts|lipsync`.
+- Voice: text -> `normalize_for_tts` (numbers/money/units/loan-words/emoji) -> emotion sample (`assets/voices/<id>/<emotion>.wav` -> normal.wav -> edge-tts) -> trim silence -> `build_vocal_filter_chain` (mastering + megaphone/phone_call) per line. Subtitles keep the original text; the validator counts *spoken* words.
+- The `illustrated` backend is an offline stand-in only; real look = Flux/SDXL through ComfyUI on devapp.

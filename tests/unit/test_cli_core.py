@@ -1,3 +1,4 @@
+import shutil
 from pathlib import Path
 
 import pytest
@@ -85,9 +86,8 @@ def test_assets_prompts_and_check_and_generate(inited: Path) -> None:
     assert gen.exit_code == 0 and "37" in gen.output
     ok = runner.invoke(app, ["assets", "check"])
     assert ok.exit_code == 0 and "warn" in ok.output.lower()
-    (inited / "assets" / "voices").mkdir(parents=True, exist_ok=True)
-    for cid in ["cau_vang"]:
-        (inited / "assets" / "voices" / f"{cid}.wav").write_bytes(b"RIFF")
+    (inited / "assets" / "voices" / "cau_vang").mkdir(parents=True, exist_ok=True)
+    (inited / "assets" / "voices" / "cau_vang" / "normal.wav").write_bytes(b"RIFF")
     assert runner.invoke(app, ["assets", "check"]).exit_code == 0
 
 
@@ -112,7 +112,7 @@ def test_assets_generate_uses_config_backend(inited: Path, monkeypatch: pytest.M
 
     monkeypatch.setattr(image_gen, "make_backend", spy)
     runner.invoke(app, ["assets", "generate", "--only", "scenes", "--id", "tap_hoa_ba_tam"])
-    assert seen == ["placeholder"]
+    assert seen == ["illustrated"]
 
 
 def test_main_entry(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -204,7 +204,9 @@ class _RenderRunner:
     def run(self, cmd: list[str]) -> str:
         if cmd[0] == "ffprobe":
             return self.duration
-        if cmd[0] == "ffmpeg" and "concat" not in cmd:
+        if "-af" in cmd:
+            shutil.copyfile(cmd[cmd.index("-i") + 1], cmd[-1])
+        elif cmd[0] == "ffmpeg" and "concat" not in cmd:
             Path(cmd[-1]).write_bytes(b"x")
         return ""
 

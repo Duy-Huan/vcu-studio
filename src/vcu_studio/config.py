@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 
 from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.duration_policy import DurationPolicy
+from vcu_studio.core.voice_profiles import F5Settings
 
 
 class ConfigError(Exception):
@@ -25,8 +26,9 @@ class StudioConfig(BaseModel):
     universe_name: str = "Vũ Trụ Điện Ảnh Vườn Cừa (VCU)"
     duration: DurationPolicy = DurationPolicy()
     tts_engine: Literal["edge_tts", "f5_tts"] = "edge_tts"
+    f5: F5Settings = F5Settings()
     lipsync_engine: Literal["static_zoom", "liveportrait", "echomimic"] = "static_zoom"
-    image_backend: Literal["placeholder", "comfyui"] = "placeholder"
+    image_backend: Literal["placeholder", "illustrated", "comfyui"] = "illustrated"
     comfyui_url: str = "http://127.0.0.1:8188"
     comfyui_checkpoint: str = "sd_xl_base_1.0.safetensors"
     tiktok_visibility: Literal["private", "public"] = "private"

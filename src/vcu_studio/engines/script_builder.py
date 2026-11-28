@@ -20,9 +20,17 @@ from vcu_studio.core.models import (
     WorldBible,
 )
 from vcu_studio.core.script_models import LAYERS, EpisodeScript
+from vcu_studio.core.voice_profiles import DEFAULT_PROFILES, fallback_profile
 from vcu_studio.engines.news_scraper import NewsItem, is_sensitive
+from vcu_studio.engines.text_normalizer import spoken_word_count
 
 HOOK_MAX_SEC = 10.0
+DIALECT_NOTES = [
+    "Phương ngữ Quảng Nam dùng vừa phải, dễ hiểu toàn quốc: răng (sao), rứa (vậy), mô (đâu), tê (kia), "
+    "mi (mày), tau (tao), thiệt hông trời.",
+    "Tương phản giọng: dân làng gốc nói giọng Quảng; Thầy Hùng giọng Bắc trí thức; Bé Na giọng Nam Gen Z; "
+    "Đen 'Đất Đai' cố giả giọng phố.",
+]
 FRACTIONS = (("hook", 0.08), ("banter", 0.62), ("twist", 0.19), ("post_credit", 0.11))
 PURPOSES = {
     "hook": "Mở thẳng vào cú sốc thời sự tuần dưới góc nhìn xóm làng",
@@ -53,6 +61,8 @@ class CharBrief(BaseModel):
     personality: str
     running_gag: str
     voice: str
+    region: str = ""
+    vocal_tics: str = ""
 
 
 class ConflictBrief(BaseModel):
@@ -102,6 +112,7 @@ class DirectorBrief(BaseModel):
     target_max_sec: float
     rules: list[str]
     missing_assets: list[str]
+    dialect_notes: list[str] = []
 
 
 class Issue(BaseModel):
@@ -218,6 +229,8 @@ def build_director_brief(
         "Nhắc ít nhất 1 Easter Egg (sổ nợ Bà Tám / sự kiện tập cũ) trong easter_eggs.",
         "Post-Credit phải cài 1 new_setup cho tập sau (kèm new_setup_characters).",
         "Nội dung an toàn chính sách TikTok: không chính trị, tôn giáo, bạo lực, tự hại.",
+        "Thoại đúng vocal tics của từng nhân vật; phương ngữ Quảng Nam dùng vừa phải (xem dialect_notes). "
+        "Có thể gắn emotion và vocal_fx (megaphone | phone_call) cho từng câu.",
     ]
     if pay_off is not None:
         rules.append(f"Phải giải quyết setup cũ {pay_off.id}: {pay_off.text} (điền pays_off_setup_id).")
@@ -250,6 +263,8 @@ def build_director_brief(
                 personality=by_id[c].personality,
                 running_gag=by_id[c].running_gag,
                 voice=by_id[c].voice.edge_voice,
+                region=DEFAULT_PROFILES.get(c, fallback_profile(c)).region,
+                vocal_tics=DEFAULT_PROFILES.get(c, fallback_profile(c)).vocal_tics,
             )
             for c in cast
         ],
@@ -273,6 +288,7 @@ def build_director_brief(
         target_max_sec=policy.target_max_sec,
         rules=rules,
         missing_assets=missing,
+        dialect_notes=DIALECT_NOTES,
     )
 
 
@@ -288,6 +304,8 @@ def render_brief_prompt(brief: DirectorBrief) -> str:
     ]
     if brief.conflict:
         lines.append(f"Tuyến xung đột: {brief.conflict.title} - {brief.conflict.description}")
+    lines += [f"  giọng {c.name}: {c.region} {c.vocal_tics}" for c in brief.characters]
+    lines += brief.dialect_notes
     lines.append("Easter Egg gợi ý: " + "; ".join(brief.easter_eggs))
     if brief.finale_note:
         lines.append(f"Tập chốt Phase: {brief.finale_note}")
@@ -318,7 +336,7 @@ def validate_script(
     if script.location_id not in {loc.id for loc in bible.locations}:
         errors.append(Issue(code="UNKNOWN_LOCATION", message=f"unknown location '{script.location_id}'"))
 
-    words = script.word_count()
+    words = sum(spoken_word_count(line.text, None, line.character_id) for _, line in script.ordered_lines())
     estimated = policy.estimate_seconds(words, script.pause_total())
     try:
         policy.check(estimated)

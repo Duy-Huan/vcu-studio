@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -13,12 +14,14 @@ from vcu_studio.config import StudioConfig, load_config
 from vcu_studio.core.lore_manager import LoreManager
 from vcu_studio.core.models import WorldBible
 from vcu_studio.core.runner import Runner
-from vcu_studio.core.script_models import EpisodeScript
+from vcu_studio.core.script_models import DialogueLine, EpisodeScript
+from vcu_studio.core.voice_profiles import load_profiles
 from vcu_studio.core.vram_guard import NullProbe, NvmlProbe, VramGuard, default_release
 from vcu_studio.engines import lipsync_engine, tts_engine, video_editor
 from vcu_studio.engines.lipsync_engine import LipsyncBackend
 from vcu_studio.engines.script_builder import validate_script
 from vcu_studio.engines.shot_director import plan_shots
+from vcu_studio.engines.text_normalizer import load_pronunciations
 from vcu_studio.engines.tts_engine import TtsBackend, TtsResult
 from vcu_studio.engines.video_editor import Aligner, DurationGateError, EncoderChoice
 
@@ -73,8 +76,26 @@ class Pipeline:
     # ---------------------------------------------------------------- stages
     def stage_tts(self, script: EpisodeScript, out_dir: Path) -> TtsResult:
         work = out_dir / "tmp"
+
+        def vocal_post(path: Path, line: DialogueLine) -> None:
+            chain = video_editor.build_vocal_filter_chain(
+                line.character_id, script.location_id, line.emotion, line.vocal_fx
+            )
+            processed = path.with_suffix(".fx.wav")
+            self.deps.runner.run(video_editor.build_vocal_cmd(path, processed, chain))
+            os.replace(processed, path)
+
         with self.deps.guard.stage("tts"):
-            result = tts_engine.synthesize_script(script, self.bible, self.deps.tts, work)
+            result = tts_engine.synthesize_script(
+                script,
+                self.bible,
+                self.deps.tts,
+                work,
+                root=self.root,
+                profiles=load_profiles(self.root),
+                pron=load_pronunciations(self.root),
+                post=vocal_post,
+            )
         (work / "tts.json").write_text(result.model_dump_json(indent=2), encoding="utf-8")
         return result
 
