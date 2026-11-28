@@ -1,3 +1,4 @@
+import json
 import shutil
 from pathlib import Path
 
@@ -324,7 +325,7 @@ def test_mcp_command(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_mcp_doctor(inited: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     r = runner.invoke(app, ["mcp-doctor"])
-    assert r.exit_code == 0 and "11 tools, 5 resources, 1 prompt" in r.output
+    assert r.exit_code == 0 and "16 tools, 5 resources, 1 prompt" in r.output
     monkeypatch.setattr(cli.mcp_server, "probe_sse", lambda url: None)
     assert "reachable" in runner.invoke(app, ["mcp-doctor", "--url", "http://x/sse"]).output
     monkeypatch.setattr(cli.mcp_server, "probe_sse", lambda url: "refused")
@@ -390,3 +391,20 @@ def test_web_command(inited: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     assert runner.invoke(app, ["web"]).exit_code == 0
     assert runner.invoke(app, ["web", "--host", "0.0.0.0", "--port", "9001"]).exit_code == 0
     assert seen == [("127.0.0.1", 8765), ("0.0.0.0", 9001)]
+
+
+def test_craft_commands(inited: Path, sample_script: dict) -> None:  # type: ignore[type-arg]
+    url = "https://vnexpress.net/a.html"
+    r = runner.invoke(app, ["craft", "analyze", "--title", "Lừa đảo qua app đầu tư", "--url", url])
+    assert r.exit_code == 0 and "lua_dao_online" in r.output
+    assert runner.invoke(app, ["craft", "analyze", "--title", "x", "--url", "https://ex.vn"]).exit_code == 1
+    r = runner.invoke(app, ["craft", "plan", "--title", "Lừa đảo qua app đầu tư", "--url", url])
+    assert r.exit_code == 0 and "logline" in r.output
+    r = runner.invoke(app, ["craft", "voices", "--chars", "ba_tam"])
+    assert r.exit_code == 0 and "Ghi sổ" in r.output
+    script = inited / "s.json"
+    script.write_text(json.dumps(sample_script), encoding="utf-8")
+    r = runner.invoke(app, ["craft", "review", "--script", str(script)])
+    assert r.exit_code == 1 and "SOURCES_OFFICIAL" in r.output
+    r = runner.invoke(app, ["craft", "actions", "--script", str(script)])
+    assert r.exit_code == 0 and "wide" in r.output

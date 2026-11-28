@@ -18,6 +18,7 @@ class DialogueLine(BaseModel):
     pause_after_sec: float = Field(default=0.4, ge=0.0, le=3.0)
     emotion: str = "normal"
     vocal_fx: Literal["megaphone", "phone_call"] | None = None
+    action: str | None = None  # body action for image-to-video ("đập bàn đứng dậy"); default from emotion
 
 
 class EpisodeScript(BaseModel):
@@ -39,6 +40,8 @@ class EpisodeScript(BaseModel):
     canon_events: list[str] = Field(default_factory=list)
     hashtags: list[str] = Field(default_factory=list)
     caption: str = ""
+    sources: list[str] = Field(default_factory=list)  # official news article URLs the satire is built on
+    fact_basis: str = ""  # the real fact (numbers, dates) taken from those articles
 
     def ordered_lines(self) -> list[tuple[Layer, DialogueLine]]:
         return [(layer, line) for layer in LAYERS for line in getattr(self, layer)]

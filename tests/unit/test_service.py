@@ -179,3 +179,46 @@ def test_resources_and_prompt(svc: StudioService) -> None:
 def test_default_dependencies(root: Path, lore: LoreManager) -> None:
     s = StudioService(root)
     assert s.now().tzinfo is not None and s.runner is not None and s.uploader is not None and s.fetcher is not None
+
+
+OFFICIAL = "https://vnexpress.net/sot-dat-1.html"
+
+
+def test_satire_analysis(svc: StudioService) -> None:
+    r = svc.satire_analysis("Sốt đất vùng ven, giá đất ảo", OFFICIAL)
+    assert r["ok"] and r["analysis"]["angles"][0]["phenomenon_id"] == "sot_dat"
+    bad = svc.satire_analysis("Giá vàng tăng", "https://blog.example/x")
+    assert not bad["ok"] and bad["code"] == "SATIRE_BLOCKED" and "NO_OFFICIAL_SOURCE" in bad["error"]
+
+
+def test_story_plan(svc: StudioService, root: Path) -> None:
+    r = svc.story_plan("Sốt đất vùng ven, giá đất ảo", OFFICIAL)
+    assert r["ok"] and r["plan"]["cast"] == ["den_dat_dai", "bac_truong_thon", "cau_vang"]
+    assert r["plan"]["location"] == "bai_dat_quy_hoach_bo_de" and r["plan"]["sources"] == [OFFICIAL]
+    assert [a["name"] for a in r["plan"]["acts"]] == ["hook", "banter", "twist", "post_credit"]
+    assert [v["id"] for v in r["dialogue"]["voices"]] == r["plan"]["cast"]
+    assert "186" in r["prompt"] and (root / r["path"]).exists()
+    custom = svc.story_plan("Sốt đất", OFFICIAL, angle=9, characters="be_na,cu_ti", scene_id="ben_song_tam_ky")
+    assert custom["plan"]["cast"] == ["be_na", "cu_ti"] and custom["plan"]["location"] == "ben_song_tam_ky"
+    blocked = svc.story_plan("Thủ tướng nói về đất", OFFICIAL)
+    assert not blocked["ok"] and blocked["code"] == "SATIRE_BLOCKED"
+
+
+def test_dialogue_guide(svc: StudioService) -> None:
+    r = svc.dialogue_guide("ba_tam,cu_ti")
+    assert r["ok"] and [v["id"] for v in r["guide"]["voices"]] == ["ba_tam", "cu_ti"]
+    assert not svc.dialogue_guide("zzz")["ok"]
+
+
+def test_review_and_actions(svc: StudioService, sample_script: dict[str, Any]) -> None:
+    weak = svc.review_script(json.dumps(sample_script))
+    assert not weak["ok"] and weak["code"] == "CRAFT_REVIEW_FAILED" and weak["review"]["score"] < 70
+    strong = dict(sample_script, sources=[OFFICIAL], fact_basis="Giá vàng vượt 90 triệu/lượng")
+    strong["banter"] = [
+        dict(strong["banter"][0], text=strong["banter"][0]["text"] + " răng rứa chừ"),
+        *strong["banter"][1:],
+    ]
+    assert svc.review_script(json.dumps(strong))["ok"]
+    acts = svc.shot_actions(json.dumps(sample_script))
+    assert acts["ok"] and acts["actions"][0]["camera"] == "wide"
+    assert not svc.review_script("{not json")["ok"]

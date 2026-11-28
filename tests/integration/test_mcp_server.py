@@ -28,6 +28,11 @@ TOOLS = {
     "generate_reference_assets",
     "lock_character_master",
     "unlock_character_master",
+    "analyze_news_for_satire",
+    "plan_episode_story",
+    "get_dialogue_guide",
+    "review_script_craft",
+    "plan_shot_actions",
 }
 RESOURCES = {
     "vcu://bible/characters",
@@ -79,6 +84,11 @@ async def test_each_tool_wrapper_delegates(root: Path, lore: LoreManager, sample
         "generate_reference_assets": {"only": "scenes", "ids": "tap_hoa_ba_tam", "backend": "placeholder"},
         "lock_character_master": {"character_id": "cau_vang"},
         "unlock_character_master": {"character_id": "cau_vang"},
+        "analyze_news_for_satire": {"title": "Giá vàng tăng", "url": "https://vnexpress.net/a"},
+        "plan_episode_story": {"title": "Giá vàng tăng", "url": "https://vnexpress.net/a"},
+        "get_dialogue_guide": {"characters": "cau_vang"},
+        "review_script_craft": {"script_json": json.dumps(sample_script)},
+        "plan_shot_actions": {"script_json": json.dumps(sample_script)},
     }
     for name, args in calls.items():
         assert "ok" in json.loads(text_of(await server.call_tool(name, args))), name

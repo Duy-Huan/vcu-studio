@@ -41,7 +41,7 @@ Bundle tự cấu hình `~/.claude.json` (claude-cli), `~/.gemini/antigravity/mc
 **Bước 1.3 — Kiểm tra kết nối:**
 
 ```bash
-vcu mcp-doctor --url http://127.0.0.1:8766/sse   # phải thấy 5 resources, 1 prompt, 11 tools
+vcu mcp-doctor --url http://127.0.0.1:8766/sse   # phải thấy 5 resources, 1 prompt, 16 tools
 ```
 
 Rồi gõ `/mcp` trong claude-cli (server `vcu-studio` = connected); trong agy-cli mở danh sách MCP server.
@@ -130,6 +130,11 @@ Mẫu hội thoại khi duyệt kịch bản:
 - "Ok render đi, dry-run trước rồi render thật."
 
 Claude gọi `save_and_validate_script` sau mỗi lần sửa; nếu nhận `DURATION_TOO_SHORT` thì thêm thoại theo `words_delta`.
+
+Kênh làm **châm biếm xã hội dựa trên tin thời sự chính thống**. Quy trình nghệ thuật đi qua 5 tool (agent nào gọi cũng
+cùng chuẩn): `analyze_news_for_satire` (cần link bài báo chính thống) → `plan_episode_story` → viết kịch bản theo
+`get_dialogue_guide` (ghi `sources` + `fact_basis`) → `review_script_craft` (≥ 70 điểm) → `plan_shot_actions`.
+Chạy tay: `vcu craft analyze|plan|voices|review|actions` (vd. `vcu craft plan --title "..." --url https://vnexpress.net/...`).
 
 Chạy tay không qua agent:
 

@@ -1,4 +1,4 @@
-"""FastMCP server: 5 resources, 1 prompt, 9 tools. Transports: stdio (local) and SSE (sandbox bridge)."""
+"""FastMCP server: 5 resources, 1 prompt, 16 tools. Transports: stdio (local) and SSE (sandbox bridge)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from mcp.server.fastmcp import FastMCP
 
 from vcu_studio.service import StudioService
 
-EXPECTED = (11, 5, 1)  # tools, resources, prompts
+EXPECTED = (16, 5, 1)  # tools, resources, prompts
 
 
 def _j(data: dict[str, Any]) -> str:
@@ -53,7 +53,7 @@ def create_server(service: StudioService, host: str = "127.0.0.1", port: int = 8
 
     @mcp.tool()
     def fetch_vn_trending_news(limit: int = 8) -> str:
-        """Fetch hot Vietnamese news ranked by village-satire themes (sensitive topics filtered)."""
+        """Fetch hot news from OFFICIAL Vietnamese outlets, ranked by village-satire themes (sensitive topics filtered)."""
         return _j(service.news(limit))
 
     @mcp.tool()
@@ -62,6 +62,42 @@ def create_server(service: StudioService, host: str = "127.0.0.1", port: int = 8
     ) -> str:
         """Build the DirectorBrief (cast, scene, Easter Eggs, setup to pay off, 61-90s word range)."""
         return _j(service.brief(topic, characters, scene_id, use_news))
+
+    @mcp.tool()
+    def analyze_news_for_satire(title: str, url: str, summary: str = "") -> str:
+        """Step 1 of the craft: turn an OFFICIAL news article (url required) into satire angles - social phenomenon,
+        paradox, suggested cast and location, satire devices. Blocks forbidden topics and unofficial sources."""
+        return _j(service.satire_analysis(title, url, summary))
+
+    @mcp.tool()
+    def plan_episode_story(
+        title: str,
+        url: str,
+        summary: str = "",
+        angle: int = 0,
+        characters: str | None = None,
+        scene_id: str | None = None,
+    ) -> str:
+        """Director: logline + 4-act beats (word budgets, payoff, Easter Eggs, sources) + dialogue guide + brief
+        for one satire angle. Saves output/ep_XXX/story_plan.json. Write the script from this plan."""
+        return _j(service.story_plan(title, url, summary, angle, characters, scene_id))
+
+    @mcp.tool()
+    def get_dialogue_guide(characters: str) -> str:
+        """Screenwriter: voice, personality, running gag, catchphrases and Quảng Nam words for comma-separated ids."""
+        return _j(service.dialogue_guide(characters))
+
+    @mcp.tool()
+    def review_script_craft(script_json: str) -> str:
+        """Critic: score the satire craft 0-100 (official sources, fact basis, phenomenon, Quảng dialect, cast,
+        Easter Egg, twist, setup). ok=false below 70 or on a forbidden topic; fix the hints, then review again."""
+        return _j(service.review_script(script_json))
+
+    @mcp.tool()
+    def plan_shot_actions(script_json: str) -> str:
+        """Cinematographer: body action (for image-to-video) and camera (wide / closeup / cutaway) for every line.
+        Set DialogueLine.action in the script to override a gesture."""
+        return _j(service.shot_actions(script_json))
 
     @mcp.tool()
     def save_and_validate_script(script_json: str) -> str:

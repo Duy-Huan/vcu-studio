@@ -72,7 +72,7 @@ scripts/vcu-container.sh exec vcu web --port 8765     # WebGUI: http://127.0.0.1
 ./install-mcp-sandbox.sh --mode sse --url http://127.0.0.1:8766/sse</code></pre>
 <p>Bundle tự cấu hình <code>~/.claude.json</code> (claude-cli), <code>~/.gemini/antigravity/mcp_config.json</code> (agy-cli), <code>~/.codex/config.toml</code> (codex), copy skill <code>vcu-director</code> và lệnh <code>/vcu-episode</code>. Gỡ: <code>./uninstall-mcp-sandbox.sh</code>.</p>
 <p><strong>Bước 1.3 — Kiểm tra kết nối:</strong></p>
-<pre><code>vcu mcp-doctor --url http://127.0.0.1:8766/sse   # phải thấy 5 resources, 1 prompt, 11 tools</code></pre>
+<pre><code>vcu mcp-doctor --url http://127.0.0.1:8766/sse   # phải thấy 5 resources, 1 prompt, 16 tools</code></pre>
 <p>Rồi gõ <code>/mcp</code> trong claude-cli (server <code>vcu-studio</code> = connected); trong agy-cli mở danh sách MCP server.</p>
 <h2 id="cong-doan-2-nap-world-bible-chuan-bi-dien-vien-ai-boi-canh">Công đoạn 2: Nạp World Bible &amp; chuẩn bị diễn viên AI / bối cảnh</h2>
 <p><strong>2.1 — Nạp canon</strong> (10 nhân vật, 14 bối cảnh, 3 phase) từ proposal:</p>
@@ -109,6 +109,7 @@ scripts/vcu-container.sh exec vcu config set lipsync_engine joyvasa</code></pre>
 <p>Mẫu hội thoại khi duyệt kịch bản:</p>
 <ul><li>"Đổi cú twist: Bà Tám mới là người mua vàng, giữ nguyên post-credit."</li><li>"Thêm Easter Egg sổ nợ: Cậu Vàng còn nợ 15.000đ trà đá, Bà Tám nhắc trước mặt Mèo Mướp."</li><li>"Câu của Thầy Hùng dài quá, tách làm 2 câu; giữ tổng 61–90s."</li><li>"Ok render đi, dry-run trước rồi render thật."</li></ul>
 <p>Claude gọi <code>save_and_validate_script</code> sau mỗi lần sửa; nếu nhận <code>DURATION_TOO_SHORT</code> thì thêm thoại theo <code>words_delta</code>.</p>
+<p>Kênh làm <strong>châm biếm xã hội dựa trên tin thời sự chính thống</strong>. Quy trình nghệ thuật đi qua 5 tool (agent nào gọi cũng cùng chuẩn): <code>analyze_news_for_satire</code> (cần link bài báo chính thống) → <code>plan_episode_story</code> → viết kịch bản theo <code>get_dialogue_guide</code> (ghi <code>sources</code> + <code>fact_basis</code>) → <code>review_script_craft</code> (≥ 70 điểm) → <code>plan_shot_actions</code>. Chạy tay: <code>vcu craft analyze|plan|voices|review|actions</code> (vd. <code>vcu craft plan --title &quot;...&quot; --url https://vnexpress.net/...</code>).</p>
 <p>Chạy tay không qua agent:</p>
 <pre><code>scripts/vcu-container.sh exec vcu script brief --topic &quot;...&quot; --chars cau_vang,meo_muop --scene quan_tra_da_dau_ngo
 scripts/vcu-container.sh exec vcu script validate output/ep_001/script.json

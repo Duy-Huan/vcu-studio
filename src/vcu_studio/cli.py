@@ -6,6 +6,7 @@ import asyncio
 import json
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import typer
 import yaml
@@ -55,6 +56,10 @@ app.add_typer(script_app, name="script")
 app.add_typer(tiktok_app, name="tiktok")
 docs_app = typer.Typer(help="Architecture + user guide (.md and .html)", no_args_is_help=True)
 app.add_typer(docs_app, name="docs")
+craft_app = typer.Typer(
+    help="Director craft: satire analysis, story plan, voices, review, shot actions", no_args_is_help=True
+)
+app.add_typer(craft_app, name="craft")
 
 
 def say(msg: str) -> None:
@@ -64,6 +69,50 @@ def say(msg: str) -> None:
 def fail(msg: str) -> typer.Exit:
     typer.echo(f"ERROR: {msg}")
     return typer.Exit(1)
+
+
+def _emit(result: dict[str, Any]) -> None:
+    """Print a StudioService result as JSON; exit 1 when it is not ok."""
+    say(json.dumps(result, ensure_ascii=False, indent=2))
+    if not result["ok"]:
+        raise typer.Exit(1)
+
+
+@craft_app.command("analyze")
+def craft_analyze(title: str = typer.Option(...), url: str = typer.Option(...), summary: str = "") -> None:
+    """Satire angles of an official news article."""
+    _emit(StudioService(project_root()).satire_analysis(title, url, summary))
+
+
+@craft_app.command("plan")
+def craft_plan(
+    title: str = typer.Option(...),
+    url: str = typer.Option(...),
+    summary: str = "",
+    angle: int = 0,
+    chars: str | None = None,
+    scene: str | None = None,
+) -> None:
+    """Story plan (logline, 4-act beats) + dialogue guide + brief; saves output/ep_XXX/story_plan.json."""
+    _emit(StudioService(project_root()).story_plan(title, url, summary, angle, chars, scene))
+
+
+@craft_app.command("voices")
+def craft_voices(chars: str = typer.Option(..., help="comma-separated character ids")) -> None:
+    """Dialogue guide (voice, catchphrases, Quảng Nam words) for the cast."""
+    _emit(StudioService(project_root()).dialogue_guide(chars))
+
+
+@craft_app.command("review")
+def craft_review(script: Path = typer.Option(..., exists=True)) -> None:
+    """Score the satire craft of a script (exit 1 below the bar)."""
+    _emit(StudioService(project_root()).review_script(script.read_text(encoding="utf-8")))
+
+
+@craft_app.command("actions")
+def craft_actions(script: Path = typer.Option(..., exists=True)) -> None:
+    """Body action + camera for every line (image-to-video plan)."""
+    _emit(StudioService(project_root()).shot_actions(script.read_text(encoding="utf-8")))
 
 
 @docs_app.command("list")

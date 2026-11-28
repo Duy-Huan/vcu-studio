@@ -92,7 +92,12 @@ Chạy `vcu mcp --transport stdio` (agent cùng máy) hoặc `vcu mcp --transpor
 |---|---|---|
 | Resource | `vcu://bible/characters` · `vcu://bible/locations` · `vcu://bible/phases` · `vcu://state/lore` · `vcu://config/current` | Đọc canon (10 nhân vật, 14 bối cảnh, 3 phase), state theo tập, config |
 | Prompt | `vcu_write_satire_episode(topic, characters)` | Prompt Showrunner nhúng `DirectorBrief` + luật > 1 phút |
-| Tool | `fetch_vn_trending_news(limit)` | Tin nóng VN xếp hạng theo chủ đề làng, lọc chủ đề nhạy cảm |
+| Tool | `fetch_vn_trending_news(limit)` | Tin nóng từ **báo chính thống** (VnExpress, Tuổi Trẻ, Thanh Niên, VietnamPlus/TTXVN, Nhân Dân, VTV), xếp theo chủ đề làng, lọc chủ đề nhạy cảm |
+| Tool | `analyze_news_for_satire(title, url, summary)` | Đạo diễn nghệ thuật B1: bài báo chính thống → hiện tượng xã hội, nghịch lý, cast/bối cảnh gợi ý, thủ pháp châm biếm; chặn nguồn không chính thống + chủ đề cấm (`SATIRE_BLOCKED`) |
+| Tool | `plan_episode_story(title, url, summary, angle, characters, scene_id)` | Logline + nhịp 4 hồi (ngân sách từ, payoff, Easter Egg, nguồn) + dialogue guide + brief → `output/ep_XXX/story_plan.json` |
+| Tool | `get_dialogue_guide(characters)` | Biên kịch: giọng, tính cách, running gag, câu cửa miệng, từ Quảng Nam |
+| Tool | `review_script_craft(script_json)` | Phê bình: chấm 0–100 (nguồn chính thống, `fact_basis`, hiện tượng, phương ngữ, cast, Easter Egg, twist, setup); < 70 hoặc chủ đề cấm → `CRAFT_REVIEW_FAILED` kèm gợi ý |
+| Tool | `plan_shot_actions(script_json)` | Đạo diễn hình ảnh: hành động cơ thể (cho image-to-video) + máy quay (wide / closeup / cutaway) từng câu |
 | Tool | `prepare_script_brief(topic, characters, scene_id, use_news)` | Cast, bối cảnh, Easter Egg, setup cần trả, khoảng số từ 185–250 |
 | Tool | `save_and_validate_script(script_json)` | Kiểm `EpisodeScript` (61–90s), lưu `output/ep_XXX/script.json` |
 | Tool | `produce_episode_video(script_path, dry_run)` | Render nền (job) TTS → lip-sync → edit |

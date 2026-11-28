@@ -10,3 +10,4 @@
 - Tài liệu: `docs/architecture.{md,html}` + `docs/user-guide.{md,html}` (sơ đồ Mermaid/SVG), `scripts/docs_html.py`, `vcu docs list|check`, test toàn vẹn tài liệu.
 - Bối cảnh nhiều góc máy: `--only angles` sinh 8 góc/bối cảnh (flycam, cao, thấp, ngược, hai bên, trung cảnh, cận chi tiết) bằng Kontext từ ảnh gốc vào `assets/scenes/<id>/` + sheet + manifest; shot director chèn cutaway đầu hồi twist/post-credit (lip-sync tua `-ss` đúng chỗ) và đoạn kết đổi góc ≤ 4s với chuyển động máy riêng.
 - Biển cổng làng ghi đúng "HƯƠNG TRÀ" (cấm chữ Hán, vẽ lại chữ bằng Pillow).
+- Bộ tool nghệ thuật (định vị: châm biếm xã hội từ tin thời sự chính thống): MCP `analyze_news_for_satire`, `plan_episode_story`, `get_dialogue_guide`, `review_script_craft`, `plan_shot_actions` + `vcu craft analyze|plan|voices|review|actions`; nguồn RSS chỉ báo chính thống (thêm VietnamPlus, Nhân Dân, VTV); kịch bản có `sources`, `fact_basis`, `action`.
