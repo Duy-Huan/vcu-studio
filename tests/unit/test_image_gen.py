@@ -532,3 +532,30 @@ def test_generate_assets_enforces_locked_masters(bible, root: Path) -> None:  # 
     Image.new("RGB", (90, 160), "blue").save(root / cm.master_path("cau_vang"))
     with pytest.raises(ImageGenError, match="changed since it was locked"):
         generate_assets(model, be, root, overwrite=True)
+
+
+def test_signs_are_vietnamese_and_the_gate_reads_huong_tra(bible) -> None:  # type: ignore[no-untyped-def]
+    """FLUX invented Chinese characters on the village gate: every scene/keyframe asks for Vietnamese signs."""
+    assert 'reads "HƯƠNG TRÀ"' in image_gen.SCENE_PROMPTS["cong_lang_bang_tin"]
+    assert "Chinese" in image_gen.VIETNAMESE_SIGNS and "Vietnamese" in image_gen.VIETNAMESE_SIGNS
+    assert "chinese characters" in image_gen.SCENE_NEGATIVE
+    for r in build_requests(bible, only="scenes") + build_requests(bible, only="keyframes"):
+        assert image_gen.VIETNAMESE_SIGNS in r.prompt, r.out_path
+
+
+def test_gate_scene_gets_its_name_painted(bible, root: Path, monkeypatch: pytest.MonkeyPatch) -> None:  # type: ignore[no-untyped-def]
+    reqs = build_requests(bible, only="scenes")
+    gate = next(r for r in reqs if r.id == "cong_lang_bang_tin")
+    assert gate.sign_text == "HƯƠNG TRÀ" and all(r.sign_text is None for r in reqs if r is not gate)
+    painted: list[tuple[str, str]] = []
+    monkeypatch.setattr(image_gen, "paint_sign", lambda p, t, f: painted.append((Path(p).name, t)))
+    generate_assets(reqs, FakeBackend(root), root)
+    assert painted == [("cong_lang_bang_tin.png", "HƯƠNG TRÀ")]
+    generate_assets(reqs, FakeBackend(root), root)  # existing images are skipped and not repainted
+    assert len(painted) == 1
+
+
+def test_comfyui_waits_long_enough_for_a_busy_queue(root: Path) -> None:
+    """A Kontext image takes ~3 min; a couple of prompts queued ahead must not abort a whole batch."""
+    backend = ComfyUIBackend(root, "http://c:8188", http=object())  # type: ignore[arg-type]
+    assert backend.max_polls * backend.poll_interval >= 30 * 60

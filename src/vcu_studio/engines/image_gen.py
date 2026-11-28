@@ -21,6 +21,7 @@ from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.models import Character, WorldBible
 from vcu_studio.engines import character_model as cm
 from vcu_studio.engines.character_model import CharacterLockError
+from vcu_studio.engines.sign_painter import paint_sign
 
 # Look of the channel: 3D-animated anthropomorphic animals as rustic, funny Vietnamese villagers (the uncles and
 # aunties of a xóm), inside a photographic Hương Trà village. FLUX ignores the negative prompt (cfg 1): everything
@@ -76,7 +77,15 @@ NEGATIVE = (
 _STYLE_TAGS = re.compile(r"(,\s*(photorealistic( cinematic)?\s*)?9:16\s*)+$")
 SCENE_NEGATIVE = (
     "cartoon, anime, 3d render, CGI, plastic skin, overly saturated neon colors, modern skyscrapers, "
-    "wide asphalt highway, western architecture, blurry, distorted hands, extra limbs, watermark, text, logo"
+    "wide asphalt highway, western architecture, blurry, distorted hands, extra limbs, watermark, logo, "
+    "chinese characters, kanji, hanzi, chinese calligraphy, chinese temple gate"
+)
+# Name boards whose lettering is repainted after generation (engines/sign_painter).
+SCENE_SIGNS = {"cong_lang_bang_tin": "HƯƠNG TRÀ"}
+# FLUX invents Chinese characters on gates and banners unless told otherwise (and FLUX-dev ignores negatives at cfg 1).
+VIETNAMESE_SIGNS = (
+    "Any visible signs, banners and notices are written in Vietnamese with Latin letters and diacritics, "
+    "never Chinese characters"
 )
 # Real-world anchor: Vườn Cừa is the ancient-tree garden of Hương Trà village (phường Hòa Hương, Tam Kỳ) on the Tam Kỳ
 # river. Distilled from press photos in assets/references/huong_tra/ (see README there for sources).
@@ -105,8 +114,8 @@ SCENE_PROMPTS: dict[str, str] = {
     ),
     "cong_lang_bang_tin": (
         "The village gate and culture bulletin corner of Huong Tra village, Tam Ky: a modest whitewashed concrete gate "
-        "with red banner lettering, a grey metal ward loudspeaker on a utility pole, a glass-fronted notice board pinned "
-        "with land-planning and residents-meeting notices, carved wooden direction signs on posts, colourful triangle "
+        'whose arched red name board reads "HƯƠNG TRÀ" in large yellow Vietnamese letters, a grey metal ward '
+        "loudspeaker on a utility pole, a glass-fronted notice board pinned with Vietnamese land-planning and residents-meeting notices, carved wooden direction signs on posts, colourful triangle "
         "bunting, under the arching crowns of centuries-old sua trees lining the narrow concrete lane. Bright overcast "
         "daylight."
     ),
@@ -245,6 +254,8 @@ class ImageRequest(BaseModel):
     gen_height: int = 1472
     # Project-relative locked master this image is derived from (FLUX Kontext); None = text-to-image.
     reference: str | None = None
+    # Exact Vietnamese name repainted onto the scene's red name board (FLUX cannot spell diacritics).
+    sign_text: str | None = None
 
 
 class GeneratedAsset(BaseModel):
@@ -423,10 +434,11 @@ def build_requests(
                     shot="master",
                     title=loc.name,
                     prompt=f"{SCENE_STYLE}, empty establishing scene with no characters, wide shot with open space "
-                    f"in the lower half for characters, {desc} {HUONG_TRA_LOOK}. {season_look}",
+                    f"in the lower half for characters, {desc} {HUONG_TRA_LOOK}. {season_look} {VIETNAMESE_SIGNS}.",
                     negative=SCENE_NEGATIVE,
                     seed=_seed(loc.id, "master"),
                     out_path=loc.scene_image,
+                    sign_text=SCENE_SIGNS.get(loc.id),
                 )
             )
     if only == "keyframes":
@@ -442,7 +454,7 @@ def build_requests(
                         shot=loc.id,
                         title=f"{c.name} @ {loc.name}",
                         prompt=f"{KEEP_IDENTITY} Medium shot of this one character, naturally posed and interacting "
-                        f"with the place, in this exact real location: {place} {HUONG_TRA_LOOK}. {season_look} "
+                        f"with the place, in this exact real location: {place} {HUONG_TRA_LOOK}. {season_look} {VIETNAMESE_SIGNS}. "
                         f"The character: {appearance_of(c)}. Style: {CHARACTER_STYLE}.",
                         negative=NEGATIVE,
                         seed=_seed(c.id, "hero"),
@@ -666,7 +678,7 @@ class ComfyUIBackend:
         model: ComfyModel = "flux",
         kontext: KontextModels | None = None,
         sleep: Callable[[float], None] = time.sleep,
-        max_polls: int = 180,
+        max_polls: int = 1800,  # 30 min: Kontext images take ~3 min and other prompts may be queued ahead
         poll_interval: float = 1.0,
     ) -> None:
         self.root, self.url, self.http, self.checkpoint = root, url.rstrip("/"), http, checkpoint
@@ -756,7 +768,10 @@ def generate_assets(
         if locked_master or (target.exists() and not overwrite):
             results.append(GeneratedAsset(request=req, path=target, generated=False))
             continue
-        results.append(GeneratedAsset(request=req, path=backend.generate(req), generated=True))
+        path = backend.generate(req)
+        if req.sign_text is not None:
+            paint_sign(path, req.sign_text, DEFAULT_FONTS)
+        results.append(GeneratedAsset(request=req, path=path, generated=True))
         if req.kind == "model":
             composed.add(req.id)
     for cid in sorted(composed):
