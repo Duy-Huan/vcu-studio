@@ -1,0 +1,147 @@
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from vcu_studio.config import StudioConfig
+from vcu_studio.core.html_parser import parse_proposal
+from vcu_studio.core.runner import CommandError
+from vcu_studio.core.script_models import EpisodeScript
+from vcu_studio.core.vram_guard import NullProbe, VramGuard
+from vcu_studio.engines import lipsync_engine, video_editor
+from vcu_studio.engines.pipeline import Pipeline, PipelineDeps, PipelineError, make_deps
+from vcu_studio.engines.tts_engine import ToneTtsBackend
+
+
+class FakeRunner:
+    def __init__(self, duration: str = "72.5", nvenc_ok: bool = True) -> None:
+        self.cmds: list[list[str]] = []
+        self.duration, self.nvenc_ok = duration, nvenc_ok
+
+    def run(self, cmd: list[str]) -> str:
+        self.cmds.append(cmd)
+        if cmd[0] == "ffprobe":
+            return self.duration
+        if "h264_nvenc" in cmd and not self.nvenc_ok:
+            raise CommandError("no nvenc")
+        if cmd[0] == "ffmpeg" and "-f" not in cmd[1:3]:
+            Path(cmd[-1]).write_bytes(b"x")
+        return ""
+
+
+@pytest.fixture
+def bible(proposal_html: str):  # type: ignore[no-untyped-def]
+    return parse_proposal(proposal_html, universe_name="U", village_name="V", channel_name="C")[0]
+
+
+@pytest.fixture
+def script(sample_script: dict[str, Any]) -> EpisodeScript:
+    return EpisodeScript.model_validate(sample_script)
+
+
+@pytest.fixture
+def assets(root: Path, bible) -> Path:  # type: ignore[no-untyped-def]
+    for loc in bible.locations:
+        (root / loc.scene_image).parent.mkdir(parents=True, exist_ok=True)
+        (root / loc.scene_image).write_bytes(b"png")
+    return root
+
+
+def pipe(root: Path, bible, runner: FakeRunner, prefer_gpu: bool = False) -> Pipeline:  # type: ignore[no-untyped-def]
+    cfg = StudioConfig()
+    deps = PipelineDeps(
+        runner=runner,
+        tts=ToneTtsBackend(2.9),
+        lipsync=lipsync_engine.StaticZoomBackend(),
+        aligner=video_editor.PassthroughAligner(),
+        guard=VramGuard(NullProbe(), lambda: None),
+        prefer_gpu=prefer_gpu,
+        fast=True,
+        fps=10,
+    )
+    return Pipeline(root, cfg, bible, deps)
+
+
+def test_render_runs_all_stages(assets: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    runner = FakeRunner()
+    res = pipe(assets, bible, runner).render(script, tmp_path / "ep_001", 1)
+    assert res.video.name == "ep_001_final.mp4" and res.duration_sec == 72.5 and res.encoder == "libx264"
+    assert [e for e in res.stages if e.startswith("enter")] == [
+        "enter:tts",
+        "enter:lipsync",
+        "enter:whisper",
+        "enter:encode",
+    ]
+    joined = [" ".join(c) for c in runner.cmds]
+    assert sum("zoompan" in j for j in joined) >= 9 and any("concat" in j for j in joined)
+    assert any("loudnorm=I=-14" in j for j in joined) and any(
+        "subtitles=" in j and "vignette=PI/5" in j for j in joined
+    )
+    report = json.loads((tmp_path / "ep_001/render_report.json").read_text())
+    assert report["duration_sec"] == 72.5
+    assert (tmp_path / "ep_001/tmp/subtitles.ass").exists()
+
+
+def test_gate_deletes_video_under_one_minute(assets: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    with pytest.raises(video_editor.DurationGateError) as ei:
+        pipe(assets, bible, FakeRunner(duration="59.0")).render(script, tmp_path / "ep_001", 1)
+    assert ei.value.code == "DURATION_TOO_SHORT" and not (tmp_path / "ep_001/ep_001_final.mp4").exists()
+
+
+def test_missing_scene_asset(root: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    with pytest.raises(PipelineError, match="missing asset"):
+        pipe(root, bible, FakeRunner()).render(script, tmp_path / "ep_001", 1)
+
+
+def test_nvenc_fallback(assets: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    res = pipe(assets, bible, FakeRunner(nvenc_ok=False), prefer_gpu=True).render(script, tmp_path / "e", 2)
+    assert res.encoder == "libx264"
+    res = pipe(assets, bible, FakeRunner(nvenc_ok=True), prefer_gpu=True).render(script, tmp_path / "e2", 3)
+    assert res.encoder == "h264_nvenc"
+
+
+def test_sfx_layers_are_discovered(assets: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    sfx = assets / "assets" / "sfx"
+    sfx.mkdir(parents=True)
+    for n in ("ambient_bamboo_wind", "foley_tea_pour", "bgm"):
+        (sfx / f"{n}.wav").write_bytes(b"w")
+    runner = FakeRunner()
+    pipe(assets, bible, runner).render(script, tmp_path / "ep_001", 1)
+    mix = next(" ".join(c) for c in runner.cmds if any("amix" in a for a in c))
+    assert (
+        "bgm.wav" in mix and "ambient_bamboo_wind.wav" in mix and "foley_tea_pour.wav" in mix and "amix=inputs=4" in mix
+    )
+
+
+def test_lip_clips_are_used(assets: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    runner = FakeRunner()
+    p = pipe(assets, bible, runner)
+    p.deps.lipsync = lipsync_engine.CommandLipsync("liveportrait", runner, tmp_path)
+    p.render(script, tmp_path / "ep_001", 1)
+    assert any(
+        c[0] == "ffmpeg" and "-t" in c and any(a.endswith(".mp4") and "lip_" in a for a in c) for c in runner.cmds
+    )
+
+
+def test_stage_by_stage(assets: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    p = pipe(assets, bible, FakeRunner())
+    out = tmp_path / "ep_001"
+    with pytest.raises(PipelineError, match="tts"):
+        p.stage_edit(script, out, 1)
+    with pytest.raises(PipelineError, match="tts"):
+        p.stage_lipsync(script, out)
+    tts = p.stage_tts(script, out)
+    assert (out / "tmp/tts.json").exists() and tts.total_sec > 61
+    res = p.stage_edit(script, out, 1)  # lipsync.json absent -> static zoom
+    assert res.video.name == "ep_001_final.mp4"
+    assert p.stage_lipsync(script, out) == {} and (out / "tmp/lipsync.json").exists()
+    assert p.stage_edit(script, out, 1).duration_sec == 72.5
+
+
+def test_make_deps(root: Path) -> None:
+    cfg = StudioConfig()
+    dry = make_deps(cfg, root, FakeRunner(), dry_run=True)
+    assert isinstance(dry.tts, ToneTtsBackend) and dry.fast and not dry.prefer_gpu
+    real = make_deps(cfg, root, FakeRunner(), dry_run=False)
+    assert real.prefer_gpu and real.fps == 30 and not isinstance(real.tts, ToneTtsBackend)

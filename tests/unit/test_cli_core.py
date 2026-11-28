@@ -194,3 +194,80 @@ def test_script_validate_errors(inited: Path, root: Path) -> None:
 
 def test_script_validate_without_init(root: Path) -> None:
     assert runner.invoke(app, ["script", "validate", str(SAMPLE)]).exit_code == 1
+
+
+# ------------------------------------------------------------ phase 3 commands
+class _RenderRunner:
+    def __init__(self, duration: str = "72.5") -> None:
+        self.duration = duration
+
+    def run(self, cmd: list[str]) -> str:
+        if cmd[0] == "ffprobe":
+            return self.duration
+        if cmd[0] == "ffmpeg" and "concat" not in cmd:
+            Path(cmd[-1]).write_bytes(b"x")
+        return ""
+
+
+@pytest.fixture
+def ready(inited: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    assert runner.invoke(app, ["assets", "generate", "--only", "scenes"]).exit_code == 0
+    monkeypatch.setattr(cli, "make_runner", lambda: _RenderRunner())
+    return inited
+
+
+def test_render_command(ready: Path) -> None:
+    r = runner.invoke(app, ["render", "--script", str(SAMPLE), "--dry-run"])
+    assert r.exit_code == 0 and "72.5s" in r.output and (ready / "output/ep_001/render_report.json").exists()
+
+
+def test_render_out_dir_name_sets_episode(ready: Path, tmp_path: Path) -> None:
+    r = runner.invoke(app, ["render", "--script", str(SAMPLE), "--dry-run", "--out-dir", str(tmp_path / "ep_007")])
+    assert r.exit_code == 0 and (tmp_path / "ep_007/ep_007_final.mp4").exists()
+    r = runner.invoke(app, ["render", "--script", str(SAMPLE), "--dry-run", "--out-dir", str(tmp_path / "custom")])
+    assert r.exit_code == 0 and (tmp_path / "custom/ep_001_final.mp4").exists()
+
+
+def test_render_rejects_invalid_script_and_short_result(
+    ready: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import json
+
+    data = json.loads(SAMPLE.read_text(encoding="utf-8"))
+    data["banter"] = data["banter"][:1]
+    short = tmp_path / "short.json"
+    short.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    r = runner.invoke(app, ["render", "--script", str(short), "--dry-run"])
+    assert r.exit_code == 1 and "DURATION_TOO_SHORT" in r.output
+    monkeypatch.setattr(cli, "make_runner", lambda: _RenderRunner("58.0"))
+    r = runner.invoke(app, ["render", "--script", str(SAMPLE), "--dry-run"])
+    assert r.exit_code == 1 and "shorter than the 61s minimum" in r.output
+
+
+def test_render_without_init(root: Path) -> None:
+    assert runner.invoke(app, ["render", "--script", str(SAMPLE), "--dry-run"]).exit_code == 1
+
+
+def test_stage_command(ready: Path) -> None:
+    assert runner.invoke(app, ["stage", "bogus", "--script", str(SAMPLE)]).exit_code == 1
+    assert runner.invoke(app, ["stage", "edit", "--script", str(SAMPLE), "--dry-run"]).exit_code == 1
+    r = runner.invoke(app, ["stage", "tts", "--script", str(SAMPLE), "--dry-run"])
+    assert r.exit_code == 0 and "dialogue" in r.output
+    assert "0 clips" in runner.invoke(app, ["stage", "lipsync", "--script", str(SAMPLE), "--dry-run"]).output
+    assert "OK" in runner.invoke(app, ["stage", "edit", "--script", str(SAMPLE), "--dry-run"]).output
+
+
+def test_lore_commit_command(ready: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    video = tmp_path / "v.mp4"
+    video.write_bytes(b"x")
+    r = runner.invoke(app, ["lore", "commit", "--script", str(SAMPLE), "--video", str(video)])
+    assert r.exit_code == 0 and "episode 1 committed" in r.output
+    monkeypatch.setattr(cli, "make_runner", lambda: _RenderRunner("60.0"))
+    r = runner.invoke(app, ["lore", "commit", "--script", str(SAMPLE), "--video", str(video)])
+    assert r.exit_code == 1 and "shorter than the 61s minimum" in r.output
+
+
+def test_make_runner_default() -> None:
+    from vcu_studio.core.runner import SubprocessRunner
+
+    assert isinstance(cli.make_runner(), SubprocessRunner)

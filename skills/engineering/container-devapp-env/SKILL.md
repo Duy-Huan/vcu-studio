@@ -10,3 +10,4 @@ description: Kỹ năng container-devapp-env của dự án VCU Studio (Anh em V
 
 ## Evolution Log & Pitfalls
 - (khởi tạo Phase 0)
+- Cloud sandbox has no podman/GPU: use `/opt/vcu-venv` + CPU ffmpeg (libx264). GPU-only code stays behind Protocols and is covered with fakes.

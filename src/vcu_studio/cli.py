@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import typer
@@ -11,16 +12,26 @@ from vcu_studio import config as cfg_mod
 from vcu_studio.config import ConfigError, load_config, project_root, reset_config, save_config, set_config_value
 from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.doctor import run_doctor
+from vcu_studio.core.duration_policy import DurationError
 from vcu_studio.core.html_parser import ParseError
 from vcu_studio.core.lore_manager import LoreError, LoreManager
-from vcu_studio.engines import image_gen, news_scraper
+from vcu_studio.core.runner import CommandError, Runner, SubprocessRunner
+from vcu_studio.core.script_models import EpisodeScript
+from vcu_studio.core.vram_guard import VramError
+from vcu_studio.engines import image_gen, news_scraper, video_editor
 from vcu_studio.engines.image_gen import ImageGenError, build_requests, generate_assets, write_prompt_pack
+from vcu_studio.engines.lipsync_engine import LipsyncError
+from vcu_studio.engines.pipeline import Pipeline, PipelineError, RenderResult, make_deps
 from vcu_studio.engines.script_builder import (
     BriefError,
     build_director_brief,
     render_brief_prompt,
+    script_to_commit,
     validate_and_save_script,
+    validate_script,
 )
+from vcu_studio.engines.tts_engine import TtsError
+from vcu_studio.engines.video_editor import EditorError
 
 app = typer.Typer(help="VCU Studio - Anh em Vườn Cừa video factory", no_args_is_help=True)
 config_app = typer.Typer(help="Show or change config.yaml", no_args_is_help=True)
@@ -233,6 +244,95 @@ def script_validate(file: Path) -> None:
     if not result.ok:
         raise typer.Exit(1)
     say(f"OK saved {result.path}")
+
+
+RENDER_ERRORS = (
+    LoreError,
+    ConfigError,
+    PipelineError,
+    DurationError,
+    TtsError,
+    LipsyncError,
+    EditorError,
+    CommandError,
+    VramError,
+    OSError,
+    ValueError,
+)
+
+
+def make_runner() -> Runner:
+    return SubprocessRunner()
+
+
+def _prepare(script_file: Path, dry_run: bool, out_dir: Path | None) -> tuple[Pipeline, EpisodeScript, Path, int]:
+    root = project_root()
+    cfg = load_config(root)
+    lm = LoreManager(root, cfg.duration)
+    bible, state = lm.load_bible(), lm.load_state()
+    script = EpisodeScript.model_validate_json(script_file.read_text(encoding="utf-8"))
+    report = validate_script(script, bible, state, cfg.duration)
+    if not report.ok:
+        raise PipelineError("; ".join(f"{i.code}: {i.message}" for i in report.errors))
+    match = re.search(r"ep_(\d+)", out_dir.name) if out_dir else None
+    episode = int(match.group(1)) if match else state.episode_count + 1
+    target = out_dir or root / "output" / f"ep_{episode:03d}"
+    return Pipeline(root, cfg, bible, make_deps(cfg, root, make_runner(), dry_run)), script, target, episode
+
+
+def _say_result(result: RenderResult) -> None:
+    say(f"OK {result.video} - {result.duration_sec:.1f}s via {result.encoder} (extended {result.extended_sec:.1f}s)")
+
+
+@app.command()
+def render(
+    script: Path = typer.Option(..., "--script", help="validated script JSON"),
+    dry_run: bool = typer.Option(False, "--dry-run", help="CPU only: tone audio, ultrafast x264, no GPU models"),
+    out_dir: Path | None = typer.Option(None, "--out-dir", help="default: output/ep_XXX"),
+) -> None:
+    """Render a full episode (always > 1 minute; the final ffprobe gate enforces it)."""
+    try:
+        pipeline, parsed, target, episode = _prepare(script, dry_run, out_dir)
+        _say_result(pipeline.render(parsed, target, episode))
+    except RENDER_ERRORS as exc:
+        raise fail(str(exc)) from exc
+
+
+@app.command()
+def stage(
+    name: str = typer.Argument(..., help="tts | lipsync | edit"),
+    script: Path = typer.Option(..., "--script"),
+    dry_run: bool = typer.Option(False, "--dry-run"),
+    out_dir: Path | None = typer.Option(None, "--out-dir"),
+) -> None:
+    """Run a single stage of the pipeline."""
+    if name not in ("tts", "lipsync", "edit"):
+        raise fail("stage must be tts, lipsync or edit")
+    try:
+        pipeline, parsed, target, episode = _prepare(script, dry_run, out_dir)
+        if name == "tts":
+            say(f"tts done: {pipeline.stage_tts(parsed, target).total_sec:.1f}s of dialogue")
+        elif name == "lipsync":
+            say(f"lipsync done: {len(pipeline.stage_lipsync(parsed, target))} clips")
+        else:
+            _say_result(pipeline.stage_edit(parsed, target, episode))
+    except RENDER_ERRORS as exc:
+        raise fail(str(exc)) from exc
+
+
+@lore_app.command("commit")
+def lore_commit(script: Path = typer.Option(..., "--script"), video: Path = typer.Option(..., "--video")) -> None:
+    """Make a rendered episode canon (refuses videos <= 60s)."""
+    root = project_root()
+    try:
+        cfg = load_config(root)
+        lm = LoreManager(root, cfg.duration)
+        parsed = EpisodeScript.model_validate_json(script.read_text(encoding="utf-8"))
+        seconds = video_editor.probe_duration(make_runner(), video)
+        state = lm.commit_episode(script_to_commit(parsed, seconds))
+    except RENDER_ERRORS as exc:
+        raise fail(str(exc)) from exc
+    say(f"episode {state.episode_count} committed ({seconds:.1f}s), phase {state.current_phase}")
 
 
 def main() -> None:

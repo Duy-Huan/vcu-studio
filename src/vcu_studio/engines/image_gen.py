@@ -26,20 +26,53 @@ STYLE_PREFIX = (
 )
 NEGATIVE = "text, watermark, logo, deformed, extra limbs, blurry, low quality, human face, cartoon, 3d render"
 
+SCENE_NEGATIVE = (
+    "cartoon, anime, 3d render, CGI, plastic skin, overly saturated neon colors, modern skyscrapers, "
+    "wide asphalt highway, western architecture, blurry, distorted hands, extra limbs, watermark, text, logo"
+)
+_WORKSHOP = (
+    "Photorealistic vertical shot 9:16 of a rustic rural welding workshop beside an organic vegetable garden in Vuon "
+    "Cua village, Tam Ky, Quang Nam. A makeshift corrugated-iron awning over a messy workbench with welding tools and "
+    "metal pipes; adjacent lush garden with wooden trellises of bottle gourds, rows of leafy vegetables, papaya trees "
+    "and green cua hedges bordering a red-brick well. Golden hour sunlight, 35mm film look."
+)
 SCENE_PROMPTS: dict[str, str] = {
-    "quan_tra_da_dau_ngo": "Vietnamese sidewalk iced-tea stall at the village alley entrance, low stainless steel table, "
-    "red and blue plastic stools, aluminum tea kettle, plate of sunflower seeds, mossy single-storey house wall, shady tree",
-    "tap_hoa_ba_tam": "traditional Vietnamese village grocery store at a three-way junction, snack strings and shampoo "
-    "sachets hanging, instant noodle boxes, wooden counter with a thick handwritten debt ledger",
-    "cong_lang_bang_tin": "old brick village gate with a loudspeaker on a pole and a notice board pinned with planning "
-    "and meeting announcements, Vietnamese countryside road",
-    "kho_livestream_be_na": "converted storage room full of shipping cartons, bright ring-light livestream setup, "
-    "pink curtain backdrop, clothes racks and cosmetics",
-    "xuong_han_cu_ti": "small rural welding workshop with sparks, steel frames, oil-stained floor, warm afternoon light",
-    "vuon_rau_thay_hung": "tidy hydroponic vegetable garden next to a village workshop, plastic pipes and green "
-    "lettuce, old laptop on a wooden table",
-    "bai_dat_quy_hoach_bo_de": "empty plot of land with concrete boundary stakes for subdivision, river dike path, "
-    "rice fields and sunset on the horizon",
+    "quan_tra_da_dau_ngo": (
+        "Photorealistic vertical cinematic shot 9:16 of a nostalgic rural Vietnamese roadside tea stall in Vuon Cua "
+        "village, Tam Ky, Quang Nam. A small low stainless steel table and red plastic stools on an old weathered concrete "
+        "alley next to lush neatly trimmed green 'che tau' (cua) tea hedges and tall bamboo groves. On the table: an "
+        "aluminum kettle of steaming green tea, ceramic bowls, roasted sesame rice crackers, sunflower seeds, an old "
+        "smartphone. Background: a traditional Quang Nam wooden house with mossy yin-yang tiled roof and aged yellow lime "
+        "walls. Warm golden morning sunlight through bamboo leaves, shallow depth of field, 35mm lens, natural film grain."
+    ),
+    "tap_hoa_ba_tam": (
+        "Photorealistic vertical shot 9:16 of a traditional rustic Vietnamese village grocery store in Tam Ky, Quang Nam. "
+        "Old wooden-fronted rural shop with mossy yin-yang roof tiles, faded yellow walls, hanging strips of instant "
+        "noodles, snacks, dish soap and woven bamboo baskets. A weathered wooden counter with a thick handwritten debt "
+        "ledger and a blue ballpoint pen tied with string. Framed by trimmed green cua hedges, blooming bougainvillea and "
+        "slender areca palms. Soft late afternoon sunlight, 35mm photography, rich textures."
+    ),
+    "cong_lang_bang_tin": (
+        "Photorealistic vertical shot 9:16 of an ancient mossy brick village gate and narrow winding lane in Vuon Cua "
+        "eco-village, Tam Ky, Quang Nam. Both sides of the path lined with lush neatly trimmed green cua hedges and tall "
+        "bamboo arching overhead. On the weathered gate pillar a vintage metallic loudspeaker and a wooden community "
+        "bulletin board with local announcements and land planning notices. Golden sunlight through the green canopy onto "
+        "the leaf-strewn path, cinematic depth of field."
+    ),
+    "kho_livestream_be_na": (
+        "Photorealistic vertical interior shot 9:16 inside a traditional Quang Nam wooden heritage house converted into a "
+        "rural livestream studio in Tam Ky. Dark aged jackfruit-wood pillars and yin-yang tiled ceiling, contrasting "
+        "humorously with stacks of brown shipping boxes, clothing racks, a glowing LED ring light on a tripod and a pastel "
+        "pink backdrop curtain. Through the open wooden doorway: green cua garden hedges and bright tropical sunlight."
+    ),
+    "xuong_han_cu_ti": _WORKSHOP,
+    "vuon_rau_thay_hung": _WORKSHOP,
+    "bai_dat_quy_hoach_bo_de": (
+        "Photorealistic vertical wide-angle shot 9:16 at the edge of Vuon Cua village overlooking the tranquil lotus marsh "
+        "and fields of Song Dam in Tam Ky, Quang Nam. Lush bamboo groves and wild grass contrast with newly hammered "
+        "white-and-red concrete land-lot boundary stakes and a faded handwritten 'Dat Nen Gia Re' sign stuck in the dirt. "
+        "Dramatic sunset sky with warm orange and soft purple clouds reflecting on distant water, reeds in the breeze."
+    ),
 }
 DEFAULT_FONTS = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
