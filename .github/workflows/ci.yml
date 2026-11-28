@@ -1,0 +1,19 @@
+name: CI
+# CPU-only gate: lint, types, unit/integration/regression with 100% coverage. GPU work (ComfyUI/FLUX,
+# LivePortrait, real renders) runs only in the local `vcu-studio` container, never on GitHub runners.
+on:
+  push: { branches: [dev, main] }
+  pull_request: { branches: [dev, main] }
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: mypy src/vcu_studio
+      - run: pytest tests/unit tests/integration tests/regression --cov-report=xml
+      - run: packaging/build_mcp_bundle.sh 0.0.0-ci

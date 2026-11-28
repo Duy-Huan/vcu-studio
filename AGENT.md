@@ -1,0 +1,97 @@
+# AGENT.md — Luật phát triển VCU Studio ("Anh em Vườn Cừa")
+
+Hard constraints cho mọi AI Agent (Claude Code / Antigravity / Codex). `CLAUDE.md` là symlink tới file này.
+
+## 0. Luật nội dung số 1: MỌI VIDEO PHẢI DÀI HƠN 1 PHÚT
+- Cửa sổ cứng: **61s ≤ duration ≤ 90s** (mục tiêu 68–78s). Nguồn chân lý duy nhất: `core/duration_policy.py`.
+- `min_sec` không bao giờ được cấu hình ≤ 60. Không được hạ ngưỡng để "cho test pass".
+- Bốn chốt chặn bắt buộc: (1) brief yêu cầu 185–250 từ; (2) `validate_and_save_script` từ chối kịch bản ngoài cửa sổ;
+  (3) `video_editor` tự kéo dài tới ≥ 61.5s rồi `ffprobe` gate; (4) `tiktok_uploader` từ chối file < 61s.
+- Test hồi quy: `tests/regression/test_regression_duration_rule.py` phải luôn xanh.
+
+## 0b. Đồng bộ repo TRƯỚC KHI làm việc (bắt buộc)
+- Mở đầu mỗi phiên/task: `git fetch --all --prune` rồi `git pull --ff-only` trên nhánh đang làm (và kiểm tra `git status` sạch).
+- Nếu nhánh có commit mới từ máy khác (ví dụ ảnh/hậu kỳ sinh trên máy local), phải pull về trước khi sửa code để tránh xung đột.
+- Nếu `pull --ff-only` thất bại: dừng lại, `git fetch` + `git merge --no-edit origin/<nhánh>` rồi chạy lại toàn bộ CI gate; không force-push.
+- Trước khi push: fetch lại một lần nữa, đảm bảo không bị lệch với remote.
+
+## 1. BẮT BUỘC dùng container `vcu-studio` trong suốt quá trình phát triển
+- Mọi lệnh cài đặt, test, lint, typecheck, chạy `vcu`, render, MCP server **phải** chạy trong container Podman
+  `vcu-studio` (image `vcu-studio:latest`, `Containerfile`). Cổng vào duy nhất: `scripts/vcu-container.sh`.
+- **Cấm** `pip install`, `pytest`, `ruff`, `mypy`, `python -m vcu_studio`, `vcu ...` trực tiếp trên host hoặc trong
+  sandbox `ai-agents`. Không tạo venv trên host. Không cài GPU lib lên host.
+- Đầu mỗi phiên (sau bước 0b): `scripts/vcu-container.sh up` (tự build image nếu chưa có).
+- Đổi dependency → sửa `pyproject.toml` (nguồn duy nhất), rồi `scripts/vcu-container.sh rm && scripts/vcu-container.sh build && scripts/vcu-container.sh up`.
+  Không `pip install` tay trong container để "chữa cháy" — sẽ mất khi tạo lại container.
+- Báo cáo kết quả test/CI chỉ hợp lệ khi chạy trong container. Nếu container không lên được: dừng lại và báo người dùng,
+  không lùi về chạy trên host.
+- Ngoại lệ duy nhất: phiên cloud không có Podman — `VCU_ALLOW_HOST=1 VCU_PY_BIN=/opt/vcu-venv/bin scripts/ci_local.sh`.
+- Chi tiết: `skills/engineering/container-env/SKILL.md`.
+
+## 2. Strict TDD (Red → Green → Refactor)
+Viết test trong `tests/` trước, xác nhận RED, rồi mới viết `src/vcu_studio/`. Mỗi commit:
+`pytest` (100% line + branch), `ruff check`, `ruff format --check`, `mypy --strict`.
+Adapter phần cứng/ngoài (CUDA, FFmpeg, Playwright, RSS, ComfyUI) đi qua Protocol + DI. Chỉ `# pragma: no cover` cho `__main__` và `TYPE_CHECKING`.
+
+## 3. Skills tiến hóa
+Đọc `skills/` trước mỗi task; cập nhật `## Evolution Log & Pitfalls` trong cùng commit khi gặp bài học mới.
+
+## 4. Git
+`main` = release gắn tag `vX.Y.Z`, cấm commit trực tiếp. `dev` = tích hợp. Conventional Commits.
+(Phiên cloud hiện tại commit lên nhánh được giao `claude/clever-faraday-ay1h8o`.)
+
+## 5. Vũ trụ Vườn Cừa
+Kênh TikTok: **Anh em Vườn Cừa**. Mỗi tập độc lập nhưng phải: trả 1 `open_setup` cũ, cài 1 setup mới ở Post-Credit,
+nhắc ≥1 Easter Egg (sổ nợ/sự kiện cũ). Tập 12/24/36 là crossover đủ 10 nhân vật.
+
+## 6. An toàn TikTok
+Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry-run`; bật nhãn AI-generated.
+
+## 7. Lệnh thường dùng (đều chạy trong container `vcu-studio`)
+- Quản lý container: `scripts/vcu-container.sh build|up|status|logs|down|rm`; vào shell: `scripts/vcu-container.sh shell`.
+- Chạy lệnh bất kỳ: `scripts/vcu-container.sh exec <cmd...>` (vd. `scripts/vcu-container.sh exec vcu doctor`).
+- Toàn bộ CI gate: `scripts/vcu-container.sh ci` (= `scripts/ci_local.sh`, tự chuyển vào container nếu gọi từ host):
+  ruff check → ruff format --check → mypy → pytest unit/integration/regression.
+- Một test: `scripts/vcu-container.sh test tests/unit/test_duration_policy.py::test_x --no-cov` — `addopts` trong
+  `pyproject.toml` ép `--cov-fail-under=100`, nên chạy lẻ mà không có `--no-cov` sẽ fail vì coverage.
+- CLI `vcu` (`src/vcu_studio/cli.py`): `vcu doctor`, `vcu script brief|validate`, `vcu render --script <file> [--dry-run]`,
+  `vcu stage tts|lipsync|edit --script <file>`, `vcu lore commit`, `vcu tiktok upload`.
+- MCP SSE cho sandbox: `scripts/vcu-container.sh mcp` → `http://127.0.0.1:8766/sse` (khớp `.mcp.json`).
+- Bundle MCP cho sandbox: `packaging/build_mcp_bundle.sh <version>`; release: `scripts/release.sh`.
+
+## 8. Kiến trúc (bức tranh lớn)
+- **Một lớp điều phối duy nhất**: `service.StudioService` chứa mọi nghiệp vụ; `mcp_server.py` (FastMCP) và `cli.py`
+  chỉ là vỏ mỏng gọi vào nó. Mỗi method công khai bọc bởi `@safe` → không bao giờ raise, luôn trả
+  `{"ok": bool, ..., "code": ...}`; mã lỗi máy đọc được (vd. `DURATION_TOO_SHORT`) lấy từ thuộc tính `code` của exception.
+- **Luồng một tập** (khớp các MCP tool và `/vcu-episode` ở `.claude/commands/`): `news_scraper` → `script_builder`
+  (brief + validate, đọc lore) → `engines/pipeline.Pipeline` (stage `tts` → `lipsync` → `edit`: whisper align +
+  encode + 61s gate) → `LoreManager.commit_episode` → `tiktok_uploader`. Render chạy nền qua `core/job_manager`
+  (SQLite `data/jobs.db`), theo dõi bằng `get_job_status`.
+- **DI cho phần cứng**: `pipeline.make_deps` chọn backend thật hay fake theo `dry_run` (TTS, lipsync, Whisper aligner,
+  `VramGuard` với `NvmlProbe`/`NullProbe`). Lệnh ngoài đi qua Protocol `core/runner.Runner` để test fake được.
+  Model/tool GPU bên thứ ba nằm ở `/opt/third_party`.
+- **Dữ liệu & state**: gốc dự án = `$VCU_HOME` hoặc CWD (`config.project_root`). `config.yaml` → `StudioConfig`.
+  `data/world_bible.json` sinh từ `proposal-vu-tru-xom-lang.html` (nguồn canon gốc, qua `core/html_parser`);
+  `data/universe_state.json` là state tiến triển theo tập (open setups, sổ nợ, phase); `universe_state.seed.json` để reset.
+  Ghi file dùng `core/atomic`. Test dùng fixture `root` để trỏ `VCU_HOME` vào `tmp_path`.
+- **Hai đường MCP**: stdio (agent cùng máy) hoặc SSE `127.0.0.1:8766` (bridge từ sandbox `ai-agents`, xem `.mcp.json`,
+  `installer.py`, `packaging/`).
+- Spec gốc: `docs/spec_v3_3.md` (ghi 45–60s đã lỗi thời — luật >60s ở mục 0 thắng; container `devapp` trong spec
+  nay là `vcu-studio`, `setup_devapp.sh`/`devapp-exec.sh` đã thay bằng `scripts/vcu-container.sh`).
+- `.claude/skills` là symlink tới `skills/`; skill `vcu-director` dùng khi viết kịch bản.
+
+## 9. Phong cách hình ảnh
+Nhân vật: thú nhân hoá dựng 3D kiểu phim hoạt hình; bối cảnh: làng Hương Trà (Vườn Cừa, Tam Kỳ) như ảnh chụp thật —
+sưa/đa cổ thụ, nhà cấp 4 ngói đỏ tường vôi, bờ sông Tam Kỳ. Tham khảo `assets/references/style/` (phong cách) và
+`assets/references/huong_tra/` (bối cảnh thật, có README mô tả). Ảnh tham khảo là của bên thứ ba: không commit,
+không đưa vào video, không img2img. Ảnh sinh bằng ComfyUI + FLUX trong container
+(`scripts/vcu-container.sh models` → `comfyui` → `exec vcu assets generate --backend comfyui --overwrite`).
+**Nhân vật fix cứng kiểu studio 3D** (`engines/character_model.py`): mỗi nhân vật có đúng 1 master
+(`assets/characters/<id>/model/master.png`, chính diện, nền xám). Quy trình: `--only masters` → người dùng duyệt →
+`vcu assets lock <id>` (sha256 vào `data/character_locks.json`) → `--only model` sinh bộ "diễn viên AI" 24 ảnh bằng
+FLUX Kontext *từ master* (`scripts/vcu-container.sh models kontext`): 5 góc toàn thân, 9 biểu cảm, 5 góc cận mặt,
+4 khẩu hình miệng (lip-sync) + hero; tự ghép `<id>_sheet|_expressions|_faces.png` và `model/manifest.json`.
+Master đã khóa không bao giờ bị sinh lại (kể cả `--overwrite`); ảnh dẫn xuất của nhân vật chưa khóa bị `blocked`;
+master bị sửa sau khi khóa → lỗi. Agent **không tự lock/unlock** — chỉ khi người dùng duyệt. Video chỉ dựng từ bộ ảnh đã khóa.
+Mỗi tập cần keyframe nhân vật đúng bối cảnh (cũng sinh từ master): `vcu assets generate --only keyframes --location <loc> --id <char>`.
+Mùa (`config.season`, mặc định `auto` theo tháng) đổi cả prompt lẫn grade hậu kỳ `huong_tra_<season>`.

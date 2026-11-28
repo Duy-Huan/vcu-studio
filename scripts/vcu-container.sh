@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+# Manage the `vcu-studio` Podman container: the only place project code is installed, tested and run.
+#
+#   scripts/vcu-container.sh build            build image vcu-studio:latest
+#   scripts/vcu-container.sh up               create/start container + editable install of the repo
+#   scripts/vcu-container.sh exec <cmd...>    run a command in the repo inside the container
+#   scripts/vcu-container.sh shell            interactive bash inside the container
+#   scripts/vcu-container.sh test [args...]   pytest (pass --no-cov when selecting a subset)
+#   scripts/vcu-container.sh ci               full gate: ruff, ruff format --check, mypy, pytest
+#   scripts/vcu-container.sh mcp              start MCP SSE server on 127.0.0.1:8766
+#   scripts/vcu-container.sh models [dev|schnell|kontext]  download FLUX weights into the cache volume
+#   scripts/vcu-container.sh comfyui          start ComfyUI on 127.0.0.1:8188 (needs GPU + models)
+#   scripts/vcu-container.sh status|logs|down|rm
+#
+# Env: VCU_GPU=auto|1|0 (default auto: try GPU via CDI, fall back to CPU), VCU_IMAGE, VCU_CONTAINER_NAME.
+set -euo pipefail
+
+NAME="${VCU_CONTAINER_NAME:-vcu-studio}"
+IMAGE="${VCU_IMAGE:-vcu-studio:latest}"
+WORKDIR=/workspace/vcu-studio
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+GPU="${VCU_GPU:-auto}"
+
+# Already inside the container: run commands directly.
+if [[ "${VCU_CONTAINER:-}" == "vcu-studio" ]]; then
+  case "${1:-}" in
+    exec) shift; cd "$WORKDIR"; exec "$@" ;;
+    test) shift; cd "$WORKDIR"; exec pytest "$@" ;;
+    ci) cd "$WORKDIR"; exec scripts/ci_local.sh ;;
+    *) echo "already inside $NAME; only exec|test|ci are available here" >&2; exit 2 ;;
+  esac
+fi
+
+log() { printf '[vcu-container] %s\n' "$*" >&2; }
+exists() { podman container exists "$NAME"; }
+running() { [[ "$(podman inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null)" == "true" ]]; }
+
+build() {
+  log "building $IMAGE from $PROJECT_DIR/Containerfile"
+  podman build -t "$IMAGE" -f "$PROJECT_DIR/Containerfile" "$PROJECT_DIR"
+}
+
+create() {
+  podman image exists "$IMAGE" || build
+  local common=(-d --init --name "$NAME" --hostname "$NAME" --security-opt=label=disable --shm-size=8g
+    -v "$PROJECT_DIR:$WORKDIR" -v vcu-studio-cache:/root/.cache
+    -p 127.0.0.1:8765:8765 -p 127.0.0.1:8766:8766 -p 127.0.0.1:8188:8188)
+  local gpu_args=(--device nvidia.com/gpu=all) err
+  [[ "$GPU" == 0 ]] && gpu_args=()
+  if ! err="$(run_container "${common[@]}" "${gpu_args[@]}" "$IMAGE")"; then
+    if [[ "$GPU" != auto || "$err" != *nvidia.com/gpu* ]]; then
+      log "cannot start $NAME: $err"
+      exit 1
+    fi
+    log "GPU unavailable (${err##*Error: }) — starting CPU-only."
+    log "Fix on the host: sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml"
+    run_container "${common[@]}" "$IMAGE" >/dev/null || { log "cannot start $NAME"; exit 1; }
+  fi
+}
+
+# podman run with retries: after `rm`, rootless networking (pasta) can hold the published ports for a few seconds.
+run_container() {
+  local err attempt
+  for attempt in 1 2 3 4 5; do
+    if err="$(podman run "$@" 2>&1 >/dev/null)"; then return 0; fi
+    podman rm -f "$NAME" >/dev/null 2>&1 || true
+    [[ "$err" == *"Address already in use"* ]] || break
+    sleep 2
+  done
+  printf '%s' "$err"
+  return 1
+}
+
+up() {
+  if ! exists; then create; elif ! running; then podman start "$NAME" >/dev/null; fi
+  log "installing repo (editable) into /opt/vcu-venv"
+  podman exec -w "$WORKDIR" "$NAME" pip install --quiet --no-deps -e .
+  podman exec "$NAME" sh -c 'nvidia-smi -L 2>/dev/null || echo "GPU: none (CPU mode)"' >&2
+  log "$NAME is up"
+}
+
+ensure_up() { running || up; }
+
+in_container() {
+  ensure_up
+  local tty=(-i); [[ -t 0 && -t 1 ]] && tty=(-it)
+  podman exec "${tty[@]}" -w "$WORKDIR" "$NAME" "$@"
+}
+
+cmd="${1:-}"; shift || true
+case "$cmd" in
+  build) build ;;
+  up) up ;;
+  exec) [[ $# -gt 0 ]] || { echo "usage: $0 exec <cmd...>" >&2; exit 2; }; in_container "$@" ;;
+  shell) in_container bash ;;
+  test) in_container pytest "$@" ;;
+  ci) in_container scripts/ci_local.sh ;;
+  mcp)
+    ensure_up
+    podman exec -d -w "$WORKDIR" "$NAME" vcu mcp --transport sse --host 0.0.0.0 --port 8766
+    log "MCP SSE: http://127.0.0.1:8766/sse" ;;
+  models)
+    variant="${1:-dev}"
+    hf=https://huggingface.co
+    case "$variant" in
+      dev|schnell) files=("checkpoints $hf/Comfy-Org/flux1-$variant/resolve/main/flux1-$variant-fp8.safetensors") ;;
+      # FLUX.1 Kontext: image-conditioned edits that keep one locked character identity (model sheets).
+      kontext) files=(
+        "unet $hf/Comfy-Org/flux1-kontext-dev_ComfyUI/resolve/main/split_files/diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors"
+        "clip $hf/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors"
+        "clip $hf/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors"
+        "vae $hf/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors") ;;
+      *) echo "usage: $0 models [dev|schnell|kontext]" >&2; exit 2 ;;
+    esac
+    ensure_up
+    for entry in "${files[@]}"; do
+      sub="${entry%% *}" url="${entry#* }"
+      log "downloading ${url##*/} into vcu-studio-cache/vcu-models/$sub"
+      podman exec -e HF_TOKEN="${HF_TOKEN:-}" -e SUB="$sub" -e URL="$url" "$NAME" bash -c '
+        set -e; d=/root/.cache/vcu-models/$SUB; f="$d/${URL##*/}"; mkdir -p "$d"
+        [[ -f "$f" ]] && { echo "already present: $f"; exit 0; }
+        auth=(); [[ -n "$HF_TOKEN" ]] && auth=(-H "Authorization: Bearer $HF_TOKEN")
+        curl -fL -C - "${auth[@]}" -o "$f.part" "$URL"; mv "$f.part" "$f"'
+    done
+    log "done ($variant)" ;;
+  comfyui)
+    ensure_up
+    podman exec -d -w /opt/third_party/ComfyUI "$NAME" sh -c "python main.py --listen 0.0.0.0 --port 8188 \\
+      --extra-model-paths-config /opt/third_party/ComfyUI/extra_model_paths.yaml > /root/.cache/comfyui.log 2>&1"
+    log "ComfyUI: http://127.0.0.1:8188 (first start takes ~30s)" ;;
+  status) podman ps -a --filter "name=^${NAME}\$" --format '{{.Names}}  {{.Status}}  {{.Ports}}' ;;
+  logs) podman logs "$@" "$NAME" ;;
+  down) podman stop "$NAME" >/dev/null && log "stopped" ;;
+  rm) podman rm -f "$NAME" >/dev/null && log "removed (image and cache volume kept)" ;;
+  *) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+esac
