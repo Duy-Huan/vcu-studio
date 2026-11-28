@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 
 import pytest
+
+from vcu_studio.core.html_parser import parse_proposal
 from vcu_studio.core.voice_profiles import (
     DEFAULT_PROFILES,
     F5Settings,
@@ -11,8 +13,6 @@ from vcu_studio.core.voice_profiles import (
     load_profiles,
     save_profiles,
 )
-
-from vcu_studio.core.html_parser import parse_proposal
 
 
 def test_ten_profiles_match_casting_table() -> None:

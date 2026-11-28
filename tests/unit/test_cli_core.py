@@ -83,7 +83,15 @@ def test_assets_prompts_and_check_and_generate(inited: Path) -> None:
     missing = runner.invoke(app, ["assets", "check"])
     assert missing.exit_code == 1 and "MISSING" in missing.output
     gen = runner.invoke(app, ["assets", "generate", "--backend", "placeholder"])
-    assert gen.exit_code == 0 and "37" in gen.output
+    assert gen.exit_code == 0 and "257" in gen.output and "blocked 240" in gen.output
+    assert "vcu assets lock" in gen.output
+    assert runner.invoke(app, ["assets", "check"]).exit_code == 1  # heroes wait for locked masters
+    for cid in ("cau_vang", "meo_muop", "ba_tam", "bac_truong_thon", "anh_ba_shiper", "den_dat_dai", "cu_ti"):
+        assert runner.invoke(app, ["assets", "lock", cid]).exit_code == 0
+    for cid in ("thay_giao_hung", "be_na", "chi_dau"):
+        assert runner.invoke(app, ["assets", "lock", cid]).exit_code == 0
+    gen = runner.invoke(app, ["assets", "generate", "--only", "model", "--backend", "placeholder"])
+    assert gen.exit_code == 0 and "generated 240" in gen.output and "blocked 0" in gen.output
     ok = runner.invoke(app, ["assets", "check"])
     assert ok.exit_code == 0 and "warn" in ok.output.lower()
     (inited / "assets" / "voices" / "cau_vang").mkdir(parents=True, exist_ok=True)
@@ -100,6 +108,32 @@ def test_assets_generate_options(inited: Path) -> None:
     assert r.exit_code == 0
     assert runner.invoke(app, ["assets", "generate", "--id", "zzz"]).exit_code == 1
     assert runner.invoke(app, ["assets", "generate", "--backend", "bogus"]).exit_code == 1
+
+
+def test_assets_lock_unlock(inited: Path) -> None:
+    assert runner.invoke(app, ["assets", "lock", "cau_vang"]).exit_code == 1  # no master yet
+    runner.invoke(app, ["assets", "generate", "--only", "masters", "--id", "cau_vang", "--backend", "placeholder"])
+    r = runner.invoke(app, ["assets", "lock", "cau_vang"])
+    assert r.exit_code == 0 and "locked cau_vang" in r.output
+    r = runner.invoke(app, ["assets", "locks"])
+    assert r.exit_code == 0 and "cau_vang" in r.output and "model/master.png" in r.output
+    assert runner.invoke(app, ["assets", "unlock", "cau_vang"]).exit_code == 0
+    assert runner.invoke(app, ["assets", "unlock", "cau_vang"]).exit_code == 1  # was not locked
+    assert "no locked" in runner.invoke(app, ["assets", "locks"]).output
+
+
+def test_assets_generate_keyframes_and_season(inited: Path) -> None:
+    runner.invoke(app, ["assets", "generate", "--only", "masters", "--id", "cau_vang", "--backend", "placeholder"])
+    assert runner.invoke(app, ["assets", "lock", "cau_vang"]).exit_code == 0
+    args = ["assets", "generate", "--only", "keyframes", "--id", "cau_vang", "--location", "tap_hoa_ba_tam"]
+    r = runner.invoke(app, [*args, "--season", "spring_bloom"])
+    assert r.exit_code == 0 and "spring_bloom" in r.output
+    assert (inited / "assets/keyframes/tap_hoa_ba_tam/cau_vang.png").exists()
+    assert runner.invoke(app, [*args, "--season", "monsoon"]).exit_code == 1
+    assert runner.invoke(app, ["assets", "generate", "--only", "keyframes", "--location", "moon"]).exit_code == 1
+    r = runner.invoke(app, ["assets", "prompts", "--season", "winter"])
+    assert r.exit_code == 0 and "winter" in (inited / "data/asset_prompts.json").read_text()
+    assert runner.invoke(app, ["assets", "prompts", "--season", "monsoon"]).exit_code == 1
 
 
 def test_assets_generate_uses_config_backend(inited: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -287,7 +321,7 @@ def test_mcp_command(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_mcp_doctor(inited: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     r = runner.invoke(app, ["mcp-doctor"])
-    assert r.exit_code == 0 and "9 tools, 5 resources, 1 prompt" in r.output
+    assert r.exit_code == 0 and "11 tools, 5 resources, 1 prompt" in r.output
     monkeypatch.setattr(cli.mcp_server, "probe_sse", lambda url: None)
     assert "reachable" in runner.invoke(app, ["mcp-doctor", "--url", "http://x/sse"]).output
     monkeypatch.setattr(cli.mcp_server, "probe_sse", lambda url: "refused")

@@ -11,6 +11,7 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
+from vcu_studio.engines.character_model import EXPRESSIONS
 from vcu_studio.engines.image_gen import DEFAULT_FONTS, ImageRequest
 
 W, H, S = 1080, 1920, 2
@@ -402,15 +403,10 @@ class IllustratedBackend:
         c.rect(0, 1160, W, H, rgb("#9bbf6a"))
         draw_character(c, spec, 540, 620, 1.0)
 
-    def _sheet(self, c: Canvas, spec: Spec) -> None:
+    def _studio(self, c: Canvas, spec: Spec, mood: int = 0) -> None:
+        """Model-sheet part (master, angle, expression): one character on a grey studio backdrop."""
         c.gradient(rgb("#d8d8d8"), rgb("#f2f2f2"), 0, H)
-        for i, cx in enumerate((200, 540, 880)):
-            draw_character(c, spec, cx, 520 + i % 2 * 40, 0.52)
-
-    def _expressions(self, c: Canvas, spec: Spec) -> None:
-        c.gradient(rgb("#f2f2f2"), rgb("#dcdcdc"), 0, H)
-        for i in range(9):
-            draw_character(c, spec, 200 + i % 3 * 340, 330 + i // 3 * 500, 0.42, mood=i)
+        draw_character(c, spec, 540, 620, 1.0, mood=mood)
 
     def generate(self, request: ImageRequest) -> Path:
         c = Canvas()
@@ -419,7 +415,12 @@ class IllustratedBackend:
             subtitle = "Làng Vườn Cừa"
         else:
             spec = SPECS.get(request.id, DEFAULT_SPEC)
-            {"sheet": self._sheet, "expressions": self._expressions}.get(request.shot, self._hero)(c, spec)
+            if request.shot == "hero" or request.kind == "keyframe":
+                self._hero(c, spec)
+            else:
+                moods = list(EXPRESSIONS)
+                expr = request.shot.removeprefix("expr_")
+                self._studio(c, spec, mood=moods.index(expr) if expr in moods else 0)
             subtitle = request.shot
         img = c.done()
         self._banner(img, request.title, subtitle)

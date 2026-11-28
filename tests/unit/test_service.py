@@ -132,6 +132,40 @@ def test_generate_assets(svc: StudioService, root: Path) -> None:
     assert svc.generate_assets(only="scenes", ids="", backend="placeholder")["ok"]
 
 
+def test_lock_characters_then_derive_model_sheet(svc: StudioService, root: Path) -> None:
+    r = svc.generate_assets(only="masters", ids="cau_vang", backend="placeholder")
+    assert r["ok"] and r["generated"] == 1 and r["blocked"] == []
+    blocked = svc.generate_assets(only="model", ids="cau_vang", backend="placeholder")
+    assert blocked["ok"] and blocked["generated"] == 0 and blocked["blocked"] == ["cau_vang"]
+    assert svc.lock_character("meo_muop")["code"] == "CHARACTER_LOCK"  # no master yet
+    assert svc.lock_character("zzz")["ok"] is False
+    lock = svc.lock_character("cau_vang")
+    assert lock["ok"] and lock["lock"]["master"] == "assets/characters/cau_vang/model/master.png"
+    assert svc.character_locks()["locks"]["cau_vang"]["sha256"] == lock["lock"]["sha256"]
+    made = svc.generate_assets(only="model", ids="cau_vang", backend="placeholder")
+    assert made["ok"] and made["generated"] == 24 and made["blocked"] == []
+    assert (root / "assets/characters/cau_vang_sheet.png").exists()
+    assert svc.unlock_character("cau_vang") == {"ok": True, "id": "cau_vang", "unlocked": True}
+    assert svc.character_locks()["locks"] == {}
+
+
+def test_generate_keyframes_for_a_location(svc: StudioService, root: Path) -> None:
+    svc.generate_assets(only="masters", ids="cau_vang,meo_muop", backend="placeholder")
+    assert svc.lock_character("cau_vang")["ok"] and svc.lock_character("meo_muop")["ok"]
+    r = svc.generate_assets(
+        only="keyframes", ids="cau_vang,meo_muop", locations="tap_hoa_ba_tam", backend="placeholder", season="winter"
+    )
+    assert r["ok"] and r["generated"] == 2 and r["season"] == "winter"
+    assert (root / "assets/keyframes/tap_hoa_ba_tam/cau_vang.png").exists()
+    assert svc.generate_assets(only="scenes", ids="tap_hoa_ba_tam", backend="placeholder")["season"] in (
+        "spring_bloom",
+        "summer",
+        "winter",
+    )
+    assert svc.generate_assets(only="keyframes", locations="moon", backend="placeholder")["ok"] is False
+    assert svc.generate_assets(only="scenes", season="monsoon", backend="placeholder")["ok"] is False
+
+
 def test_resources_and_prompt(svc: StudioService) -> None:
     assert len(json.loads(svc.characters_json())) == 10
     assert len(json.loads(svc.locations_json())) == 7

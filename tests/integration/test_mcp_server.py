@@ -26,6 +26,8 @@ TOOLS = {
     "get_job_status",
     "update_studio_config",
     "generate_reference_assets",
+    "lock_character_master",
+    "unlock_character_master",
 }
 RESOURCES = {
     "vcu://bible/characters",
@@ -75,6 +77,8 @@ async def test_each_tool_wrapper_delegates(root: Path, lore: LoreManager, sample
         "upload_to_tiktok": {"video_path": str(root / "nope.mp4"), "caption": "x", "dry_run": True},
         "get_job_status": {"job_id": 42},
         "generate_reference_assets": {"only": "scenes", "ids": "tap_hoa_ba_tam", "backend": "placeholder"},
+        "lock_character_master": {"character_id": "cau_vang"},
+        "unlock_character_master": {"character_id": "cau_vang"},
     }
     for name, args in calls.items():
         assert "ok" in json.loads(text_of(await server.call_tool(name, args))), name

@@ -25,7 +25,7 @@ class StaticZoomBackend:
 
 
 class CommandLipsync:
-    """Runs a third-party talking-head tool from /opt/third_party (verify flags on `devapp`)."""
+    """Runs a third-party talking-head tool from /opt/third_party (verify flags in the `vcu-studio` container)."""
 
     def __init__(self, tool: Literal["liveportrait", "echomimic"], runner: Runner, third_party: Path) -> None:
         self.tool, self.runner, self.third_party = tool, runner, third_party

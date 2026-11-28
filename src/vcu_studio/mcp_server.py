@@ -11,7 +11,7 @@ from mcp.server.fastmcp import FastMCP
 
 from vcu_studio.service import StudioService
 
-EXPECTED = (9, 5, 1)  # tools, resources, prompts
+EXPECTED = (11, 5, 1)  # tools, resources, prompts
 
 
 def _j(data: dict[str, Any]) -> str:
@@ -103,10 +103,29 @@ def create_server(service: StudioService, host: str = "127.0.0.1", port: int = 8
 
     @mcp.tool()
     def generate_reference_assets(
-        only: str | None = None, ids: str | None = None, backend: str | None = None, overwrite: bool = False
+        only: str | None = None,
+        ids: str | None = None,
+        backend: str | None = None,
+        overwrite: bool = False,
+        locations: str | None = None,
+        season: str | None = None,
     ) -> str:
-        """Generate character/location reference images (placeholder or ComfyUI)."""
-        return _j(service.generate_assets(only, ids, backend, overwrite))
+        """Generate images. only=masters (one front-view master per character, to approve and lock) |
+        model (angles, expressions, hero, all derived from the LOCKED master) | scenes | keyframes (locked character
+        placed in a Hương Trà location). Unlocked characters come back in `blocked`.
+        ids/locations are comma-separated; season = auto|spring_bloom|summer|winter."""
+        return _j(service.generate_assets(only, ids, backend, overwrite, locations, season))
+
+    @mcp.tool()
+    def lock_character_master(character_id: str) -> str:
+        """Lock an approved master image: it is never regenerated and every other image derives from it.
+        Only do this after the human director approved assets/characters/<id>/model/master.png."""
+        return _j(service.lock_character(character_id))
+
+    @mcp.tool()
+    def unlock_character_master(character_id: str) -> str:
+        """Unlock a character so a new master can be generated (redesign). Ask the human director first."""
+        return _j(service.unlock_character(character_id))
 
     return mcp
 

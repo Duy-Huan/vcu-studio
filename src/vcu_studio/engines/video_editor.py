@@ -18,8 +18,30 @@ COLOR_PRESETS = {
         "eq=contrast=1.06:saturation=1.12:gamma_r=1.03:gamma_g=1.02:gamma_b=0.95,vignette=PI/5,"
         "noise=alls=4:allf=t+u,unsharp=5:5:0.6"
     ),
+    # Hương Trà looks per season; shared grain + vignette also glue the 3D characters onto the photographic world.
+    "huong_tra_spring_bloom": (
+        "eq=contrast=1.05:saturation=1.15:gamma_r=1.05:gamma_g=1.03:gamma_b=0.93,"
+        "colorbalance=rm=0.04:gm=0.02:bm=-0.05:rh=0.05:gh=0.03:bh=-0.06,vignette=PI/5,"
+        "noise=alls=3:allf=t+u,unsharp=5:5:0.5"
+    ),
+    "huong_tra_summer": (
+        "eq=contrast=1.04:saturation=1.08:gamma_r=1.02:gamma_g=1.03:gamma_b=0.97,"
+        "colorbalance=rs=0.02:gs=0.03:bs=-0.03:rh=0.03:bh=-0.04,vignette=PI/5,"
+        "noise=alls=3:allf=t+u,unsharp=5:5:0.5"
+    ),
+    "huong_tra_winter": (
+        "eq=contrast=1.02:saturation=0.92:gamma_r=0.99:gamma_g=1.0:gamma_b=1.03,"
+        "colorbalance=rs=-0.02:bs=0.03:rh=0.02:bh=-0.01,vignette=PI/6,"
+        "noise=alls=4:allf=t+u,unsharp=5:5:0.4"
+    ),
     "none": "",
 }
+
+
+def grade_for_season(season: str) -> str:
+    return COLOR_PRESETS[f"huong_tra_{season}"]
+
+
 DEFAULT_AMBIENT = ["ambient_bamboo_wind", "ambient_garden_birds"]
 AMBIENT_BY_LOCATION = {
     "quan_tra_da_dau_ngo": [*DEFAULT_AMBIENT, "foley_tea_pour", "foley_seed_crack"],

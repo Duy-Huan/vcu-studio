@@ -16,8 +16,8 @@ def bible(proposal_html: str):  # type: ignore[no-untyped-def]
 
 def test_every_asset_is_drawn_and_distinct(bible, root: Path) -> None:  # type: ignore[no-untyped-def]
     backend = illustrator.IllustratedBackend(root)
-    reqs = build_requests(bible)
-    assert len(reqs) == 37
+    reqs = [r for r in build_requests(bible) if r.shot in ("master", "hero", "angle_back", "expr_shocked")]
+    assert len(reqs) == 10 * 4 + 7
     images = []
     for r in reqs:
         out = backend.generate(r)
@@ -54,6 +54,8 @@ def test_unknown_ids_and_shots_fall_back(root: Path) -> None:
         out_path="assets/s.png",
     )
     assert Image.open(b.generate(char)).size == (1080, 1920)
+    expr = char.model_copy(update={"kind": "model", "shot": "expr_laughing"})
+    assert Image.open(b.generate(expr)).size == (1080, 1920)
     assert Image.open(b.generate(scene)).size == (1080, 1920)
 
 
@@ -84,6 +86,14 @@ def test_specs_cover_the_cast(bible) -> None:  # type: ignore[no-untyped-def]
 
 def test_unloadable_font_is_skipped(root: Path) -> None:
     b = illustrator.IllustratedBackend(root, font_candidates=[__file__])
-    char = ImageRequest(id="cau_vang", kind="character", shot="hero", title="Cậu Vàng", prompt="p", negative="n",
-                        seed=1, out_path="assets/c.png")
+    char = ImageRequest(
+        id="cau_vang",
+        kind="character",
+        shot="hero",
+        title="Cậu Vàng",
+        prompt="p",
+        negative="n",
+        seed=1,
+        out_path="assets/c.png",
+    )
     assert b.generate(char).exists()

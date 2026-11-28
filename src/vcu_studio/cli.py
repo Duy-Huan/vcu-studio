@@ -140,36 +140,81 @@ def lore_reset() -> None:
     say("universe state reset to episode 0")
 
 
+def _season(root: Path, season: str | None) -> str:
+    return image_gen.resolve_season(season or load_config(root).season, datetime.now().month)
+
+
 @assets_app.command("prompts")
-def assets_prompts() -> None:
+def assets_prompts(season: str | None = typer.Option(None, help="auto | spring_bloom | summer | winter")) -> None:
     """Write data/asset_prompts.json (image prompt pack)."""
     root = project_root()
     try:
         bible = LoreManager(root).load_bible()
-    except LoreError as exc:
+        resolved = _season(root, season)
+    except (LoreError, ConfigError, ImageGenError) as exc:
         raise fail(str(exc)) from exc
-    write_prompt_pack(bible, root / "data" / "asset_prompts.json")
-    say(f"prompt pack written: {len(build_requests(bible))} requests")
+    write_prompt_pack(bible, root / "data" / "asset_prompts.json", season=resolved)
+    say(f"prompt pack written ({resolved}): {len(build_requests(bible, season=resolved))} requests")
 
 
 @assets_app.command("generate")
 def assets_generate(
     backend: str | None = typer.Option(None, help="placeholder | comfyui (default: config.image_backend)"),
-    only: str | None = typer.Option(None, help="chars | scenes"),
+    only: str | None = typer.Option(
+        None, help="masters | model (derived from the locked master) | scenes | keyframes (character in a location)"
+    ),
     ids: list[str] | None = typer.Option(None, "--id", help="limit to character/location ids"),
+    locations: list[str] | None = typer.Option(None, "--location", help="keyframes: limit to location ids"),
+    season: str | None = typer.Option(None, help="auto | spring_bloom | summer | winter (default: config.season)"),
     overwrite: bool = typer.Option(False, "--overwrite"),
 ) -> None:
     root = project_root()
     try:
         cfg = load_config(root)
         bible = LoreManager(root).load_bible()
-        requests = build_requests(bible, only=only, ids=ids)
+        resolved = _season(root, season)
+        requests = build_requests(bible, only=only, ids=ids, locations=locations, season=resolved)
         engine = image_gen.make_backend(backend or cfg.image_backend, root, cfg)
         results = generate_assets(requests, engine, root, overwrite=overwrite)
     except (LoreError, ConfigError, ImageGenError) as exc:
         raise fail(str(exc)) from exc
     made = sum(1 for r in results if r.generated)
-    say(f"{len(results)} assets via {engine.name}: generated {made}, skipped {len(results) - made}")
+    blocked = [r for r in results if r.blocked]
+    skipped = len(results) - made - len(blocked)
+    say(
+        f"{len(results)} assets via {engine.name} ({resolved}): generated {made}, skipped {skipped}, "
+        f"blocked {len(blocked)}"
+    )
+    if blocked:
+        names = " ".join(sorted({r.request.id for r in blocked}))
+        say("blocked until the master is approved: review assets/characters/<id>/model/master.png, then")
+        say(f"  vcu assets lock {names}")
+
+
+@assets_app.command("lock")
+def assets_lock(character_id: str) -> None:
+    """Approve a character's master image: never regenerated again, everything else derives from it."""
+    r = StudioService(project_root()).lock_character(character_id)
+    if not r["ok"]:
+        raise fail(r["error"])
+    say(f"locked {character_id}: {r['lock']['master']} sha256 {r['lock']['sha256'][:12]}")
+
+
+@assets_app.command("unlock")
+def assets_unlock(character_id: str) -> None:
+    """Unlock a character to redesign its master (derived images must then be regenerated)."""
+    if not StudioService(project_root()).unlock_character(character_id)["unlocked"]:
+        raise fail(f"{character_id} was not locked")
+    say(f"unlocked {character_id}")
+
+
+@assets_app.command("locks")
+def assets_locks() -> None:
+    locks = StudioService(project_root()).character_locks()["locks"]
+    if not locks:
+        say("no locked characters yet")
+    for cid, lock in locks.items():
+        say(f"{cid}: {lock['master']} sha256 {lock['sha256'][:12]} locked {lock['locked_at']}")
 
 
 @assets_app.command("check")
@@ -390,7 +435,7 @@ def tiktok_upload(
 def install_sandbox(
     bundle: Path = typer.Option(..., "--bundle", help="extracted vcu-mcp-bundle directory"),
     mode: str = typer.Option("sse", help="sse | stdio"),
-    url: str = typer.Option("http://127.0.0.1:8766/sse", help="SSE endpoint exposed by devapp"),
+    url: str = typer.Option("http://127.0.0.1:8766/sse", help="SSE endpoint exposed by the vcu-studio container"),
     home: Path | None = typer.Option(None, "--home", help="default: $HOME"),
     vcu_home: str | None = typer.Option(None, "--vcu-home", help="VCU_HOME for stdio mode"),
 ) -> None:

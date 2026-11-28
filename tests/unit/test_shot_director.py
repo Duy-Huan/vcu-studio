@@ -24,7 +24,7 @@ def test_plan_covers_timeline_and_enforces_minimum(setup) -> None:  # type: igno
     bible, script, tts = setup
     plan = plan_shots(script, tts.timeline, bible, P, lambda p: True, {})
     assert plan.shots[0].shot_type == "wide_establishing" and plan.shots[0].image.startswith("assets/scenes/")
-    assert plan.shots[1].shot_type == "closeup_dynamic" and plan.shots[1].image.startswith("assets/characters/")
+    assert plan.shots[1].shot_type == "closeup_dynamic" and plan.shots[1].image.startswith("assets/keyframes/")
     assert plan.shots[-1].shot_type == "hold" and plan.shots[-1].end == plan.total_sec
     assert plan.shots[0].start == 0.0
     for a, b in zip(plan.shots, plan.shots[1:], strict=False):
@@ -84,3 +84,13 @@ def test_slots_and_lip_clips(setup) -> None:  # type: ignore[no-untyped-def]
     assert plan_shots(one, tts.timeline, bible, P, lambda p: False, {}).shots
     many = script.model_copy(update={"characters": ["cau_vang", "meo_muop", "ba_tam", "cu_ti"]})
     assert plan_shots(many, tts.timeline, bible, P, lambda p: False, {}).shots
+
+
+def test_closeups_prefer_location_keyframe(setup) -> None:  # type: ignore[no-untyped-def]
+    bible, script, tts = setup
+    plan = plan_shots(script, tts.timeline, bible, P, lambda p: True, {})
+    shot = plan.shots[1]
+    assert shot.image == f"assets/keyframes/{script.location_id}/{shot.speaker}.png"
+    assert shot.focus == (0.5, 0.45)
+    hero_only = plan_shots(script, tts.timeline, bible, P, lambda p: "keyframes" not in p, {})
+    assert hero_only.shots[1].image.startswith("assets/characters/")

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import textwrap
 import time
 import zlib
@@ -17,63 +18,161 @@ from pydantic import BaseModel
 
 from vcu_studio.config import StudioConfig
 from vcu_studio.core.atomic import atomic_write_text
-from vcu_studio.core.models import WorldBible
+from vcu_studio.core.models import Character, WorldBible
+from vcu_studio.engines import character_model as cm
+from vcu_studio.engines.character_model import CharacterLockError
 
-STYLE_PREFIX = (
-    "photorealistic cinematic still, anthropomorphic animal characters living in the Vietnamese "
-    "peri-urban village 'Vườn Cừa', warm natural light, shallow depth of field, 9:16 vertical, "
-    "consistent character design"
+# Look of the channel: 3D-animated anthropomorphic animals as rustic, funny Vietnamese villagers (the uncles and
+# aunties of a xóm), inside a photographic Hương Trà village. FLUX ignores the negative prompt (cfg 1): everything
+# wanted must be stated positively.
+CHARACTER_STYLE = (
+    "3D animated feature film character in a warm, funny Vietnamese countryside comedy: anthropomorphic animal with "
+    "a big expressive comedic face and exaggerated funny expression, soft real fur texture, the body language of a "
+    "middle-aged adult Vietnamese villager (slouching, small pot belly, sun-tanned, relaxed), worn everyday clothes "
+    "with wrinkles and faded colours, rustic and humorous, cinematic lighting, sharp focus, 9:16 vertical"
 )
-NEGATIVE = "text, watermark, logo, deformed, extra limbs, blurry, low quality, human face, cartoon, 3d render"
-
+# Hero pose = the character's running gag (data/world_bible.json), so the reference image already tells the joke.
+HERO_ACTION: dict[str, str] = {
+    "cau_vang": "squatting on a low red plastic stool that is visibly cracking under him, puffing out his chest and "
+    "lecturing about the economy with one finger raised, a toothpick in his mouth, a glass of iced tea beside him",
+    "meo_muop": "sitting on a red plastic stool with half-closed smug eyes, staring at a cheap old Android phone with "
+    "a cracked screen showing a 0 dong flash sale, cracking a sunflower seed with his teeth",
+    "ba_tam": "standing behind a wooden shop counter with reading glasses down her nose, eyes sparkling with greed at "
+    "a bank-transfer notification on her phone, one paw guarding a bottle of fish sauce",
+    "bac_truong_thon": "frozen in comic panic, glasses slipping off, sweat drops flying, shouting into his megaphone "
+    "after hearing the district inspection team is coming",
+    "anh_ba_shiper": "slumped on his old motorbike piled with parcels under the midday sun, sweating buckets, staring "
+    "in despair at a phone showing a cancelled order",
+    "den_dat_dai": "leaning back with legs crossed, grinning smugly while flashing a thick wad of cash, gold chain "
+    "glinting, a fake land-plot map rolled under his arm",
+    "cu_ti": "gripping a welding torch with welding goggles pushed up on his forehead, jealously peeking around a "
+    "corner with narrowed eyes and puffed cheeks",
+    "thay_giao_hung": "proudly presenting a single tiny wilted vegetable from his garden as if it were a prize, "
+    "explaining a complicated chart on his laptop",
+    "be_na": "livestreaming with an over-the-top surprised face and a peace sign, ring light glowing, phone held high",
+    "chi_dau": "standing very straight and strict holding a clipboard, but blushing and sneaking a shy glance to the "
+    "side",
+}
+# Every image derived from a locked master starts with this (FLUX Kontext edits the master, it does not redraw it).
+KEEP_IDENTITY = (
+    "Keep this exact same character: same face, same fur colours and markings, same hair, same outfit, same body "
+    "proportions, same 3D animation style."
+)
+STUDIO_BACKDROP = "plain flat light grey seamless studio background, soft even studio lighting"
+HERO_BACKDROP = (
+    "in a photorealistic real-world street scene of Huong Tra village, Vườn Cừa (Vuon Cua), Tam Ky, Quang Nam, "
+    "Vietnam: an old lime-washed single-storey house with a mossy terracotta tile roof and green wooden shutters, the "
+    "grey fissured trunk of a giant ancient sua tree, bare sandy ground, natural daylight"
+)
+SCENE_STYLE = (
+    "photorealistic cinematic photograph of a real-world location, no people, no animals, natural light, "
+    "35mm film look, 9:16 vertical"
+)
+STYLE_PREFIX = CHARACTER_STYLE  # kept for the prompt pack header
+NEGATIVE = (
+    "text, watermark, logo, deformed, extra limbs, extra fingers, blurry, low quality, flat 2d, anime, sketch, "
+    "lineart, cel shading, human face on animal, creepy uncanny realistic animal face"
+)
+_STYLE_TAGS = re.compile(r"(,\s*(photorealistic( cinematic)?\s*)?9:16\s*)+$")
 SCENE_NEGATIVE = (
     "cartoon, anime, 3d render, CGI, plastic skin, overly saturated neon colors, modern skyscrapers, "
     "wide asphalt highway, western architecture, blurry, distorted hands, extra limbs, watermark, text, logo"
 )
-_WORKSHOP = (
-    "Photorealistic vertical shot 9:16 of a rustic rural welding workshop beside an organic vegetable garden in Vuon "
-    "Cua village, Tam Ky, Quang Nam. A makeshift corrugated-iron awning over a messy workbench with welding tools and "
-    "metal pipes; adjacent lush garden with wooden trellises of bottle gourds, rows of leafy vegetables, papaya trees "
-    "and green cua hedges bordering a red-brick well. Golden hour sunlight, 35mm film look."
+# Real-world anchor: Vườn Cừa is the ancient-tree garden of Hương Trà village (phường Hòa Hương, Tam Kỳ) on the Tam Kỳ
+# river. Distilled from press photos in assets/references/huong_tra/ (see README there for sources).
+HUONG_TRA_LOOK = (
+    "set in the real Huong Tra village (Vuon Cua ancient-tree garden), Hoa Huong ward, Tam Ky, Quang Nam, Vietnam: "
+    "centuries-old giant sua (yellow-flower rosewood) trees with dark grey deeply fissured bark, moss and epiphytic "
+    "ferns, trunks splitting into several leaning limbs whose crowns arch over the lane; ancient banyan trees with "
+    "twisted grey roots sprawling above bare sandy earth; patchy grass, stone-faced river embankment, narrow "
+    "concrete village lane; old single-storey houses with terracotta tile roofs, white and pale yellow lime-washed "
+    "walls, green wooden shutters, tall areca palms and banana clumps"
 )
 SCENE_PROMPTS: dict[str, str] = {
     "quan_tra_da_dau_ngo": (
-        "Photorealistic vertical cinematic shot 9:16 of a nostalgic rural Vietnamese roadside tea stall in Vuon Cua "
-        "village, Tam Ky, Quang Nam. A small low stainless steel table and red plastic stools on an old weathered concrete "
-        "alley next to lush neatly trimmed green 'che tau' (cua) tea hedges and tall bamboo groves. On the table: an "
-        "aluminum kettle of steaming green tea, ceramic bowls, roasted sesame rice crackers, sunflower seeds, an old "
-        "smartphone. Background: a traditional Quang Nam wooden house with mossy yin-yang tiled roof and aged yellow lime "
-        "walls. Warm golden morning sunlight through bamboo leaves, shallow depth of field, 35mm lens, natural film grain."
+        "A tiny roadside iced-tea stall at the head of a lane in Huong Tra village, Tam Ky: a low stainless steel table "
+        "and red and blue plastic stools on bare sandy ground in the deep shade of a giant ancient sua tree, beside an "
+        "old lime-washed single-storey house with a mossy terracotta roof. On the table an aluminium kettle, glasses of "
+        "iced tea, a plate of sunflower seeds and an old smartphone. Colourful triangle bunting strung between trees, "
+        "a carved wooden street sign on a post. Dappled late-morning sunlight."
     ),
     "tap_hoa_ba_tam": (
-        "Photorealistic vertical shot 9:16 of a traditional rustic Vietnamese village grocery store in Tam Ky, Quang Nam. "
-        "Old wooden-fronted rural shop with mossy yin-yang roof tiles, faded yellow walls, hanging strips of instant "
-        "noodles, snacks, dish soap and woven bamboo baskets. A weathered wooden counter with a thick handwritten debt "
-        "ledger and a blue ballpoint pen tied with string. Framed by trimmed green cua hedges, blooming bougainvillea and "
-        "slender areca palms. Soft late afternoon sunlight, 35mm photography, rich textures."
+        "A small old village grocery store at the three-way junction of Huong Tra village, Tam Ky: open wooden-shuttered "
+        "front of a lime-washed single-storey house with terracotta roof tiles, strips of snack packets and shampoo "
+        "sachets hanging from the eaves, stacked cartons of instant noodles, fish-sauce bottles and woven bamboo baskets. "
+        "A weathered wooden counter with a thick handwritten debt ledger and a blue ballpoint pen tied with string. "
+        "Areca palms and an ancient sua tree trunk at the corner, soft late-afternoon light."
     ),
     "cong_lang_bang_tin": (
-        "Photorealistic vertical shot 9:16 of an ancient mossy brick village gate and narrow winding lane in Vuon Cua "
-        "eco-village, Tam Ky, Quang Nam. Both sides of the path lined with lush neatly trimmed green cua hedges and tall "
-        "bamboo arching overhead. On the weathered gate pillar a vintage metallic loudspeaker and a wooden community "
-        "bulletin board with local announcements and land planning notices. Golden sunlight through the green canopy onto "
-        "the leaf-strewn path, cinematic depth of field."
+        "The village gate and culture bulletin corner of Huong Tra village, Tam Ky: a modest whitewashed concrete gate "
+        "with red banner lettering, a grey metal ward loudspeaker on a utility pole, a glass-fronted notice board pinned "
+        "with land-planning and residents-meeting notices, carved wooden direction signs on posts, colourful triangle "
+        "bunting, under the arching crowns of centuries-old sua trees lining the narrow concrete lane. Bright overcast "
+        "daylight."
     ),
     "kho_livestream_be_na": (
-        "Photorealistic vertical interior shot 9:16 inside a traditional Quang Nam wooden heritage house converted into a "
-        "rural livestream studio in Tam Ky. Dark aged jackfruit-wood pillars and yin-yang tiled ceiling, contrasting "
-        "humorously with stacks of brown shipping boxes, clothing racks, a glowing LED ring light on a tripod and a pastel "
-        "pink backdrop curtain. Through the open wooden doorway: green cua garden hedges and bright tropical sunlight."
+        "Inside an old converted storage room of a lime-washed village house in Huong Tra village, Tam Ky: worn "
+        "pale-yellow plaster walls, dark wooden ceiling beams under terracotta tiles, stacks of brown shipping cartons, "
+        "clothing racks, a glowing LED ring light on a tripod and a pastel pink backdrop curtain. Through the open green "
+        "wooden window: areca palms and the grey trunk of an ancient sua tree in bright tropical sunlight."
     ),
-    "xuong_han_cu_ti": _WORKSHOP,
-    "vuon_rau_thay_hung": _WORKSHOP,
+    "xuong_han_cu_ti": (
+        "A rustic welding workshop at the end of a lane in Huong Tra village, Tam Ky: a corrugated-iron lean-to roof on "
+        "steel poles against an old lime-washed brick wall, a cluttered workbench with welding machine, gas cylinders, "
+        "steel pipes and angle grinder, sparks on the concrete floor, a parked old motorbike. Behind it banana clumps, "
+        "areca palms and a giant banyan tree with twisted grey roots. Warm golden-hour light."
+    ),
+    "vuon_rau_thay_hung": (
+        "A teacher's backyard vegetable garden in Huong Tra village, Tam Ky: neat raised beds of leafy greens and herbs, "
+        "a small home-made hydroponic rack of white PVC pipes, bamboo trellises of bottle gourds, a clay water jar and "
+        "a red-brick well, a lime-washed house with terracotta roof and green shutters at the back, banana clumps and "
+        "areca palms, shaded by the canopy of an ancient sua tree. Soft morning light."
+    ),
     "bai_dat_quy_hoach_bo_de": (
-        "Photorealistic vertical wide-angle shot 9:16 at the edge of Vuon Cua village overlooking the tranquil lotus marsh "
-        "and fields of Song Dam in Tam Ky, Quang Nam. Lush bamboo groves and wild grass contrast with newly hammered "
-        "white-and-red concrete land-lot boundary stakes and a faded handwritten 'Dat Nen Gia Re' sign stuck in the dirt. "
-        "Dramatic sunset sky with warm orange and soft purple clouds reflecting on distant water, reeds in the breeze."
+        "The riverside embankment at the edge of Huong Tra village where the Tam Ky river meets the Ban Thach and "
+        "Truong Giang rivers: a grassy dike slope faced with grey stone, giant banyan trees whose roots hang down to the "
+        "dark green water, a sandbar, a wooden fishing boat moored by the bank. On the bare earth lot newly hammered "
+        "white-and-red concrete boundary stakes and a faded handwritten 'Dat Nen Gia Re' sign. Sunset with warm orange "
+        "and soft purple clouds reflected on the river."
     ),
 }
+# Who the character is, without any setting: keyframes drop them into a specific Hương Trà location instead.
+CHARACTER_APPEARANCE: dict[str, str] = {
+    "cau_vang": "anthropomorphic fawn short-haired Chihuahua dog with neat middle-parted black hair, wearing a white tank top, dark blue "
+    "shorts and blue honeycomb sandals",
+    "meo_muop": "anthropomorphic lean striped ginger tabby cat with a round black bowl-cut fringe of hair, wearing an olive green tank top, beige "
+    "shorts and brown slide sandals",
+    "ba_tam": "anthropomorphic chubby Corgi dog wearing a traditional Vietnamese floral cotton pajama set and a striped "
+    "apron, holding a thick handwritten debt ledger notebook",
+    "bac_truong_thon": "anthropomorphic senior Pug dog with reading glasses perched on the nose, wearing a tucked-in "
+    "beige short-sleeve button-up shirt, holding a vintage megaphone",
+    "anh_ba_shiper": "anthropomorphic Husky dog with a goofy expression, wearing a faded green delivery driver helmet "
+    "and a sun-protection jacket",
+    "den_dat_dai": "anthropomorphic black Vietnamese village dog with slicked-back shiny hair, wearing a tight "
+    "counterfeit designer polo shirt tucked into black trousers with a shiny belt buckle, pointed leather shoes, a "
+    "thick gold chain necklace and flashy sunglasses",
+    "cu_ti": "anthropomorphic lean Vietnamese yellow dog wearing oil-stained blue mechanic workwear and a checkered "
+    "scarf around the neck, honest earnest expression",
+    "thay_giao_hung": "anthropomorphic Siamese cat wearing round wire-rimmed glasses and a slightly worn white "
+    "button-up shirt with rolled sleeves, holding an old sticker-covered laptop",
+    "be_na": "anthropomorphic chubby white British Shorthair cat wearing a pink bunny-ear headband and a floral "
+    "Korean-style dress, holding a smartphone on a mini ring-light selfie stick",
+    "chi_dau": "anthropomorphic young Calico cat with a neat ponytail, wearing a light blue youth union shirt under a "
+    "partially zipped sun jacket, with a crossbody canvas bag of documents",
+}
+
+# The ancient sưa trees define Hương Trà: bare silver in winter, golden blossom late March-April, green in summer.
+Season = Literal["spring_bloom", "summer", "winter"]
+SEASON_LOOK: dict[str, str] = {
+    "spring_bloom": "Late-March sua blossom season: the ancient sua crowns covered in clouds of bright golden-yellow "
+    "flowers, fallen yellow petals scattered on the ground and drifting in the breeze, fresh light-green leaves, "
+    "warm golden sunlight.",
+    "summer": "Summer: dense fresh green feathery sua foliage forming a cool shady canopy over the lane, dappled "
+    "sunlight.",
+    "winter": "Late winter: the ancient sua trees completely leafless, bare skeletal silver-grey branches against a "
+    "pale overcast sky, soft diffuse light, cool fresh air.",
+}
+
 DEFAULT_FONTS = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
@@ -87,7 +186,7 @@ class ImageGenError(Exception):
 
 class ImageRequest(BaseModel):
     id: str
-    kind: Literal["character", "scene"]
+    kind: Literal["character", "scene", "model", "keyframe"]
     shot: str
     title: str
     prompt: str
@@ -98,12 +197,15 @@ class ImageRequest(BaseModel):
     height: int = 1920
     gen_width: int = 832
     gen_height: int = 1472
+    # Project-relative locked master this image is derived from (FLUX Kontext); None = text-to-image.
+    reference: str | None = None
 
 
 class GeneratedAsset(BaseModel):
     request: ImageRequest
     path: Path
     generated: bool
+    blocked: bool = False  # derived from a master that is not locked yet
 
 
 class ImageBackend(Protocol):
@@ -116,6 +218,7 @@ class HttpClient(Protocol):
     def post_json(self, url: str, payload: dict[str, Any]) -> dict[str, Any]: ...
     def get_json(self, url: str) -> dict[str, Any]: ...
     def get_bytes(self, url: str, params: dict[str, str]) -> bytes: ...
+    def post_file(self, url: str, filename: str, data: bytes) -> dict[str, Any]: ...
 
 
 # ----------------------------------------------------------------- prompt pack
@@ -123,43 +226,148 @@ def _seed(asset_id: str, shot: str) -> int:
     return zlib.crc32(f"{asset_id}:{shot}".encode()) % 2**31
 
 
-def build_requests(bible: WorldBible, only: str | None = None, ids: list[str] | None = None) -> list[ImageRequest]:
-    if only not in (None, "chars", "scenes"):
-        raise ImageGenError("--only must be 'chars' or 'scenes'")
+def character_subject(seed_prompt: str) -> str:
+    """Drop trailing 'photorealistic ... 9:16' tags from a bible seed prompt; the style comes from CHARACTER_STYLE."""
+    return _STYLE_TAGS.sub("", seed_prompt.strip())
+
+
+def midjourney_prompt(request: ImageRequest) -> str:
+    """Same request as a Midjourney command line (manual use: Midjourney has no public API)."""
+    return f"{request.prompt} --ar 9:16 --style raw --v 7 --no {request.negative} --seed {request.seed}"
+
+
+def appearance_of(character: Character) -> str:
+    return CHARACTER_APPEARANCE.get(character.id) or character_subject(character.seed_prompt)
+
+
+def season_for_month(month: int) -> Season:
+    if month in (3, 4):
+        return "spring_bloom"
+    if 5 <= month <= 10:
+        return "summer"
+    return "winter"
+
+
+def resolve_season(season: str, month: int) -> Season:
+    if season == "auto":
+        return season_for_month(month)
+    if season not in SEASON_LOOK:
+        raise ImageGenError(f"unknown season '{season}' (use auto|spring_bloom|summer|winter)")
+    return season  # type: ignore[return-value]
+
+
+def keyframe_path(location_id: str, character_id: str) -> str:
+    return f"assets/keyframes/{location_id}/{character_id}.png"
+
+
+def _derived(c: Character, shot: str, prompt: str, out: str, square: bool = False) -> ImageRequest:
+    """An image edited from the character's locked master (FLUX Kontext), never redrawn from text alone."""
+    size = {"width": 1080, "height": 1080, "gen_width": 1024, "gen_height": 1024} if square else {}
+    return ImageRequest(
+        id=c.id,
+        kind="model",
+        shot=shot,
+        title=c.name,
+        prompt=f"{KEEP_IDENTITY} {prompt} The character: {appearance_of(c)}. Style: {CHARACTER_STYLE}.",
+        negative=NEGATIVE,
+        seed=_seed(c.id, shot),
+        out_path=out,
+        reference=cm.master_path(c.id),
+        **size,
+    )
+
+
+def build_requests(
+    bible: WorldBible,
+    only: str | None = None,
+    ids: list[str] | None = None,
+    locations: list[str] | None = None,
+    season: str = "summer",
+) -> list[ImageRequest]:
+    if only not in (None, "masters", "model", "scenes", "keyframes"):
+        raise ImageGenError("--only must be 'masters', 'model', 'scenes' or 'keyframes'")
+    if season not in SEASON_LOOK:
+        raise ImageGenError(f"unknown season '{season}' (use spring_bloom|summer|winter)")
     known = {c.id for c in bible.characters} | {loc.id for loc in bible.locations}
     for asset_id in ids or []:
         if asset_id not in known:
             raise ImageGenError(f"unknown id: {asset_id}")
+    loc_ids = {loc.id for loc in bible.locations}
+    for loc_id in locations or []:
+        if loc_id not in loc_ids:
+            raise ImageGenError(f"unknown location: {loc_id}")
+    season_look = SEASON_LOOK[season]
     reqs: list[ImageRequest] = []
-    if only != "scenes":
+    if only in (None, "masters"):
         for c in bible.characters:
-            shots = {
-                "hero": (f"{STYLE_PREFIX}, {c.seed_prompt}", f"assets/characters/{c.id}.png"),
-                "sheet": (
-                    f"{STYLE_PREFIX}, character turnaround reference sheet with front, side and back views, "
-                    f"plain grey studio background, same outfit, of: {c.seed_prompt}",
-                    f"assets/characters/{c.id}_sheet.png",
-                ),
-                "expressions": (
-                    f"{STYLE_PREFIX}, expression sheet, 3x3 grid of facial expressions (happy, angry, shocked, "
-                    f"smug, sad, embarrassed, scared, laughing, thinking) of: {c.seed_prompt}",
-                    f"assets/characters/{c.id}_expressions.png",
-                ),
-            }
-            for shot, (prompt, out) in shots.items():
+            reqs.append(
+                ImageRequest(
+                    id=c.id,
+                    kind="character",
+                    shot="master",
+                    title=c.name,
+                    prompt="Official character model sheet master reference: exactly one character, full-body front "
+                    "view standing straight in a relaxed neutral A-pose, arms slightly away from the body, facing the "
+                    "camera, the whole body visible from the top of the head to the feet with margin, no props, "
+                    f"{STUDIO_BACKDROP}. The character: {appearance_of(c)}. Style: {CHARACTER_STYLE}.",
+                    negative=NEGATIVE,
+                    seed=_seed(c.id, "master"),
+                    out_path=cm.master_path(c.id),
+                )
+            )
+    if only in (None, "model"):
+        for c in bible.characters:
+            for angle, view in cm.ANGLES.items():
                 reqs.append(
-                    ImageRequest(
-                        id=c.id,
-                        kind="character",
-                        shot=shot,
-                        title=c.name,
-                        prompt=prompt,
-                        negative=NEGATIVE,
-                        seed=_seed(c.id, shot),
-                        out_path=out,
+                    _derived(
+                        c,
+                        f"angle_{angle}",
+                        f"Turn the character to a {view}. Full body from the top of the head to the feet, same "
+                        f"relaxed neutral pose, {STUDIO_BACKDROP}.",
+                        cm.part_path(c.id, "angle", angle),
                     )
                 )
-    if only != "chars":
+            for expr, face in cm.EXPRESSIONS.items():
+                reqs.append(
+                    _derived(
+                        c,
+                        f"expr_{expr}",
+                        f"Close-up head-and-shoulders portrait facing the camera with a clearly {face} facial "
+                        f"expression, {STUDIO_BACKDROP}.",
+                        cm.part_path(c.id, "expr", expr),
+                        square=True,
+                    )
+                )
+            for face, view in cm.FACE_ANGLES.items():
+                reqs.append(
+                    _derived(
+                        c,
+                        f"face_{face}",
+                        f"Close-up of the head only, {view}, calm neutral expression, every detail of the face, fur "
+                        f"and hair sharp, {STUDIO_BACKDROP}.",
+                        cm.part_path(c.id, "face", face),
+                        square=True,
+                    )
+                )
+            for mouth, shape in cm.VISEMES.items():
+                reqs.append(
+                    _derived(
+                        c,
+                        f"mouth_{mouth}",
+                        f"Close-up of the head facing the camera, {shape}, everything else unchanged, {STUDIO_BACKDROP}.",
+                        cm.part_path(c.id, "mouth", mouth),
+                        square=True,
+                    )
+                )
+            reqs.append(
+                _derived(
+                    c,
+                    "hero",
+                    f"New full-body shot: {HERO_ACTION.get(c.id, 'in a funny everyday pose')}, {HERO_BACKDROP}.",
+                    f"assets/characters/{c.id}.png",
+                )
+            )
+    if only in (None, "scenes"):
         for loc in bible.locations:
             desc = SCENE_PROMPTS.get(loc.id, f"{loc.name}. {loc.description}")
             reqs.append(
@@ -168,25 +376,50 @@ def build_requests(bible: WorldBible, only: str | None = None, ids: list[str] | 
                     kind="scene",
                     shot="master",
                     title=loc.name,
-                    prompt=f"{STYLE_PREFIX}, empty establishing scene with no characters, wide shot with open space "
-                    f"in the lower half for characters, {desc}",
-                    negative=NEGATIVE,
+                    prompt=f"{SCENE_STYLE}, empty establishing scene with no characters, wide shot with open space "
+                    f"in the lower half for characters, {desc} {HUONG_TRA_LOOK}. {season_look}",
+                    negative=SCENE_NEGATIVE,
                     seed=_seed(loc.id, "master"),
                     out_path=loc.scene_image,
                 )
             )
+    if only == "keyframes":
+        for loc in bible.locations:
+            if locations and loc.id not in locations:
+                continue
+            place = SCENE_PROMPTS.get(loc.id, f"{loc.name}. {loc.description}")
+            for c in bible.characters:
+                reqs.append(
+                    ImageRequest(
+                        id=c.id,
+                        kind="keyframe",
+                        shot=loc.id,
+                        title=f"{c.name} @ {loc.name}",
+                        prompt=f"{KEEP_IDENTITY} Medium shot of this one character, naturally posed and interacting "
+                        f"with the place, in this exact real location: {place} {HUONG_TRA_LOOK}. {season_look} "
+                        f"The character: {appearance_of(c)}. Style: {CHARACTER_STYLE}.",
+                        negative=NEGATIVE,
+                        seed=_seed(c.id, "hero"),
+                        out_path=keyframe_path(loc.id, c.id),
+                        reference=cm.master_path(c.id),
+                    )
+                )
     if ids:
         reqs = [r for r in reqs if r.id in ids]
     return reqs
 
 
-def write_prompt_pack(bible: WorldBible, path: Path) -> None:
+def write_prompt_pack(bible: WorldBible, path: Path, season: str = "summer") -> None:
     pack = {
         "channel": bible.channel_name,
         "village": bible.village_name,
+        "season": season,
         "style_prefix": STYLE_PREFIX,
         "negative": NEGATIVE,
-        "requests": [r.model_dump() for r in build_requests(bible)],
+        "scene_negative": SCENE_NEGATIVE,
+        "requests": [
+            {**r.model_dump(), "midjourney": midjourney_prompt(r)} for r in build_requests(bible, season=season)
+        ],
     }
     atomic_write_text(path, json.dumps(pack, ensure_ascii=False, indent=2) + "\n")
 
@@ -261,8 +494,16 @@ class HttpxClient:
     def get_bytes(self, url: str, params: dict[str, str]) -> bytes:
         return self._request("GET", url, params=params).content
 
+    def post_file(self, url: str, filename: str, data: bytes) -> dict[str, Any]:
+        files = {"image": (filename, data, "image/png")}
+        result: dict[str, Any] = self._request("POST", url, files=files, data={"overwrite": "true"}).json()
+        return result
 
-def build_workflow(request: ImageRequest, checkpoint: str) -> dict[str, Any]:
+
+ComfyModel = Literal["flux", "sdxl"]
+
+
+def _sdxl_workflow(request: ImageRequest, checkpoint: str) -> dict[str, Any]:
     """Minimal SDXL txt2img graph for ComfyUI."""
     return {
         "3": {
@@ -292,8 +533,81 @@ def build_workflow(request: ImageRequest, checkpoint: str) -> dict[str, Any]:
     }
 
 
+def _flux_workflow(request: ImageRequest, checkpoint: str) -> dict[str, Any]:
+    """FLUX.1 txt2img from an all-in-one fp8 checkpoint (fits 12 GB VRAM). Flux ignores negatives (cfg 1)."""
+    wf = _sdxl_workflow(request, checkpoint)
+    wf["3"]["inputs"].update(
+        steps=4 if "schnell" in checkpoint else 20,
+        cfg=1.0,
+        sampler_name="euler",
+        scheduler="simple",
+        positive=["35", 0],
+    )
+    wf["5"]["class_type"] = "EmptySD3LatentImage"
+    wf["7"]["inputs"]["text"] = ""
+    wf["35"] = {"class_type": "FluxGuidance", "inputs": {"guidance": 3.5, "conditioning": ["6", 0]}}
+    return wf
+
+
+def build_workflow(request: ImageRequest, checkpoint: str, model: str = "flux") -> dict[str, Any]:
+    if model == "flux":
+        return _flux_workflow(request, checkpoint)
+    if model == "sdxl":
+        return _sdxl_workflow(request, checkpoint)
+    raise ImageGenError(f"unknown ComfyUI model '{model}' (use flux|sdxl)")
+
+
+class KontextModels(BaseModel):
+    """FLUX.1 Kontext weights (`scripts/vcu-container.sh models kontext`): image-conditioned, identity-preserving."""
+
+    unet: str = "flux1-dev-kontext_fp8_scaled.safetensors"
+    clip_l: str = "clip_l.safetensors"
+    t5: str = "t5xxl_fp8_e4m3fn.safetensors"
+    vae: str = "ae.safetensors"
+
+
+def kontext_workflow(request: ImageRequest, image_name: str, models: KontextModels) -> dict[str, Any]:
+    """FLUX Kontext graph: the uploaded locked master is the reference latent, the prompt says what changes."""
+    return {
+        "10": {"class_type": "UNETLoader", "inputs": {"unet_name": models.unet, "weight_dtype": "default"}},
+        "11": {
+            "class_type": "DualCLIPLoader",
+            "inputs": {"clip_name1": models.clip_l, "clip_name2": models.t5, "type": "flux"},
+        },
+        "12": {"class_type": "VAELoader", "inputs": {"vae_name": models.vae}},
+        "20": {"class_type": "LoadImage", "inputs": {"image": image_name}},
+        "21": {"class_type": "FluxKontextImageScale", "inputs": {"image": ["20", 0]}},
+        "22": {"class_type": "VAEEncode", "inputs": {"pixels": ["21", 0], "vae": ["12", 0]}},
+        "6": {"class_type": "CLIPTextEncode", "inputs": {"text": request.prompt, "clip": ["11", 0]}},
+        "23": {"class_type": "ReferenceLatent", "inputs": {"conditioning": ["6", 0], "latent": ["22", 0]}},
+        "35": {"class_type": "FluxGuidance", "inputs": {"guidance": 2.5, "conditioning": ["23", 0]}},
+        "7": {"class_type": "ConditioningZeroOut", "inputs": {"conditioning": ["6", 0]}},
+        "5": {
+            "class_type": "EmptySD3LatentImage",
+            "inputs": {"width": request.gen_width, "height": request.gen_height, "batch_size": 1},
+        },
+        "3": {
+            "class_type": "KSampler",
+            "inputs": {
+                "seed": request.seed,
+                "steps": 20,
+                "cfg": 1.0,
+                "sampler_name": "euler",
+                "scheduler": "simple",
+                "denoise": 1.0,
+                "model": ["10", 0],
+                "positive": ["35", 0],
+                "negative": ["7", 0],
+                "latent_image": ["5", 0],
+            },
+        },
+        "8": {"class_type": "VAEDecode", "inputs": {"samples": ["3", 0], "vae": ["12", 0]}},
+        "9": {"class_type": "SaveImage", "inputs": {"filename_prefix": "vcu", "images": ["8", 0]}},
+    }
+
+
 class ComfyUIBackend:
-    """Zero-cost local backend: a ComfyUI server running in `devapp` on the RTX 3060."""
+    """Zero-cost local backend: a ComfyUI server running in the `vcu-studio` container on the RTX 3060."""
 
     name = "comfyui"
 
@@ -302,16 +616,30 @@ class ComfyUIBackend:
         root: Path,
         url: str,
         http: HttpClient,
-        checkpoint: str = "sd_xl_base_1.0.safetensors",
+        checkpoint: str = "flux1-dev-fp8.safetensors",
+        model: ComfyModel = "flux",
+        kontext: KontextModels | None = None,
         sleep: Callable[[float], None] = time.sleep,
         max_polls: int = 180,
         poll_interval: float = 1.0,
     ) -> None:
         self.root, self.url, self.http, self.checkpoint = root, url.rstrip("/"), http, checkpoint
+        self.model: ComfyModel = model
+        self.kontext = kontext or KontextModels()
         self.sleep, self.max_polls, self.poll_interval = sleep, max_polls, poll_interval
 
+    def _workflow(self, request: ImageRequest) -> dict[str, Any]:
+        if request.reference is None:
+            return build_workflow(request, self.checkpoint, self.model)
+        ref = self.root / request.reference
+        if not ref.exists():
+            raise ImageGenError(f"reference image missing: {request.reference}")
+        up = self.http.post_file(f"{self.url}/upload/image", f"{request.id}__{ref.name}", ref.read_bytes())
+        name = f"{up['subfolder']}/{up['name']}" if up.get("subfolder") else str(up["name"])
+        return kontext_workflow(request, name, self.kontext)
+
     def generate(self, request: ImageRequest) -> Path:
-        resp = self.http.post_json(f"{self.url}/prompt", {"prompt": build_workflow(request, self.checkpoint)})
+        resp = self.http.post_json(f"{self.url}/prompt", {"prompt": self._workflow(request)})
         prompt_id = resp.get("prompt_id")
         if not prompt_id:
             raise ImageGenError("ComfyUI returned no prompt_id")
@@ -348,18 +676,44 @@ def make_backend(name: str, root: Path, cfg: StudioConfig) -> ImageBackend:
 
         return IllustratedBackend(root)
     if name == "comfyui":
-        return ComfyUIBackend(root, cfg.comfyui_url, HttpxClient(), checkpoint=cfg.comfyui_checkpoint)
+        return ComfyUIBackend(
+            root,
+            cfg.comfyui_url,
+            HttpxClient(),
+            checkpoint=cfg.comfyui_checkpoint,
+            model=cfg.comfyui_model,
+            kontext=KontextModels(
+                unet=cfg.comfyui_kontext_unet, clip_l=cfg.comfyui_clip_l, t5=cfg.comfyui_t5, vae=cfg.comfyui_vae
+            ),
+        )
     raise ImageGenError(f"unknown backend '{name}' (use illustrated|placeholder|comfyui)")
 
 
 def generate_assets(
     requests: list[ImageRequest], backend: ImageBackend, root: Path, overwrite: bool = False
 ) -> list[GeneratedAsset]:
+    """Locked masters are never regenerated; derived images need a locked, untampered master (else `blocked`)."""
+    locks = cm.load_locks(root)
+    try:
+        for cid in sorted({r.id for r in requests if r.reference is not None and r.id in locks}):
+            cm.verify_lock(root, cid)
+    except CharacterLockError as exc:
+        raise ImageGenError(str(exc)) from exc
     results: list[GeneratedAsset] = []
+    composed: set[str] = set()
     for req in requests:
         target = root / req.out_path
-        if target.exists() and not overwrite:
+        if req.reference is not None and req.id not in locks:
+            results.append(GeneratedAsset(request=req, path=target, generated=False, blocked=True))
+            continue
+        locked_master = req.shot == "master" and req.id in locks
+        if locked_master or (target.exists() and not overwrite):
             results.append(GeneratedAsset(request=req, path=target, generated=False))
             continue
         results.append(GeneratedAsset(request=req, path=backend.generate(req), generated=True))
+        if req.kind == "model":
+            composed.add(req.id)
+    for cid in sorted(composed):
+        cm.compose_model_sheets(root, cid)
+        cm.write_manifest(root, cid)
     return results

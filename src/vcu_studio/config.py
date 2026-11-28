@@ -30,7 +30,14 @@ class StudioConfig(BaseModel):
     lipsync_engine: Literal["static_zoom", "liveportrait", "echomimic"] = "static_zoom"
     image_backend: Literal["placeholder", "illustrated", "comfyui"] = "illustrated"
     comfyui_url: str = "http://127.0.0.1:8188"
-    comfyui_checkpoint: str = "sd_xl_base_1.0.safetensors"
+    comfyui_model: Literal["flux", "sdxl"] = "flux"
+    season: Literal["auto", "spring_bloom", "summer", "winter"] = "auto"  # Hương Trà sưa trees: look + grade
+    comfyui_checkpoint: str = "flux1-dev-fp8.safetensors"
+    # FLUX.1 Kontext: derives locked characters' angles/expressions/keyframes from their approved master.
+    comfyui_kontext_unet: str = "flux1-dev-kontext_fp8_scaled.safetensors"
+    comfyui_clip_l: str = "clip_l.safetensors"
+    comfyui_t5: str = "t5xxl_fp8_e4m3fn.safetensors"
+    comfyui_vae: str = "ae.safetensors"
     tiktok_visibility: Literal["private", "public"] = "private"
     mcp_port: int = 8766
     web_port: int = 8765

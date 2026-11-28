@@ -51,8 +51,10 @@ def assets(root: Path, bible) -> Path:  # type: ignore[no-untyped-def]
     return root
 
 
-def pipe(root: Path, bible, runner: FakeRunner, prefer_gpu: bool = False) -> Pipeline:  # type: ignore[no-untyped-def]
-    cfg = StudioConfig()
+def pipe(  # type: ignore[no-untyped-def]
+    root: Path, bible, runner: FakeRunner, prefer_gpu: bool = False, season: str = "summer", month: int = 7
+) -> Pipeline:
+    cfg = StudioConfig(season=season)  # type: ignore[arg-type]
     deps = PipelineDeps(
         runner=runner,
         tts=ToneTtsBackend(2.9),
@@ -62,6 +64,7 @@ def pipe(root: Path, bible, runner: FakeRunner, prefer_gpu: bool = False) -> Pip
         prefer_gpu=prefer_gpu,
         fast=True,
         fps=10,
+        month=month,
     )
     return Pipeline(root, cfg, bible, deps)
 
@@ -84,6 +87,17 @@ def test_render_runs_all_stages(assets: Path, bible, script, tmp_path: Path) -> 
     report = json.loads((tmp_path / "ep_001/render_report.json").read_text())
     assert report["duration_sec"] == 72.5
     assert (tmp_path / "ep_001/tmp/subtitles.ass").exists()
+
+
+def test_final_grade_follows_huong_tra_season(assets: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    def final_cmd(season: str, month: int) -> str:
+        runner = FakeRunner()
+        pipe(assets, bible, runner, season=season, month=month).render(script, tmp_path / f"{season}{month}", 1)
+        return next(" ".join(c) for c in runner.cmds if any("subtitles=" in a for a in c))
+
+    assert video_editor.grade_for_season("winter") in final_cmd("winter", 7)
+    assert video_editor.grade_for_season("spring_bloom") in final_cmd("auto", 4)
+    assert video_editor.grade_for_season("winter") in final_cmd("auto", 12)
 
 
 def test_gate_deletes_video_under_one_minute(assets: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
@@ -148,3 +162,4 @@ def test_make_deps(root: Path) -> None:
     assert isinstance(dry.tts, ToneTtsBackend) and dry.fast and not dry.prefer_gpu
     real = make_deps(cfg, root, FakeRunner(), dry_run=False)
     assert real.prefer_gpu and real.fps == 30 and not isinstance(real.tts, ToneTtsBackend)
+    assert 1 <= real.month <= 12

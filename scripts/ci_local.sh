@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
-# Full CI gate. Runs in devapp when available, otherwise in the current venv.
+# Full CI gate. Always runs inside the `vcu-studio` container; on the host it re-executes itself there.
+# Escape hatch for environments without Podman (cloud sessions): VCU_ALLOW_HOST=1 + VCU_PY_BIN.
 set -euo pipefail
-PY="${VCU_PY_BIN:-/opt/vcu-venv/bin}"
 cd "$(dirname "$0")/.."
+if [[ "${VCU_CONTAINER:-}" != "vcu-studio" && "${VCU_ALLOW_HOST:-0}" != "1" ]]; then
+  exec scripts/vcu-container.sh ci
+fi
+PY="${VCU_PY_BIN:-/opt/vcu-venv/bin}"
 "$PY/ruff" check .
 "$PY/ruff" format --check .
 "$PY/mypy" src/vcu_studio

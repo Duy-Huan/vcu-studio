@@ -5,7 +5,8 @@ from __future__ import annotations
 import json
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -18,6 +19,7 @@ from vcu_studio.core.script_models import DialogueLine, EpisodeScript
 from vcu_studio.core.voice_profiles import load_profiles
 from vcu_studio.core.vram_guard import NullProbe, NvmlProbe, VramGuard, default_release
 from vcu_studio.engines import lipsync_engine, tts_engine, video_editor
+from vcu_studio.engines.image_gen import resolve_season
 from vcu_studio.engines.lipsync_engine import LipsyncBackend
 from vcu_studio.engines.script_builder import validate_script
 from vcu_studio.engines.shot_director import plan_shots
@@ -42,6 +44,7 @@ class PipelineDeps:
     prefer_gpu: bool
     fast: bool
     fps: int
+    month: int = field(default_factory=lambda: datetime.now().month)  # picks the Hương Trà season grade
 
 
 class RenderResult(BaseModel):
@@ -178,7 +181,7 @@ class Pipeline:
                 mix,
                 ass,
                 final,
-                video_editor.COLOR_PRESETS["vuon_cua_warm_film"],
+                video_editor.grade_for_season(resolve_season(self.cfg.season, deps.month)),
                 encoder,
                 plan.total_sec,
                 self.root / "assets" / "fonts",

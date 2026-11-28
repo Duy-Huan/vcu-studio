@@ -48,6 +48,18 @@ def test_warm_film_preset_values() -> None:
     assert ve.COLOR_PRESETS["none"] == ""
 
 
+def test_huong_tra_season_grades() -> None:
+    bloom, summer, winter = (ve.COLOR_PRESETS[f"huong_tra_{s}"] for s in ("spring_bloom", "summer", "winter"))
+    for f in (bloom, summer, winter):
+        assert f.startswith("eq=") and "colorbalance=" in f and "noise=alls=" in f and "vignette=" in f
+    assert "saturation=1.15" in bloom and "bh=-0.06" in bloom  # golden sưa blossom
+    assert "saturation=0.92" in winter and "bs=0.03" in winter  # cool silver overcast
+    assert "gamma_g=1.03" in summer  # lush canopy green
+    assert ve.grade_for_season("winter") == winter
+    with pytest.raises(KeyError):
+        ve.grade_for_season("monsoon")
+
+
 def test_ambient_defaults_by_location() -> None:
     assert "ambient_bamboo_wind" in ve.AMBIENT_BY_LOCATION["quan_tra_da_dau_ngo"]
     assert "foley_tea_pour" in ve.AMBIENT_BY_LOCATION["quan_tra_da_dau_ngo"]

@@ -16,7 +16,7 @@ from vcu_studio.core.job_manager import JobManager
 from vcu_studio.core.lore_manager import LoreManager
 from vcu_studio.core.runner import Runner, SubprocessRunner
 from vcu_studio.core.script_models import EpisodeScript
-from vcu_studio.engines import image_gen, news_scraper
+from vcu_studio.engines import character_model, image_gen, news_scraper
 from vcu_studio.engines.news_scraper import FeedFetcher
 from vcu_studio.engines.pipeline import prepare_render
 from vcu_studio.engines.script_builder import (
@@ -186,17 +186,54 @@ class StudioService:
 
     @safe
     def generate_assets(
-        self, only: str | None = None, ids: str | None = None, backend: str | None = None, overwrite: bool = False
+        self,
+        only: str | None = None,
+        ids: str | None = None,
+        backend: str | None = None,
+        overwrite: bool = False,
+        locations: str | None = None,
+        season: str | None = None,
     ) -> dict[str, Any]:
         cfg = load_config(self.root)
+        resolved = image_gen.resolve_season(season or cfg.season, self.now().month)
         requests = image_gen.build_requests(
-            self._lore().load_bible(), only=only or None, ids=ids.split(",") if ids else None
+            self._lore().load_bible(),
+            only=only or None,
+            ids=ids.split(",") if ids else None,
+            locations=locations.split(",") if locations else None,
+            season=resolved,
         )
         name = backend or cfg.image_backend
         engine = image_gen.make_backend(name, self.root, cfg)
         results = image_gen.generate_assets(requests, engine, self.root, overwrite=overwrite)
         made = sum(1 for r in results if r.generated)
-        return {"ok": True, "backend": name, "generated": made, "skipped": len(results) - made}
+        blocked = sorted({r.request.id for r in results if r.blocked})
+        skipped = len(results) - made - sum(1 for r in results if r.blocked)
+        return {
+            "ok": True,
+            "backend": name,
+            "season": resolved,
+            "generated": made,
+            "skipped": skipped,
+            "blocked": blocked,
+        }
+
+    @safe
+    def lock_character(self, character_id: str) -> dict[str, Any]:
+        """Approve a character's master: from now on it is never regenerated and everything derives from it."""
+        if character_id not in {c.id for c in self._lore().load_bible().characters}:
+            raise character_model.CharacterLockError(f"unknown character: {character_id}")
+        lock = character_model.lock_character(self.root, character_id, self.now())
+        return {"ok": True, "id": character_id, "lock": lock.model_dump()}
+
+    @safe
+    def unlock_character(self, character_id: str) -> dict[str, Any]:
+        return {"ok": True, "id": character_id, "unlocked": character_model.unlock_character(self.root, character_id)}
+
+    @safe
+    def character_locks(self) -> dict[str, Any]:
+        locks = character_model.load_locks(self.root)
+        return {"ok": True, "locks": {cid: lock.model_dump() for cid, lock in locks.items()}}
 
     # -------------------------------------------------------------- resources
     def characters_json(self) -> str:

@@ -22,6 +22,6 @@ if [ "$SKIP_PIP" -eq 0 ]; then
 fi
 "$VCU_BIN" install-sandbox --bundle "$HERE" --mode "$MODE" --url "$URL" "${HOME_ARGS[@]}"
 if [ "$MODE" = "sse" ]; then
-  "$VCU_BIN" mcp-doctor --url "$URL" || echo "WARN: devapp MCP SSE not reachable yet - start it with scripts/setup_devapp.sh"
+  "$VCU_BIN" mcp-doctor --url "$URL" || echo "WARN: vcu-studio MCP SSE not reachable yet - start it with scripts/vcu-container.sh mcp"
 fi
 echo "Done. In claude-cli run /mcp ; then use /vcu-episode."

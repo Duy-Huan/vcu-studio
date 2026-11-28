@@ -1,4 +1,6 @@
 name: CI
+# CPU-only gate: lint, types, unit/integration/regression with 100% coverage. GPU work (ComfyUI/FLUX,
+# LivePortrait, real renders) runs only in the local `vcu-studio` container, never on GitHub runners.
 on:
   push: { branches: [dev, main] }
   pull_request: { branches: [dev, main] }
@@ -15,8 +17,3 @@ jobs:
       - run: mypy src/vcu_studio
       - run: pytest tests/unit tests/integration tests/regression --cov-report=xml
       - run: packaging/build_mcp_bundle.sh 0.0.0-ci
-  container:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: docker build -f Containerfile -t vcu-devapp .

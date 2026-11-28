@@ -6,7 +6,7 @@ description: Kỹ năng mcp-and-cli-architecture của dự án VCU Studio (Anh 
 
 ## Quy tắc cốt lõi
 - Video luôn 61–90s (xem `core/duration_policy.py`).
-- Test trước, 100% coverage, thực thi trong devapp.
+- Test trước, 100% coverage, thực thi trong container `vcu-studio` (`scripts/vcu-container.sh`).
 
 ## Evolution Log & Pitfalls
 - (khởi tạo Phase 0)

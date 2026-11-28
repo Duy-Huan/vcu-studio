@@ -90,3 +90,12 @@ def test_reset(tmp_path: Path) -> None:
     save_config(tmp_path, StudioConfig(mcp_port=1234))
     assert reset_config(tmp_path) == StudioConfig()
     assert load_config(tmp_path).mcp_port == 8766
+
+
+def test_season_default_and_values() -> None:
+    from vcu_studio.config import StudioConfig
+
+    assert StudioConfig().season == "auto"
+    assert StudioConfig(season="winter").season == "winter"
+    with pytest.raises(ValueError):
+        StudioConfig(season="monsoon")  # type: ignore[arg-type]

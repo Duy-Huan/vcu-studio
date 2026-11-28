@@ -11,6 +11,7 @@ from pydantic import BaseModel
 from vcu_studio.core.duration_policy import DurationPolicy
 from vcu_studio.core.models import WorldBible
 from vcu_studio.core.script_models import EpisodeScript
+from vcu_studio.engines.image_gen import keyframe_path
 from vcu_studio.engines.tts_engine import TimelineEntry
 
 ShotType = Literal["wide_establishing", "closeup_dynamic", "hold"]
@@ -73,7 +74,10 @@ def plan_shots(
             continue
         slot = slots[order.get(entry.character_id, 0) % len(slots)]
         x1, y1, x2, y2 = location.character_crops[slot]
-        if asset_exists(images[entry.character_id]):
+        keyframe = keyframe_path(location.id, entry.character_id)
+        if asset_exists(keyframe):
+            image, focus = keyframe, (0.5, 0.45)
+        elif asset_exists(images[entry.character_id]):
             image, focus = images[entry.character_id], (0.5, 0.4)
         else:
             image, focus = location.scene_image, ((x1 + x2) / 2 / 1080, (y1 + y2) / 2 / 1920)
