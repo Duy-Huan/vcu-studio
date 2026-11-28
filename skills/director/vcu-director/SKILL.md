@@ -10,3 +10,4 @@ description: Kỹ năng vcu-director của dự án VCU Studio (Anh em Vườn C
 
 ## Evolution Log & Pitfalls
 - (khởi tạo Phase 0)
+- Rule #1: video > 60s (61–90s, target 68–78s, 186–252 words). Never write a script shorter than the policy word range.

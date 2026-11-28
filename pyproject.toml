@@ -29,15 +29,16 @@ asyncio_mode = "auto"
 addopts = "--cov=vcu_studio --cov-branch --cov-report=term-missing --cov-fail-under=100"
 
 [tool.coverage.report]
-exclude_lines = ["if __name__ == .__main__.:", "if TYPE_CHECKING:"]
+exclude_lines = ["if __name__ == .__main__.:", "if TYPE_CHECKING:", "^\\s*def .*: \\.\\.\\.$"]
 
 [tool.ruff]
-line-length = 110
+line-length = 120
 target-version = "py311"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008", "E501"]  # B008: typer idiom; E501: formatter owns wrapping
 
 [tool.mypy]
 strict = true
