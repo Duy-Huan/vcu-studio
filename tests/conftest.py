@@ -22,3 +22,23 @@ def proposal_html() -> str:
 def root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setenv("VCU_HOME", str(tmp_path))
     return tmp_path
+
+
+FIXTURES = REPO_ROOT / "tests" / "fixtures"
+
+
+@pytest.fixture
+def lore(root: Path, proposal_path: Path):  # type: ignore[no-untyped-def]
+    from vcu_studio.config import StudioConfig
+    from vcu_studio.core.lore_manager import LoreManager
+
+    lm = LoreManager(root)
+    lm.init_from_html(proposal_path, StudioConfig())
+    return lm
+
+
+@pytest.fixture
+def sample_script() -> dict:  # type: ignore[type-arg]
+    import json
+
+    return json.loads((FIXTURES / "sample_ep01.json").read_text(encoding="utf-8"))

@@ -120,3 +120,77 @@ def test_main_entry(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(cli, "app", lambda: called.append(1))
     cli.main()
     assert called == [1]
+
+
+# ------------------------------------------------------------ phase 2 commands
+RSS = (Path(__file__).parents[1] / "fixtures" / "sample_rss.xml").read_text(encoding="utf-8")
+SAMPLE = Path(__file__).parents[1] / "fixtures" / "sample_ep01.json"
+
+
+class _Fetcher:
+    def fetch(self, url: str) -> str:
+        return RSS
+
+
+class _FailingFetcher:
+    def fetch(self, url: str) -> str:
+        from vcu_studio.engines.news_scraper import FeedError
+
+        raise FeedError("offline")
+
+
+def test_news_fetch(monkeypatch: pytest.MonkeyPatch, root: Path) -> None:
+    from vcu_studio.engines import news_scraper
+
+    monkeypatch.setattr(news_scraper, "default_fetcher", lambda: _Fetcher())
+    r = runner.invoke(app, ["news", "fetch", "--limit", "2"])
+    assert r.exit_code == 0 and "1. [" in r.output and "2. [" in r.output and "3." not in r.output
+    monkeypatch.setattr(news_scraper, "default_fetcher", lambda: _FailingFetcher())
+    r = runner.invoke(app, ["news", "fetch"])
+    assert r.exit_code == 0 and "WARN feed failed" in r.output
+
+
+def test_script_brief(inited: Path) -> None:
+    r = runner.invoke(app, ["script", "brief", "--topic", "giá vàng"])
+    assert r.exit_code == 0 and '"episode": 1' in r.output
+    assert (inited / "output/ep_001/brief.json").exists()
+    r = runner.invoke(app, ["script", "brief", "--chars", "cau_vang,meo_muop", "--scene", "tap_hoa_ba_tam", "--prompt"])
+    assert r.exit_code == 0 and "186" in r.output and "tap_hoa_ba_tam" in r.output
+
+
+def test_script_brief_with_news(inited: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from vcu_studio.engines import news_scraper
+
+    monkeypatch.setattr(news_scraper, "default_fetcher", lambda: _Fetcher())
+    r = runner.invoke(app, ["script", "brief", "--news"])
+    assert r.exit_code == 0 and "headline" in r.output
+
+
+def test_script_brief_errors(inited: Path, root: Path) -> None:
+    assert runner.invoke(app, ["script", "brief", "--scene", "mars"]).exit_code == 1
+    assert runner.invoke(app, ["script", "brief", "--chars", "ghost"]).exit_code == 1
+
+
+def test_script_brief_without_init(root: Path) -> None:
+    assert runner.invoke(app, ["script", "brief"]).exit_code == 1
+
+
+def test_script_validate_ok_and_too_short(inited: Path, tmp_path: Path) -> None:
+    r = runner.invoke(app, ["script", "validate", str(SAMPLE)])
+    assert r.exit_code == 0 and "OK saved" in r.output and (inited / "output/ep_001/script.json").exists()
+    import json
+
+    data = json.loads(SAMPLE.read_text(encoding="utf-8"))
+    data["banter"] = data["banter"][:1]
+    short = tmp_path / "short.json"
+    short.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    r = runner.invoke(app, ["script", "validate", str(short)])
+    assert r.exit_code == 1 and "DURATION_TOO_SHORT" in r.output
+
+
+def test_script_validate_errors(inited: Path, root: Path) -> None:
+    assert runner.invoke(app, ["script", "validate", str(root / "missing.json")]).exit_code == 1
+
+
+def test_script_validate_without_init(root: Path) -> None:
+    assert runner.invoke(app, ["script", "validate", str(SAMPLE)]).exit_code == 1
