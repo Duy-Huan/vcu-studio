@@ -12,7 +12,7 @@ def test_bible_complete_and_branded(root: Path, proposal_path: Path) -> None:
     lm.init_from_html(proposal_path, StudioConfig())
     bible = json.loads((root / "data/world_bible.json").read_text(encoding="utf-8"))
     assert len(bible["characters"]) == 10
-    assert len(bible["locations"]) == 7
+    assert len(bible["locations"]) == 14
     assert len(bible["phases"]) == 3
     assert len(bible["conflicts"]) == 4
     assert bible["village_name"] == "Vườn Cừa" and bible["channel_name"] == "Anh em Vườn Cừa"

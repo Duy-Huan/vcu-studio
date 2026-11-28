@@ -135,6 +135,52 @@ SCENE_PROMPTS: dict[str, str] = {
         "white-and-red concrete boundary stakes and a faded handwritten 'Dat Nen Gia Re' sign. Sunset with warm orange "
         "and soft purple clouds reflected on the river."
     ),
+    "quan_nhau_ven_song": (
+        "A cheap open-air riverside drinking spot on the bank of the Tam Ky river in Huong Tra village, Tam Ky: low "
+        "plastic tables and small red plastic stools on a concrete terrace, crates of local beer, a bubbling hotpot of "
+        "river fish on a gas burner, a plate of snails, peanuts and grilled dried squid, strings of round bulb lights "
+        "hanging from a big tropical almond tree, a corrugated-iron roof over a lime-washed kitchen shack. The dark "
+        "river and moored wooden boats behind. Warm early-evening light, blue dusk sky."
+    ),
+    "quan_karaoke_xom": (
+        "A homely village karaoke room converted from an old single-storey house in Huong Tra village, Tam Ky: colour "
+        "changing LED strip lights in pink, purple and blue, a big flat-screen TV showing karaoke lyrics, two huge "
+        "speaker cabinets, wireless microphones, a worn brown leatherette sofa, a low glass table with a fruit platter, "
+        "sunflower seeds and beer cans, lime-washed walls with a faded floral wallpaper strip and a mirror disco ball. "
+        "Through the doorway: a dark village lane and an areca palm."
+    ),
+    "ben_song_tam_ky": (
+        "A small boat landing on the Tam Ky river bank at the edge of Huong Tra village, Tam Ky: a stone-faced embankment "
+        "with worn concrete steps down to the calm green water, wooden fishing boats and a round basket boat moored to "
+        "bamboo poles, fishing nets drying on stakes, giant banyan trees whose aerial roots hang down to the water, a "
+        "long concrete bridge and the far bank of coconut and areca palms in the distance. Soft golden late-afternoon "
+        "light reflected on the river."
+    ),
+    "cho_sang_huong_tra": (
+        "A small early-morning village market along the lane of Huong Tra village, Tam Ky: low wooden stalls and "
+        "tarpaulin awnings, baskets of leafy greens, herbs and chillies, trays of fresh river fish and shrimp, a "
+        "noodle-soup stall with a steaming pot, conical leaf hats, parked motorbikes loaded with produce, lime-washed "
+        "houses with terracotta roofs behind, under the arching crowns of ancient sua trees. Hazy soft sunrise light."
+    ),
+    "quan_cafe_vong": (
+        "A rustic hammock cafe in a garden of Huong Tra village, Tam Ky: rows of colourful nylon hammocks strung under "
+        "a thatched palm-leaf roof on wooden posts, small low tables with Vietnamese phin coffee filters dripping into "
+        "glasses of iced coffee, a television on the wall showing football, a cooler box and a pile of plastic stools, "
+        "surrounded by areca palms, banana clumps and a lime-washed house. Dappled midday shade."
+    ),
+    "quan_mi_quang_com_ga": (
+        "A humble breakfast eatery famous for Tam Ky food in Huong Tra village, Tam Ky: open front of a lime-washed "
+        "single-storey house with terracotta roof, a wooden table with steaming bowls of mi Quang yellow noodles with "
+        "shrimp, pork and peanuts, plates of Tam Ky chicken rice with shredded chicken and herbs, toasted sesame rice "
+        "crackers, a basket of fresh greens and a jar of chilli, aluminium pots on a charcoal stove, a hand-painted "
+        "menu board. Fresh morning sunlight."
+    ),
+    "san_dinh_lang": (
+        "The brick courtyard in front of the old communal house of Huong Tra village, Tam Ky: a traditional Vietnamese "
+        "dinh with curved mossy terracotta roofs, dragon ornaments on the ridge and red lacquered pillars, a tall flag "
+        "pole with a red flag, a volleyball net stretched across the worn brick yard, plastic chairs stacked for a "
+        "village meeting, giant ancient sua and banyan trees around the edge. Bright clear afternoon light."
+    ),
 }
 # Who the character is, without any setting: keyframes drop them into a specific Hương Trà location instead.
 CHARACTER_APPEARANCE: dict[str, str] = {

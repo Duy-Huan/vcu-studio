@@ -52,7 +52,7 @@ MODEL_PER_CHAR = len(cm.all_parts("x")) + 1  # angles + expressions + face angle
 
 def test_build_requests_counts(bible) -> None:  # type: ignore[no-untyped-def]
     reqs = build_requests(bible)
-    assert len(reqs) == 10 + 10 * MODEL_PER_CHAR + 7
+    assert len(reqs) == 10 + 10 * MODEL_PER_CHAR + 14
     master = next(r for r in reqs if r.id == "cau_vang" and r.shot == "master")
     assert master.kind == "character" and master.reference is None
     assert master.out_path == cm.master_path("cau_vang") and "Chihuahua" in master.prompt
@@ -74,7 +74,7 @@ def test_build_requests_counts(bible) -> None:  # type: ignore[no-untyped-def]
 def test_build_requests_filters(bible) -> None:  # type: ignore[no-untyped-def]
     assert len(build_requests(bible, only="masters")) == 10
     assert len(build_requests(bible, only="model")) == 10 * MODEL_PER_CHAR
-    assert len(build_requests(bible, only="scenes")) == 7
+    assert len(build_requests(bible, only="scenes")) == 14
     assert [r.id for r in build_requests(bible, ids=["be_na"], only="model")] == ["be_na"] * MODEL_PER_CHAR
     with pytest.raises(ImageGenError, match="only"):
         build_requests(bible, only="zzz")
@@ -95,7 +95,7 @@ def test_write_prompt_pack(bible, tmp_path: Path) -> None:  # type: ignore[no-un
 
     data = json.loads(p.read_text())
     assert (
-        len(data["requests"]) == 10 + 10 * MODEL_PER_CHAR + 7
+        len(data["requests"]) == 10 + 10 * MODEL_PER_CHAR + 14
         and "negative" in data
         and data["channel"] == "Anh em Vườn Cừa"
     )
@@ -358,11 +358,11 @@ def test_generate_assets_skips_existing(bible, root: Path) -> None:  # type: ign
     be = FakeBackend(root)
     reqs = build_requests(bible, only="scenes")
     first = generate_assets(reqs, be, root)
-    assert len(first) == 7 and all(a.generated for a in first)
+    assert len(first) == 14 and all(a.generated for a in first)
     again = generate_assets(reqs, be, root)
-    assert not any(a.generated for a in again) and len(be.calls) == 7
+    assert not any(a.generated for a in again) and len(be.calls) == 14
     forced = generate_assets(reqs, be, root, overwrite=True)
-    assert all(a.generated for a in forced) and len(be.calls) == 14
+    assert all(a.generated for a in forced) and len(be.calls) == 28
 
 
 def test_scene_prompts_are_anchored_in_huong_tra(bible) -> None:  # type: ignore[no-untyped-def]
@@ -374,6 +374,9 @@ def test_scene_prompts_are_anchored_in_huong_tra(bible) -> None:  # type: ignore
     assert image_gen.SCENE_PROMPTS["xuong_han_cu_ti"] != image_gen.SCENE_PROMPTS["vuon_rau_thay_hung"]
     assert "sua" in image_gen.SCENE_PROMPTS["quan_tra_da_dau_ngo"] and "banyan" in image_gen.HUONG_TRA_LOOK
     assert "Tam Ky river" in image_gen.SCENE_PROMPTS["bai_dat_quy_hoach_bo_de"]
+    assert "Tam Ky river" in image_gen.SCENE_PROMPTS["ben_song_tam_ky"]
+    assert "karaoke" in image_gen.SCENE_PROMPTS["quan_karaoke_xom"]
+    assert "mi Quang" in image_gen.SCENE_PROMPTS["quan_mi_quang_com_ga"]
     for r in build_requests(bible, only="scenes"):
         assert image_gen.HUONG_TRA_LOOK in r.prompt
 
@@ -416,7 +419,7 @@ def test_season_changes_scene_prompts(bible) -> None:  # type: ignore[no-untyped
 def test_keyframe_requests(bible) -> None:  # type: ignore[no-untyped-def]
     assert not any(r.kind == "keyframe" for r in build_requests(bible))  # keyframes are opt-in
     kfs = build_requests(bible, only="keyframes")
-    assert len(kfs) == 10 * 7 and all(r.kind == "keyframe" for r in kfs)
+    assert len(kfs) == 10 * 14 and all(r.kind == "keyframe" for r in kfs)
     one = build_requests(bible, only="keyframes", ids=["cau_vang"], locations=["tap_hoa_ba_tam"], season="winter")
     assert len(one) == 1
     kf = one[0]

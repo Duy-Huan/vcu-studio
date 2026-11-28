@@ -17,7 +17,7 @@ def bible(proposal_html: str):  # type: ignore[no-untyped-def]
 def test_every_asset_is_drawn_and_distinct(bible, root: Path) -> None:  # type: ignore[no-untyped-def]
     backend = illustrator.IllustratedBackend(root)
     reqs = [r for r in build_requests(bible) if r.shot in ("master", "hero", "angle_back", "expr_shocked")]
-    assert len(reqs) == 10 * 4 + 7
+    assert len(reqs) == 10 * 4 + 14
     images = []
     for r in reqs:
         out = backend.generate(r)

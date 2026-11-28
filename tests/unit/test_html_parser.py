@@ -51,7 +51,18 @@ def test_conflicts(proposal_html: str) -> None:
 def test_locations(proposal_html: str) -> None:
     bible, state = parse(proposal_html)
     ids = [loc.id for loc in bible.locations]
-    assert ids == state.locations and len(ids) == 7
+    assert ids == state.locations and len(ids) == 14
+    # the village hangouts and familiar places added on top of the original 7 master backgrounds
+    assert ids[7:] == [
+        "quan_nhau_ven_song",
+        "quan_karaoke_xom",
+        "ben_song_tam_ky",
+        "cho_sang_huong_tra",
+        "quan_cafe_vong",
+        "quan_mi_quang_com_ga",
+        "san_dinh_lang",
+    ]
+    assert bible.locations[7].name == "Quán Nhậu Ven Sông" and bible.locations[8].name == "Quán Karaoke Xóm"
     assert ids[0] == "quan_tra_da_dau_ngo" and ids[4:6] == ["xuong_han_cu_ti", "vuon_rau_thay_hung"]
     assert bible.locations[0].frequency == 0.5
     assert bible.locations[4].frequency == bible.locations[5].frequency == 0.025
@@ -144,7 +155,7 @@ def test_location_count_mismatch(proposal_html: str) -> None:
 
 def test_locations_one_to_one(proposal_html: str) -> None:
     bible, _ = parse(proposal_html.replace('"vuon_rau_thay_hung",', ""))
-    assert len(bible.locations) == 6 and bible.locations[4].name == "Xưởng Cơ Khí Cu Tí & Vườn Thầy Hùng"
+    assert len(bible.locations) == 13 and bible.locations[4].name == "Xưởng Cơ Khí Cu Tí & Vườn Thầy Hùng"
 
 
 def test_location_bad_badge(proposal_html: str) -> None:

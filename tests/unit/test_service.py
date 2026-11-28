@@ -168,7 +168,7 @@ def test_generate_keyframes_for_a_location(svc: StudioService, root: Path) -> No
 
 def test_resources_and_prompt(svc: StudioService) -> None:
     assert len(json.loads(svc.characters_json())) == 10
-    assert len(json.loads(svc.locations_json())) == 7
+    assert len(json.loads(svc.locations_json())) == 14
     assert len(json.loads(svc.phases_json())) == 3
     assert json.loads(svc.lore_json())["episode_count"] == 0
     assert json.loads(svc.config_json())["duration"]["min_sec"] == 61.0

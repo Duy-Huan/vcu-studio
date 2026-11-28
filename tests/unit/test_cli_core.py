@@ -21,7 +21,7 @@ def inited(root: Path, proposal_path: Path) -> Path:
 
 def test_init(root: Path, proposal_path: Path) -> None:
     r = runner.invoke(app, ["init", "--from-html", str(proposal_path)])
-    assert r.exit_code == 0 and "10" in r.output and "7" in r.output
+    assert r.exit_code == 0 and "10 characters, 14 locations" in r.output
     assert (root / "config.yaml").exists()
     r2 = runner.invoke(app, ["init", "--from-html", str(proposal_path)])
     assert r2.exit_code == 1 and "already exist" in r2.output
@@ -83,7 +83,7 @@ def test_assets_prompts_and_check_and_generate(inited: Path) -> None:
     missing = runner.invoke(app, ["assets", "check"])
     assert missing.exit_code == 1 and "MISSING" in missing.output
     gen = runner.invoke(app, ["assets", "generate", "--backend", "placeholder"])
-    assert gen.exit_code == 0 and "257" in gen.output and "blocked 240" in gen.output
+    assert gen.exit_code == 0 and "264" in gen.output and "blocked 240" in gen.output
     assert "vcu assets lock" in gen.output
     assert runner.invoke(app, ["assets", "check"]).exit_code == 1  # heroes wait for locked masters
     for cid in ("cau_vang", "meo_muop", "ba_tam", "bac_truong_thon", "anh_ba_shiper", "den_dat_dai", "cu_ti"):

@@ -356,6 +356,13 @@ SCENES: dict[str, SceneSpec] = {
     "xuong_han_cu_ti": SceneSpec(("#f6d49a", "#fbe3b0"), "#a58a5a", _workshop),
     "vuon_rau_thay_hung": SceneSpec(("#cfe8b0", "#f8f0b8"), "#7cb050", _workshop),
     "bai_dat_quy_hoach_bo_de": SceneSpec(("#6a5a9a", "#f0a050"), "#8aa850", _dike, house=False),
+    "quan_nhau_ven_song": SceneSpec(("#2a3a6a", "#f08a5a"), "#8a9a6a", _stall),
+    "quan_karaoke_xom": SceneSpec(("#5a2a8a", "#e04ab0"), "#6a4a7a", _studio, house=False, bamboo=False),
+    "ben_song_tam_ky": SceneSpec(("#8ac0e0", "#f6d08a"), "#6a9ab0", _dike, house=False),
+    "cho_sang_huong_tra": SceneSpec(("#f8e0c0", "#fff0d0"), "#b0a070", _grocery),
+    "quan_cafe_vong": SceneSpec(("#b0e0c0", "#f0f0b0"), "#7aa860", _stall),
+    "quan_mi_quang_com_ga": SceneSpec(("#ffe0a0", "#fff8d8"), "#c0a060", _grocery),
+    "san_dinh_lang": SceneSpec(("#a0c8f0", "#f8e8b0"), "#b07a5a", _gate, house=False),
 }
 DEFAULT_SCENE = SceneSpec(("#cfe3d8", "#f3e6b0"), "#9bbf6a", _stall)
 
