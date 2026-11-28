@@ -153,6 +153,11 @@ flowchart LR
 - **Bối cảnh:** 14 địa điểm làng Hương Trà như ảnh chụp thật (sưa/đa cổ thụ, nhà cấp 4 ngói đỏ tường vôi, sông Tam Kỳ):
   7 nền gốc + quán nhậu ven sông, karaoke xóm, bến sông Tam Kỳ, chợ sáng, cà phê võng, mì Quảng & cơm gà, sân đình.
   `SCENE_PROMPTS` khớp 1-1 với `locations` (test ép). Mùa (`config.season`) đổi cả prompt lẫn grade hậu kỳ.
+- **Nhiều góc máy cho mỗi bối cảnh (`engines/scene_angles.py`, `--only angles`):** ảnh bối cảnh gốc là toàn cảnh; 8 góc
+  khác được Kontext dẫn xuất *từ chính ảnh gốc* (giữ nguyên cây, nhà, đường): `aerial` (flycam), `high_angle`,
+  `low_angle`, `reverse` (quay ngược 180°), `side_left`, `side_right`, `medium`, `detail` (cận đồ vật). Lưu ở
+  `assets/scenes/<id>/<góc>.png` kèm `sheet.png` (3x3) và `manifest.json`. Góc của bối cảnh chưa có ảnh gốc bị `blocked`;
+  bối cảnh không cần khóa như nhân vật. Mỗi góc có chuyển động máy riêng (`CAMERA_MOVES`: flycam kéo ra, low-angle đẩy vào…).
 - **Ảnh tham khảo bên thứ ba** (`assets/references/`) chỉ để người đọc prompt — không commit, không img2img, không vào video.
 
 ## 6. Pipeline đa phương tiện & quản lý VRAM 12GB
@@ -188,7 +193,10 @@ sequenceDiagram
   đúng bối cảnh → hero → master đã khóa. Lỗi nhận diện mặt → shot đó lùi về Ken Burns tĩnh (render không gãy).
 - **Shot director:** shot 1 là toàn cảnh; mỗi câu là một shot cận theo người nói; vị trí nhân vật trong ảnh nền theo
   `character_crops` (1 người: center · 2: left/right · 3: left/center/right); Ken Burns zoom 1.00 → 1.06;
-  thêm đoạn giữ cảnh cuối cho tới ≥ 61.5s.
+  thêm đoạn giữ cảnh cuối cho tới ≥ 61.5s. Khi bối cảnh có bộ góc máy: đầu mỗi hồi mới (twist, post-credit) chèn
+  **cutaway** 1.5s sang một góc khác trong lúc câu thoại chạy như lồng tiếng, rồi cắt về người nói với clip lip-sync
+  tua đúng tới chỗ đó (`clip_offset` → `ffmpeg -ss`); câu ngắn hơn 3.5s không bị cắt. Đoạn giữ cuối chia thành các
+  shot ≤ 4s, mỗi shot một góc máy với chuyển động riêng; các góc xoay vòng, không lặp liền nhau.
 - **Phụ đề `.ass`:** chia cụm chữ theo timeline Whisper, font Montserrat ExtraBold (`assets/fonts`), viền đen, end-card "NHẸN TẬP SAU" ở cuối video.
 - **Âm thanh:** `filter_complex` trộn 4 lớp — thoại 0 dB, foley −8 dB, nhạc nền −22 dB, ambient −26 dB — rồi
   `loudnorm I=-14:TP=-1.5:LRA=11` (chuẩn **-14 LUFS** của TikTok). Ambient/foley chọn theo địa điểm.

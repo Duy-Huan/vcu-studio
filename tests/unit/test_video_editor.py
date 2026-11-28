@@ -102,7 +102,17 @@ def test_shot_cmd_zoompan_and_lip(tmp_path: Path) -> None:
         fps=30,
         encoder=ve.EncoderChoice("libx264", ["-c:v", "libx264"]),
     )
-    assert not any(a.startswith("scale=2160") for a in lip) and "c.mp4" in lip
+    assert not any(a.startswith("scale=2160") for a in lip) and "c.mp4" in lip and "-ss" not in lip
+    late = ve.build_shot_cmd(
+        shot(lip_clip="c.mp4", start=2.0, clip_offset=1.5),
+        tmp_path / "a.png",
+        tmp_path / "s.mp4",
+        fps=30,
+        encoder=ve.EncoderChoice("libx264", ["-c:v", "libx264"]),
+    )
+    # after a cutaway the lip clip resumes where the voice is, so the mouth stays in sync
+    assert late[late.index("-ss") + 1] == "1.500" and late.index("-ss") < late.index("-i")
+    assert late[late.index("-t") + 1] == "3.000"
 
 
 def test_audio_mix_four_layers(tmp_path: Path) -> None:

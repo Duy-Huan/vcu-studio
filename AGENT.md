@@ -96,4 +96,6 @@ FLUX Kontext *từ master* (`scripts/vcu-container.sh models kontext`): 5 góc t
 Master đã khóa không bao giờ bị sinh lại (kể cả `--overwrite`); ảnh dẫn xuất của nhân vật chưa khóa bị `blocked`;
 master bị sửa sau khi khóa → lỗi. Agent **không tự lock/unlock** — chỉ khi người dùng duyệt. Video chỉ dựng từ bộ ảnh đã khóa.
 Mỗi tập cần keyframe nhân vật đúng bối cảnh (cũng sinh từ master): `vcu assets generate --only keyframes --location <loc> --id <char>`.
+Mỗi bối cảnh có 8 góc máy (`--only angles`, `engines/scene_angles.py`) dẫn xuất bằng Kontext từ ảnh bối cảnh gốc,
+lưu ở `assets/scenes/<id>/`; shot director dùng chúng cho cutaway và đoạn kết nhiều góc.
 Mùa (`config.season`, mặc định `auto` theo tháng) đổi cả prompt lẫn grade hậu kỳ `huong_tra_<season>`.

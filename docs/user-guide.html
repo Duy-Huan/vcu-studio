@@ -90,6 +90,7 @@ $G --only masters                               # 1 master chính diện / nhân
 for c in cau_vang meo_muop ba_tam; do scripts/vcu-container.sh exec vcu assets lock $c; done   # khóa sha256
 $G --only model --id cau_vang                   # 24 ảnh + hero từ master đã khóa (~3 phút/ảnh)
 $G --only scenes                                # 14 bối cảnh làng Hương Trà
+$G --only angles                                # 8 góc máy / bối cảnh → assets/scenes/&lt;id&gt;/ (từ ảnh gốc)
 $G --only keyframes --location quan_tra_da_dau_ngo --id cau_vang   # nhân vật đặt vào bối cảnh
 scripts/vcu-container.sh exec vcu assets check  # báo ảnh còn thiếu</code></pre>
 <p>Muốn thiết kế lại một nhân vật: <code>vcu assets unlock &lt;id&gt;</code> rồi sinh master mới — các ảnh cũ của nhân vật đó phải sinh lại.</p>

@@ -11,6 +11,7 @@ from vcu_studio.config import StudioConfig
 from vcu_studio.core.html_parser import parse_proposal
 from vcu_studio.engines import character_model as cm
 from vcu_studio.engines import image_gen
+from vcu_studio.engines import scene_angles as sa
 from vcu_studio.engines.image_gen import (
     ComfyUIBackend,
     HttpxClient,
@@ -52,7 +53,7 @@ MODEL_PER_CHAR = len(cm.all_parts("x")) + 1  # angles + expressions + face angle
 
 def test_build_requests_counts(bible) -> None:  # type: ignore[no-untyped-def]
     reqs = build_requests(bible)
-    assert len(reqs) == 10 + 10 * MODEL_PER_CHAR + 14
+    assert len(reqs) == 10 + 10 * MODEL_PER_CHAR + 14 + 14 * len(sa.ANGLES)
     master = next(r for r in reqs if r.id == "cau_vang" and r.shot == "master")
     assert master.kind == "character" and master.reference is None
     assert master.out_path == cm.master_path("cau_vang") and "Chihuahua" in master.prompt
@@ -75,6 +76,8 @@ def test_build_requests_filters(bible) -> None:  # type: ignore[no-untyped-def]
     assert len(build_requests(bible, only="masters")) == 10
     assert len(build_requests(bible, only="model")) == 10 * MODEL_PER_CHAR
     assert len(build_requests(bible, only="scenes")) == 14
+    assert len(build_requests(bible, only="angles")) == 14 * len(sa.ANGLES)
+    assert len(build_requests(bible, only="angles", ids=["ben_song_tam_ky"])) == len(sa.ANGLES)
     assert [r.id for r in build_requests(bible, ids=["be_na"], only="model")] == ["be_na"] * MODEL_PER_CHAR
     with pytest.raises(ImageGenError, match="only"):
         build_requests(bible, only="zzz")
@@ -95,7 +98,7 @@ def test_write_prompt_pack(bible, tmp_path: Path) -> None:  # type: ignore[no-un
 
     data = json.loads(p.read_text())
     assert (
-        len(data["requests"]) == 10 + 10 * MODEL_PER_CHAR + 14
+        len(data["requests"]) == 10 + 10 * MODEL_PER_CHAR + 14 + 14 * len(sa.ANGLES)
         and "negative" in data
         and data["channel"] == "Anh em Vườn Cừa"
     )
@@ -559,3 +562,36 @@ def test_comfyui_waits_long_enough_for_a_busy_queue(root: Path) -> None:
     """A Kontext image takes ~3 min; a couple of prompts queued ahead must not abort a whole batch."""
     backend = ComfyUIBackend(root, "http://c:8188", http=object())  # type: ignore[arg-type]
     assert backend.max_polls * backend.poll_interval >= 30 * 60
+
+
+def test_scene_angle_requests(bible) -> None:  # type: ignore[no-untyped-def]
+    """Each location gets a set of camera angles edited from its scene master, like an actor's turnaround."""
+    reqs = build_requests(bible, only="angles", season="winter")
+    river = [r for r in reqs if r.id == "ben_song_tam_ky"]
+    assert [r.shot for r in river] == [f"angle_{a}" for a in sa.ANGLES]
+    master = next(loc for loc in bible.locations if loc.id == "ben_song_tam_ky").scene_image
+    for r in river:
+        assert r.kind == "angle" and r.reference == master
+        assert r.out_path == sa.angle_path("ben_song_tam_ky", r.shot.removeprefix("angle_"))
+        assert image_gen.KEEP_PLACE in r.prompt and image_gen.VIETNAMESE_SIGNS in r.prompt
+        assert sa.ANGLES[r.shot.removeprefix("angle_")] in r.prompt and "leafless" in r.prompt
+        assert r.negative == image_gen.SCENE_NEGATIVE and (r.width, r.height) == (1080, 1920)
+    assert len({r.seed for r in river}) == len(sa.ANGLES)
+    gate = [r for r in reqs if r.id == "cong_lang_bang_tin"]
+    assert {r.shot.removeprefix("angle_") for r in gate if r.sign_text == "HƯƠNG TRÀ"} == set(sa.SIGN_ANGLES)
+    assert all(r.sign_text is None for r in gate if r.shot.removeprefix("angle_") not in sa.SIGN_ANGLES)
+    assert all(r.sign_text is None for r in reqs if r.id != "cong_lang_bang_tin")
+
+
+def test_generate_scene_angles_needs_the_master(bible, root: Path) -> None:  # type: ignore[no-untyped-def]
+    be = FakeBackend(root)
+    angles = build_requests(bible, only="angles", ids=["ben_song_tam_ky"])
+    # no scene master yet: angles wait for it (scenes are not character-locked)
+    res = generate_assets(angles, be, root)
+    assert all(a.blocked and not a.generated for a in res) and be.calls == []
+    scenes = build_requests(bible, only="scenes", ids=["ben_song_tam_ky"])
+    res = generate_assets(scenes + angles, be, root)
+    assert all(a.generated and not a.blocked for a in res) and len(be.calls) == 1 + len(sa.ANGLES)
+    assert (root / sa.sheet_path("ben_song_tam_ky")).exists()
+    manifest = json.loads((root / sa.manifest_path("ben_song_tam_ky")).read_text())
+    assert manifest["missing"] == 0 and manifest["master"] == scenes[0].out_path

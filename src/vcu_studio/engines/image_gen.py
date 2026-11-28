@@ -20,6 +20,7 @@ from vcu_studio.config import StudioConfig
 from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.models import Character, WorldBible
 from vcu_studio.engines import character_model as cm
+from vcu_studio.engines import scene_angles as sa
 from vcu_studio.engines.character_model import CharacterLockError
 from vcu_studio.engines.sign_painter import paint_sign
 
@@ -58,6 +59,11 @@ HERO_ACTION: dict[str, str] = {
 KEEP_IDENTITY = (
     "Keep this exact same character: same face, same fur colours and markings, same hair, same outfit, same body "
     "proportions, same 3D animation style."
+)
+# Every camera angle of a location is edited from its scene master, so the place itself never changes.
+KEEP_PLACE = (
+    "Keep this exact same real place: same trees, same houses, roofs and walls, same road, river and props, same "
+    "season, weather and light, still empty with no people and no animals. Only the camera position changes."
 )
 STUDIO_BACKDROP = "plain flat light grey seamless studio background, soft even studio lighting"
 HERO_BACKDROP = (
@@ -241,7 +247,7 @@ class ImageGenError(Exception):
 
 class ImageRequest(BaseModel):
     id: str
-    kind: Literal["character", "scene", "model", "keyframe"]
+    kind: Literal["character", "scene", "model", "keyframe", "angle"]
     shot: str
     title: str
     prompt: str
@@ -341,8 +347,8 @@ def build_requests(
     locations: list[str] | None = None,
     season: str = "summer",
 ) -> list[ImageRequest]:
-    if only not in (None, "masters", "model", "scenes", "keyframes"):
-        raise ImageGenError("--only must be 'masters', 'model', 'scenes' or 'keyframes'")
+    if only not in (None, "masters", "model", "scenes", "angles", "keyframes"):
+        raise ImageGenError("--only must be 'masters', 'model', 'scenes', 'angles' or 'keyframes'")
     if season not in SEASON_LOOK:
         raise ImageGenError(f"unknown season '{season}' (use spring_bloom|summer|winter)")
     known = {c.id for c in bible.characters} | {loc.id for loc in bible.locations}
@@ -441,6 +447,24 @@ def build_requests(
                     sign_text=SCENE_SIGNS.get(loc.id),
                 )
             )
+    if only in (None, "angles"):
+        for loc in bible.locations:
+            for angle, view in sa.ANGLES.items():
+                reqs.append(
+                    ImageRequest(
+                        id=loc.id,
+                        kind="angle",
+                        shot=f"angle_{angle}",
+                        title=loc.name,
+                        prompt=f"{KEEP_PLACE} Move the camera to a {view}. Photorealistic, natural light, 35mm film "
+                        f"look, 9:16 vertical. {season_look} {VIETNAMESE_SIGNS}.",
+                        negative=SCENE_NEGATIVE,
+                        seed=_seed(loc.id, f"angle_{angle}"),
+                        out_path=sa.angle_path(loc.id, angle),
+                        reference=loc.scene_image,
+                        sign_text=SCENE_SIGNS.get(loc.id) if angle in sa.SIGN_ANGLES else None,
+                    )
+                )
     if only == "keyframes":
         for loc in bible.locations:
             if locations and loc.id not in locations:
@@ -753,15 +777,19 @@ def generate_assets(
     """Locked masters are never regenerated; derived images need a locked, untampered master (else `blocked`)."""
     locks = cm.load_locks(root)
     try:
-        for cid in sorted({r.id for r in requests if r.reference is not None and r.id in locks}):
+        for cid in sorted({r.id for r in requests if r.kind != "angle" and r.reference is not None and r.id in locks}):
             cm.verify_lock(root, cid)
     except CharacterLockError as exc:
         raise ImageGenError(str(exc)) from exc
     results: list[GeneratedAsset] = []
     composed: set[str] = set()
+    angled: dict[str, str] = {}
     for req in requests:
         target = root / req.out_path
-        if req.reference is not None and req.id not in locks:
+        # a camera angle needs its scene master on disk; a character image needs a locked master
+        reference = None if req.reference is None else root / req.reference
+        waiting = req.id not in locks if req.kind != "angle" else reference is not None and not reference.exists()
+        if reference is not None and waiting:
             results.append(GeneratedAsset(request=req, path=target, generated=False, blocked=True))
             continue
         locked_master = req.shot == "master" and req.id in locks
@@ -774,7 +802,12 @@ def generate_assets(
         results.append(GeneratedAsset(request=req, path=path, generated=True))
         if req.kind == "model":
             composed.add(req.id)
+        if req.kind == "angle":
+            angled[req.id] = str(req.reference)
     for cid in sorted(composed):
         cm.compose_model_sheets(root, cid)
         cm.write_manifest(root, cid)
+    for loc_id, master in sorted(angled.items()):
+        sa.compose_angle_sheet(root, loc_id, master)
+        sa.write_manifest(root, loc_id, master)
     return results

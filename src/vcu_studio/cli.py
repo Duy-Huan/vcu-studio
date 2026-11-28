@@ -186,7 +186,9 @@ def assets_prompts(season: str | None = typer.Option(None, help="auto | spring_b
 def assets_generate(
     backend: str | None = typer.Option(None, help="placeholder | comfyui (default: config.image_backend)"),
     only: str | None = typer.Option(
-        None, help="masters | model (derived from the locked master) | scenes | keyframes (character in a location)"
+        None,
+        help="masters | model (derived from the locked master) | scenes | angles (camera set-ups of each scene) | "
+        "keyframes (character in a location)",
     ),
     ids: list[str] | None = typer.Option(None, "--id", help="limit to character/location ids"),
     locations: list[str] | None = typer.Option(None, "--location", help="keyframes: limit to location ids"),
@@ -210,8 +212,11 @@ def assets_generate(
         f"{len(results)} assets via {engine.name} ({resolved}): generated {made}, skipped {skipped}, "
         f"blocked {len(blocked)}"
     )
-    if blocked:
-        names = " ".join(sorted({r.request.id for r in blocked}))
+    waiting_scenes = sorted({r.request.id for r in blocked if r.request.kind == "angle"})
+    if waiting_scenes:
+        say(f"angles wait for their scene master (run --only scenes first): {' '.join(waiting_scenes)}")
+    names = " ".join(sorted({r.request.id for r in blocked if r.request.kind != "angle"}))
+    if names:
         say("blocked until the master is approved: review assets/characters/<id>/model/master.png, then")
         say(f"  vcu assets lock {names}")
 

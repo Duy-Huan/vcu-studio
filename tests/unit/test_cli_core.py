@@ -83,7 +83,7 @@ def test_assets_prompts_and_check_and_generate(inited: Path) -> None:
     missing = runner.invoke(app, ["assets", "check"])
     assert missing.exit_code == 1 and "MISSING" in missing.output
     gen = runner.invoke(app, ["assets", "generate", "--backend", "placeholder"])
-    assert gen.exit_code == 0 and "264" in gen.output and "blocked 240" in gen.output
+    assert gen.exit_code == 0 and "376" in gen.output and "blocked 240" in gen.output
     assert "vcu assets lock" in gen.output
     assert runner.invoke(app, ["assets", "check"]).exit_code == 1  # heroes wait for locked masters
     for cid in ("cau_vang", "meo_muop", "ba_tam", "bac_truong_thon", "anh_ba_shiper", "den_dat_dai", "cu_ti"):
@@ -108,6 +108,9 @@ def test_assets_generate_options(inited: Path) -> None:
     assert r.exit_code == 0
     assert runner.invoke(app, ["assets", "generate", "--id", "zzz"]).exit_code == 1
     assert runner.invoke(app, ["assets", "generate", "--backend", "bogus"]).exit_code == 1
+    r = runner.invoke(app, ["assets", "generate", "--only", "angles", "--id", "ben_song_tam_ky"])
+    assert r.exit_code == 0 and "blocked 8" in r.output and "scene master" in r.output
+    assert "vcu assets lock" not in r.output  # scenes are never locked like characters
 
 
 def test_assets_lock_unlock(inited: Path) -> None:
