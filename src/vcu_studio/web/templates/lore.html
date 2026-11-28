@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}
+<p class="text-sm text-stone-500 mb-4">Tập đã phát: {{ state.episode_count }} · Phase {{ state.current_phase }}</p>
+<h2 class="font-semibold mb-2">Diễn viên AI</h2>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+{% for c in bible.characters %}
+<div class="bg-white rounded-xl p-3 border border-stone-200 text-sm">
+  <div class="flex justify-between"><b>{{ c.name }}</b>
+  {% if c.id in locks %}<span class="text-xs bg-emerald-100 rounded-full px-2">đã khóa</span>{% else %}<span class="text-xs bg-amber-100 rounded-full px-2">chưa khóa</span>{% endif %}</div>
+  <p class="text-xs text-stone-500">{{ c.species }} · {{ c.role }}</p>
+  <p class="text-xs mt-1">{{ state.characters[c.id].status if c.id in state.characters else '' }}</p>
+</div>
+{% endfor %}
+</div>
+<h2 class="font-semibold mb-2">Bối cảnh làng Hương Trà</h2>
+<ul class="grid sm:grid-cols-2 gap-2 mb-6 text-sm">{% for loc in bible.locations %}<li class="bg-white rounded-lg p-2 border border-stone-200"><b>{{ loc.name }}</b> <span class="text-xs text-stone-500">{{ (loc.frequency * 100)|round|int }}%</span></li>{% endfor %}</ul>
+<div class="grid md:grid-cols-2 gap-4 text-sm">
+<section class="bg-white rounded-xl p-4 border border-stone-200"><h2 class="font-semibold mb-2">Sổ nợ Bà Tám</h2>
+{% for cid, cs in state.characters.items() if cs.debt_to_ba_tam %}<p>{{ cid }}: {{ "{:,}".format(cs.debt_to_ba_tam) }}đ</p>{% endfor %}</section>
+<section class="bg-white rounded-xl p-4 border border-stone-200"><h2 class="font-semibold mb-2">Setup đang mở</h2>
+{% for s in state.open_setups if s.resolved_ep is none %}<p>• {{ s.text }} <span class="text-xs text-stone-500">(tập {{ s.created_ep }})</span></p>{% else %}<p class="text-stone-500">Không có.</p>{% endfor %}</section>
+</div>
+{% endblock %}

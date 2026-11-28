@@ -11,7 +11,7 @@ tts_engine: edge_tts        # edge_tts | f5_tts
 f5:
   nfe_step: 32
   cross_fade_duration: 0.15
-lipsync_engine: static_zoom # static_zoom | liveportrait | echomimic
+lipsync_engine: joyvasa     # joyvasa (audio-driven LivePortrait) | static_zoom | liveportrait | echomimic
 image_backend: comfyui     # comfyui (3D chars + photoreal scenes) | illustrated | placeholder
 comfyui_url: "http://127.0.0.1:8188"
 comfyui_model: flux        # flux | sdxl

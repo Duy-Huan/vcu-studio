@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiến trúc kỹ thuật · VCU Studio</title>
+<meta name="description" content="VCU Studio — Tài liệu Kiến trúc Kỹ thuật">
+<style>
+:root{--bg:#f7f5ef;--panel:#fffdf8;--ink:#1f2a24;--muted:#5d6b62;--line:#d9d3c4;--accent:#b8452e;--accent2:#2f6f5e;
+--code:#efeadf;--box:#fff7e6;--box2:#e7f2ec;--box3:#f3e8f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a17;--panel:#1c2420;--ink:#e8e4da;
+--muted:#a3ada6;--line:#34403a;--accent:#e27b5f;--accent2:#6fc2a6;--code:#26302b;--box:#33291b;--box2:#1f3229;--box3:#2f2433}}
+:root[data-theme="dark"]{--bg:#151a17;--panel:#1c2420;--ink:#e8e4da;--muted:#a3ada6;--line:#34403a;--accent:#e27b5f;
+--accent2:#6fc2a6;--code:#26302b;--box:#33291b;--box2:#1f3229;--box3:#2f2433}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+header.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);
+display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+header.top strong{color:var(--accent);margin-right:auto}
+.switch a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);
+text-decoration:none;font-size:14px}.switch a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:24px 16px}
+nav.toc{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px}
+nav.toc a{display:block;padding:5px 10px;border-left:2px solid var(--line);color:var(--muted);text-decoration:none}
+nav.toc a:hover{color:var(--accent);border-color:var(--accent)}
+main{min-width:0}h1{font-size:30px;line-height:1.25;margin:.2em 0 .6em}
+h2{font-size:23px;margin:2.2em 0 .6em;padding-top:.4em;border-top:1px solid var(--line);color:var(--accent2)}
+h3{font-size:18px;margin:1.6em 0 .4em}a{color:var(--accent)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:14px/1.5 ui-monospace,"JetBrains Mono",monospace}
+pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow:auto;border:1px solid var(--line)}
+pre code{background:none;padding:0}
+blockquote{margin:1em 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--panel)}
+figure.diagram{margin:1.2em 0;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+figure.diagram svg{display:block;max-width:100%;height:auto;margin:0 auto;color:var(--ink)}
+.d-box{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.d-box2{fill:var(--box2);stroke:var(--accent2);stroke-width:1.5}
+.d-box3{fill:var(--box3);stroke:var(--muted);stroke-width:1.5}.d-group{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 4}
+.d-text{fill:var(--ink);font:13px "Segoe UI",system-ui,sans-serif}.d-small{fill:var(--muted);font:11.5px "Segoe UI",system-ui,sans-serif}
+.d-title{fill:var(--accent2);font:600 13px "Segoe UI",system-ui,sans-serif}
+.d-line{stroke:var(--muted);stroke-width:1.6;fill:none}.d-dash{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.d-head{fill:var(--muted)}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav.toc{position:static;max-height:none}}
+</style></head>
+<body><header class="top"><strong>VCU Studio</strong><span class="switch"><a href="architecture.html" class=on>Kiến trúc kỹ thuật</a><a href="user-guide.html">Hướng dẫn sử dụng</a></span></header>
+<div class="wrap"><nav class="toc" aria-label="Mục lục"><a href="#1-tong-quan-he-thong-phan-tach-ha-tang">1. Tổng quan hệ thống &amp; phân tách hạ tầng</a><a href="#2-kien-truc-noi-bo-phan-tang-dependency-injection">2. Kiến trúc nội bộ phân tầng &amp; Dependency Injection</a><a href="#3-mcp-server-fastmcp-giao-thuc-ai-agent">3. MCP Server (FastMCP) &amp; giao thức AI Agent</a><a href="#4-lore-engine-data-schemas">4. Lore Engine &amp; data schemas</a><a href="#5-he-thong-hinh-anh-dien-vien-ai-fix-cung-boi-canh-huong-tra">5. Hệ thống hình ảnh: diễn viên AI fix cứng &amp; bối cảnh Hương Trà</a><a href="#6-pipeline-da-phuong-tien-quan-ly-vram-12gb">6. Pipeline đa phương tiện &amp; quản lý VRAM 12GB</a><a href="#7-tiktok-publisher-bao-mat-phien-dang-nhap">7. TikTok Publisher &amp; bảo mật phiên đăng nhập</a><a href="#8-webgui-dashboard">8. WebGUI Dashboard</a><a href="#9-ci-cd-kiem-thu-phat-hanh">9. CI/CD, kiểm thử &amp; phát hành</a></nav>
+<main>
+<h1>VCU Studio — Tài liệu Kiến trúc Kỹ thuật</h1>
+<blockquote><p>Nhà máy video TikTok cho kênh <strong>Anh em Vườn Cừa</strong>: săn tin → kịch bản châm biếm 4 lớp → diễn viên AI 3D đã khóa → giọng nói + khẩu hình → hậu kỳ bối cảnh thật làng Hương Trà (Tam Kỳ) → đăng TikTok. Mọi video <strong>61–90 giây</strong>.</p><p>Bản HTML (sơ đồ SVG, mở offline): <a href="architecture.html">architecture.html</a> · Hướng dẫn sử dụng: <a href="user-guide.html">user-guide.md</a> · Luật phát triển: <a href="../AGENT.md">AGENT.md</a></p></blockquote>
+<h2 id="1-tong-quan-he-thong-phan-tach-ha-tang">1. Tổng quan hệ thống &amp; phân tách hạ tầng</h2>
+<p>Ba môi trường tách biệt, mỗi môi trường làm đúng một việc:</p>
+<table><thead><tr><th>Môi trường</th><th>Vai trò</th><th>Thành phần</th></tr></thead><tbody><tr><td><strong>Host Fedora</strong></td><td>Giữ mã nguồn, GPU, Podman rootless</td><td><code>/mnt/sda1/.../vcu-studio</code> (repo), NVIDIA driver + CDI spec, <code>scripts/vcu-container.sh</code></td></tr><tr><td><strong>Container <code>vcu-studio</code></strong></td><td><em>Mọi</em> lệnh dev/test/render/MCP</td><td>Image <code>vcu-studio:latest</code> (CUDA 12.4, Python 3.11 <code>/opt/vcu-venv</code>, FFmpeg NVENC, Playwright), ComfyUI + FLUX, JoyVASA/LivePortrait (<code>/opt/joyvasa-venv</code>)</td></tr><tr><td><strong>Sandbox <code>ai-agents</code></strong></td><td>Nơi AI agent (claude-cli, agy-cli, codex) làm việc</td><td>MCP bundle nhẹ (wheel lõi, không PyTorch), skill <code>vcu-director</code>, lệnh <code>/vcu-episode</code></td></tr></tbody></table>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" role="img" aria-label="Topology: host Fedora, container vcu-studio, sandbox ai-agents">
+<defs><marker id="a1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+<rect x="10" y="10" width="620" height="360" rx="12" class="d-group"/>
+<text x="26" y="34" class="d-title">Host Fedora · Podman rootless · RTX 3060 12GB</text>
+<rect x="30" y="58" width="150" height="56" rx="8" class="d-box3"/><text x="105" y="82" text-anchor="middle" class="d-text">repo vcu-studio</text><text x="105" y="100" text-anchor="middle" class="d-small">/mnt/sda1/.../vcu-studio</text>
+<rect x="30" y="268" width="150" height="56" rx="8" class="d-box3"/><text x="105" y="292" text-anchor="middle" class="d-text">vcu-studio-cache</text><text x="105" y="310" text-anchor="middle" class="d-small">model weights</text>
+<rect x="230" y="50" width="380" height="300" rx="12" class="d-group"/>
+<text x="246" y="74" class="d-title">container vcu-studio</text>
+<rect x="250" y="88" width="160" height="50" rx="8" class="d-box"/><text x="330" y="118" text-anchor="middle" class="d-text">vcu CLI</text>
+<rect x="430" y="88" width="160" height="50" rx="8" class="d-box"/><text x="510" y="110" text-anchor="middle" class="d-text">MCP SSE</text><text x="510" y="127" text-anchor="middle" class="d-small">127.0.0.1:8766</text>
+<rect x="250" y="156" width="160" height="50" rx="8" class="d-box"/><text x="330" y="178" text-anchor="middle" class="d-text">WebGUI</text><text x="330" y="195" text-anchor="middle" class="d-small">127.0.0.1:8765</text>
+<rect x="430" y="156" width="160" height="50" rx="8" class="d-box2"/><text x="510" y="178" text-anchor="middle" class="d-text">ComfyUI :8188</text><text x="510" y="195" text-anchor="middle" class="d-small">FLUX + Kontext</text>
+<rect x="250" y="224" width="340" height="50" rx="8" class="d-box2"/><text x="420" y="246" text-anchor="middle" class="d-text">JoyVASA · LivePortrait · Whisper · FFmpeg NVENC</text><text x="420" y="263" text-anchor="middle" class="d-small">/opt/joyvasa-venv · /opt/vcu-venv</text>
+<rect x="250" y="290" width="340" height="44" rx="8" class="d-box3"/><text x="420" y="317" text-anchor="middle" class="d-text">CUDA qua CDI (--device nvidia.com/gpu=all)</text>
+<path d="M180 86 H240" class="d-line" marker-end="url(#a1h)"/><text x="186" y="78" class="d-small">/workspace</text>
+<path d="M180 296 H240" class="d-line" marker-end="url(#a1h)"/><text x="186" y="288" class="d-small">/root/.cache</text>
+<rect x="680" y="88" width="220" height="118" rx="12" class="d-group"/>
+<text x="696" y="112" class="d-title">sandbox ai-agents</text>
+<rect x="696" y="124" width="188" height="64" rx="8" class="d-box"/><text x="790" y="150" text-anchor="middle" class="d-text">claude-cli · agy-cli</text><text x="790" y="168" text-anchor="middle" class="d-small">codex · MCP bundle</text>
+<path d="M696 140 H600" class="d-line" marker-end="url(#a1h)"/><text x="612" y="132" class="d-small">SSE</text>
+<path d="M696 176 C650 176 640 181 420 181" class="d-dash" marker-end="url(#a1h)"/><text x="612" y="196" class="d-small">trình duyệt</text>
+</svg></figure>
+<ul><li><strong>Mount:</strong> repo host ↔ <code>/workspace/vcu-studio</code> (bind, <code>--security-opt=label=disable</code> để tránh SELinux chặn); weights</li></ul>
+<p>nằm trong volume <code>vcu-studio-cache</code> → <code>/root/.cache/vcu-models</code> (không nằm trong image, không vào git).</p>
+<ul><li><strong>GPU:</strong> <code>--device nvidia.com/gpu=all</code> qua CDI; nếu host chưa có CDI spec thì <code>vcu-container.sh up</code> lùi về CPU và báo cách sửa.</li><li><strong>Cổng (chỉ bind 127.0.0.1):</strong> <code>8766</code> MCP SSE, <code>8765</code> WebGUI, <code>8188</code> ComfyUI.</li><li><strong>Bộ nhớ dùng chung:</strong> <code>--shm-size=8g</code> cho DataLoader/FFmpeg.</li></ul>
+<h2 id="2-kien-truc-noi-bo-phan-tang-dependency-injection">2. Kiến trúc nội bộ phân tầng &amp; Dependency Injection</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img" aria-label="Layers: shells, StudioService, engines, core, adapters">
+<defs><marker id="a2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+<text x="20" y="28" class="d-title">Vỏ mỏng (không chứa nghiệp vụ)</text>
+<rect x="20" y="40" width="250" height="48" rx="8" class="d-box"/><text x="145" y="69" text-anchor="middle" class="d-text">cli.py · Typer</text>
+<rect x="335" y="40" width="250" height="48" rx="8" class="d-box"/><text x="460" y="69" text-anchor="middle" class="d-text">mcp_server.py · FastMCP</text>
+<rect x="650" y="40" width="250" height="48" rx="8" class="d-box"/><text x="775" y="69" text-anchor="middle" class="d-text">web/app.py · FastAPI + HTMX</text>
+<path d="M145 88 L430 120" class="d-line" marker-end="url(#a2h)"/><path d="M460 88 V118" class="d-line" marker-end="url(#a2h)"/><path d="M775 88 L490 120" class="d-line" marker-end="url(#a2h)"/>
+<rect x="300" y="122" width="320" height="56" rx="10" class="d-box2"/><text x="460" y="146" text-anchor="middle" class="d-text">service.StudioService</text><text x="460" y="165" text-anchor="middle" class="d-small">@safe → {"ok", ..., "code"} · không raise</text>
+<path d="M460 178 V204" class="d-line" marker-end="url(#a2h)"/>
+<rect x="20" y="206" width="880" height="108" rx="12" class="d-group"/><text x="36" y="228" class="d-title">engines/</text>
+<g class="d-text" text-anchor="middle">
+<rect x="36" y="240" width="130" height="58" rx="8" class="d-box"/><text x="101" y="265">news_scraper</text><text x="101" y="283" class="d-small">→ script_builder</text>
+<rect x="180" y="240" width="150" height="58" rx="8" class="d-box"/><text x="255" y="265">image_gen</text><text x="255" y="283" class="d-small">character_model</text>
+<rect x="344" y="240" width="250" height="58" rx="8" class="d-box"/><text x="469" y="265">pipeline</text><text x="469" y="283" class="d-small">tts · lipsync · shot_director · video_editor</text>
+<rect x="608" y="240" width="130" height="58" rx="8" class="d-box"/><text x="673" y="265">tiktok_uploader</text><text x="673" y="283" class="d-small">private + AI label</text>
+<rect x="752" y="240" width="132" height="58" rx="8" class="d-box"/><text x="818" y="265">illustrator</text><text x="818" y="283" class="d-small">fallback không GPU</text>
+</g>
+<path d="M460 314 V338" class="d-line" marker-end="url(#a2h)"/>
+<rect x="20" y="340" width="880" height="56" rx="12" class="d-group"/><text x="36" y="362" class="d-title">core/</text>
+<text x="470" y="384" text-anchor="middle" class="d-text">lore_manager · html_parser · job_manager (SQLite) · vram_guard · duration_policy · runner.Runner · atomic · docs_check</text>
+<path d="M460 396 V420" class="d-dash" marker-end="url(#a2h)"/><text x="470" y="414" class="d-small">Protocol + DI (test tiêm fake → 100% coverage)</text>
+<rect x="120" y="422" width="680" height="40" rx="8" class="d-box3"/><text x="460" y="447" text-anchor="middle" class="d-text">Adapter thật: FFmpeg · ComfyUI HTTP · JoyVASA · edge-tts · Whisper · Playwright · NVML</text>
+</svg></figure>
+<ul><li><strong>Một lớp điều phối duy nhất:</strong> <code>service.StudioService</code>. CLI, MCP và WebGUI chỉ gọi vào đây. Mỗi method công khai</li></ul>
+<p>được bọc <code>@safe</code>: không bao giờ raise, luôn trả <code>{&quot;ok&quot;: bool, ..., &quot;code&quot;: ...}</code>; mã lỗi máy đọc được (vd. <code>DURATION_TOO_SHORT</code>, <code>CHARACTER_LOCK</code>) lấy từ thuộc tính <code>code</code> của exception.</p>
+<ul><li><strong>Protocol + DI:</strong> mọi phần cứng/dịch vụ ngoài đi qua Protocol — <code>Runner</code> (lệnh ngoài), <code>TtsBackend</code>,</li></ul>
+<p><code>LipsyncBackend</code>, <code>ImageBackend</code>/<code>HttpClient</code> (ComfyUI), <code>Aligner</code> (Whisper), <code>VramProbe</code> (NVML). Test tiêm bản fake nên <strong>100% line + branch coverage</strong> chạy được trên runner GitHub không GPU.</p>
+<ul><li><strong><code>pipeline.make_deps(cfg, root, runner, dry_run)</code></strong> chọn backend thật hay fake: <code>--dry-run</code> = tone TTS + Ken Burns</li></ul>
+<p>tĩnh + <code>PassthroughAligner</code> + <code>NullProbe</code> + libx264 ultrafast 12fps (vẫn 1080x1920, vẫn bị chặn &gt; 61s).</p>
+<ul><li><strong>Luật thời lượng</strong> là một nguồn chân lý: <code>core/duration_policy.py</code> (61 ≤ t ≤ 90s, mục tiêu 68–78s), kiểm ở 4 chốt</li></ul>
+<p>(brief, validate kịch bản, editor sau encode, uploader).</p>
+<h2 id="3-mcp-server-fastmcp-giao-thuc-ai-agent">3. MCP Server (FastMCP) &amp; giao thức AI Agent</h2>
+<p>Chạy <code>vcu mcp --transport stdio</code> (agent cùng máy) hoặc <code>vcu mcp --transport sse --port 8766</code> (bridge từ sandbox).</p>
+<table><thead><tr><th>Loại</th><th>Tên</th><th>Vai trò</th></tr></thead><tbody><tr><td>Resource</td><td><code>vcu://bible/characters</code> · <code>vcu://bible/locations</code> · <code>vcu://bible/phases</code> · <code>vcu://state/lore</code> · <code>vcu://config/current</code></td><td>Đọc canon (10 nhân vật, 14 bối cảnh, 3 phase), state theo tập, config</td></tr><tr><td>Prompt</td><td><code>vcu_write_satire_episode(topic, characters)</code></td><td>Prompt Showrunner nhúng <code>DirectorBrief</code> + luật &gt; 1 phút</td></tr><tr><td>Tool</td><td><code>fetch_vn_trending_news(limit)</code></td><td>Tin nóng VN xếp hạng theo chủ đề làng, lọc chủ đề nhạy cảm</td></tr><tr><td>Tool</td><td><code>prepare_script_brief(topic, characters, scene_id, use_news)</code></td><td>Cast, bối cảnh, Easter Egg, setup cần trả, khoảng số từ 185–250</td></tr><tr><td>Tool</td><td><code>save_and_validate_script(script_json)</code></td><td>Kiểm <code>EpisodeScript</code> (61–90s), lưu <code>output/ep_XXX/script.json</code></td></tr><tr><td>Tool</td><td><code>produce_episode_video(script_path, dry_run)</code></td><td>Render nền (job) TTS → lip-sync → edit</td></tr><tr><td>Tool</td><td><code>get_job_status(job_id)</code></td><td>Trạng thái, kết quả, log của job</td></tr><tr><td>Tool</td><td><code>commit_episode_lore(script_path, video_path)</code></td><td>Đưa tập vào canon (từ chối video ≤ 60s)</td></tr><tr><td>Tool</td><td><code>upload_to_tiktok(video_path, caption, hashtags, visibility, schedule_time, allow_public, dry_run)</code></td><td>Mặc định <code>private</code>, nhãn AI, chặn &lt; 61s</td></tr><tr><td>Tool</td><td><code>update_studio_config(key, value)</code></td><td>Sửa <code>config.yaml</code> (không cho <code>duration.min_sec</code> ≤ 60)</td></tr><tr><td>Tool</td><td><code>generate_reference_assets(only, ids, backend, overwrite, locations, season)</code></td><td>Sinh master / bộ diễn viên / cảnh / keyframe</td></tr><tr><td>Tool</td><td><code>lock_character_master(id)</code> · <code>unlock_character_master(id)</code></td><td>Khóa/mở master — chỉ khi người dùng duyệt</td></tr></tbody></table>
+<p>Mọi tool trả JSON <code>{&quot;ok&quot;: true, ...}</code> hoặc <code>{&quot;ok&quot;: false, &quot;error&quot;: &quot;...&quot;, &quot;code&quot;: &quot;...&quot;}</code>; agent đọc <code>code</code> để tự sửa (vd. <code>DURATION_TOO_SHORT</code> kèm <code>words_delta</code>). <code>vcu mcp-doctor</code> kiểm đủ 5/1/11 qua stdio hoặc SSE.</p>
+<h2 id="4-lore-engine-data-schemas">4. Lore Engine &amp; data schemas</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 230" role="img" aria-label="Lore flow: proposal HTML to world bible and universe state">
+<defs><marker id="a3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+<rect x="10" y="80" width="200" height="60" rx="8" class="d-box3"/><text x="110" y="106" text-anchor="middle" class="d-text">proposal-vu-tru-xom-lang</text><text x="110" y="124" text-anchor="middle" class="d-small">.html (canon gốc)</text>
+<rect x="280" y="20" width="220" height="56" rx="8" class="d-box2"/><text x="390" y="45" text-anchor="middle" class="d-text">world_bible.json</text><text x="390" y="63" text-anchor="middle" class="d-small">10 nhân vật · 14 bối cảnh · 3 phase</text>
+<rect x="280" y="150" width="220" height="56" rx="8" class="d-box2"/><text x="390" y="175" text-anchor="middle" class="d-text">universe_state.json</text><text x="390" y="193" text-anchor="middle" class="d-small">seed → state theo tập</text>
+<rect x="560" y="80" width="150" height="60" rx="8" class="d-box"/><text x="635" y="106" text-anchor="middle" class="d-text">DirectorBrief</text><text x="635" y="124" text-anchor="middle" class="d-small">185–250 từ</text>
+<rect x="760" y="80" width="150" height="60" rx="8" class="d-box"/><text x="835" y="106" text-anchor="middle" class="d-text">EpisodeScript</text><text x="835" y="124" text-anchor="middle" class="d-small">61–90 giây</text>
+<path d="M210 100 L284 56" class="d-line" marker-end="url(#a3h)"/><text x="196" y="66" class="d-small">vcu init</text>
+<path d="M210 122 L284 170" class="d-line" marker-end="url(#a3h)"/>
+<path d="M490 50 L556 98" class="d-line" marker-end="url(#a3h)"/><path d="M490 176 L556 124" class="d-line" marker-end="url(#a3h)"/>
+<path d="M710 110 H754" class="d-line" marker-end="url(#a3h)"/>
+<path d="M835 140 C835 200 640 214 496 186" class="d-line" marker-end="url(#a3h)"/><text x="640" y="222" class="d-small">commit_episode_lore</text>
+</svg></figure>
+<ul><li><strong><code>world_bible.json</code></strong> (canon, sinh từ proposal HTML): <code>characters[]</code> (id, tên, tạo hình, tính cách, <code>voice</code></li></ul>
+<p>edge/F5, <code>image</code>), <code>conflicts[]</code>, <code>locations[]</code> (id, tên, <code>frequency</code>, mô tả, <code>scene_image</code>, <code>character_crops</code> left/center/right), <code>phases[]</code>.</p>
+<ul><li><strong><code>universe_state.json</code></strong> (tiến triển theo tập): <code>episode_count</code>, <code>current_phase</code>, <code>open_setups[]</code>, sổ nợ Bà Tám,</li></ul>
+<p>trạng thái nhân vật, <code>canon_events[]</code>. <code>seed</code> để reset (<code>vcu lore reset-state</code>).</p>
+<ul><li><strong><code>EpisodeScript</code></strong>: <code>title, topic, summary, location_id, characters[]</code>, 4 lớp thoại `hook / banter / twist /</li></ul>
+<p>post_credit<code> (mỗi dòng: </code>character_id, text, emotion, pause_after_sec, vocal_fx<code>), </code>easter_eggs[]<code>, </code>pays_off_setup_id<code>, </code>new_setup<code>, </code>debt_changes[]<code>, </code>status_updates{}<code>, </code>canon_events[]<code>, </code>hashtags[]<code>, </code>caption`.</p>
+<ul><li><strong>Atomic write:</strong> <code>core/atomic.atomic_write_text</code> ghi file tạm rồi <code>os.replace</code>, giữ 5 bản xoay vòng trong</li></ul>
+<p><code>data/backups/</code>. Áp dụng cho <code>config.yaml</code>, <code>universe_state.json</code>, <code>world_bible.json</code>, <code>character_locks.json</code>.</p>
+<ul><li><strong><code>data/jobs.db</code></strong> (SQLite, <code>core/job_manager</code>):</li></ul>
+<p><code>jobs(id, kind, status ∈ queued|running|done|failed, created, updated, result JSON, error)</code> và <code>job_logs(id, job_id, ts, line)</code>. Render chạy trên thread nền; CLI/MCP/WebGUI đọc cùng DB.</p>
+<h2 id="5-he-thong-hinh-anh-dien-vien-ai-fix-cung-boi-canh-huong-tra">5. Hệ thống hình ảnh: diễn viên AI fix cứng &amp; bối cảnh Hương Trà</h2>
+<p>Giống studio phim 3D: mỗi nhân vật là <strong>một diễn viên AI</strong> có bộ ảnh tham chiếu cố định, video chỉ dựng từ bộ đó.</p>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" role="img" aria-label="AI actor pipeline: master, approval, lock, Kontext derived pack, keyframes">
+<defs><marker id="a4h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+<rect x="10" y="40" width="160" height="64" rx="8" class="d-box"/><text x="90" y="66" text-anchor="middle" class="d-text">FLUX.1-dev txt2img</text><text x="90" y="84" text-anchor="middle" class="d-small">--only masters</text>
+<rect x="210" y="40" width="160" height="64" rx="8" class="d-box2"/><text x="290" y="66" text-anchor="middle" class="d-text">master.png</text><text x="290" y="84" text-anchor="middle" class="d-small">chính diện · nền xám</text>
+<rect x="410" y="40" width="170" height="64" rx="8" class="d-box3"/><text x="495" y="66" text-anchor="middle" class="d-text">người dùng duyệt</text><text x="495" y="84" text-anchor="middle" class="d-small">vcu assets lock (sha256)</text>
+<rect x="620" y="40" width="160" height="64" rx="8" class="d-box"/><text x="700" y="66" text-anchor="middle" class="d-text">FLUX.1 Kontext</text><text x="700" y="84" text-anchor="middle" class="d-small">ảnh → ảnh · --only model</text>
+<path d="M170 72 H204" class="d-line" marker-end="url(#a4h)"/><path d="M370 72 H404" class="d-line" marker-end="url(#a4h)"/><path d="M580 72 H614" class="d-line" marker-end="url(#a4h)"/>
+<rect x="560" y="150" width="350" height="66" rx="8" class="d-box2"/><text x="735" y="172" text-anchor="middle" class="d-text">24 ảnh + hero: 5 góc · 9 biểu cảm</text><text x="735" y="189" text-anchor="middle" class="d-text">5 góc mặt · 4 khẩu hình</text><text x="735" y="206" text-anchor="middle" class="d-small">assets/characters/&lt;id&gt;/model/</text>
+<path d="M700 104 V144" class="d-line" marker-end="url(#a4h)"/>
+<rect x="560" y="236" width="350" height="50" rx="8" class="d-box3"/><text x="735" y="266" text-anchor="middle" class="d-text">_sheet · _expressions · _faces · manifest.json</text>
+<path d="M735 214 V230" class="d-line" marker-end="url(#a4h)"/>
+<rect x="210" y="190" width="290" height="64" rx="8" class="d-box"/><text x="355" y="216" text-anchor="middle" class="d-text">keyframes: nhân vật × 14 bối cảnh</text><text x="355" y="234" text-anchor="middle" class="d-small">--only keyframes (cũng từ master)</text>
+<path d="M495 104 C495 150 380 150 360 184" class="d-line" marker-end="url(#a4h)"/>
+<text x="20" y="160" class="d-small">Master đã khóa không bao giờ bị sinh lại;</text><text x="20" y="178" class="d-small">nhân vật chưa khóa → ảnh dẫn xuất "blocked".</text>
+</svg></figure>
+<ul><li><strong><code>engines/character_model.py</code>:</strong> đường dẫn bộ ảnh, khóa sha256 (<code>data/character_locks.json</code>), ghép sheet, manifest.</li></ul>
+<p>Master đã khóa <strong>không bao giờ</strong> bị sinh lại (kể cả <code>--overwrite</code>); ảnh dẫn xuất của nhân vật chưa khóa bị <code>blocked</code>; master bị sửa sau khi khóa → <code>CharacterLockError</code> (<code>CHARACTER_LOCK</code>). Agent không tự lock/unlock.</p>
+<ul><li><strong><code>engines/image_gen.py</code>:</strong> dựng <code>ImageRequest</code> (prompt, seed ổn định theo id, kích thước sinh 832x1472 → 1080x1920),</li></ul>
+<p>backend <code>ComfyUIBackend</code> gọi <code>POST /prompt</code> + poll <code>/history</code>; với ảnh có <code>reference</code> thì upload master qua <code>POST /upload/image</code> và chạy đồ thị Kontext (<code>LoadImage → FluxKontextImageScale → VAEEncode → ReferenceLatent → FluxGuidance 2.5</code>, negative <code>ConditioningZeroOut</code>). Backend <code>illustrated</code> (Pillow) là bản vẽ dự phòng không GPU.</p>
+<ul><li><strong>Bối cảnh:</strong> 14 địa điểm làng Hương Trà như ảnh chụp thật (sưa/đa cổ thụ, nhà cấp 4 ngói đỏ tường vôi, sông Tam Kỳ):</li></ul>
+<p>7 nền gốc + quán nhậu ven sông, karaoke xóm, bến sông Tam Kỳ, chợ sáng, cà phê võng, mì Quảng &amp; cơm gà, sân đình. <code>SCENE_PROMPTS</code> khớp 1-1 với <code>locations</code> (test ép). Mùa (<code>config.season</code>) đổi cả prompt lẫn grade hậu kỳ.</p>
+<ul><li><strong>Ảnh tham khảo bên thứ ba</strong> (<code>assets/references/</code>) chỉ để người đọc prompt — không commit, không img2img, không vào video.</li></ul>
+<h2 id="6-pipeline-da-phuong-tien-quan-ly-vram-12gb">6. Pipeline đa phương tiện &amp; quản lý VRAM 12GB</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" role="img" aria-label="Render sequence through VramGuard stages">
+<defs><marker id="a5h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+<g text-anchor="middle">
+<rect x="10" y="10" width="120" height="40" rx="8" class="d-box2"/><text x="70" y="35" class="d-text">Pipeline</text>
+<rect x="160" y="10" width="160" height="40" rx="8" class="d-box2"/><text x="240" y="35" class="d-text">VramGuard</text>
+<rect x="350" y="10" width="130" height="40" rx="8" class="d-box"/><text x="415" y="35" class="d-text">edge_tts</text>
+<rect x="500" y="10" width="150" height="40" rx="8" class="d-box"/><text x="575" y="35" class="d-text">JoyVASA+LivePortrait</text>
+<rect x="670" y="10" width="110" height="40" rx="8" class="d-box"/><text x="725" y="35" class="d-text">Whisper</text>
+<rect x="800" y="10" width="110" height="40" rx="8" class="d-box"/><text x="855" y="35" class="d-text">FFmpeg NVENC</text>
+</g>
+<g class="d-dash"><path d="M70 50V350"/><path d="M240 50V350"/><path d="M415 50V350"/><path d="M575 50V350"/><path d="M725 50V350"/><path d="M855 50V350"/></g>
+<path d="M70 78H234" class="d-line" marker-end="url(#a5h)"/><text x="78" y="72" class="d-small">stage tts · 4000MB</text>
+<path d="M240 98H409" class="d-line" marker-end="url(#a5h)"/><text x="250" y="92" class="d-small">câu thoại → wav + FX giọng</text>
+<path d="M70 140H234" class="d-line" marker-end="url(#a5h)"/><text x="78" y="134" class="d-small">stage lipsync · 9000MB</text>
+<path d="M240 160H569" class="d-line" marker-end="url(#a5h)"/><text x="250" y="154" class="d-small">keyframe + wav → clip mặt chuyển động (paste-back 1080x1920)</text>
+<path d="M70 202H234" class="d-line" marker-end="url(#a5h)"/><text x="78" y="196" class="d-small">stage whisper · 3000MB</text>
+<path d="M240 222H719" class="d-line" marker-end="url(#a5h)"/><text x="250" y="216" class="d-small">căn thời gian phụ đề</text>
+<path d="M70 264H234" class="d-line" marker-end="url(#a5h)"/><text x="78" y="258" class="d-small">stage encode · 500MB</text>
+<path d="M240 284H849" class="d-line" marker-end="url(#a5h)"/><text x="250" y="278" class="d-small">shot → concat → mix -14 LUFS → grade + .ass → mp4</text>
+<path d="M855 326H76" class="d-line" marker-end="url(#a5h)"/><text x="300" y="320" class="d-small">ffprobe gate ≥ 61s (thiếu → xóa file, DURATION_TOO_SHORT)</text>
+<text x="246" y="122" class="d-small">↺ release: gc + empty_cache sau mỗi stage</text>
+</svg></figure>
+<ul><li><strong>VramGuard:</strong> trước mỗi stage đo VRAM trống (NVML); thiếu thì giải phóng (<code>gc.collect</code> + <code>torch.cuda.empty_cache</code>),</li></ul>
+<p>vẫn thiếu → <code>VramError</code>. Sau stage luôn giải phóng. Ngân sách: tts 4000 · lipsync 9000 · whisper 3000 · encode 500 MB. ComfyUI phải tắt khi render (FLUX Kontext chiếm gần hết 12GB).</p>
+<ul><li><strong>TTS (<code>tts_engine</code>):</strong> <code>edge_tts</code> (giọng <code>vi-VN</code> NamMinh/HoaiMy, pitch/rate riêng từng nhân vật, lựa chọn hiện tại)</li></ul>
+<p>hoặc <code>f5_tts</code> (clone từ <code>assets/voices/&lt;id&gt;/&lt;emotion&gt;.wav</code>). Text normalizer đọc số/tiền/viết tắt; cắt lặng đầu/cuối.</p>
+<ul><li><strong>Lip-sync (<code>lipsync_engine</code>, Tầng B):</strong> <code>JoyVasaLipsync</code> — audio → chuyển động mặt (HuBERT + motion generator) →</li></ul>
+<p>LivePortrait <strong>chế độ thú</strong>, crop mặt → animate → stitch + paste-back vào keyframe. Ảnh nguồn theo thứ tự: keyframe đúng bối cảnh → hero → master đã khóa. Lỗi nhận diện mặt → shot đó lùi về Ken Burns tĩnh (render không gãy).</p>
+<ul><li><strong>Shot director:</strong> shot 1 là toàn cảnh; mỗi câu là một shot cận theo người nói; vị trí nhân vật trong ảnh nền theo</li></ul>
+<p><code>character_crops</code> (1 người: center · 2: left/right · 3: left/center/right); Ken Burns zoom 1.00 → 1.06; thêm đoạn giữ cảnh cuối cho tới ≥ 61.5s.</p>
+<ul><li><strong>Phụ đề <code>.ass</code>:</strong> chia cụm chữ theo timeline Whisper, font Montserrat ExtraBold (<code>assets/fonts</code>), viền đen, end-card "NHẸN TẬP SAU" ở cuối video.</li><li><strong>Âm thanh:</strong> <code>filter_complex</code> trộn 4 lớp — thoại 0 dB, foley −8 dB, nhạc nền −22 dB, ambient −26 dB — rồi</li></ul>
+<p><code>loudnorm I=-14:TP=-1.5:LRA=11</code> (chuẩn <strong>-14 LUFS</strong> của TikTok). Ambient/foley chọn theo địa điểm.</p>
+<ul><li><strong>Hình ảnh cuối:</strong> grade <code>huong_tra_&lt;season&gt;</code> + burn phụ đề, encode <code>h264_nvenc</code> (lùi <code>libx264</code> nếu không có GPU),</li></ul>
+<p><code>ffprobe</code> kiểm thời lượng; dưới 61s → xóa file và báo <code>DURATION_TOO_SHORT</code>.</p>
+<h2 id="7-tiktok-publisher-bao-mat-phien-dang-nhap">7. TikTok Publisher &amp; bảo mật phiên đăng nhập</h2>
+<ul><li><code>engines/tiktok_uploader.py</code> bọc thư viện <code>tiktok-uploader</code> (Playwright Chromium headless), nạp cookie Netscape</li></ul>
+<p><code>data/tiktok_cookies.txt</code> (gitignore). <code>vcu tiktok auth-check</code> kiểm định dạng 7 cột, có <code>sessionid</code>/<code>sid_tt</code>, chưa hết hạn.</p>
+<ul><li><strong>An toàn mặc định:</strong> <code>visibility=&quot;private&quot;</code>; <code>public</code> chỉ khi có cả <code>visibility=public</code> <strong>và</strong> <code>allow_public=true</code>;</li></ul>
+<p>luôn bật nhãn <strong>AI-generated</strong>; <code>--dry-run</code> không mở trình duyệt; từ chối file &lt; 61s.</p>
+<ul><li>Hẹn lịch <code>schedule_time</code> theo giờ <code>+07:00</code>. Lỗi (Captcha, selector đổi…) → ghi <code>output/diagnostics/</code> kèm ảnh chụp</li></ul>
+<p>màn hình để người dùng xử lý tay.</p>
+<h2 id="8-webgui-dashboard">8. WebGUI Dashboard</h2>
+<p><code>vcu web</code> (FastAPI + Jinja2 + HTMX, cổng <code>8765</code>) — vỏ mỏng gọi <code>StudioService</code>, đọc cùng <code>jobs.db</code>:</p>
+<table><thead><tr><th>Trang</th><th>Nội dung</th></tr></thead><tbody><tr><td><code>/</code></td><td>VRAM GPU (NVML), danh sách job gần nhất, log job real-time qua WebSocket <code>/ws/jobs/{id}</code></td></tr><tr><td><code>/episodes</code></td><td>Các tập đã render (<code>output/ep_XXX/</code>), xem video, caption/hashtag, đăng TikTok (mặc định private, dry-run)</td></tr><tr><td><code>/studio</code></td><td>Sinh brief, validate kịch bản JSON, kích hoạt render nền</td></tr><tr><td><code>/lore</code></td><td>10 nhân vật (trạng thái khóa master), 14 bối cảnh, sổ nợ, setup đang mở</td></tr><tr><td><code>/settings</code></td><td>Xem/sửa <code>config.yaml</code> (qua <code>update_config</code>, vẫn chặn <code>min_sec</code> ≤ 60), chạy doctor</td></tr><tr><td><code>/docs/architecture</code> · <code>/docs/user-guide</code></td><td>Xem 2 tài liệu HTML này ngay trên dashboard</td></tr></tbody></table>
+<p>WebSocket đọc <code>job_logs</code> theo con trỏ id tăng dần mỗi giây và đóng khi job <code>done|failed</code>.</p>
+<h2 id="9-ci-cd-kiem-thu-phat-hanh">9. CI/CD, kiểm thử &amp; phát hành</h2>
+<ul><li><strong>TDD nghiêm ngặt:</strong> test trong <code>tests/unit|integration|regression</code> viết trước; gate mỗi commit: <code>ruff check</code>,</li></ul>
+<p><code>ruff format --check</code>, <code>mypy --strict</code>, <code>pytest</code> 100% line + branch (<code>scripts/ci_local.sh</code>, chạy trong container).</p>
+<ul><li><strong>Regression bắt buộc:</strong> luật &gt; 1 phút (<code>test_regression_duration_rule.py</code>), world bible đủ 10/14/3/4, thứ tự VRAM,</li></ul>
+<p>luồng MCP end-to-end; <code>tests/integration/test_docs_integrity.py</code> giữ 4 file tài liệu hợp lệ và đồng bộ.</p>
+<ul><li><strong>GitHub Actions</strong> chỉ chạy CPU: <code>ci.yml</code> (gate trên push/PR vào <code>dev</code>, <code>main</code>), <code>release.yml</code> (tag <code>vX.Y.Z</code> →</li></ul>
+<p>test → <code>packaging/build_mcp_bundle.sh</code> → GitHub Release kèm <code>vcu-mcp-bundle-vX.Y.Z.tar.gz</code>). Việc GPU (FLUX, JoyVASA, render thật) chỉ chạy trong container local; video <code>output/</code> không bao giờ vào git.</p>
+<ul><li><strong>MCP bundle:</strong> wheel lõi (không GPU) + <code>install-mcp-sandbox.sh</code>/<code>uninstall-mcp-sandbox.sh</code> (cấu hình</li></ul>
+<p><code>~/.claude.json</code>, <code>~/.gemini/antigravity/mcp_config.json</code>, <code>~/.codex/config.toml</code>, copy skill + <code>/vcu-episode</code>) + <code>docs/</code>.</p>
+<ul><li><strong>Git:</strong> <code>main</code> = bản phát hành gắn tag; nhánh tính năng → PR → CI xanh → merge. Đồng bộ <code>fetch</code> + <code>pull --ff-only</code></li></ul>
+<p>trước mỗi phiên.</p>
+</main></div></body></html>

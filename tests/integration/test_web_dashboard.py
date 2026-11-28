@@ -1,0 +1,172 @@
+"""WebGUI dashboard: every page answers 200, actions go through StudioService, logs stream over WebSocket."""
+
+import json
+import shutil
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import pytest
+from fastapi.testclient import TestClient
+from starlette.websockets import WebSocketDisconnect
+from tests.helpers import FakeFfmpeg
+
+from vcu_studio.core.job_manager import JobManager
+from vcu_studio.core.lore_manager import LoreManager
+from vcu_studio.engines import character_model as cm
+from vcu_studio.service import StudioService
+from vcu_studio.web.app import create_app
+
+NOW = datetime(2026, 11, 28, 12, 0, tzinfo=UTC)
+REPO = Path(__file__).resolve().parents[2]
+SAMPLE = REPO / "tests" / "fixtures" / "sample_ep01.json"
+
+
+class Probe:
+    def __init__(self, free: int | None) -> None:
+        self.free = free
+
+    def free_mb(self) -> int | None:
+        return self.free
+
+
+class Uploader:
+    def __init__(self) -> None:
+        self.calls: list[dict[str, Any]] = []
+
+    def upload(self, job: Any) -> None:
+        self.calls.append(job.model_dump())
+
+
+class Fetcher:
+    def fetch(self, url: str) -> str:
+        return (REPO / "tests" / "fixtures" / "sample_rss.xml").read_text(encoding="utf-8")
+
+
+@pytest.fixture
+def svc(root: Path, lore: LoreManager) -> StudioService:
+    for loc in lore.load_bible().locations:
+        (root / loc.scene_image).parent.mkdir(parents=True, exist_ok=True)
+        (root / loc.scene_image).write_bytes(b"png")
+    shutil.copytree(REPO / "docs", root / "docs")
+    return StudioService(root, runner=FakeFfmpeg("72.5"), uploader=Uploader(), fetcher=Fetcher(), now=lambda: NOW)
+
+
+@pytest.fixture
+def client(root: Path, svc: StudioService) -> TestClient:
+    return TestClient(create_app(root, service=svc, probe=Probe(10240), poll_sec=0.01))
+
+
+def test_every_page_answers(client: TestClient) -> None:
+    for path, marker in (
+        ("/", "VRAM"),
+        ("/episodes", "Tập đã render"),
+        ("/studio", "Kịch bản"),
+        ("/lore", "Cậu Vàng"),
+        ("/settings", "lipsync_engine"),
+        ("/docs/architecture", "Kiến trúc"),
+        ("/docs/user-guide", "Hướng dẫn"),
+    ):
+        r = client.get(path)
+        assert r.status_code == 200, path
+        assert marker in r.text, path
+    assert "10240 MB" in client.get("/").text
+    assert client.get("/docs/secrets").status_code == 404
+
+
+def test_dashboard_without_gpu(root: Path, svc: StudioService) -> None:
+    page = TestClient(create_app(root, service=svc, probe=Probe(None))).get("/")
+    assert page.status_code == 200 and "không có GPU" in page.text
+
+
+def test_lore_page_shows_lock_state(root: Path, client: TestClient) -> None:
+    master = root / cm.master_path("cau_vang")
+    master.parent.mkdir(parents=True)
+    master.write_bytes(b"png")
+    cm.lock_character(root, "cau_vang", NOW)
+    text = client.get("/lore").text
+    assert "đã khóa" in text and "chưa khóa" in text and "Quán Nhậu Ven Sông" in text
+
+
+def test_studio_brief_validate_and_render(root: Path, client: TestClient) -> None:
+    brief = client.post("/studio/brief", data={"topic": "giá vàng", "chars": "cau_vang,meo_muop", "scene": ""})
+    assert brief.status_code == 200 and "output/ep_001/brief.json" in brief.text
+    bad = client.post("/studio/validate", data={"script_json": "{not json"})
+    assert bad.status_code == 200 and "Lỗi" in bad.text
+    ok = client.post("/studio/validate", data={"script_json": SAMPLE.read_text(encoding="utf-8")})
+    assert "output/ep_001/script.json" in ok.text
+    render = client.post("/studio/render", data={"script_path": "output/ep_001/script.json", "dry_run": "on"})
+    assert render.status_code == 200 and "đã xếp hàng" in render.text
+    jobs = JobManager(root / "data" / "jobs.db").recent()
+    assert jobs and jobs[0].kind == "render"  # background task ran after the response
+
+
+def test_episodes_list_video_and_upload(root: Path, client: TestClient, svc: StudioService) -> None:
+    assert "Chưa có tập nào" in client.get("/episodes").text
+    ep = root / "output" / "ep_001"
+    ep.mkdir(parents=True)
+    script = json.loads(SAMPLE.read_text(encoding="utf-8"))
+    (ep / "script.json").write_text(json.dumps(script, ensure_ascii=False), encoding="utf-8")
+    (ep / "ep_001_final.mp4").write_bytes(b"\x00\x00\x00\x18ftypmp42")
+    (ep / "render_report.json").write_text(json.dumps({"duration_sec": 72.5}), encoding="utf-8")
+    (root / "output" / "ep_002").mkdir()  # brief only, nothing rendered yet
+    (root / "output" / "diagnostics").mkdir()  # not an episode folder
+    page = client.get("/episodes").text
+    assert script["title"] in page and "72.5" in page and "/media/1/video" in page and "chưa render" in page
+    video = client.get("/media/1/video")
+    assert video.status_code == 200 and video.headers["content-type"] == "video/mp4"
+    assert client.get("/media/9/video").status_code == 404
+    up = client.post("/episodes/1/upload", data={"caption": "Vàng lên đỉnh", "hashtags": "#vuoncua"})
+    assert up.status_code == 200 and "dry-run" in up.text and "private" in up.text
+    assert svc.uploader.calls == []  # type: ignore[attr-defined]  # unchecked publish box = dry run
+    missing = client.post("/episodes/2/upload", data={"caption": "x", "hashtags": "", "publish": "on"})
+    assert "Lỗi" in missing.text
+
+
+def test_settings_update_and_doctor(client: TestClient) -> None:
+    page = client.get("/settings").text
+    assert "duration-policy" in page  # doctor checks are listed
+    ok = client.post("/settings", data={"key": "lipsync_engine", "value": "static_zoom"})
+    assert ok.status_code == 200 and "Đã lưu" in ok.text
+    refused = client.post("/settings", data={"key": "duration.min_sec", "value": "45"})
+    assert "Lỗi" in refused.text
+
+
+def test_job_json_and_websocket_logs(root: Path, client: TestClient) -> None:
+    jobs = JobManager(root / "data" / "jobs.db")
+    job = jobs.create("render")
+    jobs.log(job.id, "tts done")
+    jobs.log(job.id, "lipsync done")
+    jobs.finish(job.id, {"video": "x.mp4"})
+    assert client.get(f"/jobs/{job.id}").json()["job"]["status"] == "done"
+    with client.websocket_connect(f"/ws/jobs/{job.id}") as ws:
+        assert ws.receive_text() == "tts done"
+        assert ws.receive_text() == "lipsync done"
+        assert ws.receive_text() == "[done]"
+        with pytest.raises(WebSocketDisconnect):
+            ws.receive_text()
+    with client.websocket_connect("/ws/jobs/999") as ws:
+        assert ws.receive_text() == "[job 999 not found]"
+
+
+def test_websocket_follows_a_running_job(root: Path, client: TestClient) -> None:
+    jobs = JobManager(root / "data" / "jobs.db")
+    job = jobs.create("render")
+    jobs.start(job.id)
+    with client.websocket_connect(f"/ws/jobs/{job.id}") as ws:
+        jobs.log(job.id, "encode 50%")
+        assert ws.receive_text() == "encode 50%"
+        jobs.fail(job.id, "boom")
+        assert ws.receive_text() == "[failed]"
+
+
+def test_serve_web_uses_uvicorn(root: Path, lore: LoreManager, monkeypatch: pytest.MonkeyPatch) -> None:
+    import uvicorn
+
+    from vcu_studio.web.app import serve_web
+
+    seen: list[tuple[str, int]] = []
+    monkeypatch.setattr(uvicorn, "run", lambda app, host, port, log_level: seen.append((host, port)))
+    serve_web(root, "0.0.0.0", 8765)
+    serve_web(root, "127.0.0.1", 9000, run=lambda app, **kw: seen.append((kw["host"], kw["port"])))
+    assert seen == [("0.0.0.0", 8765), ("127.0.0.1", 9000)]

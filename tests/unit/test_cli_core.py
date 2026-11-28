@@ -364,3 +364,26 @@ def test_install_sandbox_commands(tmp_path: Path) -> None:
     assert "removed" in runner.invoke(app, ["uninstall-sandbox", "--home", str(home)]).output
     bad = runner.invoke(app, ["install-sandbox", "--bundle", str(bundle), "--home", str(home), "--mode", "ws"])
     assert bad.exit_code == 1
+
+
+def test_docs_list_and_check(root: Path) -> None:
+    d = root / "docs"
+    d.mkdir()
+    shutil.copy(Path(__file__).resolve().parents[2] / "docs" / "architecture.md", d / "architecture.md")
+    listed = runner.invoke(app, ["docs", "list"])
+    assert listed.exit_code == 0 and "docs/architecture.md" in listed.output and "missing" in listed.output
+    bad = runner.invoke(app, ["docs", "check"])
+    assert bad.exit_code == 1 and "docs/user-guide.md: missing" in bad.output
+    (root / "AGENT.md").write_text("rules", encoding="utf-8")  # the docs link back to it
+    for name in ("architecture.md", "architecture.html", "user-guide.md", "user-guide.html"):
+        shutil.copy(Path(__file__).resolve().parents[2] / "docs" / name, d / name)
+    ok = runner.invoke(app, ["docs", "check"])
+    assert ok.exit_code == 0 and "docs OK" in ok.output
+
+
+def test_web_command(inited: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[tuple[str, int]] = []
+    monkeypatch.setattr(cli, "serve_web", lambda root, host, port: seen.append((host, port)))
+    assert runner.invoke(app, ["web"]).exit_code == 0
+    assert runner.invoke(app, ["web", "--host", "0.0.0.0", "--port", "9001"]).exit_code == 0
+    assert seen == [("127.0.0.1", 8765), ("0.0.0.0", 9001)]

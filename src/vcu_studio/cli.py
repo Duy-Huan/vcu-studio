@@ -14,6 +14,7 @@ from vcu_studio import config as cfg_mod
 from vcu_studio import installer, mcp_server
 from vcu_studio.config import ConfigError, load_config, project_root, reset_config, save_config, set_config_value
 from vcu_studio.core.atomic import atomic_write_text
+from vcu_studio.core.docs_check import DOC_NAMES, check_docs
 from vcu_studio.core.doctor import run_doctor
 from vcu_studio.core.duration_policy import DurationError
 from vcu_studio.core.html_parser import ParseError
@@ -37,6 +38,7 @@ from vcu_studio.engines.tts_engine import TtsError
 from vcu_studio.engines.video_editor import EditorError
 from vcu_studio.mcp_server import run_server
 from vcu_studio.service import StudioService
+from vcu_studio.web.app import serve_web
 
 app = typer.Typer(help="VCU Studio - Anh em Vườn Cừa video factory", no_args_is_help=True)
 config_app = typer.Typer(help="Show or change config.yaml", no_args_is_help=True)
@@ -51,6 +53,8 @@ app.add_typer(news_app, name="news")
 tiktok_app = typer.Typer(help="TikTok publisher (private by default, > 1 minute only)", no_args_is_help=True)
 app.add_typer(script_app, name="script")
 app.add_typer(tiktok_app, name="tiktok")
+docs_app = typer.Typer(help="Architecture + user guide (.md and .html)", no_args_is_help=True)
+app.add_typer(docs_app, name="docs")
 
 
 def say(msg: str) -> None:
@@ -60,6 +64,27 @@ def say(msg: str) -> None:
 def fail(msg: str) -> typer.Exit:
     typer.echo(f"ERROR: {msg}")
     return typer.Exit(1)
+
+
+@docs_app.command("list")
+def docs_list() -> None:
+    """Print the doc files (open the .html in a browser, or /docs on the WebGUI)."""
+    root = project_root()
+    for name in DOC_NAMES:
+        for ext in ("md", "html"):
+            path = root / "docs" / f"{name}.{ext}"
+            say(f"docs/{name}.{ext}  {'ok' if path.exists() else 'missing'}")
+
+
+@docs_app.command("check")
+def docs_check() -> None:
+    """Verify the 4 doc files exist, are valid HTML, have no broken links and keep .md/.html sections in sync."""
+    problems = check_docs(project_root())
+    for line in problems:
+        say(f"ERROR {line}")
+    if problems:
+        raise typer.Exit(1)
+    say("docs OK")
 
 
 @app.command()
@@ -374,6 +399,16 @@ def lore_commit(script: Path = typer.Option(..., "--script"), video: Path = type
     except RENDER_ERRORS as exc:
         raise fail(str(exc)) from exc
     say(f"episode {state.episode_count} committed ({seconds:.1f}s), phase {state.current_phase}")
+
+
+@app.command("web")
+def web_cmd(
+    host: str = typer.Option("127.0.0.1"),
+    port: int | None = typer.Option(None, help="default: config.web_port (8765)"),
+) -> None:
+    """Run the WebGUI dashboard (FastAPI + HTMX)."""
+    root = project_root()
+    serve_web(root, host, port or load_config(root).web_port)
 
 
 @app.command("mcp")

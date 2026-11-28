@@ -57,6 +57,8 @@ Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry
 - CLI `vcu` (`src/vcu_studio/cli.py`): `vcu doctor`, `vcu script brief|validate`, `vcu render --script <file> [--dry-run]`,
   `vcu stage tts|lipsync|edit --script <file>`, `vcu lore commit`, `vcu tiktok upload`.
 - MCP SSE cho sandbox: `scripts/vcu-container.sh mcp` → `http://127.0.0.1:8766/sse` (khớp `.mcp.json`).
+- WebGUI: `scripts/vcu-container.sh web` → `http://127.0.0.1:8765`. Tài liệu: `docs/architecture.md`, `docs/user-guide.md`
+  (nguồn; sửa xong chạy `scripts/vcu-container.sh exec python scripts/docs_html.py` rồi `vcu docs check`).
 - Bundle MCP cho sandbox: `packaging/build_mcp_bundle.sh <version>`; release: `scripts/release.sh`.
 
 ## 8. Kiến trúc (bức tranh lớn)

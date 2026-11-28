@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}
+<h1 class="text-xl font-bold mb-4">Tập đã render</h1>
+{% if not episodes %}<p class="text-stone-500">Chưa có tập nào trong <code>output/</code>.</p>{% endif %}
+<div class="grid md:grid-cols-2 gap-4">
+{% for e in episodes %}
+<article class="bg-white rounded-xl p-4 border border-stone-200 space-y-3">
+  <h2 class="font-semibold">Tập {{ e.number }} · {{ e.title }}</h2>
+  {% if e.video %}
+  <video src="/media/{{ e.number }}/video" controls class="w-full max-h-[480px] rounded-lg bg-black"></video>
+  <p class="text-xs text-stone-500">Thời lượng: {{ e.duration if e.duration is not none else '?' }} s</p>
+  <form hx-post="/episodes/{{ e.number }}/upload" hx-target="#up-{{ e.number }}" class="space-y-2 text-sm">
+    <textarea name="caption" class="w-full border rounded p-2" rows="2">{{ e.caption }}</textarea>
+    <input name="hashtags" value="{{ e.hashtags }}" class="w-full border rounded p-2">
+    <label class="flex gap-2 items-center"><input type="checkbox" name="publish"> Đăng thật (mặc định dry-run, luôn private)</label>
+    <button class="bg-orange-700 text-white rounded px-3 py-1.5">Đăng TikTok</button>
+  </form>
+  <div id="up-{{ e.number }}"></div>
+  {% else %}<p class="text-sm text-stone-500">chưa render</p>{% endif %}
+</article>
+{% endfor %}
+</div>
+{% endblock %}

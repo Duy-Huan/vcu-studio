@@ -1,0 +1,2 @@
+{% if r.ok %}<div class="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm">✔ {{ ok_text }}</div>
+{% else %}<div class="rounded-lg border border-red-300 bg-red-50 p-3 text-sm">Lỗi <code>{{ r.code }}</code>: {{ r.error }}</div>{% endif %}

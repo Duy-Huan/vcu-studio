@@ -1,0 +1,5 @@
+{% if r.ok %}<div class="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm space-y-2">
+  <p>✔ Brief tập {{ r.brief.episode }} · bối cảnh <b>{{ r.brief.location.name if r.brief.location is mapping else r.brief.location }}</b> · đã lưu <code>{{ r.path }}</code></p>
+  <details><summary class="cursor-pointer">Prompt cho Showrunner</summary><pre class="whitespace-pre-wrap text-xs mt-2">{{ r.prompt }}</pre></details>
+</div>
+{% else %}<div class="rounded-lg border border-red-300 bg-red-50 p-3 text-sm">Lỗi <code>{{ r.code }}</code>: {{ r.error }}</div>{% endif %}

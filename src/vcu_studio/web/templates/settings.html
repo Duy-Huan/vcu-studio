@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block body %}
+<div class="grid md:grid-cols-2 gap-4">
+<section class="bg-white rounded-xl p-4 border border-stone-200">
+  <h2 class="font-semibold mb-2">config.yaml</h2>
+  <pre class="text-xs bg-stone-50 rounded p-2 overflow-auto max-h-96">{{ config }}</pre>
+  <form hx-post="/settings" hx-target="#saved" class="flex flex-wrap gap-2 mt-3 text-sm">
+    <input name="key" placeholder="lipsync_engine" class="border rounded p-2 flex-1">
+    <input name="value" placeholder="joyvasa" class="border rounded p-2 flex-1">
+    <button class="bg-orange-700 text-white rounded px-3 py-1.5">Lưu</button>
+  </form>
+  <div id="saved" class="mt-2"></div>
+  <p class="text-xs text-stone-500 mt-2">duration.min_sec không bao giờ được ≤ 60.</p>
+</section>
+<section class="bg-white rounded-xl p-4 border border-stone-200">
+  <h2 class="font-semibold mb-2">Doctor</h2>
+  <ul class="text-sm space-y-1">{% for c in checks %}<li><span class="text-xs px-2 rounded-full {{ {'ok':'bg-emerald-100','warn':'bg-amber-100','fail':'bg-red-100'}[c.level] }}">{{ c.level }}</span> <b>{{ c.name }}</b> — {{ c.detail }}</li>{% endfor %}</ul>
+</section>
+</div>
+{% endblock %}

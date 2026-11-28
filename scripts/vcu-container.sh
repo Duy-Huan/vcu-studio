@@ -8,7 +8,8 @@
 #   scripts/vcu-container.sh test [args...]   pytest (pass --no-cov when selecting a subset)
 #   scripts/vcu-container.sh ci               full gate: ruff, ruff format --check, mypy, pytest
 #   scripts/vcu-container.sh mcp              start MCP SSE server on 127.0.0.1:8766
-#   scripts/vcu-container.sh models [dev|schnell|kontext]  download FLUX weights into the cache volume
+#   scripts/vcu-container.sh models [dev|schnell|kontext|joyvasa]  download FLUX / JoyVASA weights into the cache volume
+#   scripts/vcu-container.sh web              start the WebGUI dashboard on 127.0.0.1:8765
 #   scripts/vcu-container.sh comfyui          start ComfyUI on 127.0.0.1:8188 (needs GPU + models)
 #   scripts/vcu-container.sh status|logs|down|rm
 #
@@ -99,9 +100,26 @@ case "$cmd" in
     ensure_up
     podman exec -d -w "$WORKDIR" "$NAME" vcu mcp --transport sse --host 0.0.0.0 --port 8766
     log "MCP SSE: http://127.0.0.1:8766/sse" ;;
+  web)
+    ensure_up
+    podman exec -d -w "$WORKDIR" "$NAME" vcu web --host 0.0.0.0 --port 8765
+    log "WebGUI: http://127.0.0.1:8765" ;;
   models)
     variant="${1:-dev}"
     hf=https://huggingface.co
+    if [[ "$variant" == joyvasa ]]; then
+      # LivePortrait (human + animals + insightface), JoyVASA motion generator, HuBERT audio encoders.
+      ensure_up
+      podman exec -e HF_TOKEN="${HF_TOKEN:-}" "$NAME" /opt/joyvasa-venv/bin/python -c '
+from huggingface_hub import snapshot_download as get
+d = "/root/.cache/vcu-models/joyvasa"
+get("KwaiVGI/LivePortrait", local_dir=d, ignore_patterns=["*.git*", "README.md", "docs/*"])
+get("jdh-algo/JoyVASA", local_dir=d + "/JoyVASA")
+get("facebook/hubert-base-ls960", local_dir=d + "/hubert-base-ls960")
+get("TencentGameMate/chinese-hubert-base", local_dir=d + "/chinese-hubert-base")
+print("joyvasa weights ready in", d)'
+      exit 0
+    fi
     case "$variant" in
       dev|schnell) files=("checkpoints $hf/Comfy-Org/flux1-$variant/resolve/main/flux1-$variant-fp8.safetensors") ;;
       # FLUX.1 Kontext: image-conditioned edits that keep one locked character identity (model sheets).
@@ -110,7 +128,7 @@ case "$cmd" in
         "clip $hf/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors"
         "clip $hf/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors"
         "vae $hf/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors") ;;
-      *) echo "usage: $0 models [dev|schnell|kontext]" >&2; exit 2 ;;
+      *) echo "usage: $0 models [dev|schnell|kontext|joyvasa]" >&2; exit 2 ;;
     esac
     ensure_up
     for entry in "${files[@]}"; do

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng dẫn sử dụng · VCU Studio</title>
+<meta name="description" content="VCU Studio — Hướng dẫn Sử dụng (claude-cli &amp; agy-cli)">
+<style>
+:root{--bg:#f7f5ef;--panel:#fffdf8;--ink:#1f2a24;--muted:#5d6b62;--line:#d9d3c4;--accent:#b8452e;--accent2:#2f6f5e;
+--code:#efeadf;--box:#fff7e6;--box2:#e7f2ec;--box3:#f3e8f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a17;--panel:#1c2420;--ink:#e8e4da;
+--muted:#a3ada6;--line:#34403a;--accent:#e27b5f;--accent2:#6fc2a6;--code:#26302b;--box:#33291b;--box2:#1f3229;--box3:#2f2433}}
+:root[data-theme="dark"]{--bg:#151a17;--panel:#1c2420;--ink:#e8e4da;--muted:#a3ada6;--line:#34403a;--accent:#e27b5f;
+--accent2:#6fc2a6;--code:#26302b;--box:#33291b;--box2:#1f3229;--box3:#2f2433}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+header.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);
+display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+header.top strong{color:var(--accent);margin-right:auto}
+.switch a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);
+text-decoration:none;font-size:14px}.switch a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:24px 16px}
+nav.toc{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px}
+nav.toc a{display:block;padding:5px 10px;border-left:2px solid var(--line);color:var(--muted);text-decoration:none}
+nav.toc a:hover{color:var(--accent);border-color:var(--accent)}
+main{min-width:0}h1{font-size:30px;line-height:1.25;margin:.2em 0 .6em}
+h2{font-size:23px;margin:2.2em 0 .6em;padding-top:.4em;border-top:1px solid var(--line);color:var(--accent2)}
+h3{font-size:18px;margin:1.6em 0 .4em}a{color:var(--accent)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:14px/1.5 ui-monospace,"JetBrains Mono",monospace}
+pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow:auto;border:1px solid var(--line)}
+pre code{background:none;padding:0}
+blockquote{margin:1em 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--panel)}
+figure.diagram{margin:1.2em 0;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+figure.diagram svg{display:block;max-width:100%;height:auto;margin:0 auto;color:var(--ink)}
+.d-box{fill:var(--box);stroke:var(--accent);stroke-width:1.5}.d-box2{fill:var(--box2);stroke:var(--accent2);stroke-width:1.5}
+.d-box3{fill:var(--box3);stroke:var(--muted);stroke-width:1.5}.d-group{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 4}
+.d-text{fill:var(--ink);font:13px "Segoe UI",system-ui,sans-serif}.d-small{fill:var(--muted);font:11.5px "Segoe UI",system-ui,sans-serif}
+.d-title{fill:var(--accent2);font:600 13px "Segoe UI",system-ui,sans-serif}
+.d-line{stroke:var(--muted);stroke-width:1.6;fill:none}.d-dash{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.d-head{fill:var(--muted)}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav.toc{position:static;max-height:none}}
+</style></head>
+<body><header class="top"><strong>VCU Studio</strong><span class="switch"><a href="architecture.html">Kiến trúc kỹ thuật</a><a href="user-guide.html" class=on>Hướng dẫn sử dụng</a></span></header>
+<div class="wrap"><nav class="toc" aria-label="Mục lục"><a href="#cong-doan-1-khoi-tao-ha-tang-cai-mcp-bundle-vao-sandbox">Công đoạn 1: Khởi tạo hạ tầng &amp; cài MCP bundle vào sandbox</a><a href="#cong-doan-2-nap-world-bible-chuan-bi-dien-vien-ai-boi-canh">Công đoạn 2: Nạp World Bible &amp; chuẩn bị diễn viên AI / bối cảnh</a><a href="#cong-doan-3-cau-hinh-he-thong-ket-noi-tiktok">Công đoạn 3: Cấu hình hệ thống &amp; kết nối TikTok</a><a href="#cong-doan-4-san-xuat-video-bang-claude-cli-claude-code">Công đoạn 4: Sản xuất video bằng claude-cli (Claude Code)</a><a href="#cong-doan-5-san-xuat-video-bang-agy-cli-google-antigravity">Công đoạn 5: Sản xuất video bằng agy-cli (Google Antigravity)</a><a href="#cong-doan-6-theo-doi-duyet-bai-quan-tri-qua-webgui">Công đoạn 6: Theo dõi, duyệt bài &amp; quản trị qua WebGUI</a><a href="#cong-doan-7-xu-ly-su-co-troubleshooting">Công đoạn 7: Xử lý sự cố (Troubleshooting)</a></nav>
+<main>
+<h1>VCU Studio — Hướng dẫn Sử dụng (claude-cli &amp; agy-cli)</h1>
+<blockquote><p>Cẩm nang từng bước từ máy trắng tới lịch đăng TikTok hằng tuần cho kênh <strong>Anh em Vườn Cừa</strong>. Bản HTML: <a href="user-guide.html">user-guide.html</a> · Kiến trúc kỹ thuật: <a href="architecture.html">architecture.md</a> · Luật phát triển: <a href="../AGENT.md">AGENT.md</a></p><p><strong>Luật số 1:</strong> mọi video phải dài <strong>61–90 giây</strong>. Hệ thống tự chặn ở 4 chốt; đừng tìm cách hạ ngưỡng.</p></blockquote>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 200" role="img" aria-label="Seven stages of the user guide">
+<defs><marker id="u1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+<g text-anchor="middle">
+<rect x="10" y="20" width="170" height="56" rx="8" class="d-box"/><text x="95" y="44" class="d-text">1. Hạ tầng + MCP</text><text x="95" y="62" class="d-small">container · bundle</text>
+<rect x="215" y="20" width="200" height="56" rx="8" class="d-box"/><text x="315" y="44" class="d-text">2. World Bible + diễn viên AI</text><text x="315" y="62" class="d-small">master → lock → 24 ảnh</text>
+<rect x="450" y="20" width="170" height="56" rx="8" class="d-box"/><text x="535" y="44" class="d-text">3. Config + TikTok</text><text x="535" y="62" class="d-small">cookie · private</text>
+<rect x="660" y="4" width="250" height="44" rx="8" class="d-box2"/><text x="785" y="31" class="d-text">4. claude-cli /vcu-episode</text>
+<rect x="660" y="56" width="250" height="44" rx="8" class="d-box2"/><text x="785" y="83" class="d-text">5. agy-cli + vcu-director</text>
+<rect x="450" y="130" width="230" height="56" rx="8" class="d-box3"/><text x="565" y="154" class="d-text">6. WebGUI duyệt + đăng</text><text x="565" y="172" class="d-small">http://127.0.0.1:8765</text>
+<rect x="160" y="130" width="230" height="56" rx="8" class="d-box3"/><text x="275" y="164" class="d-text">7. Troubleshooting</text>
+</g>
+<path d="M180 48H209" class="d-line" marker-end="url(#u1h)"/><path d="M415 48H444" class="d-line" marker-end="url(#u1h)"/>
+<path d="M620 44L654 28" class="d-line" marker-end="url(#u1h)"/><path d="M620 54L654 76" class="d-line" marker-end="url(#u1h)"/>
+<path d="M785 100 C785 140 720 158 686 158" class="d-line" marker-end="url(#u1h)"/><path d="M450 158H396" class="d-line" marker-end="url(#u1h)"/>
+</svg></figure>
+<h2 id="cong-doan-1-khoi-tao-ha-tang-cai-mcp-bundle-vao-sandbox">Công đoạn 1: Khởi tạo hạ tầng &amp; cài MCP bundle vào sandbox</h2>
+<p><strong>Bước 1.1 — Container <code>vcu-studio</code> trên host</strong> (mọi lệnh dev/render đều chạy trong container này):</p>
+<pre><code>git fetch --all --prune &amp;&amp; git pull --ff-only        # luôn đồng bộ trước khi làm
+scripts/vcu-container.sh up                           # build image nếu chưa có, gắn GPU qua CDI
+scripts/vcu-container.sh exec vcu doctor              # GPU, FFmpeg NVENC, Playwright, config
+scripts/vcu-container.sh mcp                          # MCP SSE nền: http://127.0.0.1:8766/sse
+scripts/vcu-container.sh exec vcu web --port 8765     # WebGUI: http://127.0.0.1:8765</code></pre>
+<p>Không có GPU? <code>up</code> báo lệnh sửa (<code>sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml</code>) và chạy CPU — chỉ đủ cho <code>--dry-run</code>.</p>
+<p><strong>Bước 1.2 — Cài bundle vào sandbox <code>ai-agents</code></strong> (lấy từ GitHub Release hoặc <code>packaging/build_mcp_bundle.sh X.Y.Z</code>):</p>
+<pre><code>tar xzf vcu-mcp-bundle-vX.Y.Z.tar.gz &amp;&amp; cd vcu-mcp-bundle-vX.Y.Z
+./install-mcp-sandbox.sh --mode sse --url http://127.0.0.1:8766/sse</code></pre>
+<p>Bundle tự cấu hình <code>~/.claude.json</code> (claude-cli), <code>~/.gemini/antigravity/mcp_config.json</code> (agy-cli), <code>~/.codex/config.toml</code> (codex), copy skill <code>vcu-director</code> và lệnh <code>/vcu-episode</code>. Gỡ: <code>./uninstall-mcp-sandbox.sh</code>.</p>
+<p><strong>Bước 1.3 — Kiểm tra kết nối:</strong></p>
+<pre><code>vcu mcp-doctor --url http://127.0.0.1:8766/sse   # phải thấy 5 resources, 1 prompt, 11 tools</code></pre>
+<p>Rồi gõ <code>/mcp</code> trong claude-cli (server <code>vcu-studio</code> = connected); trong agy-cli mở danh sách MCP server.</p>
+<h2 id="cong-doan-2-nap-world-bible-chuan-bi-dien-vien-ai-boi-canh">Công đoạn 2: Nạp World Bible &amp; chuẩn bị diễn viên AI / bối cảnh</h2>
+<p><strong>2.1 — Nạp canon</strong> (10 nhân vật, 14 bối cảnh, 3 phase) từ proposal:</p>
+<pre><code>scripts/vcu-container.sh exec vcu init --from-html proposal-vu-tru-xom-lang.html</code></pre>
+<p><code>--force</code> dựng lại <code>world_bible.json</code> từ HTML và <strong>ghi đè</strong> cấu hình giọng đã chỉnh tay — chỉ dùng khi cố ý.</p>
+<p><strong>2.2 — Model ảnh và ComfyUI:</strong></p>
+<pre><code>scripts/vcu-container.sh models dev        # FLUX.1-dev (txt2img master + cảnh)
+scripts/vcu-container.sh models kontext    # FLUX.1 Kontext (bộ diễn viên từ master)
+scripts/vcu-container.sh models joyvasa    # JoyVASA + LivePortrait (khẩu hình)
+scripts/vcu-container.sh comfyui           # ComfyUI :8188</code></pre>
+<p><strong>2.3 — Diễn viên AI fix cứng</strong> (như studio 3D: mỗi nhân vật một bộ ảnh cố định):</p>
+<pre><code>G=&quot;scripts/vcu-container.sh exec vcu assets generate --backend comfyui&quot;
+$G --only masters                               # 1 master chính diện / nhân vật
+# → mở assets/characters/&lt;id&gt;/model/master.png, duyệt bằng mắt
+for c in cau_vang meo_muop ba_tam; do scripts/vcu-container.sh exec vcu assets lock $c; done   # khóa sha256
+$G --only model --id cau_vang                   # 24 ảnh + hero từ master đã khóa (~3 phút/ảnh)
+$G --only scenes                                # 14 bối cảnh làng Hương Trà
+$G --only keyframes --location quan_tra_da_dau_ngo --id cau_vang   # nhân vật đặt vào bối cảnh
+scripts/vcu-container.sh exec vcu assets check  # báo ảnh còn thiếu</code></pre>
+<p>Muốn thiết kế lại một nhân vật: <code>vcu assets unlock &lt;id&gt;</code> rồi sinh master mới — các ảnh cũ của nhân vật đó phải sinh lại.</p>
+<p><strong>2.4 — Giọng nói:</strong> mặc định <code>edge_tts</code> (giọng <code>vi-VN</code>, mỗi nhân vật pitch/rate riêng, không cần file mẫu). Muốn clone giọng bằng <code>f5_tts</code>: đặt <code>assets/voices/&lt;id&gt;/&lt;emotion&gt;.wav</code> (5–10 giây, có sự đồng ý của người đọc) và <code>manifest.json</code> chứa lời thoại của mẫu.</p>
+<h2 id="cong-doan-3-cau-hinh-he-thong-ket-noi-tiktok">Công đoạn 3: Cấu hình hệ thống &amp; kết nối TikTok</h2>
+<p><strong>3.1 — <code>config.yaml</code></strong> (sửa qua <code>vcu config set</code> hoặc trang <code>/settings</code>, ghi atomic + backup):</p>
+<table><thead><tr><th>Khóa</th><th>Giá trị</th><th>Ghi chú</th></tr></thead><tbody><tr><td><code>tts_engine</code></td><td><code>edge_tts</code> | <code>f5_tts</code></td><td>Mặc định <code>edge_tts</code></td></tr><tr><td><code>lipsync_engine</code></td><td><code>joyvasa</code> | <code>static_zoom</code></td><td><code>joyvasa</code> = khẩu hình thật (Tầng B)</td></tr><tr><td><code>season</code></td><td><code>auto</code> | <code>spring_bloom</code> | <code>summer</code> | <code>winter</code></td><td>Đổi prompt cảnh + grade màu</td></tr><tr><td><code>duration.min_sec</code></td><td>≥ 61</td><td>Không bao giờ ≤ 60</td></tr></tbody></table>
+<pre><code>scripts/vcu-container.sh exec vcu config show
+scripts/vcu-container.sh exec vcu config set lipsync_engine joyvasa</code></pre>
+<p><strong>3.2 — Cookie TikTok (kênh phụ):</strong> đăng nhập TikTok trên trình duyệt, xuất cookie dạng <strong>Netscape</strong> (extension "Get cookies.txt") vào <code>data/tiktok_cookies.txt</code> (đã gitignore), rồi:</p>
+<pre><code>scripts/vcu-container.sh exec vcu tiktok auth-check   # cần sessionid/sid_tt còn hạn</code></pre>
+<p><strong>3.3 — Chế độ đăng:</strong> mặc định <code>private</code>. Công khai: CLI cần cờ tường minh <code>--public</code>; MCP cần cả <code>visibility=&quot;public&quot;</code> <strong>và</strong> <code>allow_public=true</code>. Luôn thử <code>--dry-run</code> trước. Nhãn <strong>AI-generated</strong> luôn bật.</p>
+<h2 id="cong-doan-4-san-xuat-video-bang-claude-cli-claude-code">Công đoạn 4: Sản xuất video bằng claude-cli (Claude Code)</h2>
+<p>Slash command <code>/vcu-episode</code> (skill <code>vcu-director</code> + MCP <code>vcu-studio</code>):</p>
+<table><thead><tr><th>Lệnh</th><th>Khi nào dùng</th></tr></thead><tbody><tr><td><code>/vcu-episode</code></td><td>Tương tác: săn tin → brief → kịch bản → <strong>dừng cho bạn duyệt</strong> → render → lore → đăng private</td></tr><tr><td><code>/vcu-episode --topic &quot;Giá vàng lên đỉnh&quot; --chars cau_vang,meo_muop,ba_tam --scene quan_tra_da_dau_ngo</code></td><td>Chỉ định chủ đề, cast, bối cảnh</td></tr><tr><td><code>/vcu-episode --dry-run</code></td><td>Chạy thử không tốn GPU (tone TTS, ảnh tĩnh, 12fps)</td></tr><tr><td><code>/vcu-episode --auto --publish</code></td><td>Tự động hoàn toàn tới khi đăng (vẫn private trừ khi bạn yêu cầu công khai)</td></tr></tbody></table>
+<p>Mẫu hội thoại khi duyệt kịch bản:</p>
+<ul><li>"Đổi cú twist: Bà Tám mới là người mua vàng, giữ nguyên post-credit."</li><li>"Thêm Easter Egg sổ nợ: Cậu Vàng còn nợ 15.000đ trà đá, Bà Tám nhắc trước mặt Mèo Mướp."</li><li>"Câu của Thầy Hùng dài quá, tách làm 2 câu; giữ tổng 61–90s."</li><li>"Ok render đi, dry-run trước rồi render thật."</li></ul>
+<p>Claude gọi <code>save_and_validate_script</code> sau mỗi lần sửa; nếu nhận <code>DURATION_TOO_SHORT</code> thì thêm thoại theo <code>words_delta</code>.</p>
+<p>Chạy tay không qua agent:</p>
+<pre><code>scripts/vcu-container.sh exec vcu script brief --topic &quot;...&quot; --chars cau_vang,meo_muop --scene quan_tra_da_dau_ngo
+scripts/vcu-container.sh exec vcu script validate output/ep_001/script.json
+scripts/vcu-container.sh exec vcu render --script output/ep_001/script.json --dry-run
+scripts/vcu-container.sh exec vcu render --script output/ep_001/script.json
+scripts/vcu-container.sh exec vcu lore commit --script output/ep_001/script.json --video output/ep_001/ep_001_final.mp4
+scripts/vcu-container.sh exec vcu tiktok upload --video output/ep_001/ep_001_final.mp4 --caption &quot;...&quot; --dry-run</code></pre>
+<p>Render thật mất ~15–25 phút/video trên RTX 3060 (JoyVASA chiếm phần lớn); tắt ComfyUI trước khi render.</p>
+<h2 id="cong-doan-5-san-xuat-video-bang-agy-cli-google-antigravity">Công đoạn 5: Sản xuất video bằng agy-cli (Google Antigravity)</h2>
+<ol><li>Bundle đã copy skill <code>vcu-director</code> vào thư mục skill của agy-cli; bật skill trong phiên (hoặc nhắc "dùng skill vcu-director").</li><li>Kiểm tra MCP <code>vcu-studio</code> đã kết nối (SSE <code>http://127.0.0.1:8766/sse</code>).</li><li>Prompt chuẩn để agy-cli gọi tuần tự các tool:</li></ol>
+<pre><code>Dùng skill vcu-director. Sản xuất 1 tập Anh em Vườn Cừa:
+1) fetch_vn_trending_news(limit=8) và chọn 1 chủ đề an toàn;
+2) prepare_script_brief(topic=..., characters=&quot;cau_vang,meo_muop,ba_tam&quot;);
+3) viết EpisodeScript 4 lớp đúng word_range, gọi save_and_validate_script, sửa tới khi ok;
+4) đưa kịch bản cho tôi duyệt;
+5) produce_episode_video(script_path=..., dry_run=false) rồi get_job_status tới khi done;
+6) commit_episode_lore(script_path, video_path);
+7) upload_to_tiktok(video_path, caption, hashtags, dry_run=true) — chỉ đăng thật khi tôi nói.</code></pre>
+<h2 id="cong-doan-6-theo-doi-duyet-bai-quan-tri-qua-webgui">Công đoạn 6: Theo dõi, duyệt bài &amp; quản trị qua WebGUI</h2>
+<p>Mở <code>http://127.0.0.1:8765</code> (chạy <code>vcu web</code> trong container):</p>
+<table><thead><tr><th>Trang</th><th>Dùng để</th></tr></thead><tbody><tr><td><code>/</code></td><td>Xem VRAM GPU, các job gần nhất, log render real-time</td></tr><tr><td><code>/studio</code></td><td>Sinh brief, dán/validate kịch bản JSON, bấm render nền</td></tr><tr><td><code>/episodes</code></td><td>Xem video đã render, sửa caption/hashtag, đăng TikTok (mặc định dry-run + private)</td></tr><tr><td><code>/lore</code></td><td>Nhân vật (đã khóa master chưa), 14 bối cảnh, sổ nợ, setup đang mở</td></tr><tr><td><code>/settings</code></td><td>Sửa <code>config.yaml</code>, xem kết quả doctor</td></tr><tr><td><code>/docs/architecture</code> · <code>/docs/user-guide</code></td><td>Đọc tài liệu ngay trên dashboard</td></tr></tbody></table>
+<h2 id="cong-doan-7-xu-ly-su-co-troubleshooting">Công đoạn 7: Xử lý sự cố (Troubleshooting)</h2>
+<table><thead><tr><th>Triệu chứng</th><th>Nguyên nhân</th><th>Cách xử lý</th></tr></thead><tbody><tr><td><code>VramError ... needs 9000MB</code></td><td>ComfyUI/FLUX còn giữ VRAM</td><td><code>scripts/vcu-container.sh exec pkill -f main.py</code> (tắt ComfyUI) rồi render lại</td></tr><tr><td><code>unresolvable CDI devices</code></td><td>Host chưa có CDI spec NVIDIA</td><td><code>sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml</code>, rồi <code>vcu-container.sh rm &amp;&amp; up</code></td></tr><tr><td><code>DURATION_TOO_SHORT</code></td><td>Kịch bản &lt; 61s</td><td>Thêm thoại theo <code>words_delta</code> (185–250 từ); không hạ <code>min_sec</code></td></tr><tr><td><code>CHARACTER_LOCK</code> / ảnh <code>blocked</code></td><td>Nhân vật chưa khóa master, hoặc master bị sửa</td><td>Duyệt master → <code>vcu assets lock &lt;id&gt;</code>; master bị sửa → khôi phục từ git</td></tr><tr><td><code>auth-check</code> báo không phải Netscape</td><td>Xuất cookie sai định dạng</td><td>Xuất lại dạng Netscape 7 cột, có <code>sessionid</code></td></tr><tr><td>Upload kẹt Captcha</td><td>TikTok nghi bot</td><td>Xem <code>output/diagnostics/tiktok_error_*.png</code>, đăng nhập tay trên trình duyệt, xuất cookie mới</td></tr><tr><td><code>Permission denied</code> khi mount</td><td>SELinux chặn bind mount</td><td>Script đã dùng <code>--security-opt=label=disable</code>; tạo lại container bằng <code>vcu-container.sh rm &amp;&amp; up</code></td></tr><tr><td><code>/mcp</code> báo vcu-studio failed / ECONNREFUSED</td><td>MCP SSE chưa chạy hoặc container tắt</td><td><code>scripts/vcu-container.sh up &amp;&amp; scripts/vcu-container.sh mcp</code>, rồi <code>vcu mcp-doctor --url ...</code></td></tr><tr><td>JoyVASA bỏ qua một câu (shot tĩnh)</td><td>Không nhận diện được mặt thú</td><td>Sinh lại keyframe rõ mặt hơn (<code>--only keyframes --overwrite --id &lt;id&gt; --location &lt;loc&gt;</code>)</td></tr><tr><td>Ảnh diễn viên lệch góc (2 góc nghiêng cùng hướng)</td><td>Kontext xoay góc yếu</td><td>Xóa file góc lỗi rồi chạy lại <code>--only model --id &lt;id&gt;</code> (chỉ sinh ảnh thiếu)</td></tr></tbody></table>
+</main></div></body></html>
