@@ -43,5 +43,15 @@ Thêm tầng I2V để MỌI shot có chuyển động thật (toàn thân, hàn
   JoyVASA khớp miệng trên clip. Không còn shot ảnh tĩnh + zoom trong video chính thức.
 - Lỗi I2V → thử lại với seed khác (tối đa 3 lần); vẫn lỗi → dừng render với mã lỗi rõ ràng (`I2V_FAILED`), không lén
   thay bằng ảnh tĩnh. Chỉ `--dry-run` (CPU/CI) mới dùng Ken Burns.
+- **Bố cục chung khung hình** (người dùng yêu cầu 2026-11-28): mọi nhân vật trong tập luôn cùng xuất hiện trong khung
+  hình, không còn cận cảnh một mình từng người.
+  - Keyframe nhóm `assets/keyframes/<loc>/group_<cast>.png`: ghép master đã khóa của cả dàn diễn viên thành một ảnh
+    tham chiếu, rồi FLUX Kontext đặt cả nhóm vào bối cảnh (và vào 2–3 góc máy). Bố trí theo chiều sâu, trước/sau, để
+    vừa khung dọc 9:16.
+  - Shot director: kiểu sitcom "ngồi nói chuyện đời" — cả nhóm luôn trọn khung, máy gần như đứng yên (không zoom
+    vào người nói; chỉ trôi rất nhẹ ≤ 1.05x). Người nói được nhận ra nhờ khẩu hình + cử chỉ, người nghe vẫn phản ứng
+    (gật, cười, liếc). Đổi góc máy = khung nhóm ở góc khác. Ảnh bối cảnh trống chỉ dùng làm nền sinh keyframe.
+  - I2V chạy trên khung nhóm; JoyVASA khớp miệng: cắt vùng mặt người nói, animate, dán lại vào clip (feather mask).
+  - Kiểm tra máy: shot nào có nhân vật mà thiếu ai trong `script.characters` → lỗi `CAST_NOT_IN_FRAME`.
 - Thứ tự ưu tiên: làm tầng I2V ngay sau khi sinh xong asset; render tập 1 chính thức bằng I2V rồi mới phát hành v1.0.0.
 - Strict TDD, coverage 100%, cập nhật `docs/architecture.md` + skill `local-gpu-pipeline`.
