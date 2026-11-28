@@ -271,3 +271,60 @@ def test_make_runner_default() -> None:
     from vcu_studio.core.runner import SubprocessRunner
 
     assert isinstance(cli.make_runner(), SubprocessRunner)
+
+
+# ------------------------------------------------------------ phase 4 commands
+def test_mcp_command(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[tuple[str, str, int]] = []
+    monkeypatch.setattr(cli, "run_server", lambda r, t, h, p: seen.append((t, h, p)))
+    assert runner.invoke(app, ["mcp"]).exit_code == 0
+    assert runner.invoke(app, ["mcp", "--transport", "sse", "--host", "0.0.0.0", "--port", "9000"]).exit_code == 0
+    assert seen == [("stdio", "127.0.0.1", 8766), ("sse", "0.0.0.0", 9000)]
+    assert runner.invoke(app, ["mcp", "--transport", "ws"]).exit_code == 1
+
+
+def test_mcp_doctor(inited: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    r = runner.invoke(app, ["mcp-doctor"])
+    assert r.exit_code == 0 and "9 tools, 5 resources, 1 prompt" in r.output
+    monkeypatch.setattr(cli.mcp_server, "probe_sse", lambda url: None)
+    assert "reachable" in runner.invoke(app, ["mcp-doctor", "--url", "http://x/sse"]).output
+    monkeypatch.setattr(cli.mcp_server, "probe_sse", lambda url: "refused")
+    bad = runner.invoke(app, ["mcp-doctor", "--url", "http://x/sse"])
+    assert bad.exit_code == 1 and "refused" in bad.output
+    monkeypatch.setattr(cli.mcp_server, "EXPECTED", (1, 1, 1))
+    assert runner.invoke(app, ["mcp-doctor"]).exit_code == 1
+
+
+def test_tiktok_auth_check(root: Path) -> None:
+    assert runner.invoke(app, ["tiktok", "auth-check"]).exit_code == 1
+    (root / "data").mkdir(exist_ok=True)
+    (root / "data/tiktok_cookies.txt").write_text(".tiktok.com\tTRUE\t/\tTRUE\t0\tsessionid\tabc\n")
+    r = runner.invoke(app, ["tiktok", "auth-check"])
+    assert r.exit_code == 0 and "OK" in r.output
+
+
+def test_tiktok_upload_command(ready: Path, tmp_path: Path) -> None:
+    video = tmp_path / "v.mp4"
+    video.write_bytes(b"x")
+    r = runner.invoke(
+        app, ["tiktok", "upload", "--video", str(video), "--caption", "Hi", "--hashtags", "#a", "--dry-run"]
+    )
+    assert r.exit_code == 0 and '"visibility": "private"' in r.output
+    r = runner.invoke(app, ["tiktok", "upload", "--video", str(video), "--caption", "Hi", "--public", "--dry-run"])
+    assert r.exit_code == 0 and '"visibility": "public"' in r.output
+    bad = runner.invoke(app, ["tiktok", "upload", "--video", str(tmp_path / "no.mp4"), "--caption", "Hi", "--dry-run"])
+    assert bad.exit_code == 1
+
+
+def test_install_sandbox_commands(tmp_path: Path) -> None:
+    bundle = tmp_path / "b"
+    (bundle / "skills/director/vcu-director").mkdir(parents=True)
+    (bundle / "skills/director/vcu-director/SKILL.md").write_text("s")
+    (bundle / "commands").mkdir()
+    (bundle / "commands/vcu-episode.md").write_text("c")
+    home = tmp_path / "home"
+    r = runner.invoke(app, ["install-sandbox", "--bundle", str(bundle), "--home", str(home), "--mode", "sse"])
+    assert r.exit_code == 0 and "installed" in r.output and (home / ".claude.json").exists()
+    assert "removed" in runner.invoke(app, ["uninstall-sandbox", "--home", str(home)]).output
+    bad = runner.invoke(app, ["install-sandbox", "--bundle", str(bundle), "--home", str(home), "--mode", "ws"])
+    assert bad.exit_code == 1

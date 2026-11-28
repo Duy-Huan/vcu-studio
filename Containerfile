@@ -6,7 +6,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get install -y python3.11 python3.11-venv python3.11-dev && rm -rf /var/lib/apt/lists/*
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh && python3.11 -m venv /opt/vcu-venv
 ENV PATH=/opt/vcu-venv/bin:/root/.local/bin:$PATH
-RUN pip install --no-cache-dir "mcp[cli]" typer rich "pydantic>=2" pyyaml beautifulsoup4 feedparser \
+RUN pip install --no-cache-dir "mcp[cli]>=1.9,<2" typer rich "pydantic>=2" pyyaml beautifulsoup4 feedparser \
     duckduckgo-search fastapi "uvicorn[standard]" jinja2 python-multipart websockets aiosqlite httpx \
     pytest pytest-cov pytest-asyncio ruff mypy pillow pynvml edge-tts faster-whisper tiktok-uploader playwright \
     && pip install --no-cache-dir torch torchaudio --index-url https://download.pytorch.org/whl/cu124 \

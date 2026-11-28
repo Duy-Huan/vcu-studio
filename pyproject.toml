@@ -8,14 +8,14 @@ version = "0.1.0"
 description = "VCU Studio - Anh em Vườn Cừa: MCP-native local video factory (always > 60s)"
 requires-python = ">=3.11"
 dependencies = [
-  "mcp[cli]", "typer", "rich", "pydantic>=2.0", "pyyaml", "beautifulsoup4",
+  "mcp[cli]>=1.9,<2", "typer", "rich", "pydantic>=2.0", "pyyaml", "beautifulsoup4",
   "feedparser", "fastapi", "uvicorn[standard]", "jinja2", "python-multipart",
   "websockets", "aiosqlite", "httpx", "pillow",
 ]
 
 [project.optional-dependencies]
 gpu = ["torch", "torchaudio", "edge-tts", "faster-whisper", "pynvml", "playwright", "tiktok-uploader", "duckduckgo-search"]
-dev = ["pytest", "pytest-cov", "pytest-asyncio", "ruff", "mypy", "types-PyYAML", "types-beautifulsoup4"]
+dev = ["hatchling", "pytest", "pytest-cov", "pytest-asyncio", "ruff", "mypy", "types-PyYAML", "types-beautifulsoup4"]
 
 [project.scripts]
 vcu = "vcu_studio.cli:main"
@@ -30,7 +30,7 @@ asyncio_default_fixture_loop_scope = "function"
 addopts = "--cov=vcu_studio --cov-branch --cov-report=term-missing --cov-fail-under=100"
 
 [tool.coverage.report]
-exclude_lines = ["if __name__ == .__main__.:", "if TYPE_CHECKING:", "^\\s*def .*: \\.\\.\\.$"]
+exclude_lines = ["if __name__ == .__main__.:", "if TYPE_CHECKING:", "^\\s*def .*: \\.\\.\\.$", "^\\s*\\.\\.\\.$"]
 
 [tool.ruff]
 line-length = 120

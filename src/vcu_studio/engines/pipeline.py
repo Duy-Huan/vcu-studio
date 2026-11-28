@@ -3,18 +3,21 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
 from pydantic import BaseModel
 
-from vcu_studio.config import StudioConfig
+from vcu_studio.config import StudioConfig, load_config
+from vcu_studio.core.lore_manager import LoreManager
 from vcu_studio.core.models import WorldBible
 from vcu_studio.core.runner import Runner
 from vcu_studio.core.script_models import EpisodeScript
 from vcu_studio.core.vram_guard import NullProbe, NvmlProbe, VramGuard, default_release
 from vcu_studio.engines import lipsync_engine, tts_engine, video_editor
 from vcu_studio.engines.lipsync_engine import LipsyncBackend
+from vcu_studio.engines.script_builder import validate_script
 from vcu_studio.engines.shot_director import plan_shots
 from vcu_studio.engines.tts_engine import TtsBackend, TtsResult
 from vcu_studio.engines.video_editor import Aligner, DurationGateError, EncoderChoice
@@ -175,3 +178,20 @@ class Pipeline:
         )
         (out_dir / "render_report.json").write_text(result.model_dump_json(indent=2), encoding="utf-8")
         return result
+
+
+def prepare_render(
+    root: Path, runner: Runner, script_file: Path, dry_run: bool, out_dir: Path | None
+) -> tuple[Pipeline, EpisodeScript, Path, int]:
+    """Load + validate a script and build the pipeline for it (shared by CLI and MCP)."""
+    cfg = load_config(root)
+    lm = LoreManager(root, cfg.duration)
+    bible, state = lm.load_bible(), lm.load_state()
+    script = EpisodeScript.model_validate_json(script_file.read_text(encoding="utf-8"))
+    report = validate_script(script, bible, state, cfg.duration)
+    if not report.ok:
+        raise PipelineError("; ".join(f"{i.code}: {i.message}" for i in report.errors))
+    match = re.search(r"ep_(\d+)", out_dir.name) if out_dir else None
+    episode = int(match.group(1)) if match else state.episode_count + 1
+    target = out_dir or root / "output" / f"ep_{episode:03d}"
+    return Pipeline(root, cfg, bible, make_deps(cfg, root, runner, dry_run)), script, target, episode

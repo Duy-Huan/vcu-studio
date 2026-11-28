@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
-import re
+import asyncio
+import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import typer
 import yaml
 
 from vcu_studio import config as cfg_mod
+from vcu_studio import installer, mcp_server
 from vcu_studio.config import ConfigError, load_config, project_root, reset_config, save_config, set_config_value
 from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.doctor import run_doctor
@@ -21,17 +24,19 @@ from vcu_studio.core.vram_guard import VramError
 from vcu_studio.engines import image_gen, news_scraper, video_editor
 from vcu_studio.engines.image_gen import ImageGenError, build_requests, generate_assets, write_prompt_pack
 from vcu_studio.engines.lipsync_engine import LipsyncError
-from vcu_studio.engines.pipeline import Pipeline, PipelineError, RenderResult, make_deps
+from vcu_studio.engines.pipeline import Pipeline, PipelineError, RenderResult, prepare_render
 from vcu_studio.engines.script_builder import (
     BriefError,
     build_director_brief,
     render_brief_prompt,
     script_to_commit,
     validate_and_save_script,
-    validate_script,
 )
+from vcu_studio.engines.tiktok_uploader import auth_check
 from vcu_studio.engines.tts_engine import TtsError
 from vcu_studio.engines.video_editor import EditorError
+from vcu_studio.mcp_server import run_server
+from vcu_studio.service import StudioService
 
 app = typer.Typer(help="VCU Studio - Anh em Vườn Cừa video factory", no_args_is_help=True)
 config_app = typer.Typer(help="Show or change config.yaml", no_args_is_help=True)
@@ -43,7 +48,9 @@ news_app = typer.Typer(help="Hot Vietnamese news", no_args_is_help=True)
 script_app = typer.Typer(help="Director brief + script validation (> 1 minute rule)", no_args_is_help=True)
 app.add_typer(assets_app, name="assets")
 app.add_typer(news_app, name="news")
+tiktok_app = typer.Typer(help="TikTok publisher (private by default, > 1 minute only)", no_args_is_help=True)
 app.add_typer(script_app, name="script")
+app.add_typer(tiktok_app, name="tiktok")
 
 
 def say(msg: str) -> None:
@@ -266,18 +273,7 @@ def make_runner() -> Runner:
 
 
 def _prepare(script_file: Path, dry_run: bool, out_dir: Path | None) -> tuple[Pipeline, EpisodeScript, Path, int]:
-    root = project_root()
-    cfg = load_config(root)
-    lm = LoreManager(root, cfg.duration)
-    bible, state = lm.load_bible(), lm.load_state()
-    script = EpisodeScript.model_validate_json(script_file.read_text(encoding="utf-8"))
-    report = validate_script(script, bible, state, cfg.duration)
-    if not report.ok:
-        raise PipelineError("; ".join(f"{i.code}: {i.message}" for i in report.errors))
-    match = re.search(r"ep_(\d+)", out_dir.name) if out_dir else None
-    episode = int(match.group(1)) if match else state.episode_count + 1
-    target = out_dir or root / "output" / f"ep_{episode:03d}"
-    return Pipeline(root, cfg, bible, make_deps(cfg, root, make_runner(), dry_run)), script, target, episode
+    return prepare_render(project_root(), make_runner(), script_file, dry_run, out_dir)
 
 
 def _say_result(result: RenderResult) -> None:
@@ -333,6 +329,84 @@ def lore_commit(script: Path = typer.Option(..., "--script"), video: Path = type
     except RENDER_ERRORS as exc:
         raise fail(str(exc)) from exc
     say(f"episode {state.episode_count} committed ({seconds:.1f}s), phase {state.current_phase}")
+
+
+@app.command("mcp")
+def mcp_cmd(
+    transport: str = typer.Option("stdio", help="stdio | sse"),
+    host: str = typer.Option("127.0.0.1"),
+    port: int | None = typer.Option(None, help="default: config.mcp_port"),
+) -> None:
+    """Run the MCP server (stdio for local agents, sse for the sandbox bridge)."""
+    if transport not in ("stdio", "sse"):
+        raise fail("transport must be stdio or sse")
+    root = project_root()
+    run_server(root, transport, host, port or load_config(root).mcp_port)
+
+
+@app.command("mcp-doctor")
+def mcp_doctor(
+    url: str | None = typer.Option(None, help="SSE endpoint to probe, e.g. http://127.0.0.1:8766/sse"),
+) -> None:
+    """Verify the MCP server registry (and optionally a running SSE endpoint)."""
+    server = mcp_server.create_server(StudioService(project_root()))
+    counts = asyncio.run(mcp_server.inspect_server(server))
+    good = counts == mcp_server.EXPECTED
+    say(f"[{'OK' if good else 'FAIL'}] registry: {counts[0]} tools, {counts[1]} resources, {counts[2]} prompt")
+    problem = mcp_server.probe_sse(url) if url else None
+    if url:
+        say(f"[{'OK' if problem is None else 'FAIL'}] sse {url}: {problem or 'reachable'}")
+    if not good or problem:
+        raise typer.Exit(1)
+
+
+@tiktok_app.command("auth-check")
+def tiktok_auth_check() -> None:
+    status = auth_check(project_root() / "data" / "tiktok_cookies.txt", datetime.now(UTC))
+    say(f"[{'OK' if status.ok else 'FAIL'}] {status.reason}")
+    if not status.ok:
+        raise typer.Exit(1)
+
+
+@tiktok_app.command("upload")
+def tiktok_upload(
+    video: Path = typer.Option(..., "--video"),
+    caption: str = typer.Option(..., "--caption"),
+    hashtags: str = typer.Option("", "--hashtags"),
+    schedule: str | None = typer.Option(
+        None, "--schedule", help="ISO time with offset, e.g. 2026-11-29T20:00:00+07:00"
+    ),
+    public: bool = typer.Option(False, "--public", help="explicitly allow public visibility"),
+    dry_run: bool = typer.Option(False, "--dry-run"),
+) -> None:
+    service = StudioService(project_root(), runner=make_runner())
+    result = service.upload(str(video), caption, hashtags, "public" if public else None, schedule, public, dry_run)
+    say(json.dumps(result, ensure_ascii=False, indent=2))
+    if not result["ok"]:
+        raise typer.Exit(1)
+
+
+@app.command("install-sandbox")
+def install_sandbox(
+    bundle: Path = typer.Option(..., "--bundle", help="extracted vcu-mcp-bundle directory"),
+    mode: str = typer.Option("sse", help="sse | stdio"),
+    url: str = typer.Option("http://127.0.0.1:8766/sse", help="SSE endpoint exposed by devapp"),
+    home: Path | None = typer.Option(None, "--home", help="default: $HOME"),
+    vcu_home: str | None = typer.Option(None, "--vcu-home", help="VCU_HOME for stdio mode"),
+) -> None:
+    """Configure claude-cli / agy-cli / codex in this sandbox to use the VCU MCP server."""
+    try:
+        done = installer.install(bundle, home or Path.home(), mode, url, vcu_home)
+    except installer.InstallError as exc:
+        raise fail(str(exc)) from exc
+    for path in done:
+        say(f"installed {path}")
+
+
+@app.command("uninstall-sandbox")
+def uninstall_sandbox(home: Path | None = typer.Option(None, "--home")) -> None:
+    for path in installer.uninstall(home or Path.home()):
+        say(f"removed {path}")
 
 
 def main() -> None:
