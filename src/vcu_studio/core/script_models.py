@@ -10,6 +10,7 @@ from vcu_studio.core.models import DebtChange
 
 Layer = Literal["hook", "banter", "twist", "post_credit"]
 LAYERS: tuple[Layer, ...] = ("hook", "banter", "twist", "post_credit")
+CameraAngle = Literal["low_angle", "reverse", "side_left", "side_right", "medium"]
 
 
 class ActionBeat(BaseModel):
@@ -17,7 +18,7 @@ class ActionBeat(BaseModel):
 
     description: str = Field(min_length=1)  # what happens, in English: the video model follows it best
     seconds: float = Field(default=3.0, ge=2.0, le=6.0)
-    angle: Literal["low_angle", "reverse", "side_left", "side_right", "medium"] | None = None  # None = main camera
+    angle: CameraAngle | None = None  # None = main camera
 
 
 class DialogueLine(BaseModel):
@@ -27,6 +28,7 @@ class DialogueLine(BaseModel):
     emotion: str = "normal"
     vocal_fx: Literal["megaphone", "phone_call"] | None = None
     action: str | None = None  # body action for image-to-video ("đập bàn đứng dậy"); default from emotion
+    angle: CameraAngle | None = None  # optional camera angle switch for this spoken turn
     beat: ActionBeat | None = None
     # What each listener does during this line (character id -> English), written for the story, not rotated.
     reactions: dict[str, str] = Field(default_factory=dict)

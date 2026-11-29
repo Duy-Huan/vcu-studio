@@ -1,4 +1,12 @@
 # Changelog
+## [1.2.0] - 2026-11-29
+- **Đổi góc máy linh hoạt trên từng câu thoại (`DialogueLine.angle`):** mở rộng schema `core/script_models.py` và
+  `engines/talk_video.py` cho phép đặt `angle` (`low_angle`, `reverse`, `side_left`, `side_right`, `medium`) trực tiếp
+  trên cả câu thoại cao trào lẫn cảnh hành động `beat`.
+- **Diễn xuất & tạo dáng linh hoạt hơn (`cast_prompt` & `talk_prompt`):** nhân vật có thể đứng, ngồi, tựa bàn, bước tới,
+  xoay người tự nhiên theo tình huống hài hước thay vì bị cố định ngồi ghế suốt tập (vẫn giữ trật tự trái → phải cho
+  mask người nói).
+
 ## [1.1.0] - 2026-11-29
 - **Bố cục khung hình điện ảnh có chiều sâu (`engines/talk_video.py`):** nâng cấp `cast_prompt` sắp xếp nhân vật theo
   vòng cung tiền cảnh–trung cảnh, dáng nghiêng 3/4 tương tác tự nhiên với bối cảnh & đạo cụ — loại bỏ kiểu xếp hàng ngang

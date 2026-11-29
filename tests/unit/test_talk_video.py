@@ -209,8 +209,8 @@ def test_cast_prompt_is_english_and_seats_each_character(setup) -> None:  # type
     assert seats == sorted(seats)  # described left to right, in cast order (the speaker masks rely on it)
     assert all(word in prompt for word in ("On the left", "In the middle", "On the right"))
     assert SCENE_PROMPTS[script.location_id][:60] in prompt
-    # phone framing: the cast fills the picture, natural depth (not a stiff flat row), natural colours
-    assert "fill the frame" in prompt and "all sitting on low stools" in prompt and "natural soft colours" in prompt
+    # phone framing: the cast fills the picture, natural depth & dynamic poses (standing/sitting), natural colours
+    assert "fill the frame" in prompt and "some standing or leaning" in prompt and "natural soft colours" in prompt
     assert "staggered" in prompt and "never lined up" in prompt
     two = script.model_copy(update={"characters": script.characters[:2]})
     assert "In the middle" not in tv.cast_prompt(two, bible)
@@ -402,3 +402,14 @@ def test_engine_rejects_blank_clips_and_rerenders_corrupt_cache(setup, tmp_path:
     tv.TalkVideoEngine(tmp_path, rerun, FakeRunner()).render(script, tts, bible, P, work)
     assert len(rerun.graphs) == 2
     assert any(any(n["class_type"] == "WanImageToVideo" for n in g.values()) for g in rerun.graphs)
+
+
+def test_spoken_line_can_switch_camera_angle_and_prompts_allow_dynamic_movement(setup) -> None:  # type: ignore[no-untyped-def]
+    bible, script, tts = setup
+    angled = script.model_copy(
+        update={"twist": [script.twist[0].model_copy(update={"angle": "reverse"}), *script.twist[1:]]}
+    )
+    segs = tv.plan_segments(angled, tts.timeline, P).segments
+    twist_seg = next(s for s in segs if s.layer == "twist" and s.speaker)
+    assert twist_seg.angle == "reverse"
+    assert "stand up, lean in" in tv.talk_prompt(twist_seg, angled, bible)
