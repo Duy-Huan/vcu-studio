@@ -16,4 +16,3 @@ jobs:
       - run: ruff check . && ruff format --check .
       - run: mypy src/vcu_studio
       - run: pytest tests/unit tests/integration tests/regression --cov-report=xml
-      - run: packaging/build_mcp_bundle.sh 0.0.0-ci

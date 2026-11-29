@@ -43,6 +43,28 @@ RUN mkdir -p /opt/third_party && cd /opt/third_party \
     && printf 'vcu:\n  base_path: /root/.cache/vcu-models\n  checkpoints: checkpoints\n  unet: unet\n  clip: clip\n  vae: vae\n  loras: loras\n' \
        > ComfyUI/extra_model_paths.yaml
 
+# JoyVASA (MIT): audio -> facial motion -> LivePortrait, animal mode for the anthropomorphic cast (Tier-B lip-sync).
+# It pins torch 2.2 / numpy 1.26 / transformers 4.39, so it gets its own Python 3.10 venv (/opt/joyvasa-venv).
+# torch comes from the cu121 index first: its requirements' --find-links would pick the CPU-only 2.2.2+cpu wheel.
+# nvcc builds X-Pose's MultiScaleDeformableAttention op (animal face crop); no GPU at build time -> FORCE_CUDA + arch 8.6.
+# Weights: `scripts/vcu-container.sh models joyvasa` -> /root/.cache/vcu-models/joyvasa (symlinked as pretrained_weights).
+RUN apt-get update && apt-get install -y --no-install-recommends python3.10-venv python3.10-dev \
+       cuda-nvcc-12-4 cuda-cudart-dev-12-4 cuda-nvrtc-dev-12-4 libcublas-dev-12-4 libcusparse-dev-12-4 \
+       libcusolver-dev-12-4 libcurand-dev-12-4 \
+    && rm -rf /var/lib/apt/lists/* \
+    && cd /opt/third_party && git clone --depth 1 https://github.com/jdh-algo/JoyVASA.git \
+    && python3.10 -m venv /opt/joyvasa-venv \
+    && /opt/joyvasa-venv/bin/pip install --no-cache-dir -U pip wheel "setuptools<71" \
+    && /opt/joyvasa-venv/bin/pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu121 \
+       torch==2.2.2 torchvision==0.17.2 torchaudio==2.2.2 \
+    && grep -vE '^(--find-links|isort|pylint|pre-commit|mlflow)' JoyVASA/requirements.txt > /tmp/joyvasa-req.txt \
+    && /opt/joyvasa-venv/bin/pip install --no-cache-dir -r /tmp/joyvasa-req.txt "huggingface_hub[cli]<0.26" \
+    && cd JoyVASA/src/utils/dependencies/XPose/models/UniPose/ops \
+    && sed -i 's/torch.cuda.is_available() and CUDA_HOME is not None/CUDA_HOME is not None/' setup.py \
+    && CUDA_HOME=/usr/local/cuda-12.4 FORCE_CUDA=1 TORCH_CUDA_ARCH_LIST=8.6 /opt/joyvasa-venv/bin/python setup.py build install \
+    && rm -rf build \
+    && ln -s /root/.cache/vcu-models/joyvasa /opt/third_party/JoyVASA/pretrained_weights
+
 WORKDIR /workspace/vcu-studio
 EXPOSE 8765 8766 8188
 CMD ["sleep", "infinity"]

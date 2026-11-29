@@ -1,3 +1,4 @@
+import json
 import shutil
 from pathlib import Path
 
@@ -34,9 +35,9 @@ def test_init_missing_file(root: Path) -> None:
 
 
 def test_init_keeps_existing_config(root: Path, proposal_path: Path) -> None:
-    (root / "config.yaml").write_text("mcp_port: 9999\n")
+    (root / "config.yaml").write_text("web_port: 9999\n")
     runner.invoke(app, ["init", "--from-html", str(proposal_path)])
-    assert load_config(root).mcp_port == 9999
+    assert load_config(root).web_port == 9999
 
 
 def test_config_cmds(root: Path) -> None:
@@ -83,7 +84,7 @@ def test_assets_prompts_and_check_and_generate(inited: Path) -> None:
     missing = runner.invoke(app, ["assets", "check"])
     assert missing.exit_code == 1 and "MISSING" in missing.output
     gen = runner.invoke(app, ["assets", "generate", "--backend", "placeholder"])
-    assert gen.exit_code == 0 and "264" in gen.output and "blocked 240" in gen.output
+    assert gen.exit_code == 0 and "334" in gen.output and "blocked 240" in gen.output
     assert "vcu assets lock" in gen.output
     assert runner.invoke(app, ["assets", "check"]).exit_code == 1  # heroes wait for locked masters
     for cid in ("cau_vang", "meo_muop", "ba_tam", "bac_truong_thon", "anh_ba_shiper", "den_dat_dai", "cu_ti"):
@@ -108,6 +109,9 @@ def test_assets_generate_options(inited: Path) -> None:
     assert r.exit_code == 0
     assert runner.invoke(app, ["assets", "generate", "--id", "zzz"]).exit_code == 1
     assert runner.invoke(app, ["assets", "generate", "--backend", "bogus"]).exit_code == 1
+    r = runner.invoke(app, ["assets", "generate", "--only", "angles", "--id", "ben_song_tam_ky"])
+    assert r.exit_code == 0 and "blocked 5" in r.output and "scene master" in r.output
+    assert "vcu assets lock" not in r.output  # scenes are never locked like characters
 
 
 def test_assets_lock_unlock(inited: Path) -> None:
@@ -311,22 +315,16 @@ def test_make_runner_default() -> None:
 
 # ------------------------------------------------------------ phase 4 commands
 def test_mcp_command(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    seen: list[tuple[str, str, int]] = []
-    monkeypatch.setattr(cli, "run_server", lambda r, t, h, p: seen.append((t, h, p)))
-    assert runner.invoke(app, ["mcp"]).exit_code == 0
-    assert runner.invoke(app, ["mcp", "--transport", "sse", "--host", "0.0.0.0", "--port", "9000"]).exit_code == 0
-    assert seen == [("stdio", "127.0.0.1", 8766), ("sse", "0.0.0.0", 9000)]
-    assert runner.invoke(app, ["mcp", "--transport", "ws"]).exit_code == 1
+    seen: list[Path] = []
+    monkeypatch.setattr(cli, "run_server", seen.append)
+    assert runner.invoke(app, ["mcp"]).exit_code == 0 and len(seen) == 1
+    assert runner.invoke(app, ["mcp", "--transport", "sse"]).exit_code != 0  # SSE is gone
+    assert runner.invoke(app, ["install-sandbox"]).exit_code != 0
 
 
 def test_mcp_doctor(inited: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     r = runner.invoke(app, ["mcp-doctor"])
-    assert r.exit_code == 0 and "11 tools, 5 resources, 1 prompt" in r.output
-    monkeypatch.setattr(cli.mcp_server, "probe_sse", lambda url: None)
-    assert "reachable" in runner.invoke(app, ["mcp-doctor", "--url", "http://x/sse"]).output
-    monkeypatch.setattr(cli.mcp_server, "probe_sse", lambda url: "refused")
-    bad = runner.invoke(app, ["mcp-doctor", "--url", "http://x/sse"])
-    assert bad.exit_code == 1 and "refused" in bad.output
+    assert r.exit_code == 0 and "16 tools, 5 resources, 1 prompt" in r.output
     monkeypatch.setattr(cli.mcp_server, "EXPECTED", (1, 1, 1))
     assert runner.invoke(app, ["mcp-doctor"]).exit_code == 1
 
@@ -352,15 +350,41 @@ def test_tiktok_upload_command(ready: Path, tmp_path: Path) -> None:
     assert bad.exit_code == 1
 
 
-def test_install_sandbox_commands(tmp_path: Path) -> None:
-    bundle = tmp_path / "b"
-    (bundle / "skills/director/vcu-director").mkdir(parents=True)
-    (bundle / "skills/director/vcu-director/SKILL.md").write_text("s")
-    (bundle / "commands").mkdir()
-    (bundle / "commands/vcu-episode.md").write_text("c")
-    home = tmp_path / "home"
-    r = runner.invoke(app, ["install-sandbox", "--bundle", str(bundle), "--home", str(home), "--mode", "sse"])
-    assert r.exit_code == 0 and "installed" in r.output and (home / ".claude.json").exists()
-    assert "removed" in runner.invoke(app, ["uninstall-sandbox", "--home", str(home)]).output
-    bad = runner.invoke(app, ["install-sandbox", "--bundle", str(bundle), "--home", str(home), "--mode", "ws"])
-    assert bad.exit_code == 1
+def test_docs_list_and_check(root: Path) -> None:
+    d = root / "docs"
+    d.mkdir()
+    shutil.copy(Path(__file__).resolve().parents[2] / "docs" / "architecture.md", d / "architecture.md")
+    listed = runner.invoke(app, ["docs", "list"])
+    assert listed.exit_code == 0 and "docs/architecture.md" in listed.output and "missing" in listed.output
+    bad = runner.invoke(app, ["docs", "check"])
+    assert bad.exit_code == 1 and "docs/user-guide.md: missing" in bad.output
+    (root / "AGENT.md").write_text("rules", encoding="utf-8")  # the docs link back to it
+    for name in ("architecture.md", "architecture.html", "user-guide.md", "user-guide.html"):
+        shutil.copy(Path(__file__).resolve().parents[2] / "docs" / name, d / name)
+    ok = runner.invoke(app, ["docs", "check"])
+    assert ok.exit_code == 0 and "docs OK" in ok.output
+
+
+def test_web_command(inited: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[tuple[str, int]] = []
+    monkeypatch.setattr(cli, "serve_web", lambda root, host, port: seen.append((host, port)))
+    assert runner.invoke(app, ["web"]).exit_code == 0
+    assert runner.invoke(app, ["web", "--host", "0.0.0.0", "--port", "9001"]).exit_code == 0
+    assert seen == [("127.0.0.1", 8765), ("0.0.0.0", 9001)]
+
+
+def test_craft_commands(inited: Path, sample_script: dict) -> None:  # type: ignore[type-arg]
+    url = "https://vnexpress.net/a.html"
+    r = runner.invoke(app, ["craft", "analyze", "--title", "Lừa đảo qua app đầu tư", "--url", url])
+    assert r.exit_code == 0 and "lua_dao_online" in r.output
+    assert runner.invoke(app, ["craft", "analyze", "--title", "x", "--url", "https://ex.vn"]).exit_code == 1
+    r = runner.invoke(app, ["craft", "plan", "--title", "Lừa đảo qua app đầu tư", "--url", url])
+    assert r.exit_code == 0 and "logline" in r.output
+    r = runner.invoke(app, ["craft", "voices", "--chars", "ba_tam"])
+    assert r.exit_code == 0 and "Ghi sổ" in r.output
+    script = inited / "s.json"
+    script.write_text(json.dumps(sample_script), encoding="utf-8")
+    r = runner.invoke(app, ["craft", "review", "--script", str(script)])
+    assert r.exit_code == 1 and "SOURCES_OFFICIAL" in r.output
+    r = runner.invoke(app, ["craft", "actions", "--script", str(script)])
+    assert r.exit_code == 0 and "wide" in r.output

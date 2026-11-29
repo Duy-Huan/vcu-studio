@@ -417,7 +417,7 @@ class IllustratedBackend:
 
     def generate(self, request: ImageRequest) -> Path:
         c = Canvas()
-        if request.kind == "scene":
+        if request.kind in ("scene", "angle"):
             draw_scene(c, SCENES.get(request.id, DEFAULT_SCENE))
             subtitle = "Làng Vườn Cừa"
         else:

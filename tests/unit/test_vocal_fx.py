@@ -7,10 +7,11 @@ from tests.helpers import FakeFfmpeg
 from vcu_studio.config import StudioConfig
 from vcu_studio.core.html_parser import parse_proposal
 from vcu_studio.core.script_models import DialogueLine, EpisodeScript
+from vcu_studio.core.voice_profiles import DEFAULT_PROFILES, timbre_filter
 from vcu_studio.core.vram_guard import NullProbe, VramGuard
 from vcu_studio.engines import lipsync_engine, video_editor
 from vcu_studio.engines.pipeline import Pipeline, PipelineDeps
-from vcu_studio.engines.tts_engine import ToneTtsBackend
+from vcu_studio.engines.tts_engine import SAMPLE_RATE, ToneTtsBackend
 
 BASE = (
     "highpass=f=90,equalizer=f=250:t=q:w=1.5:g=-3,equalizer=f=3200:t=q:w=1.2:g=3.5,"
@@ -83,5 +84,23 @@ def test_pipeline_applies_vocal_chain_per_line(
     Pipeline(root, StudioConfig(), bible, deps).stage_tts(EpisodeScript.model_validate(sample_script), tmp_path / "ep")
     chains = [c[c.index("-af") + 1] for c in runner.cmds if "-af" in c]
     n_lines = len(EpisodeScript.model_validate(sample_script).ordered_lines())
-    assert len(chains) == n_lines and all(ch.startswith(BASE) for ch in chains)
+    assert len(chains) == n_lines and all(BASE in ch for ch in chains)  # a man's timbre filter may come first
     assert sum("acrusher" in ch for ch in chains) == 1 and sum("lowpass=f=3000" in ch for ch in chains) == 1
+
+
+def test_pipeline_applies_each_characters_timbre(
+    root: Path, proposal_html: str, sample_script: dict[str, Any], tmp_path: Path
+) -> None:
+    bible = parse_proposal(proposal_html, universe_name="U", village_name="V", channel_name="C")[0]
+    runner = FakeFfmpeg()
+    deps = PipelineDeps(
+        runner=runner, tts=ToneTtsBackend(2.9), lipsync=lipsync_engine.StaticZoomBackend(),
+        aligner=video_editor.PassthroughAligner(), guard=VramGuard(NullProbe(), lambda: None),
+        prefer_gpu=False, fast=True, fps=10,
+    )  # fmt: skip
+    Pipeline(root, StudioConfig(), bible, deps).stage_tts(EpisodeScript.model_validate(sample_script), tmp_path)
+    chains = [c[c.index("-af") + 1] for c in runner.cmds if "-af" in c]
+    lines = EpisodeScript.model_validate(sample_script).ordered_lines()
+    for (_, line), chain in zip(lines, chains, strict=True):
+        expected = timbre_filter(DEFAULT_PROFILES[line.character_id].timbre, SAMPLE_RATE)
+        assert chain.startswith(expected + ",highpass" if expected else "highpass")

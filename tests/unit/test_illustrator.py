@@ -57,6 +57,8 @@ def test_unknown_ids_and_shots_fall_back(root: Path) -> None:
     expr = char.model_copy(update={"kind": "model", "shot": "expr_laughing"})
     assert Image.open(b.generate(expr)).size == (1080, 1920)
     assert Image.open(b.generate(scene)).size == (1080, 1920)
+    angle = scene.model_copy(update={"kind": "angle", "shot": "angle_aerial", "out_path": "assets/s/aerial.png"})
+    assert Image.open(b.generate(angle)).size == (1080, 1920)  # a camera angle is drawn as its scene
 
 
 def test_font_fallback(root: Path) -> None:

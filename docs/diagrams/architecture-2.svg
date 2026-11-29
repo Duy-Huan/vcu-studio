@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img" aria-label="Layers: shells, StudioService, engines, core, adapters">
+<defs><marker id="a2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+<text x="20" y="28" class="d-title">Vỏ mỏng (không chứa nghiệp vụ)</text>
+<rect x="20" y="40" width="250" height="48" rx="8" class="d-box"/><text x="145" y="69" text-anchor="middle" class="d-text">cli.py · Typer</text>
+<rect x="335" y="40" width="250" height="48" rx="8" class="d-box"/><text x="460" y="69" text-anchor="middle" class="d-text">mcp_server.py · FastMCP</text>
+<rect x="650" y="40" width="250" height="48" rx="8" class="d-box"/><text x="775" y="69" text-anchor="middle" class="d-text">web/app.py · FastAPI + HTMX</text>
+<path d="M145 88 L430 120" class="d-line" marker-end="url(#a2h)"/><path d="M460 88 V118" class="d-line" marker-end="url(#a2h)"/><path d="M775 88 L490 120" class="d-line" marker-end="url(#a2h)"/>
+<rect x="300" y="122" width="320" height="56" rx="10" class="d-box2"/><text x="460" y="146" text-anchor="middle" class="d-text">service.StudioService</text><text x="460" y="165" text-anchor="middle" class="d-small">@safe → {"ok", ..., "code"} · không raise</text>
+<path d="M460 178 V204" class="d-line" marker-end="url(#a2h)"/>
+<rect x="20" y="206" width="880" height="108" rx="12" class="d-group"/><text x="36" y="228" class="d-title">engines/</text>
+<g class="d-text" text-anchor="middle">
+<rect x="36" y="240" width="130" height="58" rx="8" class="d-box"/><text x="101" y="265">news_scraper</text><text x="101" y="283" class="d-small">→ script_builder</text>
+<rect x="180" y="240" width="150" height="58" rx="8" class="d-box"/><text x="255" y="265">image_gen</text><text x="255" y="283" class="d-small">character_model</text>
+<rect x="344" y="240" width="250" height="58" rx="8" class="d-box"/><text x="469" y="265">pipeline</text><text x="469" y="283" class="d-small">tts · lipsync · shot_director · video_editor</text>
+<rect x="608" y="240" width="130" height="58" rx="8" class="d-box"/><text x="673" y="265">tiktok_uploader</text><text x="673" y="283" class="d-small">private + AI label</text>
+<rect x="752" y="240" width="132" height="58" rx="8" class="d-box"/><text x="818" y="265">illustrator</text><text x="818" y="283" class="d-small">fallback không GPU</text>
+</g>
+<path d="M460 314 V338" class="d-line" marker-end="url(#a2h)"/>
+<rect x="20" y="340" width="880" height="56" rx="12" class="d-group"/><text x="36" y="362" class="d-title">core/</text>
+<text x="470" y="384" text-anchor="middle" class="d-text">lore_manager · html_parser · job_manager (SQLite) · vram_guard · duration_policy · runner.Runner · atomic · docs_check</text>
+<path d="M460 396 V420" class="d-dash" marker-end="url(#a2h)"/><text x="470" y="414" class="d-small">Protocol + DI (test tiêm fake → 100% coverage)</text>
+<rect x="120" y="422" width="680" height="40" rx="8" class="d-box3"/><text x="460" y="447" text-anchor="middle" class="d-text">Adapter thật: FFmpeg · ComfyUI HTTP · JoyVASA · edge-tts · Whisper · Playwright · NVML</text>
+</svg>

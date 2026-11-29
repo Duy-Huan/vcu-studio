@@ -1,29 +1,27 @@
-"""Sandbox installer: wires the VCU MCP server + director skill into claude / agy / codex configs."""
+"""Wires the three agent CLIs of the studio container to the local VCU MCP server.
+
+The studio image ships claude, agy and codex next to the server, so each one launches `vcu mcp` directly over stdio.
+The container entrypoint runs this on every start (idempotent) with the system Python: stdlib only. Nothing outside
+the container is touched.
+"""
 
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
+import sys
 from pathlib import Path
 from typing import Any
 
 SERVER = "vcu-studio"
+VCU_BIN = "/opt/vcu-venv/bin/vcu"
 BEGIN = "# >>> vcu-studio >>>"
 END = "# <<< vcu-studio <<<"
-MANIFEST = ".vcu-studio-install.json"
 
 
 class InstallError(Exception):
     pass
-
-
-def _entry(client: str, mode: str, url: str, vcu_home: str | None) -> dict[str, Any]:
-    if mode == "sse":
-        return {"type": "sse", "url": url} if client == "claude" else {"serverUrl": url}
-    entry: dict[str, Any] = {"command": "vcu", "args": ["mcp"]}
-    if vcu_home:
-        entry["env"] = {"VCU_HOME": vcu_home}
-    return entry
 
 
 def _load_json(path: Path) -> dict[str, Any]:
@@ -43,30 +41,20 @@ def set_json_server(path: Path, entry: dict[str, Any]) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def remove_json_server(path: Path) -> bool:
+def remove_toml_block(path: Path) -> None:
     if not path.exists():
-        return False
-    data = _load_json(path)
-    removed = data.get("mcpServers", {}).pop(SERVER, None) is not None
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return removed
-
-
-def remove_toml_block(path: Path) -> bool:
-    if not path.exists():
-        return False
+        return
     text = path.read_text(encoding="utf-8")
     if BEGIN not in text:
-        return False
+        return
     head, _, rest = text.partition(BEGIN)
     _, _, tail = rest.partition(END)
     path.write_text(head.rstrip("\n") + ("\n" if head.strip() else "") + tail.lstrip("\n"), encoding="utf-8")
-    return True
 
 
-def set_toml_block(path: Path, mode: str, url: str) -> None:
+def set_toml_block(path: Path, project: Path) -> None:
     remove_toml_block(path)
-    body = f'url = "{url}"' if mode == "sse" else 'command = "vcu"\nargs = ["mcp"]'
+    body = f'command = "{VCU_BIN}"\nargs = ["mcp"]\nenv = {{ VCU_HOME = {json.dumps(str(project))} }}'
     existing = path.read_text(encoding="utf-8") if path.exists() else ""
     sep = "" if not existing or existing.endswith("\n") else "\n"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -79,55 +67,42 @@ def _copy_dir(src: Path, dst: Path) -> None:
     shutil.copytree(src, dst)
 
 
-def install(bundle: Path, home: Path, mode: str, url: str, vcu_home: str | None = None) -> list[str]:
-    if mode not in ("sse", "stdio"):
-        raise InstallError("mode must be 'sse' or 'stdio'")
-    if mode == "sse" and not url:
-        raise InstallError("sse mode needs a url (e.g. http://127.0.0.1:8766/sse)")
+def install(bundle: Path, home: Path, project: Path) -> list[str]:
     skill = bundle / "skills" / "director" / "vcu-director"
-    command = bundle / "commands" / "vcu-episode.md"
+    command = bundle / ".claude" / "commands" / "vcu-episode.md"
     if not skill.is_dir() or not command.is_file():
-        raise InstallError(f"bundle incomplete: expected {skill} and {command}")
+        raise InstallError(f"app incomplete: expected {skill} and {command}")
+    entry = {"command": VCU_BIN, "args": ["mcp"], "env": {"VCU_HOME": str(project)}}
     claude_json = home / ".claude.json"
-    agy_json = home / ".gemini" / "antigravity" / "mcp_config.json"
+    agy_json = home / ".gemini" / "config" / "mcp_config.json"
     codex_toml = home / ".codex" / "config.toml"
-    set_json_server(claude_json, _entry("claude", mode, url, vcu_home))
-    set_json_server(agy_json, _entry("agy", mode, url, vcu_home))
-    set_toml_block(codex_toml, mode, url)
+    set_json_server(claude_json, {"type": "stdio", **entry})
+    set_json_server(agy_json, entry)
+    set_toml_block(codex_toml, project)
     claude_skill = home / ".claude" / "skills" / "vcu-director"
-    agy_skill = home / ".gemini" / "antigravity" / "skills" / "vcu-director"
+    agy_skill = home / ".gemini" / "config" / "skills" / "vcu-director"
     _copy_dir(skill, claude_skill)
     _copy_dir(skill, agy_skill)
     claude_cmd = home / ".claude" / "commands" / "vcu-episode.md"
     claude_cmd.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(command, claude_cmd)
-    installed = [str(p) for p in (claude_json, agy_json, codex_toml, claude_skill, agy_skill, claude_cmd)]
-    (home / MANIFEST).write_text(json.dumps({"mode": mode, "paths": installed}, indent=2), encoding="utf-8")
-    return installed
+    return [str(p) for p in (claude_json, agy_json, codex_toml, claude_skill, agy_skill, claude_cmd)]
 
 
-def uninstall(home: Path) -> list[str]:
-    manifest = home / MANIFEST
-    if not manifest.exists():
-        return []
-    removed: list[str] = []
-    for path, action in (
-        (home / ".claude.json", remove_json_server),
-        (home / ".gemini" / "antigravity" / "mcp_config.json", remove_json_server),
-        (home / ".codex" / "config.toml", remove_toml_block),
-    ):
-        if action(path):
-            removed.append(str(path))
-    for target in (
-        home / ".claude" / "skills" / "vcu-director",
-        home / ".gemini" / "antigravity" / "skills" / "vcu-director",
-    ):
-        if target.exists():
-            shutil.rmtree(target)
-            removed.append(str(target))
-    command = home / ".claude" / "commands" / "vcu-episode.md"
-    if command.exists():
-        command.unlink()
-        removed.append(str(command))
-    manifest.unlink()
-    return removed
+def run(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="vcu-wire-agents")
+    parser.add_argument("--bundle", type=Path, required=True)
+    parser.add_argument("--home", type=Path, default=Path.home())
+    parser.add_argument("--project", type=Path, required=True)
+    args = parser.parse_args(argv)
+    try:
+        for path in install(args.bundle, args.home, args.project):
+            print(f"wired {path}")
+    except InstallError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(run(sys.argv[1:]))

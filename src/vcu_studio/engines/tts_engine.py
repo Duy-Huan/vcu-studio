@@ -7,6 +7,7 @@ import asyncio
 import importlib
 import math
 import struct
+import time
 import wave
 from collections.abc import Callable
 from pathlib import Path
@@ -108,8 +109,15 @@ class ToneTtsBackend:
 
 
 class EdgeTtsBackend:
-    def __init__(self, runner: Runner, loader: Callable[[str], Any] = importlib.import_module) -> None:
-        self.runner, self.loader = runner, loader
+    ATTEMPTS = 6  # the online service intermittently answers with no audio, whatever the voice settings
+
+    def __init__(
+        self,
+        runner: Runner,
+        loader: Callable[[str], Any] = importlib.import_module,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> None:
+        self.runner, self.loader, self.sleep = runner, loader, sleep
 
     def synthesize(self, text: str, voice: Voice, out: Path) -> None:
         try:
@@ -118,7 +126,16 @@ class EdgeTtsBackend:
             raise TtsError("edge-tts is not installed (pip install 'vcu-studio[gpu]')") from exc
         out.parent.mkdir(parents=True, exist_ok=True)
         mp3 = out.with_suffix(".mp3")
-        asyncio.run(edge.Communicate(text, voice.edge_voice, rate=voice.rate, pitch=voice.pitch).save(str(mp3)))
+        failed = 0
+        while True:
+            try:
+                asyncio.run(edge.Communicate(text, voice.edge_voice, rate=voice.rate, pitch=voice.pitch).save(str(mp3)))
+                break
+            except Exception as exc:  # edge-tts raises several unrelated types, network errors included
+                failed += 1
+                if failed == self.ATTEMPTS:
+                    raise TtsError(f"edge-tts: no audio after {failed} attempts for '{text[:60]}': {exc}") from exc
+                self.sleep(2.0 ** (failed - 1))
         self.runner.run(["ffmpeg", "-y", "-i", str(mp3), "-ar", str(SAMPLE_RATE), "-ac", "1", str(out)])
 
 
@@ -232,7 +249,7 @@ def synthesize_script(
                     wav=wav_path,
                 )
             )
-            pause = int(line.pause_after_sec * SAMPLE_RATE)
+            pause = int((line.pause_after_sec + line.beat_seconds()) * SAMPLE_RATE)
             out.writeframes(b"\x00\x00" * pause)
             cursor += duration + pause / SAMPLE_RATE
     return TtsResult(timeline=timeline, dialogue_wav=dialogue, total_sec=cursor)

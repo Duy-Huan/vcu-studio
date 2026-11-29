@@ -16,8 +16,8 @@ from vcu_studio.core.job_manager import JobManager
 from vcu_studio.core.lore_manager import LoreManager
 from vcu_studio.core.runner import Runner, SubprocessRunner
 from vcu_studio.core.script_models import EpisodeScript
-from vcu_studio.engines import character_model, image_gen, news_scraper
-from vcu_studio.engines.news_scraper import FeedFetcher
+from vcu_studio.engines import character_model, image_gen, news_scraper, satire_craft
+from vcu_studio.engines.news_scraper import FeedFetcher, NewsItem
 from vcu_studio.engines.pipeline import prepare_render
 from vcu_studio.engines.script_builder import (
     build_director_brief,
@@ -29,6 +29,10 @@ from vcu_studio.engines.tiktok_uploader import TiktokUploaderLib, UploaderBacken
 from vcu_studio.engines.video_editor import probe_duration
 
 P = ParamSpec("P")
+
+
+class SatireBlocked(Exception):
+    code = "SATIRE_BLOCKED"
 
 
 def safe(fn: Callable[P, dict[str, Any]]) -> Callable[P, dict[str, Any]]:
@@ -104,6 +108,84 @@ class StudioService:
             "prompt": render_brief_prompt(brief),
             "path": str(path.relative_to(self.root)),
         }
+
+    # ------------------------------------------------------------- craft tools
+    @staticmethod
+    def _analyze(title: str, url: str, summary: str) -> satire_craft.SatireAnalysis:
+        return satire_craft.analyze_news(NewsItem(title=title, summary=summary, source="manual", url=url))
+
+    @safe
+    def satire_analysis(self, title: str, url: str, summary: str = "") -> dict[str, Any]:
+        analysis = self._analyze(title, url, summary)
+        out: dict[str, Any] = {"ok": analysis.ok, "analysis": analysis.model_dump(mode="json")}
+        if not analysis.ok:
+            out.update(code=SatireBlocked.code, error=", ".join(analysis.issues + analysis.blocked))
+        return out
+
+    @safe
+    def story_plan(
+        self,
+        title: str,
+        url: str,
+        summary: str = "",
+        angle: int = 0,
+        characters: str | None = None,
+        scene_id: str | None = None,
+    ) -> dict[str, Any]:
+        analysis = self._analyze(title, url, summary)
+        if not analysis.ok:
+            raise SatireBlocked(", ".join(analysis.issues + analysis.blocked))
+        chosen = analysis.angles[min(angle, len(analysis.angles) - 1)]
+        cast = characters.split(",") if characters else chosen.cast
+        cfg, lm = load_config(self.root), self._lore()
+        bible = lm.load_bible()
+        brief = build_director_brief(
+            bible,
+            lm.load_state(),
+            cfg.duration,
+            topic=title,
+            characters=cast,
+            scene_id=scene_id or chosen.location,
+            root=self.root,
+        )
+        acts = [satire_craft.ActSpec(**spec.model_dump(exclude={"purpose"})) for spec in brief.structure]
+        pay_off = brief.pay_off_setup.text if brief.pay_off_setup else None
+        angle_used = chosen.model_copy(update={"cast": cast, "location": brief.location.id})
+        plan = satire_craft.plan_story(analysis, angle_used, acts, pay_off, brief.easter_eggs)
+        by_id = {c.id: c for c in bible.characters}
+        guide = satire_craft.dialogue_guide([by_id[c] for c in cast])
+        path = self.root / "output" / f"ep_{brief.episode:03d}" / "story_plan.json"
+        payload = {"plan": plan.model_dump(mode="json"), "dialogue": guide.model_dump(mode="json")}
+        atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+        return {
+            "ok": True,
+            **payload,
+            "brief": brief.model_dump(mode="json"),
+            "prompt": render_brief_prompt(brief),
+            "path": str(path.relative_to(self.root)),
+        }
+
+    @safe
+    def dialogue_guide(self, characters: str) -> dict[str, Any]:
+        by_id = {c.id: c for c in self._lore().load_bible().characters}
+        ids = characters.split(",")
+        unknown = [c for c in ids if c not in by_id]
+        if unknown:
+            raise KeyError(f"unknown characters: {', '.join(unknown)}")
+        return {"ok": True, "guide": satire_craft.dialogue_guide([by_id[c] for c in ids]).model_dump(mode="json")}
+
+    @safe
+    def review_script(self, script_json: str) -> dict[str, Any]:
+        review = satire_craft.review_script(EpisodeScript.model_validate_json(script_json))
+        out: dict[str, Any] = {"ok": review.passed, "review": review.model_dump(mode="json")}
+        if not review.passed:
+            out.update(code="CRAFT_REVIEW_FAILED", error=f"score {review.score} < {satire_craft.PASS_SCORE}")
+        return out
+
+    @safe
+    def shot_actions(self, script_json: str) -> dict[str, Any]:
+        actions = satire_craft.plan_actions(EpisodeScript.model_validate_json(script_json))
+        return {"ok": True, "actions": [a.model_dump(mode="json") for a in actions]}
 
     @safe
     def save_script(self, script_json: str) -> dict[str, Any]:

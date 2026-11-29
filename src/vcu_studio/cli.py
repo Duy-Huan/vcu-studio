@@ -6,14 +6,16 @@ import asyncio
 import json
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import typer
 import yaml
 
 from vcu_studio import config as cfg_mod
-from vcu_studio import installer, mcp_server
+from vcu_studio import mcp_server
 from vcu_studio.config import ConfigError, load_config, project_root, reset_config, save_config, set_config_value
 from vcu_studio.core.atomic import atomic_write_text
+from vcu_studio.core.docs_check import DOC_NAMES, check_docs
 from vcu_studio.core.doctor import run_doctor
 from vcu_studio.core.duration_policy import DurationError
 from vcu_studio.core.html_parser import ParseError
@@ -37,6 +39,7 @@ from vcu_studio.engines.tts_engine import TtsError
 from vcu_studio.engines.video_editor import EditorError
 from vcu_studio.mcp_server import run_server
 from vcu_studio.service import StudioService
+from vcu_studio.web.app import serve_web
 
 app = typer.Typer(help="VCU Studio - Anh em Vườn Cừa video factory", no_args_is_help=True)
 config_app = typer.Typer(help="Show or change config.yaml", no_args_is_help=True)
@@ -51,6 +54,12 @@ app.add_typer(news_app, name="news")
 tiktok_app = typer.Typer(help="TikTok publisher (private by default, > 1 minute only)", no_args_is_help=True)
 app.add_typer(script_app, name="script")
 app.add_typer(tiktok_app, name="tiktok")
+docs_app = typer.Typer(help="Architecture + user guide (.md and .html)", no_args_is_help=True)
+app.add_typer(docs_app, name="docs")
+craft_app = typer.Typer(
+    help="Director craft: satire analysis, story plan, voices, review, shot actions", no_args_is_help=True
+)
+app.add_typer(craft_app, name="craft")
 
 
 def say(msg: str) -> None:
@@ -60,6 +69,71 @@ def say(msg: str) -> None:
 def fail(msg: str) -> typer.Exit:
     typer.echo(f"ERROR: {msg}")
     return typer.Exit(1)
+
+
+def _emit(result: dict[str, Any]) -> None:
+    """Print a StudioService result as JSON; exit 1 when it is not ok."""
+    say(json.dumps(result, ensure_ascii=False, indent=2))
+    if not result["ok"]:
+        raise typer.Exit(1)
+
+
+@craft_app.command("analyze")
+def craft_analyze(title: str = typer.Option(...), url: str = typer.Option(...), summary: str = "") -> None:
+    """Satire angles of an official news article."""
+    _emit(StudioService(project_root()).satire_analysis(title, url, summary))
+
+
+@craft_app.command("plan")
+def craft_plan(
+    title: str = typer.Option(...),
+    url: str = typer.Option(...),
+    summary: str = "",
+    angle: int = 0,
+    chars: str | None = None,
+    scene: str | None = None,
+) -> None:
+    """Story plan (logline, 4-act beats) + dialogue guide + brief; saves output/ep_XXX/story_plan.json."""
+    _emit(StudioService(project_root()).story_plan(title, url, summary, angle, chars, scene))
+
+
+@craft_app.command("voices")
+def craft_voices(chars: str = typer.Option(..., help="comma-separated character ids")) -> None:
+    """Dialogue guide (voice, catchphrases, Quảng Nam words) for the cast."""
+    _emit(StudioService(project_root()).dialogue_guide(chars))
+
+
+@craft_app.command("review")
+def craft_review(script: Path = typer.Option(..., exists=True)) -> None:
+    """Score the satire craft of a script (exit 1 below the bar)."""
+    _emit(StudioService(project_root()).review_script(script.read_text(encoding="utf-8")))
+
+
+@craft_app.command("actions")
+def craft_actions(script: Path = typer.Option(..., exists=True)) -> None:
+    """Body action + camera for every line (image-to-video plan)."""
+    _emit(StudioService(project_root()).shot_actions(script.read_text(encoding="utf-8")))
+
+
+@docs_app.command("list")
+def docs_list() -> None:
+    """Print the doc files (open the .html in a browser, or /docs on the WebGUI)."""
+    root = project_root()
+    for name in DOC_NAMES:
+        for ext in ("md", "html"):
+            path = root / "docs" / f"{name}.{ext}"
+            say(f"docs/{name}.{ext}  {'ok' if path.exists() else 'missing'}")
+
+
+@docs_app.command("check")
+def docs_check() -> None:
+    """Verify the 4 doc files exist, are valid HTML, have no broken links and keep .md/.html sections in sync."""
+    problems = check_docs(project_root())
+    for line in problems:
+        say(f"ERROR {line}")
+    if problems:
+        raise typer.Exit(1)
+    say("docs OK")
 
 
 @app.command()
@@ -161,7 +235,9 @@ def assets_prompts(season: str | None = typer.Option(None, help="auto | spring_b
 def assets_generate(
     backend: str | None = typer.Option(None, help="placeholder | comfyui (default: config.image_backend)"),
     only: str | None = typer.Option(
-        None, help="masters | model (derived from the locked master) | scenes | keyframes (character in a location)"
+        None,
+        help="masters | model (derived from the locked master) | scenes | angles (camera set-ups of each scene) | "
+        "keyframes (character in a location)",
     ),
     ids: list[str] | None = typer.Option(None, "--id", help="limit to character/location ids"),
     locations: list[str] | None = typer.Option(None, "--location", help="keyframes: limit to location ids"),
@@ -185,8 +261,11 @@ def assets_generate(
         f"{len(results)} assets via {engine.name} ({resolved}): generated {made}, skipped {skipped}, "
         f"blocked {len(blocked)}"
     )
-    if blocked:
-        names = " ".join(sorted({r.request.id for r in blocked}))
+    waiting_scenes = sorted({r.request.id for r in blocked if r.request.kind == "angle"})
+    if waiting_scenes:
+        say(f"angles wait for their scene master (run --only scenes first): {' '.join(waiting_scenes)}")
+    names = " ".join(sorted({r.request.id for r in blocked if r.request.kind != "angle"}))
+    if names:
         say("blocked until the master is approved: review assets/characters/<id>/model/master.png, then")
         say(f"  vcu assets lock {names}")
 
@@ -376,32 +455,30 @@ def lore_commit(script: Path = typer.Option(..., "--script"), video: Path = type
     say(f"episode {state.episode_count} committed ({seconds:.1f}s), phase {state.current_phase}")
 
 
-@app.command("mcp")
-def mcp_cmd(
-    transport: str = typer.Option("stdio", help="stdio | sse"),
+@app.command("web")
+def web_cmd(
     host: str = typer.Option("127.0.0.1"),
-    port: int | None = typer.Option(None, help="default: config.mcp_port"),
+    port: int | None = typer.Option(None, help="default: config.web_port (8765)"),
 ) -> None:
-    """Run the MCP server (stdio for local agents, sse for the sandbox bridge)."""
-    if transport not in ("stdio", "sse"):
-        raise fail("transport must be stdio or sse")
+    """Run the WebGUI dashboard (FastAPI + HTMX)."""
     root = project_root()
-    run_server(root, transport, host, port or load_config(root).mcp_port)
+    serve_web(root, host, port or load_config(root).web_port)
+
+
+@app.command("mcp")
+def mcp_command() -> None:
+    """Run the MCP server over stdio (the studio's agent CLIs start it inside the container)."""
+    run_server(project_root())
 
 
 @app.command("mcp-doctor")
-def mcp_doctor(
-    url: str | None = typer.Option(None, help="SSE endpoint to probe, e.g. http://127.0.0.1:8766/sse"),
-) -> None:
-    """Verify the MCP server registry (and optionally a running SSE endpoint)."""
+def mcp_doctor() -> None:
+    """Verify the MCP server registry."""
     server = mcp_server.create_server(StudioService(project_root()))
     counts = asyncio.run(mcp_server.inspect_server(server))
     good = counts == mcp_server.EXPECTED
     say(f"[{'OK' if good else 'FAIL'}] registry: {counts[0]} tools, {counts[1]} resources, {counts[2]} prompt")
-    problem = mcp_server.probe_sse(url) if url else None
-    if url:
-        say(f"[{'OK' if problem is None else 'FAIL'}] sse {url}: {problem or 'reachable'}")
-    if not good or problem:
+    if not good:
         raise typer.Exit(1)
 
 
@@ -429,29 +506,6 @@ def tiktok_upload(
     say(json.dumps(result, ensure_ascii=False, indent=2))
     if not result["ok"]:
         raise typer.Exit(1)
-
-
-@app.command("install-sandbox")
-def install_sandbox(
-    bundle: Path = typer.Option(..., "--bundle", help="extracted vcu-mcp-bundle directory"),
-    mode: str = typer.Option("sse", help="sse | stdio"),
-    url: str = typer.Option("http://127.0.0.1:8766/sse", help="SSE endpoint exposed by the vcu-studio container"),
-    home: Path | None = typer.Option(None, "--home", help="default: $HOME"),
-    vcu_home: str | None = typer.Option(None, "--vcu-home", help="VCU_HOME for stdio mode"),
-) -> None:
-    """Configure claude-cli / agy-cli / codex in this sandbox to use the VCU MCP server."""
-    try:
-        done = installer.install(bundle, home or Path.home(), mode, url, vcu_home)
-    except installer.InstallError as exc:
-        raise fail(str(exc)) from exc
-    for path in done:
-        say(f"installed {path}")
-
-
-@app.command("uninstall-sandbox")
-def uninstall_sandbox(home: Path | None = typer.Option(None, "--home")) -> None:
-    for path in installer.uninstall(home or Path.home()):
-        say(f"removed {path}")
 
 
 def main() -> None:

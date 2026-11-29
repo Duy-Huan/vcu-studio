@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" role="img" aria-label="Render sequence through VramGuard stages">
+<defs><marker id="a5h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+<g text-anchor="middle">
+<rect x="10" y="10" width="120" height="40" rx="8" class="d-box2"/><text x="70" y="35" class="d-text">Pipeline</text>
+<rect x="160" y="10" width="160" height="40" rx="8" class="d-box2"/><text x="240" y="35" class="d-text">VramGuard</text>
+<rect x="350" y="10" width="130" height="40" rx="8" class="d-box"/><text x="415" y="35" class="d-text">edge_tts</text>
+<rect x="500" y="10" width="150" height="40" rx="8" class="d-box"/><text x="575" y="35" class="d-text">JoyVASA+LivePortrait</text>
+<rect x="670" y="10" width="110" height="40" rx="8" class="d-box"/><text x="725" y="35" class="d-text">Whisper</text>
+<rect x="800" y="10" width="110" height="40" rx="8" class="d-box"/><text x="855" y="35" class="d-text">FFmpeg NVENC</text>
+</g>
+<g class="d-dash"><path d="M70 50V350"/><path d="M240 50V350"/><path d="M415 50V350"/><path d="M575 50V350"/><path d="M725 50V350"/><path d="M855 50V350"/></g>
+<path d="M70 78H234" class="d-line" marker-end="url(#a5h)"/><text x="78" y="72" class="d-small">stage tts · 4000MB</text>
+<path d="M240 98H409" class="d-line" marker-end="url(#a5h)"/><text x="250" y="92" class="d-small">câu thoại → wav + FX giọng</text>
+<path d="M70 140H234" class="d-line" marker-end="url(#a5h)"/><text x="78" y="134" class="d-small">stage lipsync · 9000MB</text>
+<path d="M240 160H569" class="d-line" marker-end="url(#a5h)"/><text x="250" y="154" class="d-small">keyframe + wav → clip mặt chuyển động (paste-back 1080x1920)</text>
+<path d="M70 202H234" class="d-line" marker-end="url(#a5h)"/><text x="78" y="196" class="d-small">stage whisper · 3000MB</text>
+<path d="M240 222H719" class="d-line" marker-end="url(#a5h)"/><text x="250" y="216" class="d-small">căn thời gian phụ đề</text>
+<path d="M70 264H234" class="d-line" marker-end="url(#a5h)"/><text x="78" y="258" class="d-small">stage encode · 500MB</text>
+<path d="M240 284H849" class="d-line" marker-end="url(#a5h)"/><text x="250" y="278" class="d-small">shot → concat → mix -14 LUFS → grade + .ass → mp4</text>
+<path d="M855 326H76" class="d-line" marker-end="url(#a5h)"/><text x="300" y="320" class="d-small">ffprobe gate ≥ 61s (thiếu → xóa file, DURATION_TOO_SHORT)</text>
+<text x="246" y="122" class="d-small">↺ release: gc + empty_cache sau mỗi stage</text>
+</svg>

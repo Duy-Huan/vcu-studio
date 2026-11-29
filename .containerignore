@@ -1,3 +1,17 @@
-# The image only needs pyproject.toml; the repo is bind-mounted at runtime.
-*
-!pyproject.toml
+.git
+output
+dist
+**/__pycache__
+**/*.pyc
+.venv
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.coverage*
+coverage.xml
+assets/references
+data/jobs.db
+data/backups
+data/tiktok_cookies.txt
+**/.env
+.claude/settings.local.json

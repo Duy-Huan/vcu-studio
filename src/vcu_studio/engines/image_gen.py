@@ -20,7 +20,9 @@ from vcu_studio.config import StudioConfig
 from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.models import Character, WorldBible
 from vcu_studio.engines import character_model as cm
+from vcu_studio.engines import scene_angles as sa
 from vcu_studio.engines.character_model import CharacterLockError
+from vcu_studio.engines.sign_painter import paint_sign
 
 # Look of the channel: 3D-animated anthropomorphic animals as rustic, funny Vietnamese villagers (the uncles and
 # aunties of a xóm), inside a photographic Hương Trà village. FLUX ignores the negative prompt (cfg 1): everything
@@ -58,6 +60,7 @@ KEEP_IDENTITY = (
     "Keep this exact same character: same face, same fur colours and markings, same hair, same outfit, same body "
     "proportions, same 3D animation style."
 )
+# Every camera angle of a location is edited from its scene master, so the place itself never changes.
 STUDIO_BACKDROP = "plain flat light grey seamless studio background, soft even studio lighting"
 HERO_BACKDROP = (
     "in a photorealistic real-world street scene of Huong Tra village, Vườn Cừa (Vuon Cua), Tam Ky, Quang Nam, "
@@ -76,7 +79,15 @@ NEGATIVE = (
 _STYLE_TAGS = re.compile(r"(,\s*(photorealistic( cinematic)?\s*)?9:16\s*)+$")
 SCENE_NEGATIVE = (
     "cartoon, anime, 3d render, CGI, plastic skin, overly saturated neon colors, modern skyscrapers, "
-    "wide asphalt highway, western architecture, blurry, distorted hands, extra limbs, watermark, text, logo"
+    "wide asphalt highway, western architecture, blurry, distorted hands, extra limbs, watermark, logo, "
+    "chinese characters, kanji, hanzi, chinese calligraphy, chinese temple gate"
+)
+# Name boards whose lettering is repainted after generation (engines/sign_painter).
+SCENE_SIGNS = {"cong_lang_bang_tin": "HƯƠNG TRÀ"}
+# FLUX invents Chinese characters on gates and banners unless told otherwise (and FLUX-dev ignores negatives at cfg 1).
+VIETNAMESE_SIGNS = (
+    "Any visible signs, banners and notices are written in Vietnamese with Latin letters and diacritics, "
+    "never Chinese characters"
 )
 # Real-world anchor: Vườn Cừa is the ancient-tree garden of Hương Trà village (phường Hòa Hương, Tam Kỳ) on the Tam Kỳ
 # river. Distilled from press photos in assets/references/huong_tra/ (see README there for sources).
@@ -105,8 +116,8 @@ SCENE_PROMPTS: dict[str, str] = {
     ),
     "cong_lang_bang_tin": (
         "The village gate and culture bulletin corner of Huong Tra village, Tam Ky: a modest whitewashed concrete gate "
-        "with red banner lettering, a grey metal ward loudspeaker on a utility pole, a glass-fronted notice board pinned "
-        "with land-planning and residents-meeting notices, carved wooden direction signs on posts, colourful triangle "
+        'whose arched red name board reads "HƯƠNG TRÀ" in large yellow Vietnamese letters, a grey metal ward '
+        "loudspeaker on a utility pole, a glass-fronted notice board pinned with Vietnamese land-planning and residents-meeting notices, carved wooden direction signs on posts, colourful triangle "
         "bunting, under the arching crowns of centuries-old sua trees lining the narrow concrete lane. Bright overcast "
         "daylight."
     ),
@@ -232,7 +243,7 @@ class ImageGenError(Exception):
 
 class ImageRequest(BaseModel):
     id: str
-    kind: Literal["character", "scene", "model", "keyframe"]
+    kind: Literal["character", "scene", "model", "keyframe", "angle"]
     shot: str
     title: str
     prompt: str
@@ -245,6 +256,8 @@ class ImageRequest(BaseModel):
     gen_height: int = 1472
     # Project-relative locked master this image is derived from (FLUX Kontext); None = text-to-image.
     reference: str | None = None
+    # Exact Vietnamese name repainted onto the scene's red name board (FLUX cannot spell diacritics).
+    sign_text: str | None = None
 
 
 class GeneratedAsset(BaseModel):
@@ -330,8 +343,8 @@ def build_requests(
     locations: list[str] | None = None,
     season: str = "summer",
 ) -> list[ImageRequest]:
-    if only not in (None, "masters", "model", "scenes", "keyframes"):
-        raise ImageGenError("--only must be 'masters', 'model', 'scenes' or 'keyframes'")
+    if only not in (None, "masters", "model", "scenes", "angles", "keyframes"):
+        raise ImageGenError("--only must be 'masters', 'model', 'scenes', 'angles' or 'keyframes'")
     if season not in SEASON_LOOK:
         raise ImageGenError(f"unknown season '{season}' (use spring_bloom|summer|winter)")
     known = {c.id for c in bible.characters} | {loc.id for loc in bible.locations}
@@ -423,12 +436,29 @@ def build_requests(
                     shot="master",
                     title=loc.name,
                     prompt=f"{SCENE_STYLE}, empty establishing scene with no characters, wide shot with open space "
-                    f"in the lower half for characters, {desc} {HUONG_TRA_LOOK}. {season_look}",
+                    f"in the lower half for characters, {desc} {HUONG_TRA_LOOK}. {season_look} {VIETNAMESE_SIGNS}.",
                     negative=SCENE_NEGATIVE,
                     seed=_seed(loc.id, "master"),
                     out_path=loc.scene_image,
+                    sign_text=SCENE_SIGNS.get(loc.id),
                 )
             )
+    if only in (None, "angles"):
+        for loc in bible.locations:
+            for angle in sa.ANGLES:
+                reqs.append(
+                    ImageRequest(
+                        id=loc.id,
+                        kind="angle",
+                        shot=f"angle_{angle}",
+                        title=loc.name,
+                        prompt=sa.POSES[angle],
+                        negative=SCENE_NEGATIVE,
+                        seed=_seed(loc.id, f"angle_{angle}"),
+                        out_path=sa.angle_path(loc.id, angle),
+                        reference=loc.scene_image,
+                    )
+                )
     if only == "keyframes":
         for loc in bible.locations:
             if locations and loc.id not in locations:
@@ -442,7 +472,7 @@ def build_requests(
                         shot=loc.id,
                         title=f"{c.name} @ {loc.name}",
                         prompt=f"{KEEP_IDENTITY} Medium shot of this one character, naturally posed and interacting "
-                        f"with the place, in this exact real location: {place} {HUONG_TRA_LOOK}. {season_look} "
+                        f"with the place, in this exact real location: {place} {HUONG_TRA_LOOK}. {season_look} {VIETNAMESE_SIGNS}. "
                         f"The character: {appearance_of(c)}. Style: {CHARACTER_STYLE}.",
                         negative=NEGATIVE,
                         seed=_seed(c.id, "hero"),
@@ -539,6 +569,9 @@ class HttpxClient:
 
     def get_bytes(self, url: str, params: dict[str, str]) -> bytes:
         return self._request("GET", url, params=params).content
+
+    def post_empty(self, url: str, payload: dict[str, Any]) -> None:
+        self._request("POST", url, json=payload)
 
     def post_file(self, url: str, filename: str, data: bytes) -> dict[str, Any]:
         files = {"image": (filename, data, "image/png")}
@@ -652,6 +685,65 @@ def kontext_workflow(request: ImageRequest, image_name: str, models: KontextMode
     }
 
 
+class CameraModels(BaseModel):
+    """Qwen-Image-Edit 2511 + multiple-angles LoRA (`scripts/vcu-container.sh models angles`), Apache-2.0."""
+
+    unet: str = "qwen_image_edit_2511_fp8mixed.safetensors"
+    clip: str = "qwen_2.5_vl_7b_fp8_scaled.safetensors"
+    vae: str = "qwen_image_vae.safetensors"
+    speed_lora: str = "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+    angle_lora: str = "qwen-image-edit-2511-multiple-angles-lora.safetensors"
+
+
+def camera_workflow(request: ImageRequest, image_name: str, models: CameraModels) -> dict[str, Any]:
+    """Move the virtual camera around the place in the uploaded picture."""
+
+    def node(class_type: str, **inputs: Any) -> dict[str, Any]:
+        return {"class_type": class_type, "inputs": inputs}
+
+    def text(prompt: str) -> dict[str, Any]:
+        return node("TextEncodeQwenImageEditPlus", clip=["11", 0], vae=["12", 0], image1=["21", 0], prompt=prompt)
+
+    def method(conditioning: str) -> dict[str, Any]:
+        return node(
+            "FluxKontextMultiReferenceLatentMethod",
+            conditioning=[conditioning, 0],
+            reference_latents_method="index_timestep_zero",
+        )
+
+    return {
+        "10": node("UNETLoader", unet_name=models.unet, weight_dtype="default"),
+        "13": node("LoraLoaderModelOnly", model=["10", 0], lora_name=models.speed_lora, strength_model=1.0),
+        "14": node("LoraLoaderModelOnly", model=["13", 0], lora_name=models.angle_lora, strength_model=0.9),
+        "15": node("ModelSamplingAuraFlow", model=["14", 0], shift=3.1),
+        "16": node("CFGNorm", model=["15", 0], strength=1.0),
+        "11": node("CLIPLoader", clip_name=models.clip, type="qwen_image"),
+        "12": node("VAELoader", vae_name=models.vae),
+        "20": node("LoadImage", image=image_name),
+        "21": node("FluxKontextImageScale", image=["20", 0]),
+        "6": text(request.prompt),
+        "7": text(""),
+        "23": method("6"),
+        "24": method("7"),
+        "5": node("EmptySD3LatentImage", width=request.gen_width, height=request.gen_height, batch_size=1),
+        "3": node(
+            "KSampler",
+            model=["16", 0],
+            positive=["23", 0],
+            negative=["24", 0],
+            latent_image=["5", 0],
+            seed=request.seed,
+            steps=4,
+            cfg=1.0,
+            sampler_name="euler",
+            scheduler="simple",
+            denoise=1.0,
+        ),
+        "8": node("VAEDecode", samples=["3", 0], vae=["12", 0]),
+        "9": node("SaveImage", filename_prefix="vcu", images=["8", 0]),
+    }
+
+
 class ComfyUIBackend:
     """Zero-cost local backend: a ComfyUI server running in the `vcu-studio` container on the RTX 3060."""
 
@@ -666,12 +758,13 @@ class ComfyUIBackend:
         model: ComfyModel = "flux",
         kontext: KontextModels | None = None,
         sleep: Callable[[float], None] = time.sleep,
-        max_polls: int = 180,
+        max_polls: int = 1800,  # 30 min: Kontext images take ~3 min and other prompts may be queued ahead
         poll_interval: float = 1.0,
     ) -> None:
         self.root, self.url, self.http, self.checkpoint = root, url.rstrip("/"), http, checkpoint
         self.model: ComfyModel = model
         self.kontext = kontext or KontextModels()
+        self.camera = CameraModels()
         self.sleep, self.max_polls, self.poll_interval = sleep, max_polls, poll_interval
 
     def _workflow(self, request: ImageRequest) -> dict[str, Any]:
@@ -682,6 +775,8 @@ class ComfyUIBackend:
             raise ImageGenError(f"reference image missing: {request.reference}")
         up = self.http.post_file(f"{self.url}/upload/image", f"{request.id}__{ref.name}", ref.read_bytes())
         name = f"{up['subfolder']}/{up['name']}" if up.get("subfolder") else str(up["name"])
+        if request.kind == "angle":
+            return camera_workflow(request, name, self.camera)
         return kontext_workflow(request, name, self.kontext)
 
     def generate(self, request: ImageRequest) -> Path:
@@ -741,25 +836,37 @@ def generate_assets(
     """Locked masters are never regenerated; derived images need a locked, untampered master (else `blocked`)."""
     locks = cm.load_locks(root)
     try:
-        for cid in sorted({r.id for r in requests if r.reference is not None and r.id in locks}):
+        for cid in sorted({r.id for r in requests if r.kind != "angle" and r.reference is not None and r.id in locks}):
             cm.verify_lock(root, cid)
     except CharacterLockError as exc:
         raise ImageGenError(str(exc)) from exc
     results: list[GeneratedAsset] = []
     composed: set[str] = set()
+    angled: dict[str, str] = {}
     for req in requests:
         target = root / req.out_path
-        if req.reference is not None and req.id not in locks:
+        # a camera angle needs its scene master on disk; a character image needs a locked master
+        reference = None if req.reference is None else root / req.reference
+        waiting = req.id not in locks if req.kind != "angle" else reference is not None and not reference.exists()
+        if reference is not None and waiting:
             results.append(GeneratedAsset(request=req, path=target, generated=False, blocked=True))
             continue
         locked_master = req.shot == "master" and req.id in locks
         if locked_master or (target.exists() and not overwrite):
             results.append(GeneratedAsset(request=req, path=target, generated=False))
             continue
-        results.append(GeneratedAsset(request=req, path=backend.generate(req), generated=True))
+        path = backend.generate(req)
+        if req.sign_text is not None:
+            paint_sign(path, req.sign_text, DEFAULT_FONTS)
+        results.append(GeneratedAsset(request=req, path=path, generated=True))
         if req.kind == "model":
             composed.add(req.id)
+        if req.kind == "angle":
+            angled[req.id] = str(req.reference)
     for cid in sorted(composed):
         cm.compose_model_sheets(root, cid)
         cm.write_manifest(root, cid)
+    for loc_id, master in sorted(angled.items()):
+        sa.compose_angle_sheet(root, loc_id, master)
+        sa.write_manifest(root, loc_id, master)
     return results

@@ -156,7 +156,21 @@ def build_shot_cmd(shot: Shot, image: Path, out: Path, fps: int, encoder: Encode
     frames = round(duration * fps)
     if shot.lip_clip is not None:
         vf = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps={fps},format=yuv420p"
-        return ["ffmpeg", "-y", "-i", shot.lip_clip, "-t", f"{duration:.3f}", "-vf", vf, *encoder.args, "-an", str(out)]
+        seek = ["-ss", f"{shot.clip_offset:.3f}"] if shot.clip_offset else []
+        return [
+            "ffmpeg",
+            "-y",
+            *seek,
+            "-i",
+            shot.lip_clip,
+            "-t",
+            f"{duration:.3f}",
+            "-vf",
+            vf,
+            *encoder.args,
+            "-an",
+            str(out),
+        ]
     fx, fy = shot.focus
     z = f"{shot.zoom_from}+({shot.zoom_to}-{shot.zoom_from})*on/{frames}"
     x = f"max(0,min(iw-iw/zoom,iw*{fx:.4f}-iw/zoom/2))"

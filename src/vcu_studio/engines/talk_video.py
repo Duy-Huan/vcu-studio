@@ -1,0 +1,636 @@
+"""Talking-sitcom video tier on ComfyUI: the whole cast shares one frame, talks and gestures with the voice-over.
+
+1. Phantom-Wan turns the locked character masters (+ the scene) straight into one group clip.
+2. Wan I2V + InfiniteTalk animates that group turn by turn: the audio drives lips, head, hands and body; a mask
+   keeps the voice on the speaker's side of the frame. Each clip continues from the previous clip's last frame and
+   every new act restarts from the clean group frame so identity cannot drift for a whole episode.
+A failed clip is retried with a new seed; after `ATTEMPTS` the render stops. A still image is never substituted.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import math
+import time
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any, Protocol
+
+from PIL import Image, ImageDraw
+from pydantic import BaseModel, Field
+
+from vcu_studio.core.duration_policy import DurationPolicy
+from vcu_studio.core.models import WorldBible
+from vcu_studio.core.runner import Runner
+from vcu_studio.core.script_models import EpisodeScript
+from vcu_studio.engines import scene_angles as sa
+from vcu_studio.engines.image_gen import SCENE_PROMPTS, appearance_of
+from vcu_studio.engines.satire_craft import GESTURES
+from vcu_studio.engines.shot_director import BASE_TAIL_SEC, Shot, ShotPlan
+from vcu_studio.engines.tts_engine import TimelineEntry, TtsResult
+
+FPS = 25  # InfiniteTalk's audio features are sampled at 25 fps
+WIDTH, HEIGHT = 480, 832  # what Wan 14B can do on a 12 GB card; upscaled to 1080x1920 by the editor
+CHUNK_FRAMES = 81
+MOTION_FRAMES = 9  # frames carried into the next chunk
+MAX_SEGMENT_SEC = 8.0
+ESTABLISH_MIN_SEC = 0.4
+MAX_REFERENCES = 4  # Phantom's limit
+GROUP_FRAMES = 49
+ATTEMPTS = 3
+STAGE_DIR = "assets/stages"  # rendered cast stages, generated once and committed like other assets
+SEED_STEP = 1000
+STEPS = 6  # talking clips, with the lightx2v step-distilled LoRA
+# The cast clip is rendered once per episode at full quality: identity depends on Phantom's dual guidance.
+# Verified: all three identities kept. Lower values (20 steps, 5.0/3.5) lost a character and made one human.
+# The result is a bit saturated: grade and reframe the stage picture instead of weakening the guidance.
+CAST_STEPS = 30
+CAST_TEXT_CFG = 7.5
+CAST_IMAGE_CFG = 5.0
+LISTENER_REACTIONS = (
+    "raises an eyebrow in doubt",
+    "nods slowly with a small smile",
+    "holds back a laugh",
+    "frowns and crosses their arms",
+    "stares with wide surprised eyes",
+    "rolls their eyes and sips tea",
+)
+NEGATIVE = "static frame, frozen characters, extra characters, duplicated character, morphing faces, text, subtitles"
+
+
+class ComfyError(Exception):
+    pass
+
+
+class TalkVideoError(Exception):
+    code = "I2V_FAILED"
+
+
+class CastTooLarge(TalkVideoError):
+    code = "CAST_TOO_LARGE"
+
+
+class Segment(BaseModel):
+    index: int
+    start: float
+    end: float
+    speaker: str | None
+    layer: str
+    emotion: str = "normal"
+    action: str | None = None
+    beat: bool = False  # non-verbal action shot
+    reactions: dict[str, str] = Field(default_factory=dict)  # authored listener reactions
+    angle: str | None = None  # camera set-up other than the main one
+
+
+class SegmentPlan(BaseModel):
+    segments: list[Segment]
+    total_sec: float
+    extended_sec: float
+
+
+def plan_segments(script: EpisodeScript, timeline: list[TimelineEntry], policy: DurationPolicy) -> SegmentPlan:
+    """Contiguous turns covering the whole video, pauses and tail included, so every second moves."""
+    lines = script.ordered_lines()
+    turns: list[Segment] = []
+
+    def add(
+        start: float,
+        end: float,
+        speaker: str | None,
+        layer: str,
+        emotion: str,
+        action: str | None,
+        beat: bool = False,
+        angle: str | None = None,
+        reactions: dict[str, str] | None = None,
+    ) -> None:
+        pieces = max(1, math.ceil((end - start) / MAX_SEGMENT_SEC - 1e-9))
+        step = (end - start) / pieces
+        for n in range(pieces):
+            turns.append(
+                Segment(
+                    index=len(turns),
+                    start=start + n * step,
+                    end=end if n == pieces - 1 else start + (n + 1) * step,
+                    speaker=speaker,
+                    layer=layer,
+                    emotion=emotion,
+                    action=action,
+                    beat=beat,
+                    angle=angle,
+                    reactions=reactions or {},
+                )
+            )
+
+    cursor = 0.0
+    if timeline[0].start >= ESTABLISH_MIN_SEC:
+        cursor = timeline[0].start
+        add(0.0, cursor, None, timeline[0].layer, "normal", None)
+    for i, entry in enumerate(timeline):
+        line = lines[entry.index][1]
+        end = timeline[i + 1].start if i + 1 < len(timeline) else entry.end + line.pause_after_sec + line.beat_seconds()
+        spoken_until = end - line.beat_seconds()
+        add(cursor, spoken_until, entry.character_id, entry.layer, line.emotion, line.action, reactions=line.reactions)
+        if line.beat:
+            add(spoken_until, end, None, entry.layer, line.emotion, line.beat.description, True, line.beat.angle)
+        cursor = end
+    extension = policy.extension_needed(cursor + BASE_TAIL_SEC)
+    total = cursor + BASE_TAIL_SEC + extension
+    policy.check(total)
+    add(cursor, total, None, timeline[-1].layer, "happy", None)
+    return SegmentPlan(segments=turns, total_sec=total, extended_sec=extension)
+
+
+def _wan_length(frames: int) -> int:
+    return math.ceil((max(frames, MOTION_FRAMES + 4) - 1) / 4) * 4 + 1
+
+
+def chunk_lengths(frames: int) -> list[int]:
+    """Split a turn into Wan-valid (4n+1) chunks; every chunk after the first repeats `MOTION_FRAMES`."""
+    chunks = [min(CHUNK_FRAMES, _wan_length(frames))]
+    done = chunks[0]
+    while done < frames:
+        chunks.append(min(CHUNK_FRAMES, _wan_length(frames - done + MOTION_FRAMES)))
+        done += chunks[-1] - MOTION_FRAMES
+    return chunks
+
+
+def master_path(character_id: str) -> str:
+    return f"assets/characters/{character_id}/model/master.png"
+
+
+def approved_stage_path(location_id: str, cast: list[str], angle: str | None) -> str:
+    """Where a director-approved stage picture lives: used as is, never re-rendered."""
+    suffix = f"@{angle}" if angle else ""
+    return f"{STAGE_DIR}/{location_id}/{'-'.join(cast)}{suffix}.png"
+
+
+def cast_references(script: EpisodeScript, bible: WorldBible, angle: str | None = None) -> list[str]:
+    cast = script.characters
+    if len(cast) > MAX_REFERENCES:
+        raise CastTooLarge(f"{len(cast)} characters, the video model takes at most {MAX_REFERENCES} references")
+    refs = [master_path(c) for c in cast]
+    if len(refs) < MAX_REFERENCES:
+        location = next(loc for loc in bible.locations if loc.id == script.location_id)
+        refs.append(sa.angle_path(location.id, angle) if angle else location.scene_image)
+    return refs
+
+
+def _seats(count: int) -> list[str]:
+    names = {
+        1: ["In the middle"],
+        2: ["On the left", "On the right"],
+        3: ["On the left", "In the middle", "On the right"],
+    }
+    return names.get(count, ["On the far left", "Second from the left", "Third from the left", "On the far right"])
+
+
+def _cast_text(script: EpisodeScript, bible: WorldBible) -> str:
+    """English, one sentence per seat: the speaker masks assume this left-to-right order."""
+    by_id = {c.id: c for c in bible.characters}
+    seats = _seats(len(script.characters))
+    return " ".join(
+        f"{seat} sits an {appearance_of(by_id[cid])}." for seat, cid in zip(seats, script.characters, strict=True)
+    )
+
+
+def cast_prompt(script: EpisodeScript, bible: WorldBible, angle: str | None = None) -> str:
+    camera = f"Camera: {sa.ANGLES[angle]}. " if angle else ""
+    location = next(loc for loc in bible.locations if loc.id == script.location_id)
+    return (
+        f"A Vietnamese countryside sitcom, one eye-level shot of {len(script.characters)} anthropomorphic animal "
+        f"villagers. {_cast_text(script, bible)} Each one keeps exactly their own face, fur and clothes from the "
+        "reference pictures. They are all sitting on low stools, close together around one low table, chatting "
+        "casually. Close medium group shot: together they fill the frame, seen from the knees up, faces large and "
+        "clear, natural soft colours, gentle overcast daylight. "
+        f"{camera}The place: {SCENE_PROMPTS.get(location.id, location.name)} Static camera."
+    )
+
+
+def listener_reactions(segment: Segment, count: int) -> list[str]:
+    """A different face for each listener, rotating from turn to turn."""
+    return [LISTENER_REACTIONS[(segment.index + n) % len(LISTENER_REACTIONS)] for n in range(count)]
+
+
+def talk_prompt(segment: Segment, script: EpisodeScript, bible: WorldBible) -> str:
+    base = f"Vietnamese countryside sitcom, the whole group stays in frame. {_cast_text(script, bible)} Static camera."
+    if segment.beat:
+        return f"{base} An action moment, nobody speaks, mouths closed: {segment.action}. Big, clear body movement."
+    if segment.speaker is None:
+        return f"{base} For this moment nobody speaks: they sip tea, glance at each other, nod and laugh quietly."
+    by_id = {c.id: c for c in bible.characters}
+    speaker = appearance_of(by_id[segment.speaker])
+    action = segment.action or GESTURES.get(segment.emotion, GESTURES["normal"])
+    listeners = [c for c in script.characters if c != segment.speaker]
+    reactions = " ".join(
+        f"The {appearance_of(by_id[cid])} listens with mouth closed and {segment.reactions.get(cid, reaction)}."
+        for cid, reaction in zip(listeners, listener_reactions(segment, len(listeners)), strict=True)
+    )
+    return (
+        f"{base} Only the {speaker} is talking, with clear mouth movements, {action}, hand gestures and body "
+        f"language following the voice. {reactions}"
+    )
+
+
+def speaker_box(cast: list[str], speaker: str | None) -> tuple[float, float]:
+    """Horizontal slice of the frame where a character sits (the group is staged in cast order)."""
+    if speaker is None or speaker not in cast:
+        return (0.0, 1.0)
+    n = cast.index(speaker)
+    return (n / len(cast), (n + 1) / len(cast))
+
+
+def write_masks(work: Path, cast: list[str], speaker: str | None) -> tuple[Path, Path]:
+    x0, x1 = speaker_box(cast, speaker)
+    work.mkdir(parents=True, exist_ok=True)
+    name = speaker or "none"
+    speaking = Image.new("L", (WIDTH, HEIGHT), 0)
+    ImageDraw.Draw(speaking).rectangle((round(x0 * WIDTH), 0, round(x1 * WIDTH) - 1, HEIGHT), fill=255)
+    paths = (work / f"mask_{name}.png", work / f"mask_{name}_others.png")
+    speaking.save(paths[0])
+    speaking.point(lambda v: 255 - v).save(paths[1])
+    return paths
+
+
+# ------------------------------------------------------------------ ComfyUI graphs
+class CastModels(BaseModel):
+    unet: str = "Phantom-Wan-14B_fp8_e4m3fn.safetensors"
+    clip: str = "umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+    vae: str = "wan_2.1_vae.safetensors"
+
+
+class TalkModels(BaseModel):
+    unet: str = "wan2.1_i2v_480p_14B_fp8_scaled.safetensors"
+    lora: str = "lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors"
+    patch: str = "wan2.1_infiniteTalk_multi_fp16.safetensors"
+    clip: str = "umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+    clip_vision: str = "clip_vision_h.safetensors"
+    audio_encoder: str = "wav2vec2-chinese-base_fp16.safetensors"
+    vae: str = "wan_2.1_vae.safetensors"
+
+
+class TalkInputs(BaseModel):
+    start_image: str
+    audio: str
+    silence: str
+    mask: str
+    other_mask: str
+    prompt: str
+    frames: int
+    seed: int
+
+
+class _Graph:
+    def __init__(self) -> None:
+        self.nodes: dict[str, Any] = {}
+
+    def add(self, class_type: str, **inputs: Any) -> list[Any]:
+        key = str(len(self.nodes) + 1)
+        self.nodes[key] = {"class_type": class_type, "inputs": inputs}
+        return [key, 0]
+
+
+def _out(link: list[Any], slot: int) -> list[Any]:
+    return [link[0], slot]
+
+
+def _base(g: _Graph, unet: str, lora: str, clip: str, vae: str, prompt: str) -> tuple[list[Any], ...]:
+    model = g.add("UNETLoader", unet_name=unet, weight_dtype="default")
+    model = g.add("LoraLoaderModelOnly", model=model, lora_name=lora, strength_model=1.0)
+    model = g.add("ModelSamplingSD3", model=model, shift=8.0)
+    text = g.add("CLIPLoader", clip_name=clip, type="wan")
+    positive = g.add("CLIPTextEncode", clip=text, text=prompt)
+    negative = g.add("CLIPTextEncode", clip=text, text=NEGATIVE)
+    return model, positive, negative, g.add("VAELoader", vae_name=vae)
+
+
+def _sample(
+    g: _Graph, model: list[Any], positive: list[Any], negative: list[Any], latent: list[Any], seed: int
+) -> list[Any]:
+    return g.add(
+        "KSampler",
+        model=model,
+        positive=positive,
+        negative=negative,
+        latent_image=latent,
+        seed=seed,
+        steps=STEPS,
+        cfg=1.0,
+        sampler_name="uni_pc",
+        scheduler="simple",
+        denoise=1.0,
+    )
+
+
+def _save(g: _Graph, images: list[Any], fps: int) -> None:
+    video = g.add("CreateVideo", images=images, fps=fps)
+    g.add("SaveVideo", video=video, filename_prefix="vcu_video", **{"format": "auto", "format.codec": "auto"})
+
+
+def cast_workflow(references: list[str], prompt: str, seed: int, models: CastModels) -> dict[str, Any]:
+    g = _Graph()
+    model = g.add("UNETLoader", unet_name=models.unet, weight_dtype="default")
+    model = g.add("ModelSamplingSD3", model=model, shift=5.0)
+    text = g.add("CLIPLoader", clip_name=models.clip, type="wan")
+    positive = g.add("CLIPTextEncode", clip=text, text=prompt)
+    negative = g.add("CLIPTextEncode", clip=text, text=NEGATIVE)
+    vae = g.add("VAELoader", vae_name=models.vae)
+    images = g.add("LoadImage", image=references[0])
+    for ref in references[1:]:
+        images = g.add("ImageBatch", image1=images, image2=g.add("LoadImage", image=ref))
+    cond = g.add(
+        "WanPhantomSubjectToVideo",
+        positive=positive,
+        negative=negative,
+        vae=vae,
+        images=images,
+        width=WIDTH,
+        height=HEIGHT,
+        length=GROUP_FRAMES,
+        batch_size=1,
+    )
+    guider = g.add(
+        "DualCFGGuider",
+        model=model,
+        cond1=cond,
+        cond2=_out(cond, 1),
+        negative=_out(cond, 2),
+        cfg_conds=CAST_TEXT_CFG,
+        cfg_cond2_negative=CAST_IMAGE_CFG,
+        style="regular",
+    )
+    sampled = g.add(
+        "SamplerCustomAdvanced",
+        noise=g.add("RandomNoise", noise_seed=seed),
+        guider=guider,
+        sampler=g.add("KSamplerSelect", sampler_name="uni_pc"),
+        sigmas=g.add("BasicScheduler", model=model, scheduler="simple", steps=CAST_STEPS, denoise=1.0),
+        latent_image=_out(cond, 3),
+    )
+    _save(g, g.add("VAEDecode", samples=sampled, vae=vae), 24)
+    return g.nodes
+
+
+def talk_workflow(inputs: TalkInputs, models: TalkModels) -> dict[str, Any]:
+    g = _Graph()
+    model, positive, negative, vae = _base(g, models.unet, models.lora, models.clip, models.vae, inputs.prompt)
+    patch = g.add("ModelPatchLoader", name=models.patch)
+    start = g.add("LoadImage", image=inputs.start_image)
+    vision = g.add(
+        "CLIPVisionEncode",
+        clip_vision=g.add("CLIPVisionLoader", clip_name=models.clip_vision),
+        image=start,
+        crop="center",
+    )
+    encoder = g.add("AudioEncoderLoader", audio_encoder_name=models.audio_encoder)
+    voice, quiet = (
+        g.add("AudioEncoderEncode", audio_encoder=encoder, audio=g.add("LoadAudio", audio=name))
+        for name in (inputs.audio, inputs.silence)
+    )
+    mask, others = (g.add("LoadImageMask", image=name, channel="red") for name in (inputs.mask, inputs.other_mask))
+    video: list[Any] | None = None
+    for n, length in enumerate(chunk_lengths(inputs.frames)):
+        extra = {} if video is None else {"previous_frames": video}
+        talk = g.add(
+            "WanInfiniteTalkToVideo",
+            **{
+                "mode": "two_speakers",
+                "mode.audio_encoder_output_2": quiet,
+                "mode.mask_1": mask,
+                "mode.mask_2": others,
+            },
+            model=model,
+            model_patch=patch,
+            positive=positive,
+            negative=negative,
+            vae=vae,
+            width=WIDTH,
+            height=HEIGHT,
+            length=length,
+            clip_vision_output=vision,
+            start_image=start,
+            audio_encoder_output_1=voice,
+            motion_frame_count=MOTION_FRAMES,
+            audio_scale=1.0,
+            **extra,
+        )
+        sampled = _sample(g, talk, _out(talk, 1), _out(talk, 2), _out(talk, 3), inputs.seed + n)
+        frames = g.add("VAEDecode", samples=sampled, vae=vae)
+        if video is None:
+            video = frames
+        else:
+            fresh = g.add("ImageFromBatch", image=frames, batch_index=MOTION_FRAMES, length=length - MOTION_FRAMES)
+            video = g.add("ImageBatch", image1=video, image2=fresh)
+    assert video is not None  # chunk_lengths always returns at least one chunk
+    _save(g, video, FPS)
+    return g.nodes
+
+
+# ------------------------------------------------------------------ ComfyUI client
+class VideoHttp(Protocol):
+    def post_json(self, url: str, payload: dict[str, Any]) -> dict[str, Any]: ...
+    def get_json(self, url: str) -> dict[str, Any]: ...
+    def get_bytes(self, url: str, params: dict[str, str]) -> bytes: ...
+    def post_file(self, url: str, filename: str, data: bytes) -> dict[str, Any]: ...
+    def post_empty(self, url: str, payload: dict[str, Any]) -> None: ...
+
+
+class VideoClient(Protocol):
+    def upload(self, path: Path, name: str) -> str: ...
+    def run(self, workflow: dict[str, Any]) -> bytes: ...
+    def free(self) -> None: ...
+
+
+class ComfyVideoClient:
+    def __init__(
+        self,
+        url: str,
+        http: VideoHttp,
+        sleep: Callable[[float], None] = time.sleep,
+        max_polls: int = 3600,  # 3 h at 3 s: a long turn on a 12 GB card is slow, not stuck
+        poll_interval: float = 3.0,
+    ) -> None:
+        self.url, self.http, self.sleep = url.rstrip("/"), http, sleep
+        self.max_polls, self.poll_interval = max_polls, poll_interval
+
+    def upload(self, path: Path, name: str) -> str:
+        up = self.http.post_file(f"{self.url}/upload/image", name, path.read_bytes())
+        return f"{up['subfolder']}/{up['name']}" if up.get("subfolder") else str(up["name"])
+
+    def run(self, workflow: dict[str, Any]) -> bytes:
+        prompt_id = self.http.post_json(f"{self.url}/prompt", {"prompt": workflow}).get("prompt_id")
+        if not prompt_id:
+            raise ComfyError("ComfyUI returned no prompt_id")
+        for _ in range(self.max_polls):
+            history = self.http.get_json(f"{self.url}/history/{prompt_id}")
+            if prompt_id in history:
+                break
+            self.sleep(self.poll_interval)
+        else:
+            raise ComfyError(f"timeout waiting for ComfyUI prompt {prompt_id}")
+        entry = history[prompt_id]
+        status = entry.get("status", {})
+        if status.get("status_str") == "error":
+            raise ComfyError(f"ComfyUI failed: {str(status.get('messages'))[-500:]}")
+        files = [f for node in entry["outputs"].values() for group in node.values() for f in group if _is_video(f)]
+        if not files:
+            raise ComfyError("ComfyUI produced no video")
+        return self.http.get_bytes(f"{self.url}/view", {k: str(files[0][k]) for k in ("filename", "subfolder", "type")})
+
+    def free(self) -> None:
+        """Hand the GPU back before Whisper / NVENC run."""
+        self.http.post_empty(f"{self.url}/free", {"unload_models": True, "free_memory": True})
+
+
+def _is_video(item: Any) -> bool:
+    return isinstance(item, dict) and str(item.get("filename", "")).endswith((".mp4", ".webm", ".mov"))
+
+
+# ------------------------------------------------------------------ engine
+def _digest(*parts: bytes | str) -> str:
+    h = hashlib.sha256()
+    for part in parts:
+        h.update(part.encode() if isinstance(part, str) else part)
+    return h.hexdigest()[:12]
+
+
+class TalkVideoEngine:
+    def __init__(
+        self,
+        root: Path,
+        client: VideoClient,
+        runner: Runner,
+        cast_models: CastModels | None = None,
+        talk_models: TalkModels | None = None,
+    ) -> None:
+        self.root, self.client, self.runner = root, client, runner
+        self.cast_models = cast_models or CastModels()
+        self.talk_models = talk_models or TalkModels()
+
+    def render(
+        self, script: EpisodeScript, tts: TtsResult, bible: WorldBible, policy: DurationPolicy, work: Path
+    ) -> ShotPlan:
+        """Render every turn to a clip; finished clips are reused, so an interrupted render resumes."""
+        plan = plan_segments(script, tts.timeline, policy)
+        angles: list[str | None] = [None, *sorted({s.angle for s in plan.segments if s.angle})]
+        references = {a: [self.root / rel for rel in cast_references(script, bible, a)] for a in angles}
+        for ref in (r for refs in references.values() for r in refs):
+            if not ref.exists():
+                raise TalkVideoError(f"missing asset: {ref.relative_to(self.root)}")
+        work.mkdir(parents=True, exist_ok=True)
+        try:
+            return self._render(script, tts, bible, plan, references, work)
+        finally:
+            self.client.free()
+
+    def _render(
+        self,
+        script: EpisodeScript,
+        tts: TtsResult,
+        bible: WorldBible,
+        plan: SegmentPlan,
+        references: dict[str | None, list[Path]],
+        work: Path,
+    ) -> ShotPlan:
+        stages = {a: self._group_frame(script, bible, refs, work, a) for a, refs in references.items()}
+        silence = work / "silence.wav"
+        self.runner.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono", "-t", "0.500", str(silence)])
+        shots: list[Shot] = []
+        last: dict[str | None, Path] = {}  # continuity per camera
+        layer = ""
+        for segment in plan.segments:
+            if segment.layer != layer:
+                layer = segment.layer
+                last.clear()  # a new act restarts from the clean stage
+            start = last.get(segment.angle, stages[segment.angle])
+            clip = self._segment_clip(script, tts, bible, segment, start, silence, work)
+            frame = work / f"seg_{segment.index:03d}_last.png"
+            self.runner.run(["ffmpeg", "-y", "-sseof", "-0.2", "-i", str(clip), "-update", "1", str(frame)])
+            last[segment.angle] = frame
+            shots.append(
+                Shot(
+                    index=segment.index,
+                    start=segment.start,
+                    end=segment.end,
+                    shot_type="ensemble",
+                    image=str(start),
+                    focus=(0.5, 0.5),
+                    zoom_from=1.0,
+                    zoom_to=1.0,
+                    speaker=segment.speaker,
+                    layer=segment.layer,
+                    lip_clip=str(clip),
+                )
+            )
+        return ShotPlan(shots=shots, total_sec=plan.total_sec, extended_sec=plan.extended_sec)
+
+    def _group_frame(
+        self, script: EpisodeScript, bible: WorldBible, references: list[Path], work: Path, angle: str | None
+    ) -> Path:
+        approved = self.root / approved_stage_path(script.location_id, script.characters, angle)
+        if approved.exists():
+            return approved
+        prompt = cast_prompt(script, bible, angle)
+        key = _digest(prompt, *(r.read_bytes() for r in references))
+        # A shared asset: any later episode with the same cast, place and camera reuses it.
+        clip = self.root / STAGE_DIR / script.location_id / f"group_{key}.mp4"
+        if not clip.exists():
+            clip.parent.mkdir(parents=True, exist_ok=True)
+            names = [self.client.upload(ref, f"{key}_{i}_{ref.name}") for i, ref in enumerate(references)]
+            self._generate(clip, int(key[:8], 16), lambda s: cast_workflow(names, prompt, s, self.cast_models))
+        frame = work / f"group_{key}_group.png"
+        self.runner.run(["ffmpeg", "-y", "-i", str(clip), "-frames:v", "1", "-update", "1", str(frame)])
+        return frame
+
+    def _segment_clip(
+        self,
+        script: EpisodeScript,
+        tts: TtsResult,
+        bible: WorldBible,
+        segment: Segment,
+        start: Path,
+        silence: Path,
+        work: Path,
+    ) -> Path:
+        duration = segment.end - segment.start
+        frames = math.ceil(duration * FPS)
+        padded = sum(chunk_lengths(frames)) / FPS
+        audio = work / f"seg_{segment.index:03d}.wav"
+        self.runner.run(
+            [
+                "ffmpeg", "-y", "-ss", f"{segment.start:.3f}", "-t", f"{duration:.3f}", "-i", str(tts.dialogue_wav),
+                "-af", "apad", "-t", f"{padded:.3f}", "-ar", "16000", "-ac", "1", str(audio),
+            ]
+        )  # fmt: skip
+        prompt = talk_prompt(segment, script, bible)
+        key = _digest(segment.model_dump_json(), prompt, start.read_bytes(), audio.read_bytes())
+        clip = work / f"seg_{segment.index:03d}_{key}.mp4"
+        if clip.exists():
+            return clip
+        mask, others = write_masks(work, script.characters, segment.speaker)
+        names = [self.client.upload(p, f"{key}_{p.name}") for p in (start, audio, silence, mask, others)]
+
+        def build(seed: int) -> dict[str, Any]:
+            inputs = TalkInputs(
+                start_image=names[0], audio=names[1], silence=names[2], mask=names[3], other_mask=names[4],
+                prompt=prompt, frames=frames, seed=seed,
+            )  # fmt: skip
+            return talk_workflow(inputs, self.talk_models)
+
+        self._generate(clip, int(key[:8], 16), build)
+        return clip
+
+    def _generate(self, clip: Path, seed: int, build: Callable[[int], dict[str, Any]]) -> None:
+        errors: list[str] = []
+        for attempt in range(ATTEMPTS):
+            try:
+                data = self.client.run(build(seed + attempt * SEED_STEP))
+            except ComfyError as exc:
+                errors.append(str(exc))
+                continue
+            partial = clip.with_suffix(".part")
+            partial.write_bytes(data)
+            partial.replace(clip)
+            return
+        raise TalkVideoError(f"{clip.stem}: video generation failed {ATTEMPTS} times: {errors[-1]}")

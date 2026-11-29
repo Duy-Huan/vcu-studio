@@ -15,12 +15,15 @@ Hard constraints cho mọi AI Agent (Claude Code / Antigravity / Codex). `CLAUDE
 - Nếu `pull --ff-only` thất bại: dừng lại, `git fetch` + `git merge --no-edit origin/<nhánh>` rồi chạy lại toàn bộ CI gate; không force-push.
 - Trước khi push: fetch lại một lần nữa, đảm bảo không bị lệch với remote.
 
-## 1. BẮT BUỘC dùng container `vcu-studio` trong suốt quá trình phát triển
+## 1. BẮT BUỘC dùng container dev `vcu-studio-dev` trong suốt quá trình phát triển
 - Mọi lệnh cài đặt, test, lint, typecheck, chạy `vcu`, render, MCP server **phải** chạy trong container Podman
-  `vcu-studio` (image `vcu-studio:latest`, `Containerfile`). Cổng vào duy nhất: `scripts/vcu-container.sh`.
+  `vcu-studio-dev` (image `vcu-studio:latest`, `Containerfile`). Cổng vào duy nhất: `scripts/vcu-container.sh`.
 - **Cấm** `pip install`, `pytest`, `ruff`, `mypy`, `python -m vcu_studio`, `vcu ...` trực tiếp trên host hoặc trong
   sandbox `ai-agents`. Không tạo venv trên host. Không cài GPU lib lên host.
 - Đầu mỗi phiên (sau bước 0b): `scripts/vcu-container.sh up` (tự build image nếu chưa có).
+- **Kiểm tra trước & ưu tiên `podman-mnt`:** Luôn chạy `podman-mnt ps` (`-a`) và `podman ps` (`-a`) trước để kiểm tra
+  container đã được build/tồn tại chưa — nếu đã có thì tái sử dụng môi trường đang có, **không build lại**. Luôn ưu tiên
+  dùng `podman-mnt` (lưu dữ liệu container trên ổ mount `/mnt/nvme1n1p1`).
 - Đổi dependency → sửa `pyproject.toml` (nguồn duy nhất), rồi `scripts/vcu-container.sh rm && scripts/vcu-container.sh build && scripts/vcu-container.sh up`.
   Không `pip install` tay trong container để "chữa cháy" — sẽ mất khi tạo lại container.
 - Báo cáo kết quả test/CI chỉ hợp lệ khi chạy trong container. Nếu container không lên được: dừng lại và báo người dùng,
@@ -36,9 +39,17 @@ Adapter phần cứng/ngoài (CUDA, FFmpeg, Playwright, RSS, ComfyUI) đi qua Pr
 ## 3. Skills tiến hóa
 Đọc `skills/` trước mỗi task; cập nhật `## Evolution Log & Pitfalls` trong cùng commit khi gặp bài học mới.
 
-## 4. Git
-`main` = release gắn tag `vX.Y.Z`, cấm commit trực tiếp. `dev` = tích hợp. Conventional Commits.
-(Phiên cloud hiện tại commit lên nhánh được giao `claude/clever-faraday-ay1h8o`.)
+## 4. Git & Mô hình 3 nhánh (`main` / `dev` / `stories`)
+- `main`: bản phát hành gắn tag `vX.Y.Z` (mã nguồn, container, assets gốc, docs) — cấm commit trực tiếp, đóng băng sau release.
+- `dev`: nhánh tích hợp tính năng/sửa lỗi công cụ; chỉ merge vào `main` khi release. Conventional Commits.
+- `stories`: **orphan branch độc lập** lưu lịch sử câu chuyện từng mùa (`stories/season_XX/`, `data/universe_state.json`, `skills/vcu-director/SKILL.md`). Khi làm Season 2–3 bằng Studio container cài từ `main`, checkout nhánh `stories` vào thư mục làm việc (`--output`) và chỉ commit/push độc lập trên `stories`.
+
+## 4b. Flow MCP Hands-On cho Agent sản xuất tập mới (Season 2–3)
+1. Đọc resources: `vcu://bible/characters`, `vcu://bible/locations`, `vcu://state/lore`, `vcu://config/current`.
+2. `fetch_vn_trending_news` → `analyze_news_for_satire` → `plan_episode_story` → `get_dialogue_guide`.
+3. Viết `EpisodeScript` (61–90s, ~190–220 từ, tối đa 4 nhân vật/cảnh; phong cách **hài hước + trào phúng trực diện kiểu *Số Đỏ / Chí Phèo***, ăn ngay không ẩn ý vòng vo; đủ `sources`, `fact_basis`, `reactions`, `beat`, trả setup cũ & cài `new_setup`).
+4. `review_script_craft` (≥ 70) → `save_and_validate_script` → `produce_episode_video` + `get_job_status` (không chạy 2 job GPU cùng lúc).
+5. `commit_episode_lore` (từ chối ≤ 60s) → `upload_to_tiktok` (mặc định `private`, luôn có `--dry-run`, bật nhãn AI) → commit tiến độ lên nhánh `stories`.
 
 ## 5. Vũ trụ Vườn Cừa
 Kênh TikTok: **Anh em Vườn Cừa**. Mỗi tập độc lập nhưng phải: trả 1 `open_setup` cũ, cài 1 setup mới ở Post-Credit,
@@ -56,8 +67,12 @@ Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry
   `pyproject.toml` ép `--cov-fail-under=100`, nên chạy lẻ mà không có `--no-cov` sẽ fail vì coverage.
 - CLI `vcu` (`src/vcu_studio/cli.py`): `vcu doctor`, `vcu script brief|validate`, `vcu render --script <file> [--dry-run]`,
   `vcu stage tts|lipsync|edit --script <file>`, `vcu lore commit`, `vcu tiktok upload`.
-- MCP SSE cho sandbox: `scripts/vcu-container.sh mcp` → `http://127.0.0.1:8766/sse` (khớp `.mcp.json`).
-- Bundle MCP cho sandbox: `packaging/build_mcp_bundle.sh <version>`; release: `scripts/release.sh`.
+- Studio (sản xuất): `scripts/vcu-container.sh studio build --output <dir>`, rồi `studio claude|agy|codex`. MCP và agent
+  chạy trong container `vcu-studio`; container dev là `vcu-studio-dev`.
+- Chọn kho lưu: `scripts/vcu-container.sh --podman|--podman-mnt <lệnh>`; không ghi thì ưu tiên `podman-mnt` nếu có.
+- WebGUI: `scripts/vcu-container.sh web` → `http://127.0.0.1:8765`. Tài liệu: `docs/architecture.md`, `docs/user-guide.md`
+  (nguồn; sửa xong chạy `scripts/vcu-container.sh exec python scripts/docs_html.py` rồi `vcu docs check`).
+- Release: `scripts/release.sh`.
 
 ## 8. Kiến trúc (bức tranh lớn)
 - **Một lớp điều phối duy nhất**: `service.StudioService` chứa mọi nghiệp vụ; `mcp_server.py` (FastMCP) và `cli.py`
@@ -74,8 +89,8 @@ Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry
   `data/world_bible.json` sinh từ `proposal-vu-tru-xom-lang.html` (nguồn canon gốc, qua `core/html_parser`);
   `data/universe_state.json` là state tiến triển theo tập (open setups, sổ nợ, phase); `universe_state.seed.json` để reset.
   Ghi file dùng `core/atomic`. Test dùng fixture `root` để trỏ `VCU_HOME` vào `tmp_path`.
-- **Hai đường MCP**: stdio (agent cùng máy) hoặc SSE `127.0.0.1:8766` (bridge từ sandbox `ai-agents`, xem `.mcp.json`,
-  `installer.py`, `packaging/`).
+- **Một đường MCP**: `vcu mcp` (stdio) do agent trong studio khởi chạy (`Containerfile.studio`, `installer.py`). Không SSE,
+  không cấu hình agent trên host hay trong sandbox dev.
 - Spec gốc: `docs/spec_v3_3.md` (ghi 45–60s đã lỗi thời — luật >60s ở mục 0 thắng; container `devapp` trong spec
   nay là `vcu-studio`, `setup_devapp.sh`/`devapp-exec.sh` đã thay bằng `scripts/vcu-container.sh`).
 - `.claude/skills` là symlink tới `skills/`; skill `vcu-director` dùng khi viết kịch bản.
@@ -94,4 +109,6 @@ FLUX Kontext *từ master* (`scripts/vcu-container.sh models kontext`): 5 góc t
 Master đã khóa không bao giờ bị sinh lại (kể cả `--overwrite`); ảnh dẫn xuất của nhân vật chưa khóa bị `blocked`;
 master bị sửa sau khi khóa → lỗi. Agent **không tự lock/unlock** — chỉ khi người dùng duyệt. Video chỉ dựng từ bộ ảnh đã khóa.
 Mỗi tập cần keyframe nhân vật đúng bối cảnh (cũng sinh từ master): `vcu assets generate --only keyframes --location <loc> --id <char>`.
+Mỗi bối cảnh có 8 góc máy (`--only angles`, `engines/scene_angles.py`) dẫn xuất bằng Kontext từ ảnh bối cảnh gốc,
+lưu ở `assets/scenes/<id>/`; shot director dùng chúng cho cutaway và đoạn kết nhiều góc.
 Mùa (`config.season`, mặc định `auto` theo tháng) đổi cả prompt lẫn grade hậu kỳ `huong_tra_<season>`.

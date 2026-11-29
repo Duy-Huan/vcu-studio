@@ -28,6 +28,14 @@ class VoiceProfile(BaseModel):
     edge_rate: str
     edge_pitch: str
     speed_multiplier: float
+    timbre: float = 1.0  # formant scale: <1 bigger, deeper chest; >1 smaller, brighter throat
+
+
+def timbre_filter(timbre: float, sample_rate: int) -> str:
+    """FFmpeg chain that changes who is speaking without changing how long the line lasts."""
+    if timbre == 1.0:
+        return ""
+    return f"asetrate={round(sample_rate * timbre)},aresample={sample_rate},atempo={1 / timbre:.6f}"
 
 
 class VoiceProfiles(BaseModel):
@@ -35,7 +43,7 @@ class VoiceProfiles(BaseModel):
 
 
 def make_profile(
-    cid: str, region: str, tics: str, emotions: list[str], voice: str, rate: str, pitch: str
+    cid: str, region: str, tics: str, emotions: list[str], voice: str, rate: str, pitch: str, timbre: float = 1.0
 ) -> VoiceProfile:
     speed = round(1 + int(rate.rstrip("%")) / 100, 2)
     return VoiceProfile(
@@ -47,10 +55,11 @@ def make_profile(
         edge_rate=rate,
         edge_pitch=pitch,
         speed_multiplier=speed,
+        timbre=timbre,
     )
 
 
-_ROWS = [
+_ROWS: list[tuple[str, str, str, list[str], str, str, str, float]] = [
     (
         "cau_vang",
         "Quảng Nam pha phổ thông, trầm khàn, khề khà kiểu đàn anh từng trải.",
@@ -59,6 +68,7 @@ _ROWS = [
         NAM,
         "-5%",
         "-6Hz",
+        0.93,
     ),
     (
         "meo_muop",
@@ -67,7 +77,8 @@ _ROWS = [
         ["normal", "shocked", "sarcastic"],
         NAM,
         "+10%",
-        "+12Hz",
+        "+14Hz",
+        1.12,
     ),
     (
         "ba_tam",
@@ -77,6 +88,7 @@ _ROWS = [
         HOAI,
         "+12%",
         "-4Hz",
+        1.0,
     ),
     (
         "bac_truong_thon",
@@ -84,8 +96,9 @@ _ROWS = [
         'Hắng giọng "E hèm", nhấn mạnh từ hành chính ("Quán triệt"). Có filter Loa Phường.',
         ["normal", "official", "panicked"],
         NAM,
-        "-10%",
+        "-14%",
         "-10Hz",
+        0.86,
     ),
     (
         "anh_ba_shiper",
@@ -94,7 +107,8 @@ _ROWS = [
         ["normal", "rushed", "exhausted"],
         NAM,
         "+18%",
-        "+5Hz",
+        "+6Hz",
+        1.06,
     ),
     (
         "den_dat_dai",
@@ -103,7 +117,8 @@ _ROWS = [
         ["normal", "arrogant", "panicked"],
         NAM,
         "+8%",
-        "+2Hz",
+        "+14Hz",
+        0.965,
     ),
     (
         "cu_ti",
@@ -111,8 +126,9 @@ _ROWS = [
         'Hay ngập ngừng ("Ờ... thì..."), lúc ghen giọng gằn xuống cục súc.',
         ["normal", "shy", "angry"],
         NAM,
-        "-8%",
-        "-8Hz",
+        "-10%",
+        "-6Hz",
+        0.895,
     ),
     (
         "thay_giao_hung",
@@ -122,6 +138,7 @@ _ROWS = [
         NAM,
         "+0%",
         "+0Hz",
+        1.0,
     ),
     (
         "be_na",
@@ -131,6 +148,7 @@ _ROWS = [
         HOAI,
         "+20%",
         "+10Hz",
+        1.0,
     ),
     (
         "chi_dau",
@@ -140,6 +158,7 @@ _ROWS = [
         HOAI,
         "+4%",
         "+2Hz",
+        1.0,
     ),
 ]
 DEFAULT_PROFILES = {row[0]: make_profile(*row) for row in _ROWS}

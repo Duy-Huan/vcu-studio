@@ -161,7 +161,7 @@ def unlock_character(root: Path, character_id: str) -> bool:
     return True
 
 
-def _grid(paths: list[Path], cols: int, cell: tuple[int, int], out: Path) -> Path:
+def grid(paths: list[Path], cols: int, cell: tuple[int, int], out: Path) -> Path:
     rows = -(-len(paths) // cols)
     canvas = Image.new("RGB", (cols * cell[0], rows * cell[1]), (214, 214, 214))
     for i, p in enumerate(paths):
@@ -178,14 +178,14 @@ def compose_model_sheets(root: Path, character_id: str) -> list[Path]:
     written: list[Path] = []
     turnaround = [root / master_path(character_id)] + [root / part_path(character_id, "angle", a) for a in ANGLES]
     if all(p.exists() for p in turnaround):
-        written.append(_grid(turnaround, 3, (360, 960), root / sheet_path(character_id)))
+        written.append(grid(turnaround, 3, (360, 960), root / sheet_path(character_id)))
     faces = [root / part_path(character_id, "expr", e) for e in EXPRESSIONS]
     if all(p.exists() for p in faces):
-        written.append(_grid(faces, 3, (360, 360), root / expressions_path(character_id)))
+        written.append(grid(faces, 3, (360, 360), root / expressions_path(character_id)))
     heads = [root / part_path(character_id, "face", f) for f in FACE_ANGLES]
     heads += [root / part_path(character_id, "mouth", m) for m in VISEMES]
     if all(p.exists() for p in heads):
-        written.append(_grid(heads, 3, (360, 360), root / faces_path(character_id)))
+        written.append(grid(heads, 3, (360, 360), root / faces_path(character_id)))
     return written
 
 

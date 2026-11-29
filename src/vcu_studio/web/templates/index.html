@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block body %}
+<div class="grid md:grid-cols-3 gap-4">
+  <section class="bg-white rounded-xl p-4 border border-stone-200">
+    <h2 class="font-semibold mb-2">GPU VRAM trống</h2>
+    {% if vram is none %}<p class="text-2xl text-stone-500">không có GPU</p><p class="text-xs text-stone-500">NVML không khả dụng — chỉ chạy được --dry-run</p>
+    {% else %}<p class="text-3xl font-bold text-emerald-700">{{ vram }} MB</p><p class="text-xs text-stone-500">RTX 3060 12GB · lip-sync cần ~9000 MB (tắt ComfyUI khi render)</p>{% endif %}
+  </section>
+  <section class="bg-white rounded-xl p-4 border border-stone-200 md:col-span-2">
+    <h2 class="font-semibold mb-2">Job gần đây</h2>
+    {% if jobs %}<table class="w-full text-sm"><thead><tr class="text-left text-stone-500"><th>#</th><th>Loại</th><th>Trạng thái</th><th>Cập nhật</th><th></th></tr></thead><tbody>
+    {% for j in jobs %}<tr class="border-t border-stone-100"><td>{{ j.id }}</td><td>{{ j.kind }}</td>
+      <td><span class="px-2 rounded-full text-xs {{ {'done':'bg-emerald-100','failed':'bg-red-100','running':'bg-amber-100'}.get(j.status,'bg-stone-100') }}">{{ j.status }}</span></td>
+      <td class="text-xs">{{ j.updated }}</td><td><button class="text-orange-700 text-xs" onclick="follow({{ j.id }})">xem log</button></td></tr>{% endfor %}
+    </tbody></table>{% else %}<p class="text-sm text-stone-500">Chưa có job nào. Vào Studio để render.</p>{% endif %}
+  </section>
+</div>
+<section class="bg-white rounded-xl p-4 border border-stone-200 mt-4">
+  <h2 class="font-semibold mb-2">Log real-time <span id="log-job" class="text-stone-500 text-sm"></span></h2>
+  <pre id="log" class="bg-stone-900 text-stone-100 rounded-lg p-3 text-xs h-64 overflow-auto"></pre>
+</section>
+<script>
+function follow(id){const log=document.getElementById('log');log.textContent='';document.getElementById('log-job').textContent='job #'+id;
+const ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws/jobs/'+id);
+ws.onmessage=e=>{log.textContent+=e.data+'\n';log.scrollTop=log.scrollHeight;};}
+</script>
+{% endblock %}

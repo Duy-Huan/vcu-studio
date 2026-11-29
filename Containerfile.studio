@@ -1,0 +1,30 @@
+# Production studio: the agent CLIs + the VCU MCP server in one isolated image. Built on the toolchain image
+# (Containerfile -> vcu-studio:latest). The code is baked in: update with `vcu-container.sh studio build`.
+FROM localhost/vcu-studio:latest
+
+# Agent CLIs (versions verified on 2026-11-29; agy's official installer always fetches the latest release).
+ARG CLAUDE_VERSION=2.1.332
+ARG CODEX_VERSION=0.172.0
+COPY --from=docker.io/library/node:22-bookworm-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=docker.io/library/node:22-bookworm-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -sf ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+    && npm install -g "@anthropic-ai/claude-code@${CLAUDE_VERSION}" "@openai/codex@${CODEX_VERSION}" \
+    && curl -fsSL https://antigravity.google/cli/install.sh -o /tmp/agy-install.sh \
+    && bash /tmp/agy-install.sh --dir /usr/local/bin && rm /tmp/agy-install.sh
+
+# Agents never run as root.
+RUN useradd --create-home --uid 1000 --shell /bin/bash studio
+
+COPY . /opt/vcu-app
+RUN /opt/vcu-venv/bin/pip install --no-cache-dir --no-deps /opt/vcu-app \
+    && install -d -o studio -g studio /home/studio/project /home/studio/project/output
+
+ENV HOME=/home/studio \
+    VCU_HOME=/home/studio/project \
+    HF_HOME=/srv/vcu-cache/huggingface \
+    HF_HUB_OFFLINE=1 \
+    DISABLE_AUTOUPDATER=1
+USER studio
+WORKDIR /home/studio/project
+ENTRYPOINT ["/opt/vcu-app/scripts/studio/entrypoint.sh"]
+CMD ["sleep", "infinity"]

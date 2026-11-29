@@ -4,16 +4,35 @@ from __future__ import annotations
 
 import re
 from typing import Protocol
+from urllib.parse import urlparse
 
 import feedparser  # type: ignore[import-untyped]
 import httpx
 from pydantic import BaseModel
 
+# Official / mainstream Vietnamese outlets only (RSS checked 2026-11-28). The channel builds satire on real news.
 DEFAULT_FEEDS = {
     "vnexpress": "https://vnexpress.net/rss/tin-moi-nhat.rss",
     "tuoitre": "https://tuoitre.vn/rss/tin-moi-nhat.rss",
     "thanhnien": "https://thanhnien.vn/rss/home.rss",
+    "vietnamplus": "https://www.vietnamplus.vn/rss/home.rss",
+    "nhandan": "https://nhandan.vn/rss/home.rss",
+    "vtv": "https://vtv.vn/rss/trong-nuoc.rss",
 }
+# Article links accepted as a source (RSS feeds above + outlets without a usable feed, pasted by hand).
+OFFICIAL_DOMAINS = (
+    "vnexpress.net",
+    "tuoitre.vn",
+    "thanhnien.vn",
+    "vietnamplus.vn",
+    "nhandan.vn",
+    "vtv.vn",
+    "baochinhphu.vn",
+    "baoquangnam.vn",
+    "qdnd.vn",
+    "dantri.com.vn",
+    "laodong.vn",
+)
 THEME_KEYWORDS = {
     "vàng": 3,
     "đất": 3,
@@ -88,6 +107,11 @@ class HttpxFeedFetcher:
 
 def default_fetcher() -> FeedFetcher:
     return HttpxFeedFetcher()
+
+
+def is_official(url: str) -> bool:
+    host = urlparse(url).hostname or ""
+    return any(host == d or host.endswith("." + d) for d in OFFICIAL_DOMAINS)
 
 
 def is_sensitive(text: str) -> bool:

@@ -27,7 +27,9 @@ class StudioConfig(BaseModel):
     duration: DurationPolicy = DurationPolicy()
     tts_engine: Literal["edge_tts", "f5_tts"] = "edge_tts"
     f5: F5Settings = F5Settings()
-    lipsync_engine: Literal["static_zoom", "liveportrait", "echomimic"] = "static_zoom"
+    lipsync_engine: Literal["static_zoom", "joyvasa", "liveportrait", "echomimic"] = "static_zoom"
+    # Real renders: "infinitetalk" = talking sitcom video on ComfyUI; "kenburns" = moving stills (draft only).
+    video_engine: Literal["infinitetalk", "kenburns"] = "infinitetalk"
     image_backend: Literal["placeholder", "illustrated", "comfyui"] = "illustrated"
     comfyui_url: str = "http://127.0.0.1:8188"
     comfyui_model: Literal["flux", "sdxl"] = "flux"
@@ -39,7 +41,6 @@ class StudioConfig(BaseModel):
     comfyui_t5: str = "t5xxl_fp8_e4m3fn.safetensors"
     comfyui_vae: str = "ae.safetensors"
     tiktok_visibility: Literal["private", "public"] = "private"
-    mcp_port: int = 8766
     web_port: int = 8765
 
 

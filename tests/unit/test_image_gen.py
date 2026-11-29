@@ -11,6 +11,7 @@ from vcu_studio.config import StudioConfig
 from vcu_studio.core.html_parser import parse_proposal
 from vcu_studio.engines import character_model as cm
 from vcu_studio.engines import image_gen
+from vcu_studio.engines import scene_angles as sa
 from vcu_studio.engines.image_gen import (
     ComfyUIBackend,
     HttpxClient,
@@ -52,7 +53,7 @@ MODEL_PER_CHAR = len(cm.all_parts("x")) + 1  # angles + expressions + face angle
 
 def test_build_requests_counts(bible) -> None:  # type: ignore[no-untyped-def]
     reqs = build_requests(bible)
-    assert len(reqs) == 10 + 10 * MODEL_PER_CHAR + 14
+    assert len(reqs) == 10 + 10 * MODEL_PER_CHAR + 14 + 14 * len(sa.ANGLES)
     master = next(r for r in reqs if r.id == "cau_vang" and r.shot == "master")
     assert master.kind == "character" and master.reference is None
     assert master.out_path == cm.master_path("cau_vang") and "Chihuahua" in master.prompt
@@ -75,6 +76,8 @@ def test_build_requests_filters(bible) -> None:  # type: ignore[no-untyped-def]
     assert len(build_requests(bible, only="masters")) == 10
     assert len(build_requests(bible, only="model")) == 10 * MODEL_PER_CHAR
     assert len(build_requests(bible, only="scenes")) == 14
+    assert len(build_requests(bible, only="angles")) == 14 * len(sa.ANGLES)
+    assert len(build_requests(bible, only="angles", ids=["ben_song_tam_ky"])) == len(sa.ANGLES)
     assert [r.id for r in build_requests(bible, ids=["be_na"], only="model")] == ["be_na"] * MODEL_PER_CHAR
     with pytest.raises(ImageGenError, match="only"):
         build_requests(bible, only="zzz")
@@ -95,7 +98,7 @@ def test_write_prompt_pack(bible, tmp_path: Path) -> None:  # type: ignore[no-un
 
     data = json.loads(p.read_text())
     assert (
-        len(data["requests"]) == 10 + 10 * MODEL_PER_CHAR + 14
+        len(data["requests"]) == 10 + 10 * MODEL_PER_CHAR + 14 + 14 * len(sa.ANGLES)
         and "negative" in data
         and data["channel"] == "Anh em Vườn Cừa"
     )
@@ -532,3 +535,96 @@ def test_generate_assets_enforces_locked_masters(bible, root: Path) -> None:  # 
     Image.new("RGB", (90, 160), "blue").save(root / cm.master_path("cau_vang"))
     with pytest.raises(ImageGenError, match="changed since it was locked"):
         generate_assets(model, be, root, overwrite=True)
+
+
+def test_signs_are_vietnamese_and_the_gate_reads_huong_tra(bible) -> None:  # type: ignore[no-untyped-def]
+    """FLUX invented Chinese characters on the village gate: every scene/keyframe asks for Vietnamese signs."""
+    assert 'reads "HƯƠNG TRÀ"' in image_gen.SCENE_PROMPTS["cong_lang_bang_tin"]
+    assert "Chinese" in image_gen.VIETNAMESE_SIGNS and "Vietnamese" in image_gen.VIETNAMESE_SIGNS
+    assert "chinese characters" in image_gen.SCENE_NEGATIVE
+    for r in build_requests(bible, only="scenes") + build_requests(bible, only="keyframes"):
+        assert image_gen.VIETNAMESE_SIGNS in r.prompt, r.out_path
+
+
+def test_gate_scene_gets_its_name_painted(bible, root: Path, monkeypatch: pytest.MonkeyPatch) -> None:  # type: ignore[no-untyped-def]
+    reqs = build_requests(bible, only="scenes")
+    gate = next(r for r in reqs if r.id == "cong_lang_bang_tin")
+    assert gate.sign_text == "HƯƠNG TRÀ" and all(r.sign_text is None for r in reqs if r is not gate)
+    painted: list[tuple[str, str]] = []
+    monkeypatch.setattr(image_gen, "paint_sign", lambda p, t, f: painted.append((Path(p).name, t)))
+    generate_assets(reqs, FakeBackend(root), root)
+    assert painted == [("cong_lang_bang_tin.png", "HƯƠNG TRÀ")]
+    generate_assets(reqs, FakeBackend(root), root)  # existing images are skipped and not repainted
+    assert len(painted) == 1
+
+
+def test_comfyui_waits_long_enough_for_a_busy_queue(root: Path) -> None:
+    """A Kontext image takes ~3 min; a couple of prompts queued ahead must not abort a whole batch."""
+    backend = ComfyUIBackend(root, "http://c:8188", http=object())  # type: ignore[arg-type]
+    assert backend.max_polls * backend.poll_interval >= 30 * 60
+
+
+def test_scene_angle_requests(bible) -> None:  # type: ignore[no-untyped-def]
+    """Each location gets a set of camera angles edited from its scene master, like an actor's turnaround."""
+    reqs = build_requests(bible, only="angles", season="winter")
+    river = [r for r in reqs if r.id == "ben_song_tam_ky"]
+    assert [r.shot for r in river] == [f"angle_{a}" for a in sa.ANGLES]
+    master = next(loc for loc in bible.locations if loc.id == "ben_song_tam_ky").scene_image
+    for r in river:
+        assert r.kind == "angle" and r.reference == master
+        assert r.out_path == sa.angle_path("ben_song_tam_ky", r.shot.removeprefix("angle_"))
+        # a real camera pose for the multiple-angles LoRA: its exact trigger format, nothing else
+        assert r.prompt == sa.POSES[r.shot.removeprefix("angle_")] and r.prompt.startswith("<sks> ")
+        assert r.negative == image_gen.SCENE_NEGATIVE and (r.width, r.height) == (1080, 1920)
+    assert len({r.seed for r in river}) == len(sa.ANGLES)
+    assert all(r.sign_text is None for r in reqs)  # an edited view keeps the board of the repaired master
+
+
+def test_generate_scene_angles_needs_the_master(bible, root: Path) -> None:  # type: ignore[no-untyped-def]
+    be = FakeBackend(root)
+    angles = build_requests(bible, only="angles", ids=["ben_song_tam_ky"])
+    # no scene master yet: angles wait for it (scenes are not character-locked)
+    res = generate_assets(angles, be, root)
+    assert all(a.blocked and not a.generated for a in res) and be.calls == []
+    scenes = build_requests(bible, only="scenes", ids=["ben_song_tam_ky"])
+    res = generate_assets(scenes + angles, be, root)
+    assert all(a.generated and not a.blocked for a in res) and len(be.calls) == 1 + len(sa.ANGLES)
+    assert (root / sa.sheet_path("ben_song_tam_ky")).exists()
+    manifest = json.loads((root / sa.manifest_path("ben_song_tam_ky")).read_text())
+    assert manifest["missing"] == 0 and manifest["master"] == scenes[0].out_path
+
+
+def test_httpx_client_post_empty_accepts_an_empty_reply() -> None:
+    seen: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(str(request.url))
+        return httpx.Response(200)
+
+    HttpxClient(httpx.MockTransport(handler)).post_empty("http://x/free", {"unload_models": True})
+    assert seen == ["http://x/free"]
+
+
+def test_angle_requests_use_the_qwen_camera_workflow(bible, root: Path) -> None:  # type: ignore[no-untyped-def]
+    r = build_requests(bible, only="angles", ids=["ben_song_tam_ky"])[1]
+    wf = image_gen.camera_workflow(r, "vcu/master.png", image_gen.CameraModels())
+    nodes = list(wf.values())
+    kinds = [n["class_type"] for n in nodes]
+    loras = [n["inputs"]["lora_name"] for n in nodes if n["class_type"] == "LoraLoaderModelOnly"]
+    assert any("multiple-angles" in x for x in loras) and any("Lightning" in x for x in loras)
+    assert kinds.count("TextEncodeQwenImageEditPlus") == 2 and kinds.count("FluxKontextMultiReferenceLatentMethod") == 2
+    assert next(n for n in nodes if n["class_type"] == "CLIPLoader")["inputs"]["type"] == "qwen_image"
+    sampler = next(n for n in nodes if n["class_type"] == "KSampler")["inputs"]
+    assert (sampler["steps"], sampler["cfg"], sampler["seed"]) == (4, 1.0, r.seed)
+    assert next(n for n in nodes if n["class_type"] == "LoadImage")["inputs"]["image"] == "vcu/master.png"
+    assert "SaveImage" in kinds
+    ref = root / str(r.reference)
+    ref.parent.mkdir(parents=True, exist_ok=True)
+    ref.write_bytes(b"png")
+    backend = image_gen.ComfyUIBackend(root, "http://x", _UploadOnly())  # type: ignore[arg-type]
+    assert any(n["class_type"] == "TextEncodeQwenImageEditPlus" for n in backend._workflow(r).values())
+
+
+class _UploadOnly:
+    def post_file(self, url: str, filename: str, data: bytes) -> dict[str, str]:
+        return {"name": filename}
