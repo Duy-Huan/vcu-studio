@@ -121,3 +121,37 @@ def test_synthesize_unknown_speaker(tmp_path: Path, bible, sample_script: dict[s
 
 def test_module_exports() -> None:
     assert tts_engine.SAMPLE_RATE == 24000
+
+
+def _flaky(failures: int) -> tuple[list[int], object]:
+    """edge-tts sometimes answers with no audio at all (seen 2026-11-29, even for the plain voice)."""
+    calls: list[int] = []
+
+    class Comm:
+        def __init__(self, text: str, voice: str, rate: str, pitch: str) -> None:
+            pass
+
+        async def save(self, path: str) -> None:
+            calls.append(1)
+            if len(calls) <= failures:
+                raise RuntimeError("No audio was received")
+            Path(path).write_bytes(b"mp3")
+
+    return calls, SimpleNamespace(Communicate=Comm)
+
+
+def test_edge_backend_retries_an_empty_answer(tmp_path: Path) -> None:
+    calls, module = _flaky(4)
+    waits: list[float] = []
+    backend = EdgeTtsBackend(FakeRunner(), loader=lambda n: module, sleep=waits.append)
+    backend.synthesize("xin chào", VOICE, tmp_path / "o.wav")
+    assert len(calls) == 5 and waits == [1.0, 2.0, 4.0, 8.0] and (tmp_path / "o.wav").exists()
+
+
+def test_edge_backend_gives_up_with_a_clear_error(tmp_path: Path) -> None:
+    calls, module = _flaky(99)
+    waits: list[float] = []
+    backend = EdgeTtsBackend(FakeRunner(), loader=lambda n: module, sleep=waits.append)
+    with pytest.raises(TtsError, match="no audio after 6 attempts.*xin chào"):
+        backend.synthesize("xin chào", VOICE, tmp_path / "o.wav")
+    assert len(calls) == 6 and len(waits) == 5
