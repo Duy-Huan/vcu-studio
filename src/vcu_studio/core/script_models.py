@@ -58,6 +58,8 @@ class EpisodeScript(BaseModel):
     caption: str = ""
     sources: list[str] = Field(default_factory=list)  # official news article URLs the satire is built on
     fact_basis: str = ""  # the real fact (numbers, dates) taken from those articles
+    # Optional per-character wardrobe overlay overrides (character_id -> overlay_id or "none"); active from ep 3+.
+    wardrobe_overrides: dict[str, str] = Field(default_factory=dict)
 
     def ordered_lines(self) -> list[tuple[Layer, DialogueLine]]:
         return [(layer, line) for layer in LAYERS for line in getattr(self, layer)]

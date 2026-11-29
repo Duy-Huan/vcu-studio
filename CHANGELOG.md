@@ -1,4 +1,14 @@
 # Changelog
+## [1.5.0] - 2026-11-29
+- **Thư viện Trang phục dùng chung (`assets/wardrobe/`) & Cơ chế Event Overlays (`engines/wardrobe.py`, 0 token LLM, 0 GPU re-render, kích hoạt từ Tập 3+):**
+  - Sinh sẵn bằng CPU **172 trang phục & phụ kiện nền trong suốt RGBA** gồm **12 overlay dùng chung toàn vũ trụ** (`assets/wardrobe/overlays/`) + **4 bộ đồ riêng phối màu theo phe/nhân vật cho toàn bộ 40 nhân vật (`40 × 4 = 160` bộ đồ `formal` / `rain` / `work` / `festival` trong `assets/wardrobe/characters/`)** kèm `assets/wardrobe/manifest.json`.
+  - Hỗ trợ nạp ảnh PNG từ các thư viện open-source CC0 (Kenney, OpenGameArt, Twemoji, Fluent Emoji...) qua `vcu wardrobe import <id> <png> --anchor <head|neck|chest|torso> --source <url> --license CC0-1.0`.
+  - Tự động suy luận trang phục theo bối cảnh/sự kiện hoàn toàn bằng luật deterministic (**0 token LLM**, tắt ở Tập 1–2, tự động bật từ **Tập 3 trở đi**), hỗ trợ ghi đè theo từng nhân vật qua `EpisodeScript.wardrobe_overrides` (nhận `"none"` để giữ nguyên gốc).
+  - Tích hợp ghép alpha-composite CPU (< 15ms) trực tiếp vào `talk_video.cast_references()` với cache tại `assets/wardrobe/cache/`, giữ nguyên 100% khuôn mặt master đã khóa.
+  - Thêm nhóm lệnh CLI: `vcu wardrobe init`, `vcu wardrobe import`, `vcu wardrobe plan`.
+- **Hoàn thiện Vũ trụ Điện ảnh 4 Phase (`data/world_bible.json` & `docs/story/`):**
+  - Đăng ký trọn bộ **40 nhân vật & 39 bối cảnh** (35 Phases: Season 1–35 = 409 tập + Modular Season 36+), kèm danh sách gom render 1 đợt sau Tập 2 tại `docs/story/asset-render-batch-manifest.md`.
+
 ## [1.4.0] - 2026-11-29
 - **Chuyển cảnh 3D đồng nhất không gian & nhân vật theo từng góc máy (`engines/talk_video.py`):**
   - Sinh **1 master stage chuẩn duy nhất** bằng Phantom-Wan (hoặc dùng ảnh stage đã duyệt), cố định bố cục không gian 3D
