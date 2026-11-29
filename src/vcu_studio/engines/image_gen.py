@@ -576,6 +576,9 @@ class HttpxClient:
     def get_bytes(self, url: str, params: dict[str, str]) -> bytes:
         return self._request("GET", url, params=params).content
 
+    def post_empty(self, url: str, payload: dict[str, Any]) -> None:
+        self._request("POST", url, json=payload)
+
     def post_file(self, url: str, filename: str, data: bytes) -> dict[str, Any]:
         files = {"image": (filename, data, "image/png")}
         result: dict[str, Any] = self._request("POST", url, files=files, data={"overwrite": "true"}).json()

@@ -28,6 +28,8 @@ class StudioConfig(BaseModel):
     tts_engine: Literal["edge_tts", "f5_tts"] = "edge_tts"
     f5: F5Settings = F5Settings()
     lipsync_engine: Literal["static_zoom", "joyvasa", "liveportrait", "echomimic"] = "static_zoom"
+    # Real renders: "infinitetalk" = talking sitcom video on ComfyUI; "kenburns" = moving stills (draft only).
+    video_engine: Literal["infinitetalk", "kenburns"] = "infinitetalk"
     image_backend: Literal["placeholder", "illustrated", "comfyui"] = "illustrated"
     comfyui_url: str = "http://127.0.0.1:8188"
     comfyui_model: Literal["flux", "sdxl"] = "flux"

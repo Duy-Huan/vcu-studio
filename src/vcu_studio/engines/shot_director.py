@@ -21,7 +21,7 @@ from vcu_studio.engines import scene_angles as sa
 from vcu_studio.engines.image_gen import keyframe_path
 from vcu_studio.engines.tts_engine import TimelineEntry
 
-ShotType = Literal["wide_establishing", "closeup_dynamic", "cutaway", "hold"]
+ShotType = Literal["wide_establishing", "closeup_dynamic", "cutaway", "hold", "ensemble"]
 SLOTS = {1: ["center"], 2: ["left", "right"], 3: ["left", "center", "right"]}
 BASE_TAIL_SEC = 1.0
 CUTAWAY_SEC = 1.5  # voice-over over another camera angle at the start of a new act

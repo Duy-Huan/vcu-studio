@@ -8,7 +8,7 @@
 #   scripts/vcu-container.sh test [args...]   pytest (pass --no-cov when selecting a subset)
 #   scripts/vcu-container.sh ci               full gate: ruff, ruff format --check, mypy, pytest
 #   scripts/vcu-container.sh mcp              start MCP SSE server on 127.0.0.1:8766
-#   scripts/vcu-container.sh models [dev|schnell|kontext|joyvasa]  download FLUX / JoyVASA weights into the cache volume
+#   scripts/vcu-container.sh models [dev|schnell|kontext|wan|talk|joyvasa]  download FLUX / Wan video / JoyVASA weights into the cache volume
 #   scripts/vcu-container.sh web              start the WebGUI dashboard on 127.0.0.1:8765
 #   scripts/vcu-container.sh comfyui          start ComfyUI on 127.0.0.1:8188 (needs GPU + models)
 #   scripts/vcu-container.sh status|logs|down|rm
@@ -128,7 +128,20 @@ print("joyvasa weights ready in", d)'
         "clip $hf/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors"
         "clip $hf/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors"
         "vae $hf/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors") ;;
-      *) echo "usage: $0 models [dev|schnell|kontext|joyvasa]" >&2; exit 2 ;;
+      # Video: Phantom-Wan 14B (reference images -> video, the whole cast in one frame) + step-distill LoRA.
+      wan) files=(
+        "unet $hf/Kijai/WanVideo_comfy/resolve/main/Phantom-Wan-14B_fp8_e4m3fn.safetensors"
+        "loras $hf/Kijai/WanVideo_comfy/resolve/main/Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors"
+        "clip $hf/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+        "vae $hf/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors") ;;
+      # Talking video: Wan 2.1 I2V 14B + InfiniteTalk (audio -> lips, head and body gestures, per-speaker masks).
+      talk) files=(
+        "unet $hf/Comfy-Org/Wan-2.1/resolve/main/split_files/diffusion_models/wan2.1_i2v_480p_14B_fp8_scaled.safetensors"
+        "model_patches $hf/Comfy-Org/Wan-2.1/resolve/main/split_files/model_patches/wan2.1_infiniteTalk_multi_fp16.safetensors"
+        "clip_vision $hf/Comfy-Org/Wan-2.1/resolve/main/split_files/clip_vision/clip_vision_h.safetensors"
+        "loras $hf/Kijai/WanVideo_comfy/resolve/main/Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors"
+        "audio_encoders $hf/Kijai/wav2vec2_safetensors/resolve/main/wav2vec2-chinese-base_fp16.safetensors") ;;
+      *) echo "usage: $0 models [dev|schnell|kontext|wan|talk|joyvasa]" >&2; exit 2 ;;
     esac
     ensure_up
     for entry in "${files[@]}"; do
@@ -144,7 +157,8 @@ print("joyvasa weights ready in", d)'
   comfyui)
     ensure_up
     podman exec -d -w /opt/third_party/ComfyUI "$NAME" sh -c "python main.py --listen 0.0.0.0 --port 8188 \\
-      --extra-model-paths-config /opt/third_party/ComfyUI/extra_model_paths.yaml > /root/.cache/comfyui.log 2>&1"
+      --extra-model-paths-config /opt/third_party/ComfyUI/extra_model_paths.yaml \\
+      --extra-model-paths-config $WORKDIR/scripts/comfy_video_paths.yaml > /root/.cache/comfyui.log 2>&1"
     log "ComfyUI: http://127.0.0.1:8188 (first start takes ~30s)" ;;
   status) podman ps -a --filter "name=^${NAME}\$" --format '{{.Names}}  {{.Status}}  {{.Ports}}' ;;
   logs) podman logs "$@" "$NAME" ;;

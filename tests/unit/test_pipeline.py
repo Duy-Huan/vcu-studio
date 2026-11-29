@@ -12,6 +12,8 @@ from vcu_studio.core.script_models import EpisodeScript
 from vcu_studio.core.vram_guard import NullProbe, VramGuard
 from vcu_studio.engines import lipsync_engine, video_editor
 from vcu_studio.engines.pipeline import Pipeline, PipelineDeps, PipelineError, make_deps
+from vcu_studio.engines.shot_director import Shot, ShotPlan
+from vcu_studio.engines.talk_video import TalkVideoEngine
 from vcu_studio.engines.tts_engine import ToneTtsBackend
 
 
@@ -163,3 +165,39 @@ def test_make_deps(root: Path) -> None:
     real = make_deps(cfg, root, FakeRunner(), dry_run=False)
     assert real.prefer_gpu and real.fps == 30 and not isinstance(real.tts, ToneTtsBackend)
     assert 1 <= real.month <= 12
+
+
+class FakeVideo:
+    """Stands in for the ComfyUI talking-video engine."""
+
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def render(self, script, tts, bible, policy, work):  # type: ignore[no-untyped-def]
+        self.calls += 1
+        shot = Shot(
+            index=0, start=0.0, end=tts.total_sec, shot_type="ensemble", image="g.png", focus=(0.5, 0.5),
+            zoom_from=1.0, zoom_to=1.0, speaker=None, layer="hook", lip_clip="talk_000.mp4",
+        )  # fmt: skip
+        return ShotPlan(shots=[shot], total_sec=tts.total_sec, extended_sec=0.0)
+
+
+def test_talking_video_replaces_stills(root: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    runner = FakeRunner()
+    p = pipe(root, bible, runner)  # no scene art needed: the video tier already produced every frame
+    p.deps.video = FakeVideo()
+    out = tmp_path / "ep_001"
+    p.stage_tts(script, out)
+    with pytest.raises(PipelineError, match="video clips"):
+        p.stage_edit(script, out, 1)
+    res = p.render(script, out, 1)
+    assert "enter:i2v" in res.stages and "enter:lipsync" not in res.stages
+    joined = [" ".join(c) for c in runner.cmds]
+    assert any("talk_000.mp4" in j for j in joined) and not any("zoompan" in j for j in joined)
+
+
+def test_real_renders_use_the_video_engine_by_default(root: Path) -> None:
+    assert make_deps(StudioConfig(), root, FakeRunner(), dry_run=True).video is None
+    assert isinstance(make_deps(StudioConfig(), root, FakeRunner(), dry_run=False).video, TalkVideoEngine)
+    still = StudioConfig(video_engine="kenburns")
+    assert make_deps(still, root, FakeRunner(), dry_run=False).video is None

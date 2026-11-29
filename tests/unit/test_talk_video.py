@@ -1,0 +1,259 @@
+from pathlib import Path
+from typing import Any
+
+import pytest
+from PIL import Image
+
+from vcu_studio.core.duration_policy import DurationError, DurationPolicy
+from vcu_studio.core.html_parser import parse_proposal
+from vcu_studio.core.script_models import EpisodeScript
+from vcu_studio.engines import talk_video as tv
+from vcu_studio.engines.tts_engine import TimelineEntry, ToneTtsBackend, synthesize_script
+
+P = DurationPolicy()
+
+
+class FakeClient:
+    def __init__(self, fail: int = 0) -> None:
+        self.uploads: list[str] = []
+        self.graphs: list[dict[str, Any]] = []
+        self.fail, self.freed = fail, 0
+
+    def upload(self, path: Path, name: str) -> str:
+        assert path.exists()
+        self.uploads.append(name)
+        return name
+
+    def run(self, workflow: dict[str, Any]) -> bytes:
+        self.graphs.append(workflow)
+        if self.fail:
+            self.fail -= 1
+            raise tv.ComfyError("out of memory")
+        return b"video"
+
+    def free(self) -> None:
+        self.freed += 1
+
+
+class FakeRunner:
+    def __init__(self) -> None:
+        self.cmds: list[list[str]] = []
+
+    def run(self, cmd: list[str]) -> str:
+        self.cmds.append(cmd)
+        Path(cmd[-1]).write_bytes(" ".join(cmd[1:-1]).encode())
+        return ""
+
+
+@pytest.fixture
+def setup(tmp_path: Path, proposal_html: str, sample_script: dict[str, Any]):  # type: ignore[no-untyped-def]
+    bible = parse_proposal(proposal_html, universe_name="U", village_name="V", channel_name="C")[0]
+    script = EpisodeScript.model_validate(sample_script)
+    tts = synthesize_script(script, bible, ToneTtsBackend(2.9), tmp_path / "tts")
+    return bible, script, tts
+
+
+def _art(root: Path, bible, script: EpisodeScript) -> None:  # type: ignore[no-untyped-def]
+    loc = next(x for x in bible.locations if x.id == script.location_id)
+    paths = [loc.scene_image, *(tv.master_path(c) for c in script.characters)]
+    for rel in paths:
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (90, 160), "gray").save(root / rel)
+
+
+def test_segments_cover_the_whole_video_without_gaps(setup) -> None:  # type: ignore[no-untyped-def]
+    _, script, tts = setup
+    plan = tv.plan_segments(script, tts.timeline, P)
+    segs = plan.segments
+    assert segs[0].start == 0.0 and segs[-1].end == pytest.approx(plan.total_sec)
+    assert 61.0 < plan.total_sec <= 90.0
+    for a, b in zip(segs, segs[1:], strict=False):
+        assert a.end == pytest.approx(b.start)
+    assert [s.index for s in segs] == list(range(len(segs)))
+    assert all(s.end - s.start <= tv.MAX_SEGMENT_SEC + 1e-6 for s in segs)
+    assert segs[-1].speaker is None  # the tail is the group reacting
+    assert {s.speaker for s in segs if s.speaker} == {e.character_id for e in tts.timeline}
+
+
+def test_segments_get_an_establishing_beat_and_split_long_turns(setup) -> None:  # type: ignore[no-untyped-def]
+    _, script, _ = setup
+    late = [
+        TimelineEntry(index=0, layer="hook", character_id="cau_vang", text="x", start=2.0, end=22.0, wav=Path("x.wav"))
+    ]
+    one = script.model_copy(update={"banter": [], "twist": [], "post_credit": []})
+    plan = tv.plan_segments(one, late, P)
+    assert plan.segments[0].speaker is None and plan.segments[0].end == 2.0
+    spoken = [s for s in plan.segments if s.speaker == "cau_vang"]
+    assert len(spoken) == 3 and plan.extended_sec > 0  # 20 s turn split into <= 8 s pieces
+    with pytest.raises(DurationError):
+        tv.plan_segments(one, [late[0].model_copy(update={"end": 95.0})], P)
+
+
+def test_chunk_lengths_are_valid_wan_lengths() -> None:
+    assert tv.chunk_lengths(10) == [13]
+    assert tv.chunk_lengths(81) == [81]
+    for frames in (1, 82, 120, 153, 154, 200):
+        chunks = tv.chunk_lengths(frames)
+        assert all((n - 1) % 4 == 0 and tv.MOTION_FRAMES < n <= tv.CHUNK_FRAMES for n in chunks)
+        assert chunks[0] + sum(n - tv.MOTION_FRAMES for n in chunks[1:]) >= frames
+
+
+def test_speaker_boxes_follow_cast_order() -> None:
+    cast = ["a", "b", "c"]
+    assert tv.speaker_box(cast, "a") == (0.0, pytest.approx(1 / 3))
+    assert tv.speaker_box(cast, "c") == (pytest.approx(2 / 3), 1.0)
+    assert tv.speaker_box(cast, None) == (0.0, 1.0)
+    assert tv.speaker_box(cast, "stranger") == (0.0, 1.0)
+
+
+def test_masks_split_the_frame(tmp_path: Path) -> None:
+    speaking, others = tv.write_masks(tmp_path, ["a", "b"], "b")
+    m, o = Image.open(speaking), Image.open(others)
+    assert m.size == (tv.WIDTH, tv.HEIGHT)
+    assert m.getpixel((10, 10)) == 0 and m.getpixel((tv.WIDTH - 10, 10)) == 255
+    assert o.getpixel((10, 10)) == 255 and o.getpixel((tv.WIDTH - 10, 10)) == 0
+
+
+def test_talk_workflow_chains_chunks_and_keeps_one_speaker() -> None:
+    wf = tv.talk_workflow(
+        tv.TalkInputs(
+            start_image="s.png",
+            audio="a.wav",
+            silence="q.wav",
+            mask="m.png",
+            other_mask="o.png",
+            prompt="talk",
+            frames=150,
+            seed=7,
+        ),
+        tv.TalkModels(),
+    )
+    nodes = list(wf.values())
+    talks = [n for n in nodes if n["class_type"] == "WanInfiniteTalkToVideo"]
+    assert len(talks) == len(tv.chunk_lengths(150)) == 2
+    first, second = talks[0]["inputs"], talks[1]["inputs"]
+    assert first["mode"] == "two_speakers" and "previous_frames" not in first and "previous_frames" in second
+    assert first["mode.mask_1"] != first["mode.mask_2"]
+    assert wf[first["audio_encoder_output_1"][0]]["class_type"] == "AudioEncoderEncode"
+    assert [n["inputs"]["seed"] for n in nodes if n["class_type"] == "KSampler"] == [7, 8]
+    save = next(n for n in nodes if n["class_type"] == "SaveVideo")
+    assert wf[save["inputs"]["video"][0]]["inputs"]["fps"] == tv.FPS
+
+
+def test_cast_workflow_puts_every_reference_in_one_shot() -> None:
+    wf = tv.cast_workflow(["a.png", "b.png", "bg.png"], "sitcom", 5, tv.CastModels())
+    nodes = list(wf.values())
+    assert sum(n["class_type"] == "LoadImage" for n in nodes) == 3
+    assert sum(n["class_type"] == "ImageBatch" for n in nodes) == 2
+    assert any(n["class_type"] == "WanPhantomSubjectToVideo" for n in nodes)
+    assert any(n["class_type"] == "SaveVideo" for n in nodes)
+
+
+def test_cast_references(setup) -> None:  # type: ignore[no-untyped-def]
+    bible, script, _ = setup
+    refs = tv.cast_references(script, bible)
+    assert refs[:-1] == [tv.master_path(c) for c in script.characters] and refs[-1].startswith("assets/scenes/")
+    four = script.model_copy(update={"characters": ["cau_vang", "meo_muop", "ba_tam", "cu_ti"]})
+    assert len(tv.cast_references(four, bible)) == 4  # no room left for the scene: it is described in the prompt
+    five = script.model_copy(update={"characters": [*four.characters, "chi_dau"]})
+    with pytest.raises(tv.CastTooLarge) as ei:
+        tv.cast_references(five, bible)
+    assert ei.value.code == "CAST_TOO_LARGE"
+
+
+def test_prompts_describe_gestures_for_the_whole_group(setup) -> None:  # type: ignore[no-untyped-def]
+    bible, script, tts = setup
+    segs = tv.plan_segments(script, tts.timeline, P).segments
+    talking = next(s for s in segs if s.speaker)
+    prompt = tv.talk_prompt(talking.model_copy(update={"action": "đập bàn đứng dậy"}), script, bible)
+    assert "đập bàn đứng dậy" in prompt and "listen" in prompt and "stays in frame" in prompt
+    assert "nobody speaks" in tv.talk_prompt(segs[-1], script, bible)
+    assert all(c.species in tv.cast_prompt(script, bible) for c in bible.characters if c.id in script.characters)
+
+
+def test_engine_renders_each_segment_and_chains_frames(setup, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    bible, script, tts = setup
+    _art(tmp_path, bible, script)
+    client, runner = FakeClient(), FakeRunner()
+    engine = tv.TalkVideoEngine(tmp_path, client, runner)
+    plan = engine.render(script, tts, bible, P, tmp_path / "work")
+    assert len(plan.shots) == len(tv.plan_segments(script, tts.timeline, P).segments)
+    assert all(s.shot_type == "ensemble" and s.lip_clip and Path(s.lip_clip).exists() for s in plan.shots)
+    assert len(client.graphs) == len(plan.shots) + 1 and client.freed == 1  # +1: the group clip from the assets
+    resets = [u for u in client.uploads if u.endswith("group.png")]
+    acts = {s.layer for s in plan.shots}
+    assert len(resets) == len(acts)  # each act restarts from the clean group frame, then chains last frames
+    # a second run reuses finished clips: nothing is sent to the GPU again
+    again = tv.TalkVideoEngine(tmp_path, FakeClient(fail=99), FakeRunner())
+    assert again.render(script, tts, bible, P, tmp_path / "work").shots == plan.shots
+
+
+def test_engine_retries_then_fails_loudly(setup, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    bible, script, tts = setup
+    _art(tmp_path, bible, script)
+    client = FakeClient(fail=2)
+    tv.TalkVideoEngine(tmp_path, client, FakeRunner()).render(script, tts, bible, P, tmp_path / "ok")
+    seeds = [n["inputs"]["seed"] for g in client.graphs[:3] for n in g.values() if n["class_type"] == "KSampler"]
+    assert len(set(seeds)) == 3
+    broken = FakeClient(fail=99)
+    with pytest.raises(tv.TalkVideoError) as ei:
+        tv.TalkVideoEngine(tmp_path, broken, FakeRunner()).render(script, tts, bible, P, tmp_path / "bad")
+    assert ei.value.code == "I2V_FAILED" and len(broken.graphs) == tv.ATTEMPTS and broken.freed == 1
+
+
+def test_engine_requires_the_locked_masters(setup, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    bible, script, tts = setup
+    with pytest.raises(tv.TalkVideoError, match="missing asset"):
+        tv.TalkVideoEngine(tmp_path, FakeClient(), FakeRunner()).render(script, tts, bible, P, tmp_path / "w")
+
+
+class FakeHttp:
+    def __init__(self, history: list[dict[str, Any]], prompt_id: str | None = "p1") -> None:
+        self.history, self.prompt_id = history, prompt_id
+        self.posts: list[str] = []
+
+    def post_json(self, url: str, payload: dict[str, Any]) -> dict[str, Any]:
+        return {"prompt_id": self.prompt_id} if self.prompt_id else {}
+
+    def get_json(self, url: str) -> dict[str, Any]:
+        return self.history.pop(0) if self.history else {}
+
+    def get_bytes(self, url: str, params: dict[str, str]) -> bytes:
+        return params["filename"].encode()
+
+    def post_file(self, url: str, filename: str, data: bytes) -> dict[str, Any]:
+        return {"name": filename, "subfolder": "sub" if filename.endswith("b.png") else ""}
+
+    def post_empty(self, url: str, payload: dict[str, Any]) -> None:
+        self.posts.append(url)
+
+
+def _done(status: str = "success", outputs: dict[str, Any] | None = None) -> dict[str, Any]:
+    return {"p1": {"status": {"status_str": status, "messages": []}, "outputs": outputs or {}}}
+
+
+def test_comfy_client(tmp_path: Path) -> None:
+    video = {"9": {"images": [{"filename": "v.mp4", "subfolder": "", "type": "output"}]}}
+    http = FakeHttp([{}, _done(outputs=video)])
+    client = tv.ComfyVideoClient("http://x/", http, sleep=lambda _s: None)
+    assert client.run({}) == b"v.mp4"
+    (tmp_path / "a.png").write_bytes(b"1")
+    assert client.upload(tmp_path / "a.png", "a.png") == "a.png"
+    assert client.upload(tmp_path / "a.png", "b.png") == "sub/b.png"
+    client.free()
+    assert http.posts == ["http://x/free"]
+
+
+@pytest.mark.parametrize(
+    ("http", "message"),
+    [
+        (FakeHttp([], prompt_id=None), "prompt_id"),
+        (FakeHttp([]), "timeout"),
+        (FakeHttp([_done("error")]), "failed"),
+        (FakeHttp([_done()]), "no video"),
+    ],
+)
+def test_comfy_client_errors(http: FakeHttp, message: str) -> None:
+    client = tv.ComfyVideoClient("http://x", http, sleep=lambda _s: None, max_polls=2)
+    with pytest.raises(tv.ComfyError, match=message):
+        client.run({})

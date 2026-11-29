@@ -8,10 +8,12 @@ import re
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
+from typing import Protocol
 
 from pydantic import BaseModel
 
 from vcu_studio.config import StudioConfig, load_config
+from vcu_studio.core.duration_policy import DurationPolicy
 from vcu_studio.core.lore_manager import LoreManager
 from vcu_studio.core.models import WorldBible
 from vcu_studio.core.runner import Runner
@@ -19,10 +21,11 @@ from vcu_studio.core.script_models import DialogueLine, EpisodeScript
 from vcu_studio.core.voice_profiles import load_profiles
 from vcu_studio.core.vram_guard import NullProbe, NvmlProbe, VramGuard, default_release
 from vcu_studio.engines import lipsync_engine, tts_engine, video_editor
-from vcu_studio.engines.image_gen import resolve_season
+from vcu_studio.engines.image_gen import HttpxClient, resolve_season
 from vcu_studio.engines.lipsync_engine import LipsyncBackend
 from vcu_studio.engines.script_builder import validate_script
-from vcu_studio.engines.shot_director import plan_shots
+from vcu_studio.engines.shot_director import ShotPlan, plan_shots
+from vcu_studio.engines.talk_video import ComfyVideoClient, TalkVideoEngine
 from vcu_studio.engines.text_normalizer import load_pronunciations
 from vcu_studio.engines.tts_engine import TtsBackend, TtsResult
 from vcu_studio.engines.video_editor import Aligner, DurationGateError, EncoderChoice
@@ -32,6 +35,12 @@ THIRD_PARTY = Path("/opt/third_party")
 
 class PipelineError(Exception):
     pass
+
+
+class VideoTier(Protocol):
+    # fmt: off
+    def render(self, script: EpisodeScript, tts: TtsResult, bible: WorldBible, policy: DurationPolicy, work: Path) -> ShotPlan: ...
+    # fmt: on
 
 
 @dataclass
@@ -45,6 +54,7 @@ class PipelineDeps:
     fast: bool
     fps: int
     month: int = field(default_factory=lambda: datetime.now().month)  # picks the Hương Trà season grade
+    video: VideoTier | None = None  # talking-video tier; None = Ken Burns + head-only lip-sync (dry runs)
 
 
 class RenderResult(BaseModel):
@@ -69,6 +79,9 @@ def make_deps(cfg: StudioConfig, root: Path, runner: Runner, dry_run: bool) -> P
         prefer_gpu=not dry_run,
         fast=dry_run,
         fps=12 if dry_run else 30,
+        video=None
+        if dry_run or cfg.video_engine == "kenburns"
+        else TalkVideoEngine(root, ComfyVideoClient(cfg.comfyui_url, HttpxClient()), runner),
     )
 
 
@@ -111,6 +124,11 @@ class Pipeline:
     def stage_lipsync(self, script: EpisodeScript, out_dir: Path) -> dict[int, Path]:
         tts = self._load_tts(out_dir)
         work = out_dir / "tmp"
+        if self.deps.video is not None:  # whole-body talking video: lips are driven in the same pass
+            with self.deps.guard.stage("i2v"):
+                plan = self.deps.video.render(script, tts, self.bible, self.cfg.duration, work / "i2v")
+            (work / "i2v.json").write_text(plan.model_dump_json(indent=2), encoding="utf-8")
+            return {s.index: Path(s.lip_clip) for s in plan.shots if s.lip_clip is not None}
         with self.deps.guard.stage("lipsync"):
             clips = lipsync_engine.animate_script(script, tts, self.bible, self.deps.lipsync, self.root, work)
         (work / "lipsync.json").write_text(json.dumps({str(k): str(v) for k, v in clips.items()}), encoding="utf-8")
@@ -133,14 +151,22 @@ class Pipeline:
         return self.stage_edit(script, out_dir, episode)
 
     # ---------------------------------------------------------------- encode
+    def _shot_plan(self, script: EpisodeScript, tts: TtsResult, clips: dict[int, Path], work: Path) -> ShotPlan:
+        if self.deps.video is None:
+            return plan_shots(
+                script, tts.timeline, self.bible, self.cfg.duration, lambda p: (self.root / p).exists(), clips
+            )
+        path = work / "i2v.json"
+        if not path.exists():  # never fall back to stills behind the user's back
+            raise PipelineError("video clips are missing (run `vcu stage lipsync` to generate them)")
+        return ShotPlan.model_validate_json(path.read_text(encoding="utf-8"))
+
     def _encode(
         self, script: EpisodeScript, tts: TtsResult, clips: dict[int, Path], out_dir: Path, episode: int
     ) -> RenderResult:
         deps, work = self.deps, out_dir / "tmp"
         encoder: EncoderChoice = video_editor.select_encoder(deps.runner, deps.prefer_gpu, deps.fast)
-        plan = plan_shots(
-            script, tts.timeline, self.bible, self.cfg.duration, lambda p: (self.root / p).exists(), clips
-        )
+        plan = self._shot_plan(script, tts, clips, work)
         clip_paths: list[Path] = []
         for shot in plan.shots:
             image = self.root / shot.image

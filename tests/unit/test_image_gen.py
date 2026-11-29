@@ -595,3 +595,14 @@ def test_generate_scene_angles_needs_the_master(bible, root: Path) -> None:  # t
     assert (root / sa.sheet_path("ben_song_tam_ky")).exists()
     manifest = json.loads((root / sa.manifest_path("ben_song_tam_ky")).read_text())
     assert manifest["missing"] == 0 and manifest["master"] == scenes[0].out_path
+
+
+def test_httpx_client_post_empty_accepts_an_empty_reply() -> None:
+    seen: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(str(request.url))
+        return httpx.Response(200)
+
+    HttpxClient(httpx.MockTransport(handler)).post_empty("http://x/free", {"unload_models": True})
+    assert seen == ["http://x/free"]
