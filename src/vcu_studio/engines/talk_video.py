@@ -134,7 +134,16 @@ def plan_segments(script: EpisodeScript, timeline: list[TimelineEntry], policy: 
         line = lines[entry.index][1]
         end = timeline[i + 1].start if i + 1 < len(timeline) else entry.end + line.pause_after_sec + line.beat_seconds()
         spoken_until = end - line.beat_seconds()
-        add(cursor, spoken_until, entry.character_id, entry.layer, line.emotion, line.action, reactions=line.reactions)
+        add(
+            cursor,
+            spoken_until,
+            entry.character_id,
+            entry.layer,
+            line.emotion,
+            line.action,
+            angle=line.angle,
+            reactions=line.reactions,
+        )
         if line.beat:
             add(spoken_until, end, None, entry.layer, line.emotion, line.beat.description, True, line.beat.angle)
         cursor = end
@@ -194,7 +203,7 @@ def _cast_text(script: EpisodeScript, bible: WorldBible) -> str:
     by_id = {c.id: c for c in bible.characters}
     seats = _seats(len(script.characters))
     return " ".join(
-        f"{seat} sits an {appearance_of(by_id[cid])}." for seat, cid in zip(seats, script.characters, strict=True)
+        f"{seat} is an {appearance_of(by_id[cid])}." for seat, cid in zip(seats, script.characters, strict=True)
     )
 
 
@@ -204,11 +213,11 @@ def cast_prompt(script: EpisodeScript, bible: WorldBible, angle: str | None = No
     return (
         f"A Vietnamese countryside sitcom, one eye-level shot of {len(script.characters)} anthropomorphic animal "
         f"villagers. {_cast_text(script, bible)} Each one keeps exactly their own face, fur and clothes from the "
-        "reference pictures. They are all sitting on low stools, arranged in a natural staggered semi-circle with "
-        "foreground and midground depth around the table and props, varied three-quarter angles and relaxed postures "
-        "interacting with the surroundings—never lined up stiffly in a flat horizontal row. Close medium group shot: "
-        "together they fill the frame, seen from the knees up, faces large and clear, natural soft colours, gentle "
-        "overcast daylight. "
+        "reference pictures. They are arranged in a natural staggered semi-circle with foreground and midground depth "
+        "around the scene—some seated, some standing or leaning casually toward props and each other with varied "
+        "three-quarter angles and expressive postures, never lined up stiffly in a flat horizontal row. Close medium "
+        "group shot: together they fill the frame, seen from the knees up, faces large and clear, natural soft "
+        "colours, gentle overcast daylight. "
         f"{camera}The place: {SCENE_PROMPTS.get(location.id, location.name)} Static camera."
     )
 
@@ -233,7 +242,8 @@ def talk_prompt(segment: Segment, script: EpisodeScript, bible: WorldBible) -> s
         for cid, reaction in zip(listeners, listener_reactions(segment, len(listeners)), strict=True)
     )
     return (
-        f"{base} Only the {speaker} is talking, with clear mouth movements, {action}, hand gestures and body "
+        f"{base} Dynamic sitcom acting: characters can stand up, lean in, shift posture or move naturally for comedic "
+        f"timing. Only the {speaker} is talking, with clear mouth movements, {action}, hand gestures and body "
         f"language following the voice. {reactions}"
     )
 
