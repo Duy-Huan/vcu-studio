@@ -1,4 +1,11 @@
 # Changelog
+## [1.3.0] - 2026-11-29
+- **Hệ thống âm thanh môi trường & đạo cụ miễn phí (`engines/sfx_synth.py`):** tự động tổng hợp 12 file WAV không bản
+  quyền bằng Python stdlib (0 VRAM) vào `assets/sfx/` — gồm gió tre, chim vườn, sông Tam Kỳ, mưa làng quê, xe máy chạy
+  ngang, chuông ting-ting, rót trà, cắn hướng dương, ghế nhựa gãy, đập bàn, tia hàn xì, điện thoại rung.
+- **Chèn foley tự động theo ngữ cảnh (`detect_context_foley`):** tự quét nội dung lời thoại, `action` và `beat` để đặt
+  đúng tiếng đạo cụ/xe máy vào đúng mốc thời gian trong bước trộn 4 lớp âm thanh (-14 LUFS) của `pipeline.py`.
+
 ## [1.2.0] - 2026-11-29
 - **Đổi góc máy linh hoạt trên từng câu thoại (`DialogueLine.angle`):** mở rộng schema `core/script_models.py` và
   `engines/talk_video.py` cho phép đặt `angle` (`low_angle`, `reverse`, `side_left`, `side_right`, `medium`) trực tiếp
