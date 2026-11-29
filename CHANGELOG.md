@@ -1,5 +1,5 @@
 # Changelog
-## [Unreleased]
+## [1.0.0] - 2026-11-29
 - Phase 0: scaffolding, AGENT.md, skills, CI.
 - Container: Podman `vcu-studio` (Containerfile + `scripts/vcu-container.sh`) thay cho `devapp`; bắt buộc mọi lệnh dev chạy trong container.
 - Hình ảnh: nhân vật 3D trên bối cảnh thật làng Hương Trà (ComfyUI + FLUX), keyframe nhân vật theo bối cảnh, mùa sưa (spring_bloom/summer/winter) cho prompt + grade hậu kỳ; xuất prompt Midjourney.
@@ -12,16 +12,17 @@
 - Biển cổng làng ghi đúng "HƯƠNG TRÀ" (cấm chữ Hán, vẽ lại chữ bằng Pillow).
 - Bộ tool nghệ thuật (định vị: châm biếm xã hội từ tin thời sự chính thống): MCP `analyze_news_for_satire`, `plan_episode_story`, `get_dialogue_guide`, `review_script_craft`, `plan_shot_actions` + `vcu craft analyze|plan|voices|review|actions`; nguồn RSS chỉ báo chính thống (thêm VietnamPlus, Nhân Dân, VTV); kịch bản có `sources`, `fact_basis`, `action`.
 
-### 2026-11-29 (bàn giao: [docs/HANDOFF.md](docs/HANDOFF.md))
+### 2026-11-29 — Hoàn thiện phát hành v1.0.0
 - **BREAKING — Studio tách biệt:** `vcu-container.sh studio build --output <thư mục>` dựng `vcu-studio-app` (Claude CLI, `agy`,
   Codex, MCP, mã nguồn; user thường; mô hình chỉ đọc). Container dev đổi tên `vcu-studio-dev`. MCP chỉ stdio trong container;
   bỏ SSE, MCP bundle `packaging/`, `install-mcp`, `.mcp.json`. Quyền thư mục video bằng ACL (`keep-id` không chạy cùng GPU).
-- **Kho lưu:** `--podman` / `--podman-mnt` (mặc định ưu tiên `podman-mnt`); máy local đã chuyển sang `podman-mnt`.
+- **Kho lưu:** `--podman` / `--podman-mnt` (mặc định ưu tiên `podman-mnt`); bổ sung quy tắc kiểm tra `podman-mnt ps` / `podman ps` trước khi build.
+- **Mô hình 3 nhánh & MCP Hands-On:** tách biệt `main` (release), `dev` (tích hợp) và orphan branch `stories` (lịch sử câu chuyện, kịch bản, skill biên kịch cho Season 2–3); ghi đầy đủ hướng dẫn trong `README.md` và `AGENT.md`, xóa file tạm `docs/HANDOFF.md`.
 - **Video sitcom nói chuyện (`engines/talk_video.py`):** Phantom-Wan dựng khung cả nhóm từ asset → Wan I2V + InfiniteTalk
   khớp miệng/cử chỉ theo từng lượt thoại, mặt nạ người nói, người nghe có biểu cảm riêng; cảnh hành động `beat` và
-  `reactions` trong kịch bản; khung nhóm lưu `assets/stages/` dùng lại; lỗi 3 lần → `I2V_FAILED`, không thay bằng ảnh tĩnh.
-- **Góc máy:** 5 góc/bối cảnh bằng Qwen-Image-Edit 2511 + LoRA đổi góc (thay FLUX Kontext). Quán trà đá đã nghiệm thu.
-- **Giọng:** giữ edge_tts; 7 giọng nam cố định âm sắc riêng (`VoiceProfile.timbre`).
-- **Nội dung:** cốt truyện mùa 1 (10 tập) đã duyệt; skill `vcu-director` thêm quy tắc kể chuyện điện ảnh.
+  `reactions` trong kịch bản; khung nhóm Tập 1 chốt tại `assets/stages/`; lỗi 3 lần → `I2V_FAILED`, không thay bằng ảnh tĩnh.
+- **Góc máy:** hoàn tất 5 góc/bối cảnh cho đủ **14/14 bối cảnh (70 ảnh)** bằng Qwen-Image-Edit 2511 + LoRA đổi góc.
+- **Giọng:** giữ `edge_tts` (retry 6 lần, không đòi VRAM khi ComfyUI đang nạp); 7 giọng nam cố định âm sắc riêng (`VoiceProfile.timbre`).
+- **Nội dung:** cốt truyện mùa 1 (10 tập) đã chốt; nâng cấp rule biên kịch official (`script_builder.py`, `satire_craft.py`, `vcu-director`) ưu tiên hài hước + trào phúng trực diện kiểu *Số Đỏ / Chí Phèo*, bám trend thời sự & đời sống trong làng.
 - **Mô hình:** `models flow` tải đủ bộ của flow chính; `build` tự chạy.
-- Asset: bộ diễn viên AI 10 nhân vật; sửa biển cổng làng "HƯƠNG TRÀ"; góc máy quán trà đá.
+- Asset: bộ diễn viên AI 10 nhân vật đã khóa; biển cổng làng "HƯƠNG TRÀ"; đủ 70 ảnh góc máy cho 14 bối cảnh.
