@@ -29,7 +29,7 @@
 |---|---|
 | Bộ diễn viên AI, bối cảnh, biển cổng | Xong, đã commit |
 | Góc máy Qwen quán trà đá | Người dùng đồng ý ("ổn đó"). Còn lệch: `reverse` gần như lật gương, `medium` ra góc trên cao |
-| Góc máy 13 bối cảnh còn lại | Người dùng đã duyệt (sửa 2 pose lệch rồi sinh). Chưa sinh (~30–60s/ảnh): `vcu assets generate --backend comfyui --only angles --id <bối cảnh>` |
+| Góc máy 14 bối cảnh (70 ảnh) | Xong, đã commit. Đã xem: karaoke `reverse` sinh lại (seed +1). Còn lệch: `medium` ở đa số bối cảnh gần giống ảnh gốc; biển cổng ở `side_left` méo chữ (tránh dùng làm cận cảnh) |
 | Khung cả nhóm tập 1 (Phantom) | Bản 20 bước HỎNG (đã loại). Đề xuất dùng bản 30 bước đã cắt khung + dịu màu: `output/trial/stage_fixed.png` — **chờ người dùng duyệt**, duyệt xong chép vào `assets/stages/quan_tra_da_dau_ngo/cau_vang-meo_muop-ba_tam.png` (engine dùng nguyên) và commit |
 | InfiniteTalk | Đã chạy 1 đoạn 5s (~16 phút). **Chưa nghiệm thu khớp miệng / đúng người nói**. Cảnh `beat` chưa thử GPU |
 | Tập 1 hoàn chỉnh bằng video AI | Chưa render (ước tính 3–4 giờ) |
@@ -41,7 +41,7 @@
 3. Viết lại kịch bản tập 1 theo quy tắc điện ảnh (thêm `reactions`, `beat`, `sources`, `fact_basis`; qua
    `review_script_craft` ≥ 70 và cổng 61–90s) → người dùng duyệt. `tests/fixtures/sample_ep01.json` chỉ là mẫu test.
 4. Render tập 1 (`vcu render --script ...`, cần ComfyUI; chạy lại sẽ dùng tiếp clip đã xong), kiểm tra ≥ 61s.
-5. Sinh góc máy 13 bối cảnh còn lại; xem từng bộ rồi commit.
+5. (Tùy chọn) đổi pose `medium` cho khác ảnh gốc hơn — thử 1 ảnh trước.
 6. Merge PR #2, phát hành v1.0.0 (`scripts/release.sh`) — hỏi người dùng trước khi merge.
 
 ## Giới hạn đã biết
