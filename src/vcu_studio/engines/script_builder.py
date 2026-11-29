@@ -226,7 +226,8 @@ def build_director_brief(
         f"(mục tiêu {policy.target_min_sec:.0f}-{policy.target_max_sec:.0f}s), tức {lo}-{hi} từ thoại; "
         "kịch bản ngắn hơn sẽ bị từ chối.",
         "Cấu trúc 4 lớp: Hook -> Tung hứng & Easter Egg -> Plot Twist -> Post-Credit.",
-        "Ưu tiên tính hài hước, bám sát trend thời sự chính thống và kể gọn trong bối cảnh câu chuyện đời sống trong làng.",
+        "Ưu tiên tính hài hước kết hợp châm biếm phê phán xã hội bằng ẩn dụ kiểu văn thơ nhưng gần gũi, dễ hiểu; "
+        "bám sát trend thời sự chính thống và kể gọn trong bối cảnh câu chuyện đời sống trong làng.",
         "Nhắc ít nhất 1 Easter Egg (sổ nợ Bà Tám / sự kiện tập cũ) trong easter_eggs.",
         "Post-Credit phải cài 1 new_setup cho tập sau (kèm new_setup_characters).",
         "Nội dung an toàn chính sách TikTok: không chính trị, tôn giáo, bạo lực, tự hại.",

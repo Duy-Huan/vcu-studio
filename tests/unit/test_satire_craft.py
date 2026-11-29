@@ -141,4 +141,7 @@ def test_plan_actions(sample_script: dict[str, Any]) -> None:
 
 def test_dialogue_guide_prioritizes_humor_trend_and_village_context() -> None:
     guide = sc.dialogue_guide([])
-    assert any("hài hước" in r and "trend thời sự" in r and "trong làng" in r for r in guide.rules)
+    assert any(
+        "hài hước" in r and "ẩn dụ" in r and "dễ hiểu" in r and "trend thời sự" in r and "trong làng" in r
+        for r in guide.rules
+    )

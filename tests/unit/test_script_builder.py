@@ -43,7 +43,10 @@ def test_brief_basics(lore: LoreManager) -> None:
     assert b.easter_eggs and b.pay_off_setup is None
     assert b.word_range == (186, 252) and (b.min_sec, b.max_sec) == (61.0, 90.0)
     assert any("61" in r and "1 phút" in r for r in b.rules)
-    assert any("hài hước" in r and "trend thời sự" in r and "trong làng" in r for r in b.rules)
+    assert any(
+        "hài hước" in r and "ẩn dụ" in r and "dễ hiểu" in r and "trend thời sự" in r and "trong làng" in r
+        for r in b.rules
+    )
 
 
 def test_brief_structure_is_contiguous_and_fills_target(lore: LoreManager) -> None:
