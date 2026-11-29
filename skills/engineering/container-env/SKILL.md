@@ -22,3 +22,5 @@ description: Môi trường thực thi container Podman `vcu-studio` của VCU S
 - 2026-11-29: máy local lưu container ở ổ dữ liệu qua `podman-mnt` (`/mnt/nvme1n1p1`); script tự chọn, đổi bằng `VCU_PODMAN`.
   Chuyển volume mô hình: `podman volume export vcu-studio-cache | podman-mnt volume import vcu-studio-cache -`, đối chiếu
   sha256 rồi mới xóa bản cũ.
+- 2026-11-29: `--userns=keep-id` + GPU CDI → crun `mount_setattr ... Operation not permitted`. Studio dùng userns mặc định,
+  thư mục video: ACL cho user host + `chown 1000:1000` qua `podman unshare`.

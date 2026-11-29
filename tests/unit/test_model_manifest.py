@@ -66,10 +66,13 @@ def test_no_host_side_agent_wiring_remains() -> None:
 
 
 def test_studio_is_isolated_and_the_user_passes_the_video_folder() -> None:
-    studio = SCRIPT[SCRIPT.index("studio_create() {") : SCRIPT.index("# Already inside the container")]
+    studio = SCRIPT[SCRIPT.index("studio_prepare_output() {") : SCRIPT.index("# Already inside the container")]
     assert "--output" in studio and "pass --output <dir>" in studio
     assert '-v "$out:$STUDIO_HOME/project/output"' in studio
-    assert "--userns=keep-id:uid=1000,gid=1000" in studio
+    assert "keep-id" not in studio  # crun cannot start a keep-id container with the NVIDIA CDI device
+    # the studio user owns the video folder, ACLs keep the host user in control; never take over a folder with data
+    assert "podman unshare" in studio and "setfacl" in studio and "chown -R 1000:1000" in studio
+    assert ".vcu-studio-output" in studio and "choose an empty folder" in studio
     assert "-v vcu-studio-cache:/srv/vcu-cache:ro" in studio
     assert "PROJECT_DIR" not in studio  # the product never sees the developer's repository
     for cli in ("claude", "agy", "codex"):

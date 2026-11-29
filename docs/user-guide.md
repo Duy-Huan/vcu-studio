@@ -84,6 +84,9 @@ scripts/vcu-container.sh --podman-mnt studio build --output /đường/dẫn/th�
 
 - `--output` **bắt buộc**: thư mục trên host nhận video thành phẩm, do bạn chọn. Đây là **đường dẫn host duy nhất**
   studio nhìn thấy. Muốn đổi thư mục thì chạy lại lệnh `studio build`.
+  Phải là **thư mục trống** (hoặc thư mục studio đã dùng): studio nhận quyền sở hữu nó (một tài khoản phụ không có
+  quyền gì khác trên host), còn tài khoản của bạn vẫn đọc, ghi, xóa được nhờ ACL (cần `setfacl`, ổ hỗ trợ ACL, không
+  dùng được ổ NTFS/exFAT). Trả lại quyền sở hữu: `podman-mnt unshare chown -R 0:0 <thư mục>` (hoặc `podman unshare`).
 - Lệnh dựng image `vcu-studio-app` (từ image công cụ, thêm Claude CLI, Antigravity CLI `agy`, Codex và mã nguồn),
   tải mô hình còn thiếu, rồi tạo container `vcu-studio`.
 - Tách biệt: agent chạy bằng user thường `studio`, không thấy repo, home hay cấu hình agent của host. Mã nguồn nằm sẵn

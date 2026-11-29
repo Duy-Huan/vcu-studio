@@ -54,13 +54,26 @@ STUDIO_NAME=vcu-studio
 STUDIO_IMAGE=vcu-studio-app:latest
 STUDIO_HOME=/home/studio
 
+# The studio's unprivileged user maps to a host sub-uid. It takes ownership of the video folder and an ACL keeps full
+# access for the host user (container uid 0 inside `podman unshare`). Hence: only an empty folder or one used before.
+studio_prepare_output() {
+  local out="$1"
+  if [[ ! -e "$out/.vcu-studio-output" && -n "$(ls -A "$out")" ]]; then
+    echo "choose an empty folder: the studio takes ownership of its video folder, and $out has files in it" >&2
+    exit 2
+  fi
+  [[ -e "$out/.vcu-studio-output" ]] || touch "$out/.vcu-studio-output"
+  podman unshare sh -c 'setfacl -R -m u:0:rwX,u:1000:rwX "$1" && setfacl -R -d -m u:0:rwX,u:1000:rwX "$1" &&
+    chown -R 1000:1000 "$1"' _ "$out" || { echo "cannot set permissions on $out (needs setfacl and ACL support)" >&2; exit 1; }
+}
+
 studio_create() { # $1 = host folder for finished videos (the only host path the studio can see)
   local out="$1"
   mkdir -p "$out"
   out="$(cd "$out" && pwd)"
+  studio_prepare_output "$out"
   podman volume exists vcu-studio-cache || { log "no model volume: run '$0 models flow' first"; exit 1; }
   local args=(-d --init --name "$STUDIO_NAME" --hostname "$STUDIO_NAME" --security-opt=label=disable --shm-size=8g
-    --userns=keep-id:uid=1000,gid=1000
     -v vcu-studio-home:$STUDIO_HOME -v vcu-studio-project:$STUDIO_HOME/project
     -v "$out:$STUDIO_HOME/project/output" -v vcu-studio-cache:/srv/vcu-cache:ro
     -p 127.0.0.1:8775:8765)

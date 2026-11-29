@@ -96,7 +96,7 @@ scripts/vcu-container.sh web                         # WebGUI: http://127.0.0.1:
 <p><strong>Bước 1.2 — Cài studio (nơi bạn làm video bằng agent):</strong></p>
 <pre><code>scripts/vcu-container.sh --podman-mnt studio build --output /đường/dẫn/thư-mục-video</code></pre>
 <ul><li><code>--output</code> <strong>bắt buộc</strong>: thư mục trên host nhận video thành phẩm, do bạn chọn. Đây là <strong>đường dẫn host duy nhất</strong></li></ul>
-<p>studio nhìn thấy. Muốn đổi thư mục thì chạy lại lệnh <code>studio build</code>.</p>
+<p>studio nhìn thấy. Muốn đổi thư mục thì chạy lại lệnh <code>studio build</code>. Phải là <strong>thư mục trống</strong> (hoặc thư mục studio đã dùng): studio nhận quyền sở hữu nó (một tài khoản phụ không có quyền gì khác trên host), còn tài khoản của bạn vẫn đọc, ghi, xóa được nhờ ACL (cần <code>setfacl</code>, ổ hỗ trợ ACL, không dùng được ổ NTFS/exFAT). Trả lại quyền sở hữu: <code>podman-mnt unshare chown -R 0:0 &lt;thư mục&gt;</code> (hoặc <code>podman unshare</code>).</p>
 <ul><li>Lệnh dựng image <code>vcu-studio-app</code> (từ image công cụ, thêm Claude CLI, Antigravity CLI <code>agy</code>, Codex và mã nguồn),</li></ul>
 <p>tải mô hình còn thiếu, rồi tạo container <code>vcu-studio</code>.</p>
 <ul><li>Tách biệt: agent chạy bằng user thường <code>studio</code>, không thấy repo, home hay cấu hình agent của host. Mã nguồn nằm sẵn</li></ul>
