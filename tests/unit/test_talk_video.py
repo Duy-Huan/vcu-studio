@@ -318,3 +318,23 @@ def test_group_stage_is_a_shared_asset_rendered_only_once(setup, tmp_path: Path)
     tv.TalkVideoEngine(tmp_path, later, FakeRunner()).render(script, tts, bible, P, tmp_path / "ep_002")
     assert len(later.graphs) == len(first.graphs) - 1
     assert not any(n["class_type"] == "WanPhantomSubjectToVideo" for g in later.graphs for n in g.values())
+
+
+def test_a_human_approved_stage_is_used_as_is(setup, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    """The director approves a stage picture once; no model run may replace it, whatever the prompts become."""
+    bible, script, tts = setup
+    _art(tmp_path, bible, script)
+    approved = tmp_path / tv.approved_stage_path(script.location_id, script.characters, None)
+    assert approved.name == "-".join(script.characters) + ".png"
+    assert tv.approved_stage_path("x", ["a", "b"], "reverse").endswith("a-b@reverse.png")
+    approved.parent.mkdir(parents=True)
+    Image.new("RGB", (tv.WIDTH, tv.HEIGHT), "blue").save(approved)
+    client = FakeClient()
+    plan = tv.TalkVideoEngine(tmp_path, client, FakeRunner()).render(script, tts, bible, P, tmp_path / "w")
+    assert plan.shots[0].image == str(approved)
+    assert not any(n["class_type"] == "WanPhantomSubjectToVideo" for g in client.graphs for n in g.values())
+
+
+def test_cast_clip_uses_the_settings_that_kept_every_identity() -> None:
+    # 20 steps / 5.0 / 3.5 lost a character and turned another into a human (2026-11-29)
+    assert (tv.CAST_STEPS, tv.CAST_TEXT_CFG, tv.CAST_IMAGE_CFG) == (30, 7.5, 5.0)

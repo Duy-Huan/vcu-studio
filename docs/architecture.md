@@ -267,6 +267,8 @@ WebSocket đọc `job_logs` theo con trỏ id tăng dần mỗi giây và đóng
 
 **Sinh một lần, dùng mãi (asset):** master + bộ diễn viên (`assets/characters/`), bối cảnh + góc máy (`assets/scenes/`),
 khung cả nhóm theo (dàn diễn viên, bối cảnh, góc máy) (`assets/stages/<bối cảnh>/`). File đã có thì không sinh lại.
+**Khung đã duyệt:** đặt ảnh 480x832 người đạo diễn đã duyệt tại `assets/stages/<bối cảnh>/<nv1>-<nv2>-<nv3>[@góc].png`
+(thứ tự trái → phải); engine dùng nguyên ảnh đó, không render lại.
 **Mỗi tập chỉ làm:** kịch bản → giọng → video thoại/hành động (bước 6) → phụ đề và dựng (bước 7).
 Tổ hợp nhân vật hoặc bối cảnh mới sẽ dựng thêm khung nhóm một lần. Đổi mô tả bối cảnh, mô tả nhân vật hay ảnh tham
 chiếu thì khung được dựng lại.

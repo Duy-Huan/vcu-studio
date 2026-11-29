@@ -42,9 +42,11 @@ STAGE_DIR = "assets/stages"  # rendered cast stages, generated once and committe
 SEED_STEP = 1000
 STEPS = 6  # talking clips, with the lightx2v step-distilled LoRA
 # The cast clip is rendered once per episode at full quality: identity depends on Phantom's dual guidance.
-CAST_STEPS = 20
-CAST_TEXT_CFG = 5.0  # 7.5/5.0 burnt the highlights and over-saturated the fur
-CAST_IMAGE_CFG = 3.5
+# Verified: all three identities kept. Lower values (20 steps, 5.0/3.5) lost a character and made one human.
+# The result is a bit saturated: grade and reframe the stage picture instead of weakening the guidance.
+CAST_STEPS = 30
+CAST_TEXT_CFG = 7.5
+CAST_IMAGE_CFG = 5.0
 LISTENER_REACTIONS = (
     "raises an eyebrow in doubt",
     "nods slowly with a small smile",
@@ -156,6 +158,12 @@ def chunk_lengths(frames: int) -> list[int]:
 
 def master_path(character_id: str) -> str:
     return f"assets/characters/{character_id}/model/master.png"
+
+
+def approved_stage_path(location_id: str, cast: list[str], angle: str | None) -> str:
+    """Where a director-approved stage picture lives: used as is, never re-rendered."""
+    suffix = f"@{angle}" if angle else ""
+    return f"{STAGE_DIR}/{location_id}/{'-'.join(cast)}{suffix}.png"
 
 
 def cast_references(script: EpisodeScript, bible: WorldBible, angle: str | None = None) -> list[str]:
@@ -560,6 +568,9 @@ class TalkVideoEngine:
     def _group_frame(
         self, script: EpisodeScript, bible: WorldBible, references: list[Path], work: Path, angle: str | None
     ) -> Path:
+        approved = self.root / approved_stage_path(script.location_id, script.characters, angle)
+        if approved.exists():
+            return approved
         prompt = cast_prompt(script, bible, angle)
         key = _digest(prompt, *(r.read_bytes() for r in references))
         # A shared asset: any later episode with the same cast, place and camera reuses it.
