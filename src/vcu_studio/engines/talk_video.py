@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import re
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -24,6 +25,7 @@ from vcu_studio.core.models import WorldBible
 from vcu_studio.core.runner import Runner
 from vcu_studio.core.script_models import EpisodeScript
 from vcu_studio.engines import scene_angles as sa
+from vcu_studio.engines import wardrobe as wb_engine
 from vcu_studio.engines.image_gen import SCENE_PROMPTS, CameraModels, appearance_of
 from vcu_studio.engines.satire_craft import GESTURES
 from vcu_studio.engines.shot_director import BASE_TAIL_SEC, Shot, ShotPlan
@@ -178,11 +180,37 @@ def approved_stage_path(location_id: str, cast: list[str], angle: str | None) ->
     return f"{STAGE_DIR}/{location_id}/{'-'.join(cast)}{suffix}.png"
 
 
-def cast_references(script: EpisodeScript, bible: WorldBible, angle: str | None = None) -> list[str]:
+def _episode_from_path(work: Path) -> int | None:
+    for part in work.parts:
+        m = re.fullmatch(r"ep_(\d+)", part)
+        if m:
+            return int(m.group(1))
+    return None
+
+
+def cast_references(
+    script: EpisodeScript,
+    bible: WorldBible,
+    angle: str | None = None,
+    *,
+    root: Path | None = None,
+    episode: int | None = None,
+) -> list[str]:
     cast = script.characters
     if len(cast) > MAX_REFERENCES:
         raise CastTooLarge(f"{len(cast)} characters, the video model takes at most {MAX_REFERENCES} references")
-    refs = [master_path(c) for c in cast]
+    manifest = wb_engine.load_manifest(root) if root is not None else None
+    plan = (
+        wb_engine.resolve_wardrobe_plan(script, episode, manifest) if root is not None and episode is not None else None
+    )
+    refs: list[str] = []
+    for cid in cast:
+        oid = plan.assignments.get(cid) if plan is not None else None
+        if root is not None and oid is not None and wb_engine.resolve_overlay_file(root, oid, manifest).exists():
+            cached = wb_engine.compose_character_overlay(root, cid, oid)
+            refs.append(str(cached.relative_to(root)))
+        else:
+            refs.append(master_path(cid))
     if len(refs) < MAX_REFERENCES:
         location = next(loc for loc in bible.locations if loc.id == script.location_id)
         refs.append(sa.angle_path(location.id, angle) if angle else location.scene_image)
@@ -631,7 +659,8 @@ class TalkVideoEngine:
         """Render every turn to a clip; finished clips are reused, so an interrupted render resumes."""
         plan = plan_segments(script, tts.timeline, policy)
         angles = sorted({s.angle for s in plan.segments if s.angle})
-        master_refs = [self.root / rel for rel in cast_references(script, bible, None)]
+        ep = _episode_from_path(work)
+        master_refs = [self.root / rel for rel in cast_references(script, bible, None, root=self.root, episode=ep)]
         angle_scenes = {a: self.root / sa.angle_path(script.location_id, a) for a in angles}
         for ref in [*master_refs, *angle_scenes.values()]:
             if not ref.exists():

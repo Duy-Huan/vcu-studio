@@ -76,3 +76,24 @@ scripts/vcu-container.sh exec vcu assets generate --backend comfyui --only angle
 # scripts/vcu-container.sh exec vcu assets lock <character_id>
 # scripts/vcu-container.sh exec vcu assets generate --backend comfyui --only model
 ```
+
+---
+
+## 4. 12 Món Trang Phục / Phụ Kiện 3D Dùng Chung Toàn Vũ Trụ (`assets/wardrobe/overlays/`)
+
+> Chỉ cần render **12 ảnh 3D duy nhất** (0 token LLM, dùng chung cho cả 40 nhân vật từ Tập 3+, Phantom-Wan tự đồng hóa ánh sáng & nếp vải 3D khi ghép làm ảnh tham chiếu). Sau khi tách nền RGBA, nạp từng file bằng `vcu wardrobe import <id> <png> --anchor <anchor> --source comfyui-3d --license CC0-1.0`.
+
+| # | `overlay_id` | Anchor | Prompt FLUX 3D Stylized (nền trắng trơn dễ tách RGBA) |
+| :-: | :--- | :-: | :--- |
+| 1 | `rain_poncho` | `torso` | `3D Pixar stylized translucent sky-blue plastic Vietnamese rain poncho with realistic soft folds, white hood trim, front studio view, isolated on pure solid white background, soft cinematic lighting` |
+| 2 | `formal_vest` | `torso` | `3D Pixar stylized navy tailored suit jacket with crisp white collar and crimson silk necktie, realistic wool fabric texture and creases, front view, isolated on pure solid white background` |
+| 3 | `hard_hat` | `head` | `3D Pixar stylized yellow construction safety hard hat with dark charcoal brim and subtle scuff marks, glossy plastic 3D shading, front view, isolated on pure solid white background` |
+| 4 | `inspector_badge` | `chest` | `3D Pixar stylized official Vietnamese inspector lanyard badge, crimson neck strap with gold-trimmed ID card holder, realistic fabric and plastic sheen, isolated on pure solid white background` |
+| 5 | `livestream_headset` | `head` | `3D Pixar stylized sleek black wireless livestream headset with glowing cyan LED accent and mini boom microphone, front view, isolated on pure solid white background` |
+| 6 | `chef_apron` | `torso` | `3D Pixar stylized warm cream cotton Vietnamese street-food vendor apron with orange pocket trim and tied waist straps, realistic cloth folds, front view, isolated on pure solid white background` |
+| 7 | `eco_vest` | `torso` | `3D Pixar stylized bright green high-visibility safety vest with neon yellow reflective stripes and tiny green leaf pin, front view, isolated on pure solid white background` |
+| 8 | `tour_badge` | `chest` | `3D Pixar stylized blue lanyard tour-guide pass with bright white Vietnamese badge card, front view, isolated on pure solid white background` |
+| 9 | `tet_ao_dai` | `torso` | `3D Pixar stylized traditional crimson silk Vietnamese Tet Ao Dai tunic with subtle gold lotus brocade embroidery and standing collar, front view, isolated on pure solid white background` |
+| 10 | `vip_sunglasses` | `head` | `3D Pixar stylized luxury dark aviator sunglasses with glossy gold wire frame and subtle reflections, front view, isolated on pure solid white background` |
+| 11 | `party_sash` | `torso` | `3D Pixar stylized celebratory red satin ceremonial sash with shimmering gold trim, diagonal drape, front view, isolated on pure solid white background` |
+| 12 | `winter_scarf` | `neck` | `3D Pixar stylized cozy knitted burgundy wool winter scarf with cream fringe ends, soft chunky yarn 3D texture, front view, isolated on pure solid white background` |

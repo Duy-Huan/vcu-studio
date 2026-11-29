@@ -23,7 +23,7 @@ from vcu_studio.core.lore_manager import LoreError, LoreManager
 from vcu_studio.core.runner import CommandError, Runner, SubprocessRunner
 from vcu_studio.core.script_models import EpisodeScript
 from vcu_studio.core.vram_guard import VramError
-from vcu_studio.engines import image_gen, news_scraper, video_editor
+from vcu_studio.engines import image_gen, news_scraper, video_editor, wardrobe
 from vcu_studio.engines.image_gen import ImageGenError, build_requests, generate_assets, write_prompt_pack
 from vcu_studio.engines.lipsync_engine import LipsyncError
 from vcu_studio.engines.pipeline import Pipeline, PipelineError, RenderResult, prepare_render
@@ -60,6 +60,11 @@ craft_app = typer.Typer(
     help="Director craft: satire analysis, story plan, voices, review, shot actions", no_args_is_help=True
 )
 app.add_typer(craft_app, name="craft")
+wardrobe_app = typer.Typer(
+    help="Zero-token wardrobe overlay library & context-aware event outfits (active from ep 3+)",
+    no_args_is_help=True,
+)
+app.add_typer(wardrobe_app, name="wardrobe")
 
 
 def say(msg: str) -> None:
@@ -506,6 +511,60 @@ def tiktok_upload(
     say(json.dumps(result, ensure_ascii=False, indent=2))
     if not result["ok"]:
         raise typer.Exit(1)
+
+
+@wardrobe_app.command("init")
+def wardrobe_init(
+    overwrite: bool = typer.Option(False, "--overwrite", help="regenerate existing PNG overlays"),
+) -> None:
+    """Create the shared wardrobe overlays + 4 bespoke outfits per character in world_bible.json."""
+    root = project_root()
+    created = wardrobe.init_wardrobe_library(root, overwrite=overwrite)
+    bible_path = root / "data" / "world_bible.json"
+    char_created: list[Path] = []
+    if bible_path.exists():
+        cfg = load_config(root)
+        bible = LoreManager(root, cfg.duration).load_bible()
+        char_created = wardrobe.init_character_wardrobes(root, bible, overwrite=overwrite)
+    say(
+        f"OK wardrobe ready ({len(created)} shared + {len(char_created)} character outfits generated, "
+        f"{len(wardrobe.load_manifest(root).overlays)} total overlays)"
+    )
+
+
+@wardrobe_app.command("import")
+def wardrobe_import(
+    overlay_id: str = typer.Argument(..., help="overlay identifier, e.g. rain_poncho or custom_hat"),
+    image: Path = typer.Argument(..., help="source PNG image (e.g. from an open-source CC0 asset pack)"),
+    anchor: str = typer.Option("torso", "--anchor", help="head | neck | chest | torso"),
+    source: str = typer.Option("local", "--source", help="origin URL or pack name"),
+    license_name: str = typer.Option("CC0-1.0", "--license", help="asset license"),
+) -> None:
+    """Import an external/open-source PNG into assets/wardrobe/overlays/."""
+    try:
+        entry = wardrobe.import_overlay(
+            project_root(),
+            overlay_id,
+            image,
+            anchor=anchor,
+            source=source,
+            license_name=license_name,
+        )
+    except wardrobe.WardrobeError as exc:
+        raise fail(str(exc)) from exc
+    say(f"OK imported {entry.id} -> {entry.path} (anchor={entry.anchor}, license={entry.license})")
+
+
+@wardrobe_app.command("plan")
+def wardrobe_plan(
+    script: Path = typer.Option(..., "--script", exists=True, help="episode script JSON"),
+    episode: int = typer.Option(..., "--episode", help="episode number (active from episode 3+)"),
+) -> None:
+    """Preview the zero-token context-aware wardrobe overlay plan for an episode."""
+    root = project_root()
+    parsed = EpisodeScript.model_validate_json(script.read_text(encoding="utf-8"))
+    plan = wardrobe.resolve_wardrobe_plan(parsed, episode, wardrobe.load_manifest(root))
+    say(plan.model_dump_json(indent=2))
 
 
 def main() -> None:
