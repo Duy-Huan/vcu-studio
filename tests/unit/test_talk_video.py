@@ -186,6 +186,8 @@ def test_cast_prompt_is_english_and_seats_each_character(setup) -> None:  # type
     assert seats == sorted(seats)  # described left to right, in cast order (the speaker masks rely on it)
     assert all(word in prompt for word in ("On the left", "In the middle", "On the right"))
     assert SCENE_PROMPTS[script.location_id][:60] in prompt
+    # phone framing: the cast fills the picture, everyone seated, natural colours
+    assert "fill the frame" in prompt and "all sitting on low stools" in prompt and "natural soft colours" in prompt
     two = script.model_copy(update={"characters": script.characters[:2]})
     assert "In the middle" not in tv.cast_prompt(two, bible)
 

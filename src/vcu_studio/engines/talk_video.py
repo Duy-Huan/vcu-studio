@@ -41,9 +41,9 @@ ATTEMPTS = 3
 SEED_STEP = 1000
 STEPS = 6  # talking clips, with the lightx2v step-distilled LoRA
 # The cast clip is rendered once per episode at full quality: identity depends on Phantom's dual guidance.
-CAST_STEPS = 30
-CAST_TEXT_CFG = 7.5
-CAST_IMAGE_CFG = 5.0
+CAST_STEPS = 20
+CAST_TEXT_CFG = 5.0  # 7.5/5.0 burnt the highlights and over-saturated the fur
+CAST_IMAGE_CFG = 3.5
 LISTENER_REACTIONS = (
     "raises an eyebrow in doubt",
     "nods slowly with a small smile",
@@ -190,10 +190,12 @@ def cast_prompt(script: EpisodeScript, bible: WorldBible, angle: str | None = No
     camera = f"Camera: {sa.ANGLES[angle]}. " if angle else ""
     location = next(loc for loc in bible.locations if loc.id == script.location_id)
     return (
-        f"A Vietnamese countryside sitcom, one wide eye-level shot of {len(script.characters)} anthropomorphic animal "
+        f"A Vietnamese countryside sitcom, one eye-level shot of {len(script.characters)} anthropomorphic animal "
         f"villagers. {_cast_text(script, bible)} Each one keeps exactly their own face, fur and clothes from the "
-        "reference pictures. They sit close together around one low table, all fully visible, chatting casually, hands "
-        f"and bodies moving naturally. {camera}The place: {SCENE_PROMPTS.get(location.id, location.name)} Static camera."
+        "reference pictures. They are all sitting on low stools, close together around one low table, chatting "
+        "casually. Close medium group shot: together they fill the frame, seen from the knees up, faces large and "
+        "clear, natural soft colours, gentle overcast daylight. "
+        f"{camera}The place: {SCENE_PROMPTS.get(location.id, location.name)} Static camera."
     )
 
 
