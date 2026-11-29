@@ -2,8 +2,34 @@ name: CI
 # CPU-only gate: lint, types, unit/integration/regression with 100% coverage. GPU work (ComfyUI/FLUX,
 # LivePortrait, real renders) runs only in the local `vcu-studio` container, never on GitHub runners.
 on:
-  push: { branches: [dev, main] }
-  pull_request: { branches: [dev, main] }
+  push:
+    branches: [dev, main]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "Containerfile*"
+      - "scripts/**"
+      - "config.yaml"
+      - "data/world_bible.json"
+      - "proposal-vu-tru-xom-lang.html"
+      - "docs/architecture.*"
+      - "docs/user-guide.*"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches: [dev, main]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "Containerfile*"
+      - "scripts/**"
+      - "config.yaml"
+      - "data/world_bible.json"
+      - "proposal-vu-tru-xom-lang.html"
+      - "docs/architecture.*"
+      - "docs/user-guide.*"
+      - ".github/workflows/ci.yml"
 jobs:
   gate:
     runs-on: ubuntu-latest
