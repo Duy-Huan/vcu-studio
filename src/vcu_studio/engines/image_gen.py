@@ -688,7 +688,7 @@ def kontext_workflow(request: ImageRequest, image_name: str, models: KontextMode
 class CameraModels(BaseModel):
     """Qwen-Image-Edit 2511 + multiple-angles LoRA (`scripts/vcu-container.sh models angles`), Apache-2.0."""
 
-    unet: str = "qwen_image_edit_2511_fp8_e4m3fn_scaled.safetensors"
+    unet: str = "qwen_image_edit_2511_fp8mixed.safetensors"
     clip: str = "qwen_2.5_vl_7b_fp8_scaled.safetensors"
     vae: str = "qwen_image_vae.safetensors"
     speed_lora: str = "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"

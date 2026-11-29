@@ -159,7 +159,8 @@ print("joyvasa weights ready in", d)'
         "audio_encoders $hf/Kijai/wav2vec2_safetensors/resolve/main/wav2vec2-chinese-base_fp16.safetensors") ;;
       # Camera angles around a location: Qwen-Image-Edit 2511 + multiple-angles LoRA (all Apache-2.0).
       angles) files=(
-        "unet $hf/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/qwen_image_edit_2511_fp8_e4m3fn_scaled.safetensors"
+        # Comfy-Org build: the lightx2v fp8 file uses another scaling layout and renders pure noise in ComfyUI.
+        "unet $hf/Comfy-Org/Qwen-Image-Edit_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors"
         "clip $hf/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors"
         "vae $hf/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors"
         "loras $hf/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
