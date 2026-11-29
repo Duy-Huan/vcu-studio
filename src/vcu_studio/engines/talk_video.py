@@ -23,6 +23,7 @@ from vcu_studio.core.duration_policy import DurationPolicy
 from vcu_studio.core.models import WorldBible
 from vcu_studio.core.runner import Runner
 from vcu_studio.core.script_models import EpisodeScript
+from vcu_studio.engines.image_gen import SCENE_PROMPTS, appearance_of
 from vcu_studio.engines.satire_craft import GESTURES
 from vcu_studio.engines.shot_director import BASE_TAIL_SEC, Shot, ShotPlan
 from vcu_studio.engines.tts_engine import TimelineEntry, TtsResult
@@ -37,7 +38,19 @@ MAX_REFERENCES = 4  # Phantom's limit
 GROUP_FRAMES = 49
 ATTEMPTS = 3
 SEED_STEP = 1000
-STEPS = 6  # with the lightx2v step-distilled LoRA
+STEPS = 6  # talking clips, with the lightx2v step-distilled LoRA
+# The cast clip is rendered once per episode at full quality: identity depends on Phantom's dual guidance.
+CAST_STEPS = 30
+CAST_TEXT_CFG = 7.5
+CAST_IMAGE_CFG = 5.0
+LISTENER_REACTIONS = (
+    "raises an eyebrow in doubt",
+    "nods slowly with a small smile",
+    "holds back a laugh",
+    "frowns and crosses their arms",
+    "stares with wide surprised eyes",
+    "rolls their eyes and sips tea",
+)
 NEGATIVE = "static frame, frozen characters, extra characters, duplicated character, morphing faces, text, subtitles"
 
 
@@ -134,30 +147,54 @@ def cast_references(script: EpisodeScript, bible: WorldBible) -> list[str]:
     return refs
 
 
+def _seats(count: int) -> list[str]:
+    names = {
+        1: ["In the middle"],
+        2: ["On the left", "On the right"],
+        3: ["On the left", "In the middle", "On the right"],
+    }
+    return names.get(count, ["On the far left", "Second from the left", "Third from the left", "On the far right"])
+
+
 def _cast_text(script: EpisodeScript, bible: WorldBible) -> str:
+    """English, one sentence per seat: the speaker masks assume this left-to-right order."""
     by_id = {c.id: c for c in bible.characters}
-    return "; ".join(f"{by_id[c].species} ({by_id[c].look})" for c in script.characters)
+    seats = _seats(len(script.characters))
+    return " ".join(
+        f"{seat} sits an {appearance_of(by_id[cid])}." for seat, cid in zip(seats, script.characters, strict=True)
+    )
 
 
 def cast_prompt(script: EpisodeScript, bible: WorldBible) -> str:
     location = next(loc for loc in bible.locations if loc.id == script.location_id)
     return (
-        f"A Vietnamese countryside sitcom, one wide eye-level shot. {len(script.characters)} anthropomorphic "
-        f"characters together at {location.name}, from left to right: {_cast_text(script, bible)}. They sit close "
-        "together around a small low table, all fully visible, chatting casually, hands and bodies moving naturally. "
-        "Static camera, photorealistic village background, natural daylight."
+        f"A Vietnamese countryside sitcom, one wide eye-level shot of {len(script.characters)} anthropomorphic animal "
+        f"villagers. {_cast_text(script, bible)} Each one keeps exactly their own face, fur and clothes from the "
+        "reference pictures. They sit close together around one low table, all fully visible, chatting casually, hands "
+        f"and bodies moving naturally. The place: {SCENE_PROMPTS.get(location.id, location.name)} Static camera."
     )
 
 
+def listener_reactions(segment: Segment, count: int) -> list[str]:
+    """A different face for each listener, rotating from turn to turn."""
+    return [LISTENER_REACTIONS[(segment.index + n) % len(LISTENER_REACTIONS)] for n in range(count)]
+
+
 def talk_prompt(segment: Segment, script: EpisodeScript, bible: WorldBible) -> str:
-    base = f"Vietnamese countryside sitcom, the whole group stays in frame: {_cast_text(script, bible)}. Static camera."
+    base = f"Vietnamese countryside sitcom, the whole group stays in frame. {_cast_text(script, bible)} Static camera."
     if segment.speaker is None:
         return f"{base} For this moment nobody speaks: they sip tea, glance at each other, nod and laugh quietly."
-    species = next(c.species for c in bible.characters if c.id == segment.speaker)
+    by_id = {c.id: c for c in bible.characters}
+    speaker = appearance_of(by_id[segment.speaker])
     action = segment.action or GESTURES.get(segment.emotion, GESTURES["normal"])
+    listeners = [c for c in script.characters if c != segment.speaker]
+    reactions = " ".join(
+        f"The {appearance_of(by_id[cid])} listens with mouth closed and {reaction}."
+        for cid, reaction in zip(listeners, listener_reactions(segment, len(listeners)), strict=True)
+    )
     return (
-        f"{base} The {species} is talking, {action}, hand gestures and body language following the voice. "
-        "The others listen and react: they turn to look, nod, smile or frown."
+        f"{base} Only the {speaker} is talking, with clear mouth movements, {action}, hand gestures and body "
+        f"language following the voice. {reactions}"
     )
 
 
@@ -184,7 +221,6 @@ def write_masks(work: Path, cast: list[str], speaker: str | None) -> tuple[Path,
 # ------------------------------------------------------------------ ComfyUI graphs
 class CastModels(BaseModel):
     unet: str = "Phantom-Wan-14B_fp8_e4m3fn.safetensors"
-    lora: str = "Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors"
     clip: str = "umt5_xxl_fp8_e4m3fn_scaled.safetensors"
     vae: str = "wan_2.1_vae.safetensors"
 
@@ -259,7 +295,12 @@ def _save(g: _Graph, images: list[Any], fps: int) -> None:
 
 def cast_workflow(references: list[str], prompt: str, seed: int, models: CastModels) -> dict[str, Any]:
     g = _Graph()
-    model, positive, negative, vae = _base(g, models.unet, models.lora, models.clip, models.vae, prompt)
+    model = g.add("UNETLoader", unet_name=models.unet, weight_dtype="default")
+    model = g.add("ModelSamplingSD3", model=model, shift=5.0)
+    text = g.add("CLIPLoader", clip_name=models.clip, type="wan")
+    positive = g.add("CLIPTextEncode", clip=text, text=prompt)
+    negative = g.add("CLIPTextEncode", clip=text, text=NEGATIVE)
+    vae = g.add("VAELoader", vae_name=models.vae)
     images = g.add("LoadImage", image=references[0])
     for ref in references[1:]:
         images = g.add("ImageBatch", image1=images, image2=g.add("LoadImage", image=ref))
@@ -274,7 +315,24 @@ def cast_workflow(references: list[str], prompt: str, seed: int, models: CastMod
         length=GROUP_FRAMES,
         batch_size=1,
     )
-    sampled = _sample(g, model, cond, _out(cond, 1), _out(cond, 3), seed)
+    guider = g.add(
+        "DualCFGGuider",
+        model=model,
+        cond1=cond,
+        cond2=_out(cond, 1),
+        negative=_out(cond, 2),
+        cfg_conds=CAST_TEXT_CFG,
+        cfg_cond2_negative=CAST_IMAGE_CFG,
+        style="regular",
+    )
+    sampled = g.add(
+        "SamplerCustomAdvanced",
+        noise=g.add("RandomNoise", noise_seed=seed),
+        guider=guider,
+        sampler=g.add("KSamplerSelect", sampler_name="uni_pc"),
+        sigmas=g.add("BasicScheduler", model=model, scheduler="simple", steps=CAST_STEPS, denoise=1.0),
+        latent_image=_out(cond, 3),
+    )
     _save(g, g.add("VAEDecode", samples=sampled, vae=vae), 24)
     return g.nodes
 

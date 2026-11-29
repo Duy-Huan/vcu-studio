@@ -128,10 +128,9 @@ print("joyvasa weights ready in", d)'
         "clip $hf/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors"
         "clip $hf/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors"
         "vae $hf/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors") ;;
-      # Video: Phantom-Wan 14B (reference images -> video, the whole cast in one frame) + step-distill LoRA.
+      # Video: Phantom-Wan 14B (reference images -> video, the whole cast in one frame) (full-quality dual guidance).
       wan) files=(
         "unet $hf/Kijai/WanVideo_comfy/resolve/main/Phantom-Wan-14B_fp8_e4m3fn.safetensors"
-        "loras $hf/Kijai/WanVideo_comfy/resolve/main/Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors"
         "clip $hf/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
         "vae $hf/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors") ;;
       # Talking video: Wan 2.1 I2V 14B + InfiniteTalk (audio -> lips, head and body gestures, per-speaker masks).

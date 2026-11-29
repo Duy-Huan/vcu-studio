@@ -8,6 +8,7 @@ from vcu_studio.core.duration_policy import DurationError, DurationPolicy
 from vcu_studio.core.html_parser import parse_proposal
 from vcu_studio.core.script_models import EpisodeScript
 from vcu_studio.engines import talk_video as tv
+from vcu_studio.engines.image_gen import SCENE_PROMPTS, appearance_of
 from vcu_studio.engines.tts_engine import TimelineEntry, ToneTtsBackend, synthesize_script
 
 P = DurationPolicy()
@@ -147,6 +148,12 @@ def test_cast_workflow_puts_every_reference_in_one_shot() -> None:
     assert sum(n["class_type"] == "ImageBatch" for n in nodes) == 2
     assert any(n["class_type"] == "WanPhantomSubjectToVideo" for n in nodes)
     assert any(n["class_type"] == "SaveVideo" for n in nodes)
+    # identity comes from Phantom's separate image guidance, which the 6-step distilled LoRA throws away
+    guider = next(n for n in nodes if n["class_type"] == "DualCFGGuider")["inputs"]
+    assert guider["cfg_cond2_negative"] == tv.CAST_IMAGE_CFG > 1 and guider["cfg_conds"] == tv.CAST_TEXT_CFG
+    assert not any(n["class_type"] == "LoraLoaderModelOnly" for n in nodes)
+    assert next(n for n in nodes if n["class_type"] == "BasicScheduler")["inputs"]["steps"] == tv.CAST_STEPS
+    assert next(n for n in nodes if n["class_type"] == "RandomNoise")["inputs"]["noise_seed"] == 5
 
 
 def test_cast_references(setup) -> None:  # type: ignore[no-untyped-def]
@@ -168,7 +175,19 @@ def test_prompts_describe_gestures_for_the_whole_group(setup) -> None:  # type: 
     prompt = tv.talk_prompt(talking.model_copy(update={"action": "đập bàn đứng dậy"}), script, bible)
     assert "đập bàn đứng dậy" in prompt and "listen" in prompt and "stays in frame" in prompt
     assert "nobody speaks" in tv.talk_prompt(segs[-1], script, bible)
-    assert all(c.species in tv.cast_prompt(script, bible) for c in bible.characters if c.id in script.characters)
+
+
+def test_cast_prompt_is_english_and_seats_each_character(setup) -> None:  # type: ignore[no-untyped-def]
+    """The video model follows English far better than Vietnamese; mixed-up outfits came from vague text."""
+    bible, script, _ = setup
+    by_id = {c.id: c for c in bible.characters}
+    prompt = tv.cast_prompt(script, bible)
+    seats = [prompt.index(appearance_of(by_id[c])) for c in script.characters]
+    assert seats == sorted(seats)  # described left to right, in cast order (the speaker masks rely on it)
+    assert all(word in prompt for word in ("On the left", "In the middle", "On the right"))
+    assert SCENE_PROMPTS[script.location_id][:60] in prompt
+    two = script.model_copy(update={"characters": script.characters[:2]})
+    assert "In the middle" not in tv.cast_prompt(two, bible)
 
 
 def test_engine_renders_each_segment_and_chains_frames(setup, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
@@ -193,7 +212,9 @@ def test_engine_retries_then_fails_loudly(setup, tmp_path: Path) -> None:  # typ
     _art(tmp_path, bible, script)
     client = FakeClient(fail=2)
     tv.TalkVideoEngine(tmp_path, client, FakeRunner()).render(script, tts, bible, P, tmp_path / "ok")
-    seeds = [n["inputs"]["seed"] for g in client.graphs[:3] for n in g.values() if n["class_type"] == "KSampler"]
+    seeds = [
+        n["inputs"]["noise_seed"] for g in client.graphs[:3] for n in g.values() if n["class_type"] == "RandomNoise"
+    ]
     assert len(set(seeds)) == 3
     broken = FakeClient(fail=99)
     with pytest.raises(tv.TalkVideoError) as ei:
@@ -257,3 +278,27 @@ def test_comfy_client_errors(http: FakeHttp, message: str) -> None:
     client = tv.ComfyVideoClient("http://x", http, sleep=lambda _s: None, max_polls=2)
     with pytest.raises(tv.ComfyError, match=message):
         client.run({})
+
+
+def test_only_the_speaker_moves_their_mouth_and_listeners_react_differently(setup) -> None:  # type: ignore[no-untyped-def]
+    bible, script, tts = setup
+    by_id = {c.id: c for c in bible.characters}
+    segs = [s for s in tv.plan_segments(script, tts.timeline, P).segments if s.speaker]
+    prompt = tv.talk_prompt(segs[0], script, bible)
+    listeners = [c for c in script.characters if c != segs[0].speaker]
+    reactions = []
+    for cid in listeners:
+        line = next(x for x in prompt.split(". ") if x.startswith(f"The {appearance_of(by_id[cid])} listens"))
+        assert "mouth closed" in line
+        reactions.append(line.split("listens with mouth closed and ")[1])
+    assert len(set(reactions)) == len(listeners)  # never the same face twice in one shot
+    assert tv.listener_reactions(segs[0], 2) != tv.listener_reactions(segs[1], 2)  # and they vary turn to turn
+    assert "Only the" in prompt
+
+
+def test_male_and_female_characters_get_different_voices(setup) -> None:  # type: ignore[no-untyped-def]
+    bible, _, _ = setup
+    female = {"ba_tam", "be_na", "chi_dau"}
+    for c in bible.characters:
+        expected = "vi-VN-HoaiMyNeural" if c.id in female else "vi-VN-NamMinhNeural"
+        assert c.voice.edge_voice == expected, c.id
