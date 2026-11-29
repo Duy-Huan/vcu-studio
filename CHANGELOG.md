@@ -1,4 +1,11 @@
 # Changelog
+## [1.0.1] - 2026-11-29
+- **Fix cảnh không thoại (`beat` / `tail`) bị đen (`engines/talk_video.py`):** nhánh `speaker is None` chuyển sang dùng
+  `WanImageToVideo` thuần (tránh lỗi `mask_2` toàn 0 gây NaN/khung đen trong `WanInfiniteTalkToVideo`).
+- **Kiểm định chất lượng từng phân đoạn trước khi ghép (`verify_segment_clip`):** tự động kiểm tra dung lượng tối thiểu
+  (≥ 50 KB) và độ sáng/tương phản khung hình (chặn ảnh đen tuyền hoặc đơn sắc) cho cả clip mới lẫn clip cache; tự xóa
+  clip lỗi và retry seed khác trước khi vào `stage_edit`.
+
 ## [1.0.0] - 2026-11-29
 - Phase 0: scaffolding, AGENT.md, skills, CI.
 - Container: Podman `vcu-studio` (Containerfile + `scripts/vcu-container.sh`) thay cho `devapp`; bắt buộc mọi lệnh dev chạy trong container.

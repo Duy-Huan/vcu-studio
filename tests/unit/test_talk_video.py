@@ -15,10 +15,11 @@ P = DurationPolicy()
 
 
 class FakeClient:
-    def __init__(self, fail: int = 0) -> None:
+    def __init__(self, fail: int = 0, payload: bytes | None = None) -> None:
         self.uploads: list[str] = []
         self.graphs: list[dict[str, Any]] = []
         self.fail, self.freed = fail, 0
+        self.payload = payload if payload is not None else b"v" * tv.MIN_CLIP_BYTES
 
     def upload(self, path: Path, name: str) -> str:
         assert path.exists()
@@ -30,19 +31,29 @@ class FakeClient:
         if self.fail:
             self.fail -= 1
             raise tv.ComfyError("out of memory")
-        return b"video"
+        return self.payload
 
     def free(self) -> None:
         self.freed += 1
 
 
 class FakeRunner:
-    def __init__(self) -> None:
+    def __init__(self, blank: bool = False) -> None:
         self.cmds: list[list[str]] = []
+        self.blank = blank
 
     def run(self, cmd: list[str]) -> str:
         self.cmds.append(cmd)
-        Path(cmd[-1]).write_bytes(" ".join(cmd[1:-1]).encode())
+        out = Path(cmd[-1])
+        if out.suffix == ".png":
+            img = Image.new("RGB", (16, 16), (0, 0, 0) if self.blank else (30, 30, 30))
+            if not self.blank:
+                for x in range(8, 16):
+                    for y in range(16):
+                        img.putpixel((x, y), (220, 220, 220))
+            img.save(out)
+        else:
+            out.write_bytes(" ".join(cmd[1:-1]).encode())
         return ""
 
 
@@ -137,6 +148,18 @@ def test_talk_workflow_chains_chunks_and_keeps_one_speaker() -> None:
     assert first["mode.mask_1"] != first["mode.mask_2"]
     assert wf[first["audio_encoder_output_1"][0]]["class_type"] == "AudioEncoderEncode"
     assert [n["inputs"]["seed"] for n in nodes if n["class_type"] == "KSampler"] == [7, 8]
+    save = next(n for n in nodes if n["class_type"] == "SaveVideo")
+    assert wf[save["inputs"]["video"][0]]["inputs"]["fps"] == tv.FPS
+
+
+def test_silent_workflow_uses_wan_i2v_without_empty_masks() -> None:
+    wf = tv.silent_workflow("s.png", "action beat", 75, 11, tv.TalkModels())
+    nodes = list(wf.values())
+    i2v = next(n for n in nodes if n["class_type"] == "WanImageToVideo")
+    assert i2v["inputs"]["length"] == 77 and (i2v["inputs"]["length"] - 1) % 4 == 0
+    assert not any(n["class_type"] == "WanInfiniteTalkToVideo" for n in nodes)
+    assert not any(n["class_type"] == "LoadImageMask" for n in nodes)
+    assert next(n for n in nodes if n["class_type"] == "KSampler")["inputs"]["seed"] == 11
     save = next(n for n in nodes if n["class_type"] == "SaveVideo")
     assert wf[save["inputs"]["video"][0]]["inputs"]["fps"] == tv.FPS
 
@@ -338,3 +361,43 @@ def test_a_human_approved_stage_is_used_as_is(setup, tmp_path: Path) -> None:  #
 def test_cast_clip_uses_the_settings_that_kept_every_identity() -> None:
     # 20 steps / 5.0 / 3.5 lost a character and turned another into a human (2026-11-29)
     assert (tv.CAST_STEPS, tv.CAST_TEXT_CFG, tv.CAST_IMAGE_CFG) == (30, 7.5, 5.0)
+
+
+def test_verify_segment_clip_rejects_tiny_and_blank_frames(tmp_path: Path) -> None:
+    tiny, big = tmp_path / "tiny.mp4", tmp_path / "big.mp4"
+    tiny.write_bytes(b"x" * 100)
+    big.write_bytes(b"x" * tv.MIN_CLIP_BYTES)
+    black, gray, good = tmp_path / "black.png", tmp_path / "gray.png", tmp_path / "good.png"
+    Image.new("RGB", (16, 16), (0, 0, 0)).save(black)
+    Image.new("RGB", (16, 16), (120, 120, 120)).save(gray)
+    img = Image.new("RGB", (16, 16), (20, 20, 20))
+    for x in range(8, 16):
+        for y in range(16):
+            img.putpixel((x, y), (220, 220, 220))
+    img.save(good)
+    assert "too small" in (tv.verify_segment_clip(tiny, good) or "")
+    assert "blank" in (tv.verify_segment_clip(big, black) or "")
+    assert "blank" in (tv.verify_segment_clip(big, gray) or "")
+    assert tv.verify_segment_clip(big, good) is None
+
+
+def test_engine_rejects_blank_clips_and_rerenders_corrupt_cache(setup, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    bible, script, tts = setup
+    _art(tmp_path, bible, script)
+    # 1. All-black frames trigger retries and fail loudly instead of entering the final video
+    client = FakeClient()
+    with pytest.raises(tv.TalkVideoError, match="blank frame"):
+        tv.TalkVideoEngine(tmp_path, client, FakeRunner(blank=True)).render(script, tts, bible, P, tmp_path / "blank")
+    # 2. A corrupt cached clip (too small) is ignored and re-rendered cleanly
+    work = tmp_path / "cache"
+    first = FakeClient()
+    plan = tv.TalkVideoEngine(tmp_path, first, FakeRunner()).render(script, tts, bible, P, work)
+    # corrupt one spoken clip and one silent tail clip
+    spoken_clip = next(Path(s.lip_clip) for s in plan.shots if s.speaker and s.lip_clip)
+    silent_clip = next(Path(s.lip_clip) for s in plan.shots if s.speaker is None and s.lip_clip)
+    spoken_clip.write_bytes(b"corrupt")
+    silent_clip.write_bytes(b"corrupt")
+    rerun = FakeClient()
+    tv.TalkVideoEngine(tmp_path, rerun, FakeRunner()).render(script, tts, bible, P, work)
+    assert len(rerun.graphs) == 2
+    assert any(any(n["class_type"] == "WanImageToVideo" for n in g.values()) for g in rerun.graphs)

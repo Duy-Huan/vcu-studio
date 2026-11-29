@@ -16,7 +16,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Protocol
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageStat
 from pydantic import BaseModel, Field
 
 from vcu_studio.core.duration_policy import DurationPolicy
@@ -38,6 +38,9 @@ ESTABLISH_MIN_SEC = 0.4
 MAX_REFERENCES = 4  # Phantom's limit
 GROUP_FRAMES = 49
 ATTEMPTS = 3
+MIN_CLIP_BYTES = 50_000  # a real 480x832 clip is > 100 KB; smaller clips are blank/corrupt
+BLANK_MEAN_MIN = 8.0
+BLANK_STDDEV_MIN = 3.0
 STAGE_DIR = "assets/stages"  # rendered cast stages, generated once and committed like other assets
 SEED_STEP = 1000
 STEPS = 6  # talking clips, with the lightx2v step-distilled LoRA
@@ -427,6 +430,48 @@ def talk_workflow(inputs: TalkInputs, models: TalkModels) -> dict[str, Any]:
     return g.nodes
 
 
+def silent_workflow(start_image: str, prompt: str, frames: int, seed: int, models: TalkModels) -> dict[str, Any]:
+    """Pure Wan 2.1 I2V for non-speaking shots (action beats, tail): avoids InfiniteTalk empty-mask black frames."""
+    g = _Graph()
+    model, positive, negative, vae = _base(g, models.unet, models.lora, models.clip, models.vae, prompt)
+    start = g.add("LoadImage", image=start_image)
+    vision = g.add(
+        "CLIPVisionEncode",
+        clip_vision=g.add("CLIPVisionLoader", clip_name=models.clip_vision),
+        image=start,
+        crop="center",
+    )
+    length = max(5, math.ceil((frames - 1) / 4) * 4 + 1)
+    cond = g.add(
+        "WanImageToVideo",
+        positive=positive,
+        negative=negative,
+        vae=vae,
+        width=WIDTH,
+        height=HEIGHT,
+        length=length,
+        batch_size=1,
+        clip_vision_output=vision,
+        start_image=start,
+    )
+    sampled = _sample(g, model, cond, _out(cond, 1), _out(cond, 2), seed)
+    _save(g, g.add("VAEDecode", samples=sampled, vae=vae), FPS)
+    return g.nodes
+
+
+def verify_segment_clip(clip: Path, frame: Path, min_bytes: int = MIN_CLIP_BYTES) -> str | None:
+    """Reject tiny or blank/solid-color clips before they ever enter the final edit."""
+    size = clip.stat().st_size
+    if size < min_bytes:
+        return f"clip too small ({size} bytes < {min_bytes})"
+    with Image.open(frame) as img:
+        stat = ImageStat.Stat(img.convert("L"))
+    mean, std = stat.mean[0], stat.stddev[0]
+    if mean < BLANK_MEAN_MIN or std < BLANK_STDDEV_MIN:
+        return f"blank frame (mean={mean:.1f}, std={std:.1f})"
+    return None
+
+
 # ------------------------------------------------------------------ ComfyUI client
 class VideoHttp(Protocol):
     def post_json(self, url: str, payload: dict[str, Any]) -> dict[str, Any]: ...
@@ -583,6 +628,10 @@ class TalkVideoEngine:
         self.runner.run(["ffmpeg", "-y", "-i", str(clip), "-frames:v", "1", "-update", "1", str(frame)])
         return frame
 
+    def _check_clip(self, clip: Path, probe: Path) -> str | None:
+        self.runner.run(["ffmpeg", "-y", "-sseof", "-0.2", "-i", str(clip), "-update", "1", str(probe)])
+        return verify_segment_clip(clip, probe)
+
     def _segment_clip(
         self,
         script: EpisodeScript,
@@ -595,6 +644,22 @@ class TalkVideoEngine:
     ) -> Path:
         duration = segment.end - segment.start
         frames = math.ceil(duration * FPS)
+        prompt = talk_prompt(segment, script, bible)
+        probe = work / f"seg_{segment.index:03d}_check.png"
+        if segment.speaker is None:
+            key = _digest("silent", segment.model_dump_json(), prompt, start.read_bytes())
+            clip = work / f"seg_{segment.index:03d}_{key}.mp4"
+            if clip.exists() and self._check_clip(clip, probe) is None:
+                return clip
+            start_name = self.client.upload(start, f"{key}_{start.name}")
+            self._generate(
+                clip,
+                int(key[:8], 16),
+                lambda seed: silent_workflow(start_name, prompt, frames, seed, self.talk_models),
+                check=lambda p: self._check_clip(p, probe),
+            )
+            return clip
+
         padded = sum(chunk_lengths(frames)) / FPS
         audio = work / f"seg_{segment.index:03d}.wav"
         self.runner.run(
@@ -603,10 +668,9 @@ class TalkVideoEngine:
                 "-af", "apad", "-t", f"{padded:.3f}", "-ar", "16000", "-ac", "1", str(audio),
             ]
         )  # fmt: skip
-        prompt = talk_prompt(segment, script, bible)
         key = _digest(segment.model_dump_json(), prompt, start.read_bytes(), audio.read_bytes())
         clip = work / f"seg_{segment.index:03d}_{key}.mp4"
-        if clip.exists():
+        if clip.exists() and self._check_clip(clip, probe) is None:
             return clip
         mask, others = write_masks(work, script.characters, segment.speaker)
         names = [self.client.upload(p, f"{key}_{p.name}") for p in (start, audio, silence, mask, others)]
@@ -618,10 +682,16 @@ class TalkVideoEngine:
             )  # fmt: skip
             return talk_workflow(inputs, self.talk_models)
 
-        self._generate(clip, int(key[:8], 16), build)
+        self._generate(clip, int(key[:8], 16), build, check=lambda p: self._check_clip(p, probe))
         return clip
 
-    def _generate(self, clip: Path, seed: int, build: Callable[[int], dict[str, Any]]) -> None:
+    def _generate(
+        self,
+        clip: Path,
+        seed: int,
+        build: Callable[[int], dict[str, Any]],
+        check: Callable[[Path], str | None] | None = None,
+    ) -> None:
         errors: list[str] = []
         for attempt in range(ATTEMPTS):
             try:
@@ -631,6 +701,12 @@ class TalkVideoEngine:
                 continue
             partial = clip.with_suffix(".part")
             partial.write_bytes(data)
+            if check is not None:
+                problem = check(partial)
+                if problem is not None:
+                    partial.unlink(missing_ok=True)
+                    errors.append(problem)
+                    continue
             partial.replace(clip)
             return
         raise TalkVideoError(f"{clip.stem}: video generation failed {ATTEMPTS} times: {errors[-1]}")
