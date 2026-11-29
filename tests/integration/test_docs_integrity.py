@@ -34,7 +34,7 @@ def test_docs_cover_the_spec_topics() -> None:
         "claude-cli",
         "agy-cli",
         "/vcu-episode",
-        "install-mcp-sandbox.sh",
+        "install-mcp",
         "vcu assets lock",
         "tiktok_cookies.txt",
         "Troubleshooting",

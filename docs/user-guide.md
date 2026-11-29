@@ -13,38 +13,112 @@ flowchart LR
   D & E --> F[6. WebGUI duyệt + đăng] --> G[7. Troubleshooting]
 ```
 
-## Công đoạn 1: Khởi tạo hạ tầng & cài MCP bundle vào sandbox
+## Công đoạn 1: Khởi tạo hạ tầng & cài MCP server
 
-**Bước 1.1 — Container `vcu-studio` trên host** (mọi lệnh dev/render đều chạy trong container này):
+**Yêu cầu máy:**
+
+| Thành phần | Cần có |
+|---|---|
+| Hệ điều hành | Linux có `podman` (rootless), `git`, `python3` (chỉ để chạy installer) |
+| GPU | NVIDIA từ 12 GB VRAM (đã chạy trên RTX 3060), driver và CDI (`sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml`) |
+| RAM | khoảng 32 GB (mô hình video được nạp luân phiên giữa RAM và GPU) |
+| Ổ đĩa của kho đã chọn | trống ít nhất **200 GB**: image khoảng 25 GB, mô hình của flow chính khoảng 112 GB |
+| Mạng | tải image và mô hình lần đầu; render dùng edge_tts (dịch vụ online) |
+
+Không cài Python package, PyTorch hay thư viện GPU nào lên host.
+
+**Bước 1.0 — Chọn kho lưu** (nơi chứa image và volume mô hình):
+
+| Tùy chọn | Dữ liệu nằm ở | Dùng khi |
+|---|---|---|
+| `--podman` | kho mặc định của podman (rootless: `~/.local/share/containers/storage`) | ổ chứa `/home` đủ rộng |
+| `--podman-mnt` | thư mục `graphroot` do bạn đặt, trên bất kỳ ổ nào | muốn để dữ liệu lớn ở ổ khác |
+
+`podman-mnt` là một lệnh bọc `podman`, tạo một lần. Ví dụ, thay `/mnt/DATA` bằng điểm mount của bạn:
+
+```toml
+# ~/.config/containers/storage-mnt.conf
+[storage]
+driver = "overlay"
+runroot = "/run/user/1000/containers-mnt"   # 1000 = kết quả `id -u`
+graphroot = "/mnt/DATA/podman-repos/data"
+```
+
+```bash
+#!/usr/bin/env bash
+# ~/.local/bin/podman-mnt   (rồi: chmod +x ~/.local/bin/podman-mnt)
+set -euo pipefail
+mountpoint -q /mnt/DATA || { echo "[ERROR] /mnt/DATA chưa mount, dừng để không ghi nhầm vào ổ hệ thống" >&2; exit 1; }
+export CONTAINERS_STORAGE_CONF="$HOME/.config/containers/storage-mnt.conf"
+exec /usr/bin/podman "$@"
+```
+
+- Không ghi tùy chọn: dùng `podman-mnt` nếu máy đã cài (trong `PATH` hoặc `~/.local/bin`), không thì `podman`.
+  Có thể đặt biến `VCU_PODMAN=podman|podman-mnt`.
+- Mỗi kho có image, container và volume mô hình **riêng**; chỉ chạy container `vcu-studio` ở một kho tại một thời điểm
+  (hai bên dùng chung cổng 8765 và 8188).
+- Chọn `--podman-mnt` khi chưa cài, hoặc ổ chưa mount: lệnh báo lỗi, không tự ghi sang kho khác.
+
+**Bước 1.1 — Dựng image, tải mô hình, bật container:**
 
 ```bash
 git fetch --all --prune && git pull --ff-only        # luôn đồng bộ trước khi làm
-scripts/vcu-container.sh up                           # build image nếu chưa có, gắn GPU qua CDI
-scripts/vcu-container.sh exec vcu doctor              # GPU, FFmpeg NVENC, Playwright, config
-scripts/vcu-container.sh mcp                          # MCP SSE nền: http://127.0.0.1:8766/sse
-scripts/vcu-container.sh exec vcu web --port 8765     # WebGUI: http://127.0.0.1:8765
+scripts/vcu-container.sh --podman-mnt build          # image + mô hình của flow chính (hoặc --podman)
+scripts/vcu-container.sh --podman-mnt up             # tạo/bật container, gắn GPU
+scripts/vcu-container.sh exec vcu doctor             # GPU, FFmpeg NVENC, Playwright, config
+scripts/vcu-container.sh comfyui                     # ComfyUI (cần cho sinh ảnh và video)
+scripts/vcu-container.sh web                         # WebGUI: http://127.0.0.1:8765
 ```
 
-Không có GPU? `up` báo lệnh sửa (`sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml`) và chạy CPU — chỉ đủ
-cho `--dry-run`.
+- `build` lâu ở lần đầu. Chỉ dựng image: `VCU_SKIP_MODELS=1`. Tải mô hình riêng: `scripts/vcu-container.sh models flow`
+  (chạy lại được: file đã có thì bỏ qua, file tải dở được tải tiếp). Danh sách mô hình: [architecture.md](architecture.md).
+- Mô hình bị giới hạn truy cập trên Hugging Face thì đặt `HF_TOKEN` trước khi chạy.
 
-**Bước 1.2 — Cài bundle vào sandbox `ai-agents`** (lấy từ GitHub Release hoặc `packaging/build_mcp_bundle.sh X.Y.Z`):
+Không có GPU? `up` báo lệnh sửa CDI và chạy CPU — chỉ đủ cho `--dry-run`.
+
+**Bước 1.2 — Đăng ký MCP server** (cách cài duy nhất):
 
 ```bash
-tar xzf vcu-mcp-bundle-vX.Y.Z.tar.gz && cd vcu-mcp-bundle-vX.Y.Z
-./install-mcp-sandbox.sh --mode sse --url http://127.0.0.1:8766/sse
+scripts/vcu-container.sh --podman-mnt install-mcp     # cho claude-cli, agy-cli, codex của user hiện tại
+scripts/vcu-container.sh install-mcp uninstall        # gỡ
 ```
 
-Bundle tự cấu hình `~/.claude.json` (claude-cli), `~/.gemini/antigravity/mcp_config.json` (agy-cli),
-`~/.codex/config.toml` (codex), copy skill `vcu-director` và lệnh `/vcu-episode`. Gỡ: `./uninstall-mcp-sandbox.sh`.
+MCP server **luôn chạy trong image `vcu-studio`**, client nói chuyện qua stdio bằng
+`scripts/vcu-container.sh --podman-mnt mcp-stdio` (kho đã chọn lúc cài được ghi vào cấu hình; container tự bật).
+Installer ghi `~/.claude.json`, `~/.gemini/antigravity/mcp_config.json`, `~/.codex/config.toml`, copy skill
+`vcu-director` và lệnh `/vcu-episode`. Không cài gói nào lên host.
 
 **Bước 1.3 — Kiểm tra kết nối:**
 
 ```bash
-vcu mcp-doctor --url http://127.0.0.1:8766/sse   # phải thấy 5 resources, 1 prompt, 16 tools
+scripts/vcu-container.sh exec vcu mcp-doctor          # đủ tool, resource, prompt
 ```
 
 Rồi gõ `/mcp` trong claude-cli (server `vcu-studio` = connected); trong agy-cli mở danh sách MCP server.
+
+**Bước 1.4 — Cập nhật, chuyển kho, gỡ cài đặt:**
+
+| Việc | Lệnh |
+|---|---|
+| Cập nhật code | `git pull --ff-only` (repo được mount vào container, không cần build lại) |
+| Đổi thư viện trong `pyproject.toml` | `scripts/vcu-container.sh rm && scripts/vcu-container.sh build && scripts/vcu-container.sh up` |
+| Tắt / xóa container (giữ image và mô hình) | `scripts/vcu-container.sh down` / `rm` |
+| Gỡ đăng ký MCP | `scripts/vcu-container.sh install-mcp uninstall` |
+
+Chuyển từ `podman` sang `podman-mnt` mà **không tải lại mô hình** (làm đúng thứ tự, chỉ xóa bản cũ sau khi đối chiếu):
+
+```bash
+podman stop vcu-studio
+podman-mnt volume create vcu-studio-cache
+podman volume export vcu-studio-cache | podman-mnt volume import vcu-studio-cache -
+# đối chiếu: chạy lệnh này ở cả hai kho, kết quả phải giống hệt nhau
+M=$(podman volume inspect vcu-studio-cache --format '{{.Mountpoint}}')
+podman unshare sh -c "cd $M/vcu-models && find . -name '*.safetensors' -print0 | sort -z | xargs -0 sha256sum"
+# khi đã khớp:
+podman rm vcu-studio && podman volume rm vcu-studio-cache && podman rmi vcu-studio:latest
+scripts/vcu-container.sh --podman-mnt build && scripts/vcu-container.sh --podman-mnt up
+scripts/vcu-container.sh --podman-mnt install-mcp    # ghi lại kho mới vào cấu hình MCP
+```
 
 ## Công đoạn 2: Nạp World Bible & chuẩn bị diễn viên AI / bối cảnh
 
@@ -149,9 +223,9 @@ Render thật mất ~15–25 phút/video trên RTX 3060 (JoyVASA chiếm phần 
 
 ## Công đoạn 5: Sản xuất video bằng agy-cli (Google Antigravity)
 
-1. Bundle đã copy skill `vcu-director` vào thư mục skill của agy-cli; bật skill trong phiên (hoặc nhắc "dùng skill
+1. `install-mcp` đã copy skill `vcu-director` vào thư mục skill của agy-cli; bật skill trong phiên (hoặc nhắc "dùng skill
    vcu-director").
-2. Kiểm tra MCP `vcu-studio` đã kết nối (SSE `http://127.0.0.1:8766/sse`).
+2. Kiểm tra MCP `vcu-studio` đã kết nối.
 3. Prompt chuẩn để agy-cli gọi tuần tự các tool:
 
 ```text
@@ -189,6 +263,7 @@ Mở `http://127.0.0.1:8765` (chạy `vcu web` trong container):
 | `auth-check` báo không phải Netscape | Xuất cookie sai định dạng | Xuất lại dạng Netscape 7 cột, có `sessionid` |
 | Upload kẹt Captcha | TikTok nghi bot | Xem `output/diagnostics/tiktok_error_*.png`, đăng nhập tay trên trình duyệt, xuất cookie mới |
 | `Permission denied` khi mount | SELinux chặn bind mount | Script đã dùng `--security-opt=label=disable`; tạo lại container bằng `vcu-container.sh rm && up` |
-| `/mcp` báo vcu-studio failed / ECONNREFUSED | MCP SSE chưa chạy hoặc container tắt | `scripts/vcu-container.sh up && scripts/vcu-container.sh mcp`, rồi `vcu mcp-doctor --url ...` |
+| `/mcp` báo vcu-studio failed | Image chưa build trong kho đã chọn, hoặc ổ của `podman-mnt` chưa mount | `scripts/vcu-container.sh up`, rồi `scripts/vcu-container.sh exec vcu mcp-doctor`; cần thì chạy lại `install-mcp` |
 | JoyVASA bỏ qua một câu (shot tĩnh) | Không nhận diện được mặt thú | Sinh lại keyframe rõ mặt hơn (`--only keyframes --overwrite --id <id> --location <loc>`) |
 | Ảnh diễn viên lệch góc (2 góc nghiêng cùng hướng) | Kontext xoay góc yếu | Xóa file góc lỗi rồi chạy lại `--only model --id <id>` (chỉ sinh ảnh thiếu) |
+

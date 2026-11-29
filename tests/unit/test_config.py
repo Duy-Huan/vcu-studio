@@ -36,8 +36,8 @@ def test_load_missing_returns_defaults(tmp_path: Path) -> None:
 def test_save_load_roundtrip_and_backup(tmp_path: Path) -> None:
     c = StudioConfig(tts_engine="f5_tts")
     save_config(tmp_path, c)
-    save_config(tmp_path, c.model_copy(update={"mcp_port": 9000}))
-    assert load_config(tmp_path).mcp_port == 9000
+    save_config(tmp_path, c.model_copy(update={"web_port": 9000}))
+    assert load_config(tmp_path).web_port == 9000
     assert len(list((tmp_path / "data" / "backups").iterdir())) == 1
 
 
@@ -63,8 +63,8 @@ def test_set_value_simple_and_nested() -> None:
     assert c.tts_engine == "f5_tts"
     c = set_config_value(c, "duration.min_sec", "65")
     assert c.duration.min_sec == 65.0
-    c = set_config_value(c, "mcp_port", "9001")
-    assert c.mcp_port == 9001
+    c = set_config_value(c, "web_port", "9001")
+    assert c.web_port == 9001
 
 
 def test_set_value_unknown_key() -> None:
@@ -87,9 +87,9 @@ def test_set_value_rejects_bad_literal() -> None:
 
 
 def test_reset(tmp_path: Path) -> None:
-    save_config(tmp_path, StudioConfig(mcp_port=1234))
+    save_config(tmp_path, StudioConfig(web_port=1234))
     assert reset_config(tmp_path) == StudioConfig()
-    assert load_config(tmp_path).mcp_port == 8766
+    assert load_config(tmp_path).web_port == 8765
 
 
 def test_season_default_and_values() -> None:

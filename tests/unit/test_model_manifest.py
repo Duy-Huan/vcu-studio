@@ -1,5 +1,6 @@
 """The container script is how a fresh machine gets its weights: it must cover every model the official flow loads."""
 
+import json
 import re
 from pathlib import Path
 
@@ -46,3 +47,29 @@ def test_whisper_and_build_are_part_of_the_flow() -> None:
     assert f'download_model("{WhisperAligner().model_size}")' in SCRIPT
     build = re.search(r"^  build\)(.*?);;", SCRIPT, re.M | re.S)
     assert build and "models flow" in build.group(1) and "VCU_SKIP_MODELS" in build.group(1)
+
+
+def test_container_engine_prefers_podman_mnt() -> None:
+    assert 'auto) ENGINE="$(find_podman_mnt || echo podman)" ;;' in SCRIPT
+    assert 'podman() { command "$ENGINE" "$@"; }' in SCRIPT
+
+
+def test_mcp_server_runs_in_the_container_over_clean_stdio() -> None:
+    block = re.search(r"^  mcp-stdio\)(.*?);;", SCRIPT, re.M | re.S)
+    assert block
+    assert "ensure_up >&2" in block.group(1)  # nothing but the protocol may reach stdout
+    assert 'exec "$ENGINE" exec -i' in block.group(1) and "vcu mcp" in block.group(1)
+    assert re.search(r"^  install-mcp\).*installer\.py", SCRIPT, re.M | re.S)
+
+
+def test_the_storage_is_selectable_and_no_host_native_server_remains() -> None:
+    assert "--podman) export VCU_PODMAN=podman; shift ;;" in SCRIPT
+    assert "--podman-mnt) export VCU_PODMAN=podman-mnt; shift ;;" in SCRIPT
+    assert "podman-mnt is not set up on this machine" in SCRIPT
+    assert '--engine "$ENGINE_NAME"' in SCRIPT
+    assert "8766" not in SCRIPT and not re.search(r"^  mcp\)", SCRIPT, re.M)
+    assert not (ROOT / "packaging").exists()
+    assert json.loads((ROOT / ".mcp.json").read_text())["mcpServers"]["vcu-studio"] == {
+        "command": "scripts/vcu-container.sh",
+        "args": ["mcp-stdio"],
+    }

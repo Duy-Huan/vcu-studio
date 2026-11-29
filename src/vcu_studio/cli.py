@@ -12,7 +12,7 @@ import typer
 import yaml
 
 from vcu_studio import config as cfg_mod
-from vcu_studio import installer, mcp_server
+from vcu_studio import mcp_server
 from vcu_studio.config import ConfigError, load_config, project_root, reset_config, save_config, set_config_value
 from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.docs_check import DOC_NAMES, check_docs
@@ -466,31 +466,19 @@ def web_cmd(
 
 
 @app.command("mcp")
-def mcp_cmd(
-    transport: str = typer.Option("stdio", help="stdio | sse"),
-    host: str = typer.Option("127.0.0.1"),
-    port: int | None = typer.Option(None, help="default: config.mcp_port"),
-) -> None:
-    """Run the MCP server (stdio for local agents, sse for the sandbox bridge)."""
-    if transport not in ("stdio", "sse"):
-        raise fail("transport must be stdio or sse")
-    root = project_root()
-    run_server(root, transport, host, port or load_config(root).mcp_port)
+def mcp_command() -> None:
+    """Run the MCP server over stdio (started inside the container by `vcu-container.sh mcp-stdio`)."""
+    run_server(project_root())
 
 
 @app.command("mcp-doctor")
-def mcp_doctor(
-    url: str | None = typer.Option(None, help="SSE endpoint to probe, e.g. http://127.0.0.1:8766/sse"),
-) -> None:
-    """Verify the MCP server registry (and optionally a running SSE endpoint)."""
+def mcp_doctor() -> None:
+    """Verify the MCP server registry."""
     server = mcp_server.create_server(StudioService(project_root()))
     counts = asyncio.run(mcp_server.inspect_server(server))
     good = counts == mcp_server.EXPECTED
     say(f"[{'OK' if good else 'FAIL'}] registry: {counts[0]} tools, {counts[1]} resources, {counts[2]} prompt")
-    problem = mcp_server.probe_sse(url) if url else None
-    if url:
-        say(f"[{'OK' if problem is None else 'FAIL'}] sse {url}: {problem or 'reachable'}")
-    if not good or problem:
+    if not good:
         raise typer.Exit(1)
 
 
@@ -518,29 +506,6 @@ def tiktok_upload(
     say(json.dumps(result, ensure_ascii=False, indent=2))
     if not result["ok"]:
         raise typer.Exit(1)
-
-
-@app.command("install-sandbox")
-def install_sandbox(
-    bundle: Path = typer.Option(..., "--bundle", help="extracted vcu-mcp-bundle directory"),
-    mode: str = typer.Option("sse", help="sse | stdio"),
-    url: str = typer.Option("http://127.0.0.1:8766/sse", help="SSE endpoint exposed by the vcu-studio container"),
-    home: Path | None = typer.Option(None, "--home", help="default: $HOME"),
-    vcu_home: str | None = typer.Option(None, "--vcu-home", help="VCU_HOME for stdio mode"),
-) -> None:
-    """Configure claude-cli / agy-cli / codex in this sandbox to use the VCU MCP server."""
-    try:
-        done = installer.install(bundle, home or Path.home(), mode, url, vcu_home)
-    except installer.InstallError as exc:
-        raise fail(str(exc)) from exc
-    for path in done:
-        say(f"installed {path}")
-
-
-@app.command("uninstall-sandbox")
-def uninstall_sandbox(home: Path | None = typer.Option(None, "--home")) -> None:
-    for path in installer.uninstall(home or Path.home()):
-        say(f"removed {path}")
 
 
 def main() -> None:

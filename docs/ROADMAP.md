@@ -74,3 +74,5 @@ Thêm tầng I2V để MỌI shot có chuyển động thật (toàn thân, hàn
 - **Chốt phương án A (2026-11-29):** góc máy bằng Qwen-Image-Edit 2511 + LoRA đổi góc là flow chính thức. Danh sách mô
   hình end-to-end ở `docs/architecture.md`; tải bằng `models flow` (đã gộp vào `build`).
 - **Chuyển sang `podman-mnt`** (sau khi sinh xong ảnh): chép volume mô hình → build lại → kiểm tra → mới xóa bản cũ.
+- **Cài đặt (2026-11-29):** MCP chỉ chạy trong image qua stdio; `vcu-container.sh --podman|--podman-mnt` chọn kho lưu.
+  Đã bỏ SSE, MCP bundle và bản chạy trực tiếp trên host.

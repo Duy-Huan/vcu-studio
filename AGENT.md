@@ -56,10 +56,11 @@ Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry
   `pyproject.toml` ép `--cov-fail-under=100`, nên chạy lẻ mà không có `--no-cov` sẽ fail vì coverage.
 - CLI `vcu` (`src/vcu_studio/cli.py`): `vcu doctor`, `vcu script brief|validate`, `vcu render --script <file> [--dry-run]`,
   `vcu stage tts|lipsync|edit --script <file>`, `vcu lore commit`, `vcu tiktok upload`.
-- MCP SSE cho sandbox: `scripts/vcu-container.sh mcp` → `http://127.0.0.1:8766/sse` (khớp `.mcp.json`).
+- MCP (chỉ chạy trong image, stdio): `scripts/vcu-container.sh install-mcp`; client gọi `mcp-stdio` (khớp `.mcp.json`).
+- Chọn kho lưu: `scripts/vcu-container.sh --podman|--podman-mnt <lệnh>`; không ghi thì ưu tiên `podman-mnt` nếu có.
 - WebGUI: `scripts/vcu-container.sh web` → `http://127.0.0.1:8765`. Tài liệu: `docs/architecture.md`, `docs/user-guide.md`
   (nguồn; sửa xong chạy `scripts/vcu-container.sh exec python scripts/docs_html.py` rồi `vcu docs check`).
-- Bundle MCP cho sandbox: `packaging/build_mcp_bundle.sh <version>`; release: `scripts/release.sh`.
+- Release: `scripts/release.sh`.
 
 ## 8. Kiến trúc (bức tranh lớn)
 - **Một lớp điều phối duy nhất**: `service.StudioService` chứa mọi nghiệp vụ; `mcp_server.py` (FastMCP) và `cli.py`
@@ -76,8 +77,8 @@ Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry
   `data/world_bible.json` sinh từ `proposal-vu-tru-xom-lang.html` (nguồn canon gốc, qua `core/html_parser`);
   `data/universe_state.json` là state tiến triển theo tập (open setups, sổ nợ, phase); `universe_state.seed.json` để reset.
   Ghi file dùng `core/atomic`. Test dùng fixture `root` để trỏ `VCU_HOME` vào `tmp_path`.
-- **Hai đường MCP**: stdio (agent cùng máy) hoặc SSE `127.0.0.1:8766` (bridge từ sandbox `ai-agents`, xem `.mcp.json`,
-  `installer.py`, `packaging/`).
+- **Một đường MCP**: stdio vào container (`vcu-container.sh mcp-stdio`, xem `.mcp.json`, `installer.py`). Không SSE,
+  không cài bản chạy trực tiếp trên host.
 - Spec gốc: `docs/spec_v3_3.md` (ghi 45–60s đã lỗi thời — luật >60s ở mục 0 thắng; container `devapp` trong spec
   nay là `vcu-studio`, `setup_devapp.sh`/`devapp-exec.sh` đã thay bằng `scripts/vcu-container.sh`).
 - `.claude/skills` là symlink tới `skills/`; skill `vcu-director` dùng khi viết kịch bản.

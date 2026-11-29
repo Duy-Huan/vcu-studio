@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
 # Manage the `vcu-studio` Podman container: the only place project code is installed, tested and run.
 #
-#   scripts/vcu-container.sh build            build image vcu-studio:latest
+#   scripts/vcu-container.sh [--podman|--podman-mnt] <command>   pick the storage; default: podman-mnt if set up
+#
+#   scripts/vcu-container.sh build            build image vcu-studio:latest + download the flow models
 #   scripts/vcu-container.sh up               create/start container + editable install of the repo
 #   scripts/vcu-container.sh exec <cmd...>    run a command in the repo inside the container
 #   scripts/vcu-container.sh shell            interactive bash inside the container
 #   scripts/vcu-container.sh test [args...]   pytest (pass --no-cov when selecting a subset)
 #   scripts/vcu-container.sh ci               full gate: ruff, ruff format --check, mypy, pytest
-#   scripts/vcu-container.sh mcp              start MCP SSE server on 127.0.0.1:8766
+#   scripts/vcu-container.sh install-mcp      OFFICIAL: register the MCP server (runs in this image) for claude/agy/codex
+#   scripts/vcu-container.sh mcp-stdio        what MCP clients launch: the server inside the container, over stdio
 #   scripts/vcu-container.sh models [flow|dev|schnell|kontext|angles|wan|talk|whisper|joyvasa]  download FLUX / Wan video / JoyVASA weights into the cache volume
 #   scripts/vcu-container.sh web              start the WebGUI dashboard on 127.0.0.1:8765
 #   scripts/vcu-container.sh comfyui          start ComfyUI on 127.0.0.1:8188 (needs GPU + models)
 #   scripts/vcu-container.sh status|logs|down|rm
 #
-# Env: VCU_GPU=auto|1|0 (default auto: try GPU via CDI, fall back to CPU), VCU_IMAGE, VCU_CONTAINER_NAME.
+# Env: VCU_PODMAN=podman|podman-mnt, VCU_SKIP_MODELS=1, VCU_GPU=auto|1|0 (default auto: try GPU via CDI, fall back to CPU), VCU_IMAGE, VCU_CONTAINER_NAME.
 set -euo pipefail
 
 NAME="${VCU_CONTAINER_NAME:-vcu-studio}"
@@ -21,6 +24,25 @@ IMAGE="${VCU_IMAGE:-vcu-studio:latest}"
 WORKDIR=/workspace/vcu-studio
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GPU="${VCU_GPU:-auto}"
+# Container engine = where images and model volumes are stored. Choose with `--podman` or `--podman-mnt` (or
+# VCU_PODMAN); without a choice, `podman-mnt` is preferred when this machine has it set up, else plain podman.
+case "${1:-}" in
+  --podman) export VCU_PODMAN=podman; shift ;;
+  --podman-mnt) export VCU_PODMAN=podman-mnt; shift ;;
+esac
+# MCP clients may start this with a minimal PATH, so ~/.local/bin is searched too.
+find_podman_mnt() {
+  command -v podman-mnt && return 0
+  [[ -x "${HOME:-}/.local/bin/podman-mnt" ]] && echo "$HOME/.local/bin/podman-mnt"
+}
+case "${VCU_PODMAN:-auto}" in
+  auto) ENGINE="$(find_podman_mnt || echo podman)" ;;
+  podman-mnt) ENGINE="$(find_podman_mnt)" || { echo "podman-mnt is not set up on this machine" >&2; exit 2; } ;;
+  *) ENGINE="$VCU_PODMAN" ;;
+esac
+# An installed podman-mnt that fails (data disk not mounted) keeps failing: never fall back to the system disk.
+ENGINE_NAME="${ENGINE##*/}"
+podman() { command "$ENGINE" "$@"; }
 
 # Already inside the container: run commands directly.
 if [[ "${VCU_CONTAINER:-}" == "vcu-studio" ]]; then
@@ -50,7 +72,7 @@ create() {
   podman image exists "$IMAGE" || build
   local common=(-d --init --name "$NAME" --hostname "$NAME" --security-opt=label=disable --shm-size=8g
     -v "$PROJECT_DIR:$WORKDIR" -v vcu-studio-cache:/root/.cache
-    -p 127.0.0.1:8765:8765 -p 127.0.0.1:8766:8766 -p 127.0.0.1:8188:8188)
+    -p 127.0.0.1:8765:8765 -p 127.0.0.1:8188:8188)
   local gpu_args=(--device nvidia.com/gpu=all) err
   [[ "$GPU" == 0 ]] && gpu_args=()
   if ! err="$(run_container "${common[@]}" "${gpu_args[@]}" "$IMAGE")"; then
@@ -82,7 +104,7 @@ up() {
   log "installing repo (editable) into /opt/vcu-venv"
   podman exec -w "$WORKDIR" "$NAME" pip install --quiet --no-deps -e .
   podman exec "$NAME" sh -c 'nvidia-smi -L 2>/dev/null || echo "GPU: none (CPU mode)"' >&2
-  log "$NAME is up"
+  log "$NAME is up ($ENGINE_NAME)"
 }
 
 ensure_up() { running || up; }
@@ -103,10 +125,12 @@ case "$cmd" in
   shell) in_container bash ;;
   test) in_container pytest "$@" ;;
   ci) in_container scripts/ci_local.sh ;;
-  mcp)
-    ensure_up
-    podman exec -d -w "$WORKDIR" "$NAME" vcu mcp --transport sse --host 0.0.0.0 --port 8766
-    log "MCP SSE: http://127.0.0.1:8766/sse" ;;
+  mcp-stdio)
+    ensure_up >&2
+    exec "$ENGINE" exec -i -w "$WORKDIR" "$NAME" vcu mcp ;;
+  install-mcp) # stdlib-only installer: writes the client configs of the current user, installs nothing on the host
+    python3 -I "$PROJECT_DIR/src/vcu_studio/installer.py" "${1:-install}" --bundle "$PROJECT_DIR" \
+      --launcher "$PROJECT_DIR/scripts/vcu-container.sh" --engine "$ENGINE_NAME" "${@:2}" ;;
   web)
     ensure_up
     podman exec -d -w "$WORKDIR" "$NAME" vcu web --host 0.0.0.0 --port 8765

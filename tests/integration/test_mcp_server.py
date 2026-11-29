@@ -1,12 +1,8 @@
-"""MCP server: registry via FastMCP API, plus real stdio + SSE sessions in subprocesses."""
+"""MCP server: registry via FastMCP API, plus a real stdio session in a subprocess."""
 
-import asyncio
 import json
 import os
-import socket
-import subprocess
 import sys
-import time
 from pathlib import Path
 from typing import Any
 
@@ -59,8 +55,8 @@ async def test_registry_has_all_tools_resources_prompt(root: Path, lore: LoreMan
 @pytest.mark.asyncio
 async def test_tools_return_json(root: Path, lore: LoreManager) -> None:
     server = mcp_server.create_server(StudioService(root))
-    cfg = json.loads(text_of(await server.call_tool("update_studio_config", {"key": "mcp_port", "value": "9000"})))
-    assert cfg["ok"] and cfg["config"]["mcp_port"] == 9000
+    cfg = json.loads(text_of(await server.call_tool("update_studio_config", {"key": "web_port", "value": "9000"})))
+    assert cfg["ok"] and cfg["config"]["web_port"] == 9000
     brief = json.loads(text_of(await server.call_tool("prepare_script_brief", {"topic": "giá vàng"})))
     assert brief["ok"] and brief["brief"]["word_range"] == [186, 252]
     res = await server.read_resource("vcu://bible/characters")
@@ -94,12 +90,11 @@ async def test_each_tool_wrapper_delegates(root: Path, lore: LoreManager, sample
         assert "ok" in json.loads(text_of(await server.call_tool(name, args))), name
 
 
-def test_run_server_uses_transport(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    seen: list[Any] = []
-    monkeypatch.setattr(mcp_server.FastMCP, "run", lambda self, transport: seen.append((transport, self.settings.port)))
-    mcp_server.run_server(root, "sse", "127.0.0.1", 9911)
-    mcp_server.run_server(root, "stdio", "127.0.0.1", 9911)
-    assert [t for t, _ in seen] == ["sse", "stdio"] and seen[0][1] == 9911
+def test_run_server_is_stdio_only(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[str] = []
+    monkeypatch.setattr(mcp_server.FastMCP, "run", lambda self, transport: seen.append(transport))
+    mcp_server.run_server(root)
+    assert seen == ["stdio"] and not hasattr(mcp_server, "probe_sse")
 
 
 # ------------------------------------------------------------- real transports
@@ -116,36 +111,3 @@ async def test_real_stdio_session(root: Path, lore: LoreManager) -> None:
     async with stdio_client(params) as (r, w), ClientSession(r, w) as session:
         await session.initialize()
         assert {t.name for t in (await session.list_tools()).tools} == TOOLS
-
-
-def _free_port() -> int:
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        return int(s.getsockname()[1])
-
-
-@pytest.mark.asyncio
-async def test_real_sse_session(root: Path, lore: LoreManager) -> None:
-    from mcp import ClientSession
-    from mcp.client.sse import sse_client
-
-    port = _free_port()
-    proc = subprocess.Popen(
-        [sys.executable, "-m", "vcu_studio.cli", "mcp", "--transport", "sse", "--port", str(port)],
-        env=_env(root),
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-    try:
-        for _ in range(100):
-            with socket.socket() as s:
-                if s.connect_ex(("127.0.0.1", port)) == 0:
-                    break
-            await asyncio.sleep(0.1)
-            time.sleep(0)
-        async with sse_client(f"http://127.0.0.1:{port}/sse") as (r, w), ClientSession(r, w) as session:
-            await session.initialize()
-            assert {t.name for t in (await session.list_tools()).tools} == TOOLS
-    finally:
-        proc.terminate()
-        proc.wait(timeout=10)

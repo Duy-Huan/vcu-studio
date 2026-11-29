@@ -35,9 +35,9 @@ def test_init_missing_file(root: Path) -> None:
 
 
 def test_init_keeps_existing_config(root: Path, proposal_path: Path) -> None:
-    (root / "config.yaml").write_text("mcp_port: 9999\n")
+    (root / "config.yaml").write_text("web_port: 9999\n")
     runner.invoke(app, ["init", "--from-html", str(proposal_path)])
-    assert load_config(root).mcp_port == 9999
+    assert load_config(root).web_port == 9999
 
 
 def test_config_cmds(root: Path) -> None:
@@ -315,22 +315,16 @@ def test_make_runner_default() -> None:
 
 # ------------------------------------------------------------ phase 4 commands
 def test_mcp_command(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    seen: list[tuple[str, str, int]] = []
-    monkeypatch.setattr(cli, "run_server", lambda r, t, h, p: seen.append((t, h, p)))
-    assert runner.invoke(app, ["mcp"]).exit_code == 0
-    assert runner.invoke(app, ["mcp", "--transport", "sse", "--host", "0.0.0.0", "--port", "9000"]).exit_code == 0
-    assert seen == [("stdio", "127.0.0.1", 8766), ("sse", "0.0.0.0", 9000)]
-    assert runner.invoke(app, ["mcp", "--transport", "ws"]).exit_code == 1
+    seen: list[Path] = []
+    monkeypatch.setattr(cli, "run_server", seen.append)
+    assert runner.invoke(app, ["mcp"]).exit_code == 0 and len(seen) == 1
+    assert runner.invoke(app, ["mcp", "--transport", "sse"]).exit_code != 0  # SSE is gone
+    assert runner.invoke(app, ["install-sandbox"]).exit_code != 0
 
 
 def test_mcp_doctor(inited: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     r = runner.invoke(app, ["mcp-doctor"])
     assert r.exit_code == 0 and "16 tools, 5 resources, 1 prompt" in r.output
-    monkeypatch.setattr(cli.mcp_server, "probe_sse", lambda url: None)
-    assert "reachable" in runner.invoke(app, ["mcp-doctor", "--url", "http://x/sse"]).output
-    monkeypatch.setattr(cli.mcp_server, "probe_sse", lambda url: "refused")
-    bad = runner.invoke(app, ["mcp-doctor", "--url", "http://x/sse"])
-    assert bad.exit_code == 1 and "refused" in bad.output
     monkeypatch.setattr(cli.mcp_server, "EXPECTED", (1, 1, 1))
     assert runner.invoke(app, ["mcp-doctor"]).exit_code == 1
 
@@ -353,20 +347,6 @@ def test_tiktok_upload_command(ready: Path, tmp_path: Path) -> None:
     r = runner.invoke(app, ["tiktok", "upload", "--video", str(video), "--caption", "Hi", "--public", "--dry-run"])
     assert r.exit_code == 0 and '"visibility": "public"' in r.output
     bad = runner.invoke(app, ["tiktok", "upload", "--video", str(tmp_path / "no.mp4"), "--caption", "Hi", "--dry-run"])
-    assert bad.exit_code == 1
-
-
-def test_install_sandbox_commands(tmp_path: Path) -> None:
-    bundle = tmp_path / "b"
-    (bundle / "skills/director/vcu-director").mkdir(parents=True)
-    (bundle / "skills/director/vcu-director/SKILL.md").write_text("s")
-    (bundle / "commands").mkdir()
-    (bundle / "commands/vcu-episode.md").write_text("c")
-    home = tmp_path / "home"
-    r = runner.invoke(app, ["install-sandbox", "--bundle", str(bundle), "--home", str(home), "--mode", "sse"])
-    assert r.exit_code == 0 and "installed" in r.output and (home / ".claude.json").exists()
-    assert "removed" in runner.invoke(app, ["uninstall-sandbox", "--home", str(home)]).output
-    bad = runner.invoke(app, ["install-sandbox", "--bundle", str(bundle), "--home", str(home), "--mode", "ws"])
     assert bad.exit_code == 1
 
 

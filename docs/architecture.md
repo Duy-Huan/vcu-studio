@@ -14,7 +14,7 @@ Ba môi trường tách biệt, mỗi môi trường làm đúng một việc:
 |---|---|---|
 | **Host Fedora** | Giữ mã nguồn, GPU, Podman rootless | `/mnt/sda1/.../vcu-studio` (repo), NVIDIA driver + CDI spec, `scripts/vcu-container.sh` |
 | **Container `vcu-studio`** | *Mọi* lệnh dev/test/render/MCP | Image `vcu-studio:latest` (CUDA 12.4, Python 3.11 `/opt/vcu-venv`, FFmpeg NVENC, Playwright), ComfyUI + FLUX, JoyVASA/LivePortrait (`/opt/joyvasa-venv`) |
-| **Sandbox `ai-agents`** | Nơi AI agent (claude-cli, agy-cli, codex) làm việc | MCP bundle nhẹ (wheel lõi, không PyTorch), skill `vcu-director`, lệnh `/vcu-episode` |
+| **AI agent** (claude-cli, agy-cli, codex) | Nơi agent làm việc | Cấu hình MCP gọi `vcu-container.sh mcp-stdio`, skill `vcu-director`, lệnh `/vcu-episode` |
 
 ```mermaid
 flowchart LR
@@ -23,7 +23,7 @@ flowchart LR
     CACHE[(volume vcu-studio-cache<br/>model weights)]
     subgraph C["container vcu-studio"]
       CLI[vcu CLI]
-      MCP[MCP SSE :8766]
+      MCP[MCP server stdio]
       WEB[WebGUI :8765]
       COMFY[ComfyUI :8188<br/>FLUX + Kontext]
       GPU[[CUDA via CDI]]
@@ -34,14 +34,14 @@ flowchart LR
   end
   REPO -- "bind /workspace/vcu-studio" --> C
   CACHE -- "/root/.cache" --> C
-  AG -- "MCP over SSE 127.0.0.1:8766" --> MCP
+  AG -- "MCP stdio: vcu-container.sh mcp-stdio" --> MCP
   AG -. "browser" .-> WEB
 ```
 
 - **Mount:** repo host ↔ `/workspace/vcu-studio` (bind, `--security-opt=label=disable` để tránh SELinux chặn); weights
   nằm trong volume `vcu-studio-cache` → `/root/.cache/vcu-models` (không nằm trong image, không vào git).
 - **GPU:** `--device nvidia.com/gpu=all` qua CDI; nếu host chưa có CDI spec thì `vcu-container.sh up` lùi về CPU và báo cách sửa.
-- **Cổng (chỉ bind 127.0.0.1):** `8766` MCP SSE, `8765` WebGUI, `8188` ComfyUI.
+- **Cổng (chỉ bind 127.0.0.1):** `8765` WebGUI, `8188` ComfyUI. MCP không mở cổng.
 - **Bộ nhớ dùng chung:** `--shm-size=8g` cho DataLoader/FFmpeg.
 
 ## 2. Kiến trúc nội bộ phân tầng & Dependency Injection
@@ -86,7 +86,7 @@ flowchart TB
 
 ## 3. MCP Server (FastMCP) & giao thức AI Agent
 
-Chạy `vcu mcp --transport stdio` (agent cùng máy) hoặc `vcu mcp --transport sse --port 8766` (bridge từ sandbox).
+MCP chỉ chạy qua stdio, bên trong image: `scripts/vcu-container.sh [--podman|--podman-mnt] mcp-stdio`.
 
 | Loại | Tên | Vai trò |
 |---|---|---|
@@ -109,7 +109,7 @@ Chạy `vcu mcp --transport stdio` (agent cùng máy) hoặc `vcu mcp --transpor
 | Tool | `lock_character_master(id)` · `unlock_character_master(id)` | Khóa/mở master — chỉ khi người dùng duyệt |
 
 Mọi tool trả JSON `{"ok": true, ...}` hoặc `{"ok": false, "error": "...", "code": "..."}`; agent đọc `code` để tự sửa
-(vd. `DURATION_TOO_SHORT` kèm `words_delta`). `vcu mcp-doctor` kiểm đủ 5/1/11 qua stdio hoặc SSE.
+(vd. `DURATION_TOO_SHORT` kèm `words_delta`). `vcu mcp-doctor` kiểm đủ tool, resource và prompt.
 
 ## 4. Lore Engine & data schemas
 
@@ -239,10 +239,10 @@ WebSocket đọc `job_logs` theo con trỏ id tăng dần mỗi giây và đóng
 - **Regression bắt buộc:** luật > 1 phút (`test_regression_duration_rule.py`), world bible đủ 10/14/3/4, thứ tự VRAM,
   luồng MCP end-to-end; `tests/integration/test_docs_integrity.py` giữ 4 file tài liệu hợp lệ và đồng bộ.
 - **GitHub Actions** chỉ chạy CPU: `ci.yml` (gate trên push/PR vào `dev`, `main`), `release.yml` (tag `vX.Y.Z` →
-  test → `packaging/build_mcp_bundle.sh` → GitHub Release kèm `vcu-mcp-bundle-vX.Y.Z.tar.gz`). Việc GPU (FLUX, JoyVASA,
+  test → GitHub Release kèm ghi chú phát hành). Việc GPU (FLUX, video,
   render thật) chỉ chạy trong container local; video `output/` không bao giờ vào git.
-- **MCP bundle:** wheel lõi (không GPU) + `install-mcp-sandbox.sh`/`uninstall-mcp-sandbox.sh` (cấu hình
-  `~/.claude.json`, `~/.gemini/antigravity/mcp_config.json`, `~/.codex/config.toml`, copy skill + `/vcu-episode`) + `docs/`.
+- **Cài MCP:** `scripts/vcu-container.sh install-mcp` (cấu hình `~/.claude.json`, `~/.gemini/antigravity/mcp_config.json`,
+  `~/.codex/config.toml`, copy skill + `/vcu-episode`). Không có bản chạy trực tiếp trên host.
 - **Git:** `main` = bản phát hành gắn tag; nhánh tính năng → PR → CI xanh → merge. Đồng bộ `fetch` + `pull --ff-only`
   trước mỗi phiên.
 

@@ -1,4 +1,4 @@
-"""FastMCP server: 5 resources, 1 prompt, 16 tools. Transports: stdio (local) and SSE (sandbox bridge)."""
+"""FastMCP server: 5 resources, 1 prompt, 16 tools. Transport: stdio, inside the vcu-studio container."""
 
 from __future__ import annotations
 
@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 from typing import Any
 
-import httpx
 from mcp.server.fastmcp import FastMCP
 
 from vcu_studio.service import StudioService
@@ -18,11 +17,9 @@ def _j(data: dict[str, Any]) -> str:
     return json.dumps(data, ensure_ascii=False)
 
 
-def create_server(service: StudioService, host: str = "127.0.0.1", port: int = 8766) -> FastMCP:
+def create_server(service: StudioService) -> FastMCP:
     mcp = FastMCP(
         "vcu-studio",
-        host=host,
-        port=port,
         instructions="VCU Studio - kênh Anh em Vườn Cừa. Mọi video phải dài hơn 1 phút (61-90s).",
     )
 
@@ -166,23 +163,9 @@ def create_server(service: StudioService, host: str = "127.0.0.1", port: int = 8
     return mcp
 
 
-def run_server(root: Path, transport: str, host: str, port: int) -> None:
-    server = create_server(StudioService(root), host, port)
-    server.run(transport=transport)  # type: ignore[arg-type]
+def run_server(root: Path) -> None:
+    create_server(StudioService(root)).run(transport="stdio")
 
 
 async def inspect_server(server: FastMCP) -> tuple[int, int, int]:
     return len(await server.list_tools()), len(await server.list_resources()), len(await server.list_prompts())
-
-
-def probe_sse(url: str, transport: httpx.BaseTransport | None = None, timeout: float = 3.0) -> str | None:
-    """Return None when the SSE endpoint answers, else a human-readable problem."""
-    try:
-        with httpx.Client(transport=transport, timeout=timeout) as client, client.stream("GET", url) as response:
-            if response.status_code != 200:
-                return f"HTTP {response.status_code}"
-            if "text/event-stream" not in response.headers.get("content-type", ""):
-                return "not an SSE endpoint (content-type)"
-            return None
-    except httpx.HTTPError as exc:
-        return str(exc) or type(exc).__name__

@@ -41,7 +41,6 @@ class StudioConfig(BaseModel):
     comfyui_t5: str = "t5xxl_fp8_e4m3fn.safetensors"
     comfyui_vae: str = "ae.safetensors"
     tiktok_visibility: Literal["private", "public"] = "private"
-    mcp_port: int = 8766
     web_port: int = 8765
 
 
