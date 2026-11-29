@@ -14,7 +14,7 @@ Ba môi trường tách biệt, mỗi môi trường làm đúng một việc:
 |---|---|---|
 | **Host Fedora** | Giữ mã nguồn, GPU, Podman rootless | `/mnt/sda1/.../vcu-studio` (repo), NVIDIA driver + CDI spec, `scripts/vcu-container.sh` |
 | **Container `vcu-studio`** | *Mọi* lệnh dev/test/render/MCP | Image `vcu-studio:latest` (CUDA 12.4, Python 3.11 `/opt/vcu-venv`, FFmpeg NVENC, Playwright), ComfyUI + FLUX, JoyVASA/LivePortrait (`/opt/joyvasa-venv`) |
-| **AI agent** (claude-cli, agy-cli, codex) | Nơi agent làm việc | Cấu hình MCP gọi `vcu-container.sh mcp-stdio`, skill `vcu-director`, lệnh `/vcu-episode` |
+| **Studio** (`vcu-studio`) | Làm video: claude, agy, codex chạy bên trong, user thường | Mã nguồn đóng sẵn trong image, MCP stdio cục bộ, thư mục video do người dùng chọn |
 
 ```mermaid
 flowchart LR
@@ -34,7 +34,7 @@ flowchart LR
   end
   REPO -- "bind /workspace/vcu-studio" --> C
   CACHE -- "/root/.cache" --> C
-  AG -- "MCP stdio: vcu-container.sh mcp-stdio" --> MCP
+  AG -- "MCP stdio (cùng container studio)" --> MCP
   AG -. "browser" .-> WEB
 ```
 
@@ -86,7 +86,7 @@ flowchart TB
 
 ## 3. MCP Server (FastMCP) & giao thức AI Agent
 
-MCP chỉ chạy qua stdio, bên trong image: `scripts/vcu-container.sh [--podman|--podman-mnt] mcp-stdio`.
+MCP chỉ chạy qua stdio. Trong studio, agent khởi chạy trực tiếp `vcu mcp` (cấu hình do `installer.py` ghi lúc khởi động).
 
 | Loại | Tên | Vai trò |
 |---|---|---|
@@ -241,8 +241,8 @@ WebSocket đọc `job_logs` theo con trỏ id tăng dần mỗi giây và đóng
 - **GitHub Actions** chỉ chạy CPU: `ci.yml` (gate trên push/PR vào `dev`, `main`), `release.yml` (tag `vX.Y.Z` →
   test → GitHub Release kèm ghi chú phát hành). Việc GPU (FLUX, video,
   render thật) chỉ chạy trong container local; video `output/` không bao giờ vào git.
-- **Cài MCP:** `scripts/vcu-container.sh install-mcp` (cấu hình `~/.claude.json`, `~/.gemini/antigravity/mcp_config.json`,
-  `~/.codex/config.toml`, copy skill + `/vcu-episode`). Không có bản chạy trực tiếp trên host.
+- **Studio:** `scripts/vcu-container.sh studio build --output <thư mục>` (`Containerfile.studio`: image công cụ + Claude CLI, `agy`,
+  Codex + mã nguồn). Container dev là `vcu-studio-dev`. Không có cài đặt agent nào trên host.
 - **Git:** `main` = bản phát hành gắn tag; nhánh tính năng → PR → CI xanh → merge. Đồng bộ `fetch` + `pull --ff-only`
   trước mỗi phiên.
 

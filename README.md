@@ -6,12 +6,12 @@ toàn trong container `vcu-studio` (Podman + GPU NVIDIA).
 ## Cài đặt nhanh
 
 ```bash
-scripts/vcu-container.sh --podman-mnt build    # hoặc --podman: image + mô hình (cần khoảng 200 GB trống)
-scripts/vcu-container.sh --podman-mnt up
-scripts/vcu-container.sh --podman-mnt install-mcp   # MCP cho claude-cli / agy-cli / codex
+scripts/vcu-container.sh --podman-mnt studio build --output ~/Videos/vcu   # hoặc --podman (cần khoảng 200 GB trống)
+scripts/vcu-container.sh studio claude                                     # hoặc agy · codex
 ```
 
-MCP server chỉ chạy bên trong image, qua stdio. Không cài gói Python hay thư viện GPU lên host.
+Claude CLI, Antigravity CLI, Codex và MCP server `vcu-studio` đều chạy **bên trong** container `vcu-studio`, tách khỏi
+máy host. Video thành phẩm nằm trong thư mục bạn truyền ở `--output`. Container phát triển là `vcu-studio-dev`.
 
 ## Tài liệu
 

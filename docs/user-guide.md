@@ -59,7 +59,7 @@ exec /usr/bin/podman "$@"
   (hai bên dùng chung cổng 8765 và 8188).
 - Chọn `--podman-mnt` khi chưa cài, hoặc ổ chưa mount: lệnh báo lỗi, không tự ghi sang kho khác.
 
-**Bước 1.1 — Dựng image, tải mô hình, bật container:**
+**Bước 1.1 — Dựng image công cụ và tải mô hình** (container `vcu-studio-dev`, mount repo, dùng để phát triển):
 
 ```bash
 git fetch --all --prune && git pull --ff-only        # luôn đồng bộ trước khi làm
@@ -76,48 +76,56 @@ scripts/vcu-container.sh web                         # WebGUI: http://127.0.0.1:
 
 Không có GPU? `up` báo lệnh sửa CDI và chạy CPU — chỉ đủ cho `--dry-run`.
 
-**Bước 1.2 — Đăng ký MCP server** (cách cài duy nhất):
+**Bước 1.2 — Cài studio (nơi bạn làm video bằng agent):**
 
 ```bash
-scripts/vcu-container.sh --podman-mnt install-mcp     # cho claude-cli, agy-cli, codex của user hiện tại
-scripts/vcu-container.sh install-mcp uninstall        # gỡ
+scripts/vcu-container.sh --podman-mnt studio build --output /đường/dẫn/thư-mục-video
 ```
 
-MCP server **luôn chạy trong image `vcu-studio`**, client nói chuyện qua stdio bằng
-`scripts/vcu-container.sh --podman-mnt mcp-stdio` (kho đã chọn lúc cài được ghi vào cấu hình; container tự bật).
-Installer ghi `~/.claude.json`, `~/.gemini/antigravity/mcp_config.json`, `~/.codex/config.toml`, copy skill
-`vcu-director` và lệnh `/vcu-episode`. Không cài gói nào lên host.
+- `--output` **bắt buộc**: thư mục trên host nhận video thành phẩm, do bạn chọn. Đây là **đường dẫn host duy nhất**
+  studio nhìn thấy. Muốn đổi thư mục thì chạy lại lệnh `studio build`.
+- Lệnh dựng image `vcu-studio-app` (từ image công cụ, thêm Claude CLI, Antigravity CLI `agy`, Codex và mã nguồn),
+  tải mô hình còn thiếu, rồi tạo container `vcu-studio`.
+- Tách biệt: agent chạy bằng user thường `studio`, không thấy repo, home hay cấu hình agent của host. Mã nguồn nằm sẵn
+  trong image. Volume riêng: `vcu-studio-home` (đăng nhập, lịch sử agent), `vcu-studio-project` (cốt truyện, asset);
+  volume mô hình được mount **chỉ đọc**. Đây là tách biệt ở mức container (chung nhân hệ điều hành và GPU, SELinux
+  label đang tắt để dùng GPU), không phải máy ảo.
+- MCP `vcu-studio`, skill `vcu-director` và `/vcu-episode` được cấu hình sẵn trong container mỗi lần khởi động
+  (Codex chỉ nhận MCP).
 
-**Bước 1.3 — Kiểm tra kết nối:**
+**Bước 1.3 — Dùng agent trong studio:**
 
 ```bash
-scripts/vcu-container.sh exec vcu mcp-doctor          # đủ tool, resource, prompt
+scripts/vcu-container.sh studio claude     # hoặc: studio agy · studio codex
+scripts/vcu-container.sh studio shell      # vd. kiểm tra: vcu mcp-doctor
+scripts/vcu-container.sh studio web        # WebGUI: http://127.0.0.1:8775
 ```
 
-Rồi gõ `/mcp` trong claude-cli (server `vcu-studio` = connected); trong agy-cli mở danh sách MCP server.
+Lần đầu mỗi agent sẽ yêu cầu đăng nhập; thông tin đăng nhập chỉ lưu trong volume `vcu-studio-home`. Chỉ có một GPU:
+đừng render ở studio và container dev cùng lúc.
 
 **Bước 1.4 — Cập nhật, chuyển kho, gỡ cài đặt:**
 
 | Việc | Lệnh |
 |---|---|
-| Cập nhật code | `git pull --ff-only` (repo được mount vào container, không cần build lại) |
+| Cập nhật code cho studio | `git pull --ff-only` rồi `scripts/vcu-container.sh studio build --output <thư mục>` (giữ đăng nhập và cốt truyện). Asset đã có trong volume không bị ghi đè |
 | Đổi thư viện trong `pyproject.toml` | `scripts/vcu-container.sh rm && scripts/vcu-container.sh build && scripts/vcu-container.sh up` |
 | Tắt / xóa container (giữ image và mô hình) | `scripts/vcu-container.sh down` / `rm` |
-| Gỡ đăng ký MCP | `scripts/vcu-container.sh install-mcp uninstall` |
+| Gỡ studio | `scripts/vcu-container.sh studio rm` (volume còn; xóa hẳn bằng `podman volume rm vcu-studio-home vcu-studio-project`) |
 
 Chuyển từ `podman` sang `podman-mnt` mà **không tải lại mô hình** (làm đúng thứ tự, chỉ xóa bản cũ sau khi đối chiếu):
 
 ```bash
-podman stop vcu-studio
+podman stop vcu-studio-dev
 podman-mnt volume create vcu-studio-cache
 podman volume export vcu-studio-cache | podman-mnt volume import vcu-studio-cache -
 # đối chiếu: chạy lệnh này ở cả hai kho, kết quả phải giống hệt nhau
 M=$(podman volume inspect vcu-studio-cache --format '{{.Mountpoint}}')
 podman unshare sh -c "cd $M/vcu-models && find . -name '*.safetensors' -print0 | sort -z | xargs -0 sha256sum"
 # khi đã khớp:
-podman rm vcu-studio && podman volume rm vcu-studio-cache && podman rmi vcu-studio:latest
+podman rm vcu-studio-dev && podman volume rm vcu-studio-cache && podman rmi vcu-studio:latest
 scripts/vcu-container.sh --podman-mnt build && scripts/vcu-container.sh --podman-mnt up
-scripts/vcu-container.sh --podman-mnt install-mcp    # ghi lại kho mới vào cấu hình MCP
+scripts/vcu-container.sh --podman-mnt studio build --output <thư mục>
 ```
 
 ## Công đoạn 2: Nạp World Bible & chuẩn bị diễn viên AI / bối cảnh
@@ -223,7 +231,7 @@ Render thật mất ~15–25 phút/video trên RTX 3060 (JoyVASA chiếm phần 
 
 ## Công đoạn 5: Sản xuất video bằng agy-cli (Google Antigravity)
 
-1. `install-mcp` đã copy skill `vcu-director` vào thư mục skill của agy-cli; bật skill trong phiên (hoặc nhắc "dùng skill
+1. Studio đã có sẵn skill `vcu-director` cho agy-cli; bật skill trong phiên (hoặc nhắc "dùng skill
    vcu-director").
 2. Kiểm tra MCP `vcu-studio` đã kết nối.
 3. Prompt chuẩn để agy-cli gọi tuần tự các tool:
@@ -263,7 +271,7 @@ Mở `http://127.0.0.1:8765` (chạy `vcu web` trong container):
 | `auth-check` báo không phải Netscape | Xuất cookie sai định dạng | Xuất lại dạng Netscape 7 cột, có `sessionid` |
 | Upload kẹt Captcha | TikTok nghi bot | Xem `output/diagnostics/tiktok_error_*.png`, đăng nhập tay trên trình duyệt, xuất cookie mới |
 | `Permission denied` khi mount | SELinux chặn bind mount | Script đã dùng `--security-opt=label=disable`; tạo lại container bằng `vcu-container.sh rm && up` |
-| `/mcp` báo vcu-studio failed | Image chưa build trong kho đã chọn, hoặc ổ của `podman-mnt` chưa mount | `scripts/vcu-container.sh up`, rồi `scripts/vcu-container.sh exec vcu mcp-doctor`; cần thì chạy lại `install-mcp` |
+| `/mcp` báo vcu-studio failed | Image chưa build trong kho đã chọn, hoặc ổ của `podman-mnt` chưa mount | `scripts/vcu-container.sh up`, rồi `scripts/vcu-container.sh studio shell` → `vcu mcp-doctor`; cần thì chạy lại `studio build` |
 | JoyVASA bỏ qua một câu (shot tĩnh) | Không nhận diện được mặt thú | Sinh lại keyframe rõ mặt hơn (`--only keyframes --overwrite --id <id> --location <loc>`) |
 | Ảnh diễn viên lệch góc (2 góc nghiêng cùng hướng) | Kontext xoay góc yếu | Xóa file góc lỗi rồi chạy lại `--only model --id <id>` (chỉ sinh ảnh thiếu) |
 

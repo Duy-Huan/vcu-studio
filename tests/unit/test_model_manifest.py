@@ -1,6 +1,5 @@
 """The container script is how a fresh machine gets its weights: it must cover every model the official flow loads."""
 
-import json
 import re
 from pathlib import Path
 
@@ -54,22 +53,35 @@ def test_container_engine_prefers_podman_mnt() -> None:
     assert 'podman() { command "$ENGINE" "$@"; }' in SCRIPT
 
 
-def test_mcp_server_runs_in_the_container_over_clean_stdio() -> None:
-    block = re.search(r"^  mcp-stdio\)(.*?);;", SCRIPT, re.M | re.S)
-    assert block
-    assert "ensure_up >&2" in block.group(1)  # nothing but the protocol may reach stdout
-    assert 'exec "$ENGINE" exec -i' in block.group(1) and "vcu mcp" in block.group(1)
-    assert re.search(r"^  install-mcp\).*installer\.py", SCRIPT, re.M | re.S)
-
-
-def test_the_storage_is_selectable_and_no_host_native_server_remains() -> None:
+def test_the_storage_is_selectable() -> None:
     assert "--podman) export VCU_PODMAN=podman; shift ;;" in SCRIPT
     assert "--podman-mnt) export VCU_PODMAN=podman-mnt; shift ;;" in SCRIPT
     assert "podman-mnt is not set up on this machine" in SCRIPT
-    assert '--engine "$ENGINE_NAME"' in SCRIPT
-    assert "8766" not in SCRIPT and not re.search(r"^  mcp\)", SCRIPT, re.M)
-    assert not (ROOT / "packaging").exists()
-    assert json.loads((ROOT / ".mcp.json").read_text())["mcpServers"]["vcu-studio"] == {
-        "command": "scripts/vcu-container.sh",
-        "args": ["mcp-stdio"],
-    }
+
+
+def test_no_host_side_agent_wiring_remains() -> None:
+    assert "install-mcp" not in SCRIPT and "mcp-stdio" not in SCRIPT and "8766" not in SCRIPT
+    assert not (ROOT / "packaging").exists() and not (ROOT / ".mcp.json").exists()
+    assert 'NAME="${VCU_CONTAINER_NAME:-vcu-studio-dev}"' in SCRIPT  # the product owns the name vcu-studio
+
+
+def test_studio_is_isolated_and_the_user_passes_the_video_folder() -> None:
+    studio = SCRIPT[SCRIPT.index("studio_create() {") : SCRIPT.index("# Already inside the container")]
+    assert "--output" in studio and "pass --output <dir>" in studio
+    assert '-v "$out:$STUDIO_HOME/project/output"' in studio
+    assert "--userns=keep-id:uid=1000,gid=1000" in studio
+    assert "-v vcu-studio-cache:/srv/vcu-cache:ro" in studio
+    assert "PROJECT_DIR" not in studio  # the product never sees the developer's repository
+    for cli in ("claude", "agy", "codex"):
+        assert cli in studio
+
+
+def test_studio_image_ships_the_agents_and_runs_unprivileged() -> None:
+    image = (ROOT / "Containerfile.studio").read_text()
+    assert "@anthropic-ai/claude-code@${CLAUDE_VERSION}" in image and "@openai/codex@${CODEX_VERSION}" in image
+    assert "https://antigravity.google/cli/install.sh" in image and "USER studio" in image
+    ignore = (ROOT / ".containerignore").read_text().split()
+    for secret in ("data/tiktok_cookies.txt", "**/.env", ".claude/settings.local.json", "output", ".git"):
+        assert secret in ignore
+    paths = (ROOT / "scripts/studio/comfy_paths.yaml").read_text()
+    assert all(f"{d}: {d}" in paths for d in ("unet", "clip", "loras", "model_patches", "audio_encoders"))

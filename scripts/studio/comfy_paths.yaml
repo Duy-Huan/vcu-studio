@@ -1,0 +1,11 @@
+# The model volume is mounted read-only in the studio container.
+vcu:
+  base_path: /srv/vcu-cache/vcu-models
+  checkpoints: checkpoints
+  unet: unet
+  clip: clip
+  vae: vae
+  loras: loras
+  model_patches: model_patches
+  clip_vision: clip_vision
+  audio_encoders: audio_encoders

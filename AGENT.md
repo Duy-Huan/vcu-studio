@@ -15,9 +15,9 @@ Hard constraints cho mọi AI Agent (Claude Code / Antigravity / Codex). `CLAUDE
 - Nếu `pull --ff-only` thất bại: dừng lại, `git fetch` + `git merge --no-edit origin/<nhánh>` rồi chạy lại toàn bộ CI gate; không force-push.
 - Trước khi push: fetch lại một lần nữa, đảm bảo không bị lệch với remote.
 
-## 1. BẮT BUỘC dùng container `vcu-studio` trong suốt quá trình phát triển
+## 1. BẮT BUỘC dùng container dev `vcu-studio-dev` trong suốt quá trình phát triển
 - Mọi lệnh cài đặt, test, lint, typecheck, chạy `vcu`, render, MCP server **phải** chạy trong container Podman
-  `vcu-studio` (image `vcu-studio:latest`, `Containerfile`). Cổng vào duy nhất: `scripts/vcu-container.sh`.
+  `vcu-studio-dev` (image `vcu-studio:latest`, `Containerfile`). Cổng vào duy nhất: `scripts/vcu-container.sh`.
 - **Cấm** `pip install`, `pytest`, `ruff`, `mypy`, `python -m vcu_studio`, `vcu ...` trực tiếp trên host hoặc trong
   sandbox `ai-agents`. Không tạo venv trên host. Không cài GPU lib lên host.
 - Đầu mỗi phiên (sau bước 0b): `scripts/vcu-container.sh up` (tự build image nếu chưa có).
@@ -56,7 +56,8 @@ Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry
   `pyproject.toml` ép `--cov-fail-under=100`, nên chạy lẻ mà không có `--no-cov` sẽ fail vì coverage.
 - CLI `vcu` (`src/vcu_studio/cli.py`): `vcu doctor`, `vcu script brief|validate`, `vcu render --script <file> [--dry-run]`,
   `vcu stage tts|lipsync|edit --script <file>`, `vcu lore commit`, `vcu tiktok upload`.
-- MCP (chỉ chạy trong image, stdio): `scripts/vcu-container.sh install-mcp`; client gọi `mcp-stdio` (khớp `.mcp.json`).
+- Studio (sản xuất): `scripts/vcu-container.sh studio build --output <dir>`, rồi `studio claude|agy|codex`. MCP và agent
+  chạy trong container `vcu-studio`; container dev là `vcu-studio-dev`.
 - Chọn kho lưu: `scripts/vcu-container.sh --podman|--podman-mnt <lệnh>`; không ghi thì ưu tiên `podman-mnt` nếu có.
 - WebGUI: `scripts/vcu-container.sh web` → `http://127.0.0.1:8765`. Tài liệu: `docs/architecture.md`, `docs/user-guide.md`
   (nguồn; sửa xong chạy `scripts/vcu-container.sh exec python scripts/docs_html.py` rồi `vcu docs check`).
@@ -77,8 +78,8 @@ Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry
   `data/world_bible.json` sinh từ `proposal-vu-tru-xom-lang.html` (nguồn canon gốc, qua `core/html_parser`);
   `data/universe_state.json` là state tiến triển theo tập (open setups, sổ nợ, phase); `universe_state.seed.json` để reset.
   Ghi file dùng `core/atomic`. Test dùng fixture `root` để trỏ `VCU_HOME` vào `tmp_path`.
-- **Một đường MCP**: stdio vào container (`vcu-container.sh mcp-stdio`, xem `.mcp.json`, `installer.py`). Không SSE,
-  không cài bản chạy trực tiếp trên host.
+- **Một đường MCP**: `vcu mcp` (stdio) do agent trong studio khởi chạy (`Containerfile.studio`, `installer.py`). Không SSE,
+  không cấu hình agent trên host hay trong sandbox dev.
 - Spec gốc: `docs/spec_v3_3.md` (ghi 45–60s đã lỗi thời — luật >60s ở mục 0 thắng; container `devapp` trong spec
   nay là `vcu-studio`, `setup_devapp.sh`/`devapp-exec.sh` đã thay bằng `scripts/vcu-container.sh`).
 - `.claude/skills` là symlink tới `skills/`; skill `vcu-director` dùng khi viết kịch bản.

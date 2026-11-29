@@ -82,7 +82,7 @@ exec /usr/bin/podman &quot;$@&quot;</code></pre>
 <ul><li>Mỗi kho có image, container và volume mô hình <strong>riêng</strong>; chỉ chạy container <code>vcu-studio</code> ở một kho tại một thời điểm</li></ul>
 <p>(hai bên dùng chung cổng 8765 và 8188).</p>
 <ul><li>Chọn <code>--podman-mnt</code> khi chưa cài, hoặc ổ chưa mount: lệnh báo lỗi, không tự ghi sang kho khác.</li></ul>
-<p><strong>Bước 1.1 — Dựng image, tải mô hình, bật container:</strong></p>
+<p><strong>Bước 1.1 — Dựng image công cụ và tải mô hình</strong> (container <code>vcu-studio-dev</code>, mount repo, dùng để phát triển):</p>
 <pre><code>git fetch --all --prune &amp;&amp; git pull --ff-only        # luôn đồng bộ trước khi làm
 scripts/vcu-container.sh --podman-mnt build          # image + mô hình của flow chính (hoặc --podman)
 scripts/vcu-container.sh --podman-mnt up             # tạo/bật container, gắn GPU
@@ -93,26 +93,34 @@ scripts/vcu-container.sh web                         # WebGUI: http://127.0.0.1:
 <p>(chạy lại được: file đã có thì bỏ qua, file tải dở được tải tiếp). Danh sách mô hình: <a href="architecture.html">architecture.md</a>.</p>
 <ul><li>Mô hình bị giới hạn truy cập trên Hugging Face thì đặt <code>HF_TOKEN</code> trước khi chạy.</li></ul>
 <p>Không có GPU? <code>up</code> báo lệnh sửa CDI và chạy CPU — chỉ đủ cho <code>--dry-run</code>.</p>
-<p><strong>Bước 1.2 — Đăng ký MCP server</strong> (cách cài duy nhất):</p>
-<pre><code>scripts/vcu-container.sh --podman-mnt install-mcp     # cho claude-cli, agy-cli, codex của user hiện tại
-scripts/vcu-container.sh install-mcp uninstall        # gỡ</code></pre>
-<p>MCP server <strong>luôn chạy trong image <code>vcu-studio</code></strong>, client nói chuyện qua stdio bằng <code>scripts/vcu-container.sh --podman-mnt mcp-stdio</code> (kho đã chọn lúc cài được ghi vào cấu hình; container tự bật). Installer ghi <code>~/.claude.json</code>, <code>~/.gemini/antigravity/mcp_config.json</code>, <code>~/.codex/config.toml</code>, copy skill <code>vcu-director</code> và lệnh <code>/vcu-episode</code>. Không cài gói nào lên host.</p>
-<p><strong>Bước 1.3 — Kiểm tra kết nối:</strong></p>
-<pre><code>scripts/vcu-container.sh exec vcu mcp-doctor          # đủ tool, resource, prompt</code></pre>
-<p>Rồi gõ <code>/mcp</code> trong claude-cli (server <code>vcu-studio</code> = connected); trong agy-cli mở danh sách MCP server.</p>
+<p><strong>Bước 1.2 — Cài studio (nơi bạn làm video bằng agent):</strong></p>
+<pre><code>scripts/vcu-container.sh --podman-mnt studio build --output /đường/dẫn/thư-mục-video</code></pre>
+<ul><li><code>--output</code> <strong>bắt buộc</strong>: thư mục trên host nhận video thành phẩm, do bạn chọn. Đây là <strong>đường dẫn host duy nhất</strong></li></ul>
+<p>studio nhìn thấy. Muốn đổi thư mục thì chạy lại lệnh <code>studio build</code>.</p>
+<ul><li>Lệnh dựng image <code>vcu-studio-app</code> (từ image công cụ, thêm Claude CLI, Antigravity CLI <code>agy</code>, Codex và mã nguồn),</li></ul>
+<p>tải mô hình còn thiếu, rồi tạo container <code>vcu-studio</code>.</p>
+<ul><li>Tách biệt: agent chạy bằng user thường <code>studio</code>, không thấy repo, home hay cấu hình agent của host. Mã nguồn nằm sẵn</li></ul>
+<p>trong image. Volume riêng: <code>vcu-studio-home</code> (đăng nhập, lịch sử agent), <code>vcu-studio-project</code> (cốt truyện, asset); volume mô hình được mount <strong>chỉ đọc</strong>. Đây là tách biệt ở mức container (chung nhân hệ điều hành và GPU, SELinux label đang tắt để dùng GPU), không phải máy ảo.</p>
+<ul><li>MCP <code>vcu-studio</code>, skill <code>vcu-director</code> và <code>/vcu-episode</code> được cấu hình sẵn trong container mỗi lần khởi động</li></ul>
+<p>(Codex chỉ nhận MCP).</p>
+<p><strong>Bước 1.3 — Dùng agent trong studio:</strong></p>
+<pre><code>scripts/vcu-container.sh studio claude     # hoặc: studio agy · studio codex
+scripts/vcu-container.sh studio shell      # vd. kiểm tra: vcu mcp-doctor
+scripts/vcu-container.sh studio web        # WebGUI: http://127.0.0.1:8775</code></pre>
+<p>Lần đầu mỗi agent sẽ yêu cầu đăng nhập; thông tin đăng nhập chỉ lưu trong volume <code>vcu-studio-home</code>. Chỉ có một GPU: đừng render ở studio và container dev cùng lúc.</p>
 <p><strong>Bước 1.4 — Cập nhật, chuyển kho, gỡ cài đặt:</strong></p>
-<table><thead><tr><th>Việc</th><th>Lệnh</th></tr></thead><tbody><tr><td>Cập nhật code</td><td><code>git pull --ff-only</code> (repo được mount vào container, không cần build lại)</td></tr><tr><td>Đổi thư viện trong <code>pyproject.toml</code></td><td><code>scripts/vcu-container.sh rm &amp;&amp; scripts/vcu-container.sh build &amp;&amp; scripts/vcu-container.sh up</code></td></tr><tr><td>Tắt / xóa container (giữ image và mô hình)</td><td><code>scripts/vcu-container.sh down</code> / <code>rm</code></td></tr><tr><td>Gỡ đăng ký MCP</td><td><code>scripts/vcu-container.sh install-mcp uninstall</code></td></tr></tbody></table>
+<table><thead><tr><th>Việc</th><th>Lệnh</th></tr></thead><tbody><tr><td>Cập nhật code cho studio</td><td><code>git pull --ff-only</code> rồi <code>scripts/vcu-container.sh studio build --output &lt;thư mục&gt;</code> (giữ đăng nhập và cốt truyện). Asset đã có trong volume không bị ghi đè</td></tr><tr><td>Đổi thư viện trong <code>pyproject.toml</code></td><td><code>scripts/vcu-container.sh rm &amp;&amp; scripts/vcu-container.sh build &amp;&amp; scripts/vcu-container.sh up</code></td></tr><tr><td>Tắt / xóa container (giữ image và mô hình)</td><td><code>scripts/vcu-container.sh down</code> / <code>rm</code></td></tr><tr><td>Gỡ studio</td><td><code>scripts/vcu-container.sh studio rm</code> (volume còn; xóa hẳn bằng <code>podman volume rm vcu-studio-home vcu-studio-project</code>)</td></tr></tbody></table>
 <p>Chuyển từ <code>podman</code> sang <code>podman-mnt</code> mà <strong>không tải lại mô hình</strong> (làm đúng thứ tự, chỉ xóa bản cũ sau khi đối chiếu):</p>
-<pre><code>podman stop vcu-studio
+<pre><code>podman stop vcu-studio-dev
 podman-mnt volume create vcu-studio-cache
 podman volume export vcu-studio-cache | podman-mnt volume import vcu-studio-cache -
 # đối chiếu: chạy lệnh này ở cả hai kho, kết quả phải giống hệt nhau
 M=$(podman volume inspect vcu-studio-cache --format &#x27;{{.Mountpoint}}&#x27;)
 podman unshare sh -c &quot;cd $M/vcu-models &amp;&amp; find . -name &#x27;*.safetensors&#x27; -print0 | sort -z | xargs -0 sha256sum&quot;
 # khi đã khớp:
-podman rm vcu-studio &amp;&amp; podman volume rm vcu-studio-cache &amp;&amp; podman rmi vcu-studio:latest
+podman rm vcu-studio-dev &amp;&amp; podman volume rm vcu-studio-cache &amp;&amp; podman rmi vcu-studio:latest
 scripts/vcu-container.sh --podman-mnt build &amp;&amp; scripts/vcu-container.sh --podman-mnt up
-scripts/vcu-container.sh --podman-mnt install-mcp    # ghi lại kho mới vào cấu hình MCP</code></pre>
+scripts/vcu-container.sh --podman-mnt studio build --output &lt;thư mục&gt;</code></pre>
 <h2 id="cong-doan-2-nap-world-bible-chuan-bi-dien-vien-ai-boi-canh">Công đoạn 2: Nạp World Bible &amp; chuẩn bị diễn viên AI / bối cảnh</h2>
 <p><strong>2.1 — Nạp canon</strong> (10 nhân vật, 14 bối cảnh, 3 phase) từ proposal:</p>
 <pre><code>scripts/vcu-container.sh exec vcu init --from-html proposal-vu-tru-xom-lang.html</code></pre>
@@ -156,7 +164,7 @@ scripts/vcu-container.sh exec vcu lore commit --script output/ep_001/script.json
 scripts/vcu-container.sh exec vcu tiktok upload --video output/ep_001/ep_001_final.mp4 --caption &quot;...&quot; --dry-run</code></pre>
 <p>Render thật mất ~15–25 phút/video trên RTX 3060 (JoyVASA chiếm phần lớn); tắt ComfyUI trước khi render.</p>
 <h2 id="cong-doan-5-san-xuat-video-bang-agy-cli-google-antigravity">Công đoạn 5: Sản xuất video bằng agy-cli (Google Antigravity)</h2>
-<ol><li><code>install-mcp</code> đã copy skill <code>vcu-director</code> vào thư mục skill của agy-cli; bật skill trong phiên (hoặc nhắc "dùng skill vcu-director").</li><li>Kiểm tra MCP <code>vcu-studio</code> đã kết nối.</li><li>Prompt chuẩn để agy-cli gọi tuần tự các tool:</li></ol>
+<ol><li>Studio đã có sẵn skill <code>vcu-director</code> cho agy-cli; bật skill trong phiên (hoặc nhắc "dùng skill vcu-director").</li><li>Kiểm tra MCP <code>vcu-studio</code> đã kết nối.</li><li>Prompt chuẩn để agy-cli gọi tuần tự các tool:</li></ol>
 <pre><code>Dùng skill vcu-director. Sản xuất 1 tập Anh em Vườn Cừa:
 1) fetch_vn_trending_news(limit=8) và chọn 1 chủ đề an toàn;
 2) prepare_script_brief(topic=..., characters=&quot;cau_vang,meo_muop,ba_tam&quot;);
@@ -169,5 +177,5 @@ scripts/vcu-container.sh exec vcu tiktok upload --video output/ep_001/ep_001_fin
 <p>Mở <code>http://127.0.0.1:8765</code> (chạy <code>vcu web</code> trong container):</p>
 <table><thead><tr><th>Trang</th><th>Dùng để</th></tr></thead><tbody><tr><td><code>/</code></td><td>Xem VRAM GPU, các job gần nhất, log render real-time</td></tr><tr><td><code>/studio</code></td><td>Sinh brief, dán/validate kịch bản JSON, bấm render nền</td></tr><tr><td><code>/episodes</code></td><td>Xem video đã render, sửa caption/hashtag, đăng TikTok (mặc định dry-run + private)</td></tr><tr><td><code>/lore</code></td><td>Nhân vật (đã khóa master chưa), 14 bối cảnh, sổ nợ, setup đang mở</td></tr><tr><td><code>/settings</code></td><td>Sửa <code>config.yaml</code>, xem kết quả doctor</td></tr><tr><td><code>/docs/architecture</code> · <code>/docs/user-guide</code></td><td>Đọc tài liệu ngay trên dashboard</td></tr></tbody></table>
 <h2 id="cong-doan-7-xu-ly-su-co-troubleshooting">Công đoạn 7: Xử lý sự cố (Troubleshooting)</h2>
-<table><thead><tr><th>Triệu chứng</th><th>Nguyên nhân</th><th>Cách xử lý</th></tr></thead><tbody><tr><td><code>VramError ... needs 9000MB</code></td><td>ComfyUI/FLUX còn giữ VRAM</td><td><code>scripts/vcu-container.sh exec pkill -f main.py</code> (tắt ComfyUI) rồi render lại</td></tr><tr><td><code>unresolvable CDI devices</code></td><td>Host chưa có CDI spec NVIDIA</td><td><code>sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml</code>, rồi <code>vcu-container.sh rm &amp;&amp; up</code></td></tr><tr><td><code>DURATION_TOO_SHORT</code></td><td>Kịch bản &lt; 61s</td><td>Thêm thoại theo <code>words_delta</code> (185–250 từ); không hạ <code>min_sec</code></td></tr><tr><td><code>CHARACTER_LOCK</code> / ảnh <code>blocked</code></td><td>Nhân vật chưa khóa master, hoặc master bị sửa</td><td>Duyệt master → <code>vcu assets lock &lt;id&gt;</code>; master bị sửa → khôi phục từ git</td></tr><tr><td><code>auth-check</code> báo không phải Netscape</td><td>Xuất cookie sai định dạng</td><td>Xuất lại dạng Netscape 7 cột, có <code>sessionid</code></td></tr><tr><td>Upload kẹt Captcha</td><td>TikTok nghi bot</td><td>Xem <code>output/diagnostics/tiktok_error_*.png</code>, đăng nhập tay trên trình duyệt, xuất cookie mới</td></tr><tr><td><code>Permission denied</code> khi mount</td><td>SELinux chặn bind mount</td><td>Script đã dùng <code>--security-opt=label=disable</code>; tạo lại container bằng <code>vcu-container.sh rm &amp;&amp; up</code></td></tr><tr><td><code>/mcp</code> báo vcu-studio failed</td><td>Image chưa build trong kho đã chọn, hoặc ổ của <code>podman-mnt</code> chưa mount</td><td><code>scripts/vcu-container.sh up</code>, rồi <code>scripts/vcu-container.sh exec vcu mcp-doctor</code>; cần thì chạy lại <code>install-mcp</code></td></tr><tr><td>JoyVASA bỏ qua một câu (shot tĩnh)</td><td>Không nhận diện được mặt thú</td><td>Sinh lại keyframe rõ mặt hơn (<code>--only keyframes --overwrite --id &lt;id&gt; --location &lt;loc&gt;</code>)</td></tr><tr><td>Ảnh diễn viên lệch góc (2 góc nghiêng cùng hướng)</td><td>Kontext xoay góc yếu</td><td>Xóa file góc lỗi rồi chạy lại <code>--only model --id &lt;id&gt;</code> (chỉ sinh ảnh thiếu)</td></tr></tbody></table>
+<table><thead><tr><th>Triệu chứng</th><th>Nguyên nhân</th><th>Cách xử lý</th></tr></thead><tbody><tr><td><code>VramError ... needs 9000MB</code></td><td>ComfyUI/FLUX còn giữ VRAM</td><td><code>scripts/vcu-container.sh exec pkill -f main.py</code> (tắt ComfyUI) rồi render lại</td></tr><tr><td><code>unresolvable CDI devices</code></td><td>Host chưa có CDI spec NVIDIA</td><td><code>sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml</code>, rồi <code>vcu-container.sh rm &amp;&amp; up</code></td></tr><tr><td><code>DURATION_TOO_SHORT</code></td><td>Kịch bản &lt; 61s</td><td>Thêm thoại theo <code>words_delta</code> (185–250 từ); không hạ <code>min_sec</code></td></tr><tr><td><code>CHARACTER_LOCK</code> / ảnh <code>blocked</code></td><td>Nhân vật chưa khóa master, hoặc master bị sửa</td><td>Duyệt master → <code>vcu assets lock &lt;id&gt;</code>; master bị sửa → khôi phục từ git</td></tr><tr><td><code>auth-check</code> báo không phải Netscape</td><td>Xuất cookie sai định dạng</td><td>Xuất lại dạng Netscape 7 cột, có <code>sessionid</code></td></tr><tr><td>Upload kẹt Captcha</td><td>TikTok nghi bot</td><td>Xem <code>output/diagnostics/tiktok_error_*.png</code>, đăng nhập tay trên trình duyệt, xuất cookie mới</td></tr><tr><td><code>Permission denied</code> khi mount</td><td>SELinux chặn bind mount</td><td>Script đã dùng <code>--security-opt=label=disable</code>; tạo lại container bằng <code>vcu-container.sh rm &amp;&amp; up</code></td></tr><tr><td><code>/mcp</code> báo vcu-studio failed</td><td>Image chưa build trong kho đã chọn, hoặc ổ của <code>podman-mnt</code> chưa mount</td><td><code>scripts/vcu-container.sh up</code>, rồi <code>scripts/vcu-container.sh studio shell</code> → <code>vcu mcp-doctor</code>; cần thì chạy lại <code>studio build</code></td></tr><tr><td>JoyVASA bỏ qua một câu (shot tĩnh)</td><td>Không nhận diện được mặt thú</td><td>Sinh lại keyframe rõ mặt hơn (<code>--only keyframes --overwrite --id &lt;id&gt; --location &lt;loc&gt;</code>)</td></tr><tr><td>Ảnh diễn viên lệch góc (2 góc nghiêng cùng hướng)</td><td>Kontext xoay góc yếu</td><td>Xóa file góc lỗi rồi chạy lại <code>--only model --id &lt;id&gt;</code> (chỉ sinh ảnh thiếu)</td></tr></tbody></table>
 </main></div></body></html>

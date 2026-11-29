@@ -76,3 +76,6 @@ Thêm tầng I2V để MỌI shot có chuyển động thật (toàn thân, hàn
 - **Chuyển sang `podman-mnt`** (sau khi sinh xong ảnh): chép volume mô hình → build lại → kiểm tra → mới xóa bản cũ.
 - **Cài đặt (2026-11-29):** MCP chỉ chạy trong image qua stdio; `vcu-container.sh --podman|--podman-mnt` chọn kho lưu.
   Đã bỏ SSE, MCP bundle và bản chạy trực tiếp trên host.
+- **Studio tách biệt (chốt 2026-11-29):** `vcu-studio` = sản xuất (claude/agy/codex trong container, user thường, thư mục
+  video do người dùng truyền khi `studio build`); `vcu-studio-dev` = phát triển. Bỏ `install-mcp`.
+- **Góc máy Qwen (nghiệm thu quán trà đá):** góc thật, liên kết tốt. Lưu ý pose `back view` cho ảnh gần như lật gương.

@@ -467,7 +467,7 @@ def web_cmd(
 
 @app.command("mcp")
 def mcp_command() -> None:
-    """Run the MCP server over stdio (started inside the container by `vcu-container.sh mcp-stdio`)."""
+    """Run the MCP server over stdio (the studio's agent CLIs start it inside the container)."""
     run_server(project_root())
 
 

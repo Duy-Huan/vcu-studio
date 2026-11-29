@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
-# Manage the `vcu-studio` Podman container: the only place project code is installed, tested and run.
+# Two containers, fully separate. DEV (`vcu-studio-dev`, repo mounted): where project code is tested and run.
+# STUDIO (`vcu-studio`, code + claude/agy/codex baked in): where you make videos with an agent.
 #
 #   scripts/vcu-container.sh [--podman|--podman-mnt] <command>   pick the storage; default: podman-mnt if set up
 #
+#   scripts/vcu-container.sh studio build --output <dir>   build + create the studio; videos land in <dir>
+#   scripts/vcu-container.sh studio claude|agy|codex       run an agent inside the studio
+#   scripts/vcu-container.sh studio up|shell|status|logs|down|rm
+#
+# Development:
 #   scripts/vcu-container.sh build            build image vcu-studio:latest + download the flow models
 #   scripts/vcu-container.sh up               create/start container + editable install of the repo
 #   scripts/vcu-container.sh exec <cmd...>    run a command in the repo inside the container
 #   scripts/vcu-container.sh shell            interactive bash inside the container
 #   scripts/vcu-container.sh test [args...]   pytest (pass --no-cov when selecting a subset)
 #   scripts/vcu-container.sh ci               full gate: ruff, ruff format --check, mypy, pytest
-#   scripts/vcu-container.sh install-mcp      OFFICIAL: register the MCP server (runs in this image) for claude/agy/codex
-#   scripts/vcu-container.sh mcp-stdio        what MCP clients launch: the server inside the container, over stdio
 #   scripts/vcu-container.sh models [flow|dev|schnell|kontext|angles|wan|talk|whisper|joyvasa]  download FLUX / Wan video / JoyVASA weights into the cache volume
 #   scripts/vcu-container.sh web              start the WebGUI dashboard on 127.0.0.1:8765
 #   scripts/vcu-container.sh comfyui          start ComfyUI on 127.0.0.1:8188 (needs GPU + models)
@@ -19,7 +23,7 @@
 # Env: VCU_PODMAN=podman|podman-mnt, VCU_SKIP_MODELS=1, VCU_GPU=auto|1|0 (default auto: try GPU via CDI, fall back to CPU), VCU_IMAGE, VCU_CONTAINER_NAME.
 set -euo pipefail
 
-NAME="${VCU_CONTAINER_NAME:-vcu-studio}"
+NAME="${VCU_CONTAINER_NAME:-vcu-studio-dev}"
 IMAGE="${VCU_IMAGE:-vcu-studio:latest}"
 WORKDIR=/workspace/vcu-studio
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -44,6 +48,70 @@ esac
 ENGINE_NAME="${ENGINE##*/}"
 podman() { command "$ENGINE" "$@"; }
 
+CONTEXT="$PROJECT_DIR" # image build source only; never mounted into the studio
+# ------------------------------------------------------------------ studio (production, isolated from dev and host)
+STUDIO_NAME=vcu-studio
+STUDIO_IMAGE=vcu-studio-app:latest
+STUDIO_HOME=/home/studio
+
+studio_create() { # $1 = host folder for finished videos (the only host path the studio can see)
+  local out="$1"
+  mkdir -p "$out"
+  out="$(cd "$out" && pwd)"
+  podman volume exists vcu-studio-cache || { log "no model volume: run '$0 models flow' first"; exit 1; }
+  local args=(-d --init --name "$STUDIO_NAME" --hostname "$STUDIO_NAME" --security-opt=label=disable --shm-size=8g
+    --userns=keep-id:uid=1000,gid=1000
+    -v vcu-studio-home:$STUDIO_HOME -v vcu-studio-project:$STUDIO_HOME/project
+    -v "$out:$STUDIO_HOME/project/output" -v vcu-studio-cache:/srv/vcu-cache:ro
+    -p 127.0.0.1:8775:8765)
+  [[ "$GPU" == 0 ]] || args+=(--device nvidia.com/gpu=all)
+  podman run "${args[@]}" "$STUDIO_IMAGE" >/dev/null
+  log "$STUDIO_NAME created ($ENGINE_NAME); videos are written to $out"
+}
+
+studio_up() {
+  podman container exists "$STUDIO_NAME" || { log "the studio is not installed: $0 studio build --output <dir>"; exit 1; }
+  [[ "$(podman inspect -f '{{.State.Running}}' "$STUDIO_NAME")" == "true" ]] || podman start "$STUDIO_NAME" >/dev/null
+}
+
+studio_exec() {
+  studio_up
+  local tty=(-i); [[ -t 0 && -t 1 ]] && tty=(-it)
+  podman exec "${tty[@]}" -w "$STUDIO_HOME/project" "$STUDIO_NAME" "$@"
+}
+
+studio() {
+  local action="${1:-}" output=""
+  shift || true
+  case "$action" in
+    build)
+      while [[ $# -gt 0 ]]; do
+        case "$1" in
+          --output) output="${2:-}"; shift 2 ;;
+          *) echo "unknown option: $1" >&2; exit 2 ;;
+        esac
+      done
+      [[ -n "$output" ]] || { echo "pass --output <dir>: the host folder that receives the finished videos" >&2; exit 2; }
+      podman image exists "$IMAGE" || build
+      if [[ "${VCU_SKIP_MODELS:-0}" != 1 ]]; then "$0" models flow; fi
+      log "building $STUDIO_IMAGE (agents + project code)"
+      podman build -t "$STUDIO_IMAGE" -f "$CONTEXT/Containerfile.studio" "$CONTEXT"
+      podman rm -f "$STUDIO_NAME" >/dev/null 2>&1 || true # volumes keep logins and story state
+      studio_create "$output" ;;
+    up) studio_up; log "$STUDIO_NAME is up" ;;
+    claude|agy|codex) studio_exec "$action" "$@" ;;
+    shell) studio_exec bash ;;
+    exec) studio_exec "$@" ;;
+    web) studio_up; podman exec -d -w "$STUDIO_HOME/project" "$STUDIO_NAME" vcu web --host 0.0.0.0 --port 8765
+         log "WebGUI: http://127.0.0.1:8775" ;;
+    status) podman ps -a --filter "name=^${STUDIO_NAME}\$" --format '{{.Names}}  {{.Status}}  {{.Ports}}' ;;
+    logs) podman logs "$@" "$STUDIO_NAME" ;;
+    down) podman stop "$STUDIO_NAME" >/dev/null && log "stopped" ;;
+    rm) podman rm -f "$STUDIO_NAME" >/dev/null && log "removed (image, logins and story volumes kept)" ;;
+    *) echo "usage: $0 studio build --output <dir> | up | claude | agy | codex | shell | web | status | logs | down | rm" >&2
+       exit 2 ;;
+  esac
+}
 # Already inside the container: run commands directly.
 if [[ "${VCU_CONTAINER:-}" == "vcu-studio" ]]; then
   case "${1:-}" in
@@ -117,6 +185,7 @@ in_container() {
 
 cmd="${1:-}"; shift || true
 case "$cmd" in
+  studio) studio "$@" ;;
   build) # image + every model of the official flow (VCU_SKIP_MODELS=1 builds the image only)
     build
     if [[ "${VCU_SKIP_MODELS:-0}" != 1 ]]; then "$0" models flow; fi ;;
@@ -125,12 +194,6 @@ case "$cmd" in
   shell) in_container bash ;;
   test) in_container pytest "$@" ;;
   ci) in_container scripts/ci_local.sh ;;
-  mcp-stdio)
-    ensure_up >&2
-    exec "$ENGINE" exec -i -w "$WORKDIR" "$NAME" vcu mcp ;;
-  install-mcp) # stdlib-only installer: writes the client configs of the current user, installs nothing on the host
-    python3 -I "$PROJECT_DIR/src/vcu_studio/installer.py" "${1:-install}" --bundle "$PROJECT_DIR" \
-      --launcher "$PROJECT_DIR/scripts/vcu-container.sh" --engine "$ENGINE_NAME" "${@:2}" ;;
   web)
     ensure_up
     podman exec -d -w "$WORKDIR" "$NAME" vcu web --host 0.0.0.0 --port 8765
