@@ -228,6 +228,8 @@ def build_director_brief(
         "Cấu trúc 4 lớp: Hook -> Tung hứng & Easter Egg -> Plot Twist -> Post-Credit.",
         "Ưu tiên tính hài hước kết hợp châm biếm trào phúng trực diện kiểu Số Đỏ / Chí Phèo (ẩn dụ dễ hiểu, ăn ngay trong video ngắn); "
         "bám sát trend thời sự chính thống và kể gọn trong bối cảnh câu chuyện đời sống trong làng.",
+        "Hình ảnh điện ảnh: tận dụng bộ 5 góc máy bối cảnh (low_angle, reverse, side_left, side_right, medium) để chuyển cảnh 1–2 lần "
+        "trong tập qua `beat.angle`; bố trí nhân vật có chiều sâu tự nhiên, không xếp hàng ngang máy móc.",
         "Nhắc ít nhất 1 Easter Egg (sổ nợ Bà Tám / sự kiện tập cũ) trong easter_eggs.",
         "Post-Credit phải cài 1 new_setup cho tập sau (kèm new_setup_characters).",
         "Nội dung an toàn chính sách TikTok: không chính trị, tôn giáo, bạo lực, tự hại.",

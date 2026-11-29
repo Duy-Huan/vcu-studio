@@ -204,9 +204,11 @@ def cast_prompt(script: EpisodeScript, bible: WorldBible, angle: str | None = No
     return (
         f"A Vietnamese countryside sitcom, one eye-level shot of {len(script.characters)} anthropomorphic animal "
         f"villagers. {_cast_text(script, bible)} Each one keeps exactly their own face, fur and clothes from the "
-        "reference pictures. They are all sitting on low stools, close together around one low table, chatting "
-        "casually. Close medium group shot: together they fill the frame, seen from the knees up, faces large and "
-        "clear, natural soft colours, gentle overcast daylight. "
+        "reference pictures. They are all sitting on low stools, arranged in a natural staggered semi-circle with "
+        "foreground and midground depth around the table and props, varied three-quarter angles and relaxed postures "
+        "interacting with the surroundings—never lined up stiffly in a flat horizontal row. Close medium group shot: "
+        "together they fill the frame, seen from the knees up, faces large and clear, natural soft colours, gentle "
+        "overcast daylight. "
         f"{camera}The place: {SCENE_PROMPTS.get(location.id, location.name)} Static camera."
     )
 

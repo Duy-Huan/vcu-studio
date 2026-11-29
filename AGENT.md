@@ -47,7 +47,7 @@ Adapter phần cứng/ngoài (CUDA, FFmpeg, Playwright, RSS, ComfyUI) đi qua Pr
 ## 4b. Flow MCP Hands-On cho Agent sản xuất tập mới (Season 2–3)
 1. Đọc resources: `vcu://bible/characters`, `vcu://bible/locations`, `vcu://state/lore`, `vcu://config/current`.
 2. `fetch_vn_trending_news` → `analyze_news_for_satire` → `plan_episode_story` → `get_dialogue_guide`.
-3. Viết `EpisodeScript` (61–90s, ~190–220 từ, tối đa 4 nhân vật/cảnh; phong cách **hài hước + trào phúng trực diện kiểu *Số Đỏ / Chí Phèo***, ăn ngay không ẩn ý vòng vo; đủ `sources`, `fact_basis`, `reactions`, `beat`, trả setup cũ & cài `new_setup`).
+3. Viết `EpisodeScript` (61–90s, ~190–220 từ, tối đa 4 nhân vật/cảnh; phong cách **hài hước + trào phúng trực diện kiểu *Số Đỏ / Chí Phèo***, ăn ngay không ẩn ý vòng vo; đủ `sources`, `fact_basis`, `reactions`, `beat` có **chuyển cảnh 1–2 lần** tận dụng 5 góc máy bối cảnh có sẵn và bố cục có chiều sâu không xếp hàng ngang, trả setup cũ & cài `new_setup`).
 4. `review_script_craft` (≥ 70) → `save_and_validate_script` → `produce_episode_video` + `get_job_status` (không chạy 2 job GPU cùng lúc).
 5. `commit_episode_lore` (từ chối ≤ 60s) → `upload_to_tiktok` (mặc định `private`, luôn có `--dry-run`, bật nhãn AI) → commit tiến độ lên nhánh `stories`.
 

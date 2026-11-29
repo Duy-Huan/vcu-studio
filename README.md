@@ -61,7 +61,7 @@ chỉ cần chạy đúng trình tự 10 bước sau để làm tập mới:
 5. **Viết kịch bản JSON (`EpisodeScript`):**
    - Thời lượng bắt buộc **61–90s** (mục tiêu 68–78s, ~190–220 từ thoại).
    - Phong cách: **hài hước + trào phúng trực diện kiểu *Số Đỏ / Chí Phèo*** (tự vả, ăn ngay trong 2 giây, không ẩn ý vòng vo cho video ngắn), bám trend thời sự & đời sống làng Vườn Cừa.
-   - Đủ `sources`, `fact_basis`, `reactions` (tiếng Anh cho người nghe), `beat` (2–6s, `angle: null` để tái sử dụng khung chính), trả `open_setup` cũ và cài `new_setup` ở Post-Credit.
+   - Đủ `sources`, `fact_basis`, `reactions` (tiếng Anh cho người nghe), `beat` (2–6s) **tận dụng 5 góc máy bối cảnh có sẵn để chuyển cảnh 1–2 lần/tập** (`low_angle`, `reverse`, `side_left`, `side_right`, `medium`), bố cục nhân vật có chiều sâu tự nhiên không xếp hàng ngang máy móc; trả `open_setup` cũ và cài `new_setup` ở Post-Credit.
 6. **Chấm điểm nghệ thuật (cổng ≥ 70):**
    `review_script_craft(script_json)` — sửa theo `hint` nếu chưa đạt.
 7. **Kiểm tra luật > 60s & lưu kịch bản:**
