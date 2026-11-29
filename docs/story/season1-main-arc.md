@@ -1,6 +1,6 @@
 # Mùa 1 — Cốt truyện chính 10 tập: "Cái bàn trà đá đầu ngõ"
 
-> Bản nháp chờ duyệt. Chưa ghi vào `universe_state.json`; mỗi tập chỉ thành canon sau khi `vcu lore commit`.
+> **Đã được duyệt (2026-11-29).** Chưa ghi vào `universe_state.json`; mỗi tập chỉ thành canon sau khi `vcu lore commit`.
 
 ## Trục chính
 Quán trà đá đầu ngõ là "quốc hội" của Vườn Cừa. Tiền đền bù đất đổ về làng, ai cũng muốn giàu nhanh. Đen "Đất Đai"
@@ -29,7 +29,7 @@ sản xuất; sự việc trong làng là hư cấu, không bịa số liệu.
 | 9 | Người ở lại sau khi tắt live | Xưởng Cu Tí | Cu Tí, Bé Na, Đen, Cậu Vàng | Giá trị thật và hào nhoáng ảo | Hậu quả clip bóc phốt; Bé Na chọn | Cả xóm được mời dự "Đại hội Họp Xóm" |
 | 10 | Đại hội Họp Xóm | Sân đình làng | Cậu Vàng, Bà Tám, Chị Dậu, Bác Trưởng Thôn | Họp nhiều quyết ít, thủ tục rườm rà | Dẹp quán trà đá; tất toán sổ nợ | Mở mùa 2: máy ủi cắm cọc ngay đầu ngõ (cơn sốt đất thật) |
 
-## Lưu ý cần duyệt
+## Lưu ý
 - `world_bible.json` đặt chặng 1 gồm tập 1–12 với finale "Đại hội Họp Xóm". Bản này đưa finale về **tập 10**; tập 11–12
   để làm chuyện thời sự lẻ.
 - Luật crossover đòi **đủ 10 nhân vật** ở tập 12, nhưng tầng video hiện chỉ giữ được **tối đa 4 nhân vật một cảnh**.

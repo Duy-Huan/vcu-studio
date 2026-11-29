@@ -58,8 +58,8 @@ Thêm tầng I2V để MỌI shot có chuyển động thật (toàn thân, hàn
 
 ## Yêu cầu bổ sung (người dùng, 2026-11-29)
 - **Giọng:** nam và nữ phải khác nhau. Nữ (Bà Tám, Bé Na, Chị Dậu) dùng `vi-VN-HoaiMyNeural`, nam dùng
-  `vi-VN-NamMinhNeural` (có test chốt). edge_tts chỉ có 2 giọng Việt nên 7 nhân vật nam chỉ khác nhau ở cao độ/tốc độ;
+  `vi-VN-NamMinhNeural` (có test chốt). edge_tts chỉ có 2 giọng Việt nên mỗi nhân vật nam có bộ cố định cao độ + tốc độ + âm sắc (`VoiceProfile.timbre`, có test);
   muốn mỗi người một chất giọng riêng phải chuyển sang F5-TTS với giọng mẫu.
 - **Khẩu hình:** chỉ người đang nói mấp máy miệng, khớp tiếng; người nghe ngậm miệng, mỗi người một biểu cảm.
   Đã có trong prompt + mặt nạ người nói; **còn phải nghiệm thu trên video thật**.
-- **Cốt truyện chính:** 10 tập đầu dựng nền câu chuyện của làng — bản nháp chờ duyệt: `docs/story/season1-main-arc.md`.
+- **Cốt truyện chính:** 10 tập đầu dựng nền câu chuyện của làng — **đã duyệt**, xem `docs/story/season1-main-arc.md`.

@@ -18,7 +18,7 @@ from vcu_studio.core.lore_manager import LoreManager
 from vcu_studio.core.models import WorldBible
 from vcu_studio.core.runner import Runner
 from vcu_studio.core.script_models import DialogueLine, EpisodeScript
-from vcu_studio.core.voice_profiles import load_profiles
+from vcu_studio.core.voice_profiles import load_profiles, timbre_filter
 from vcu_studio.core.vram_guard import NullProbe, NvmlProbe, VramGuard, default_release
 from vcu_studio.engines import lipsync_engine, tts_engine, video_editor
 from vcu_studio.engines.image_gen import HttpxClient, resolve_season
@@ -93,10 +93,15 @@ class Pipeline:
     def stage_tts(self, script: EpisodeScript, out_dir: Path) -> TtsResult:
         work = out_dir / "tmp"
 
+        profiles = load_profiles(self.root)
+
         def vocal_post(path: Path, line: DialogueLine) -> None:
             chain = video_editor.build_vocal_filter_chain(
                 line.character_id, script.location_id, line.emotion, line.vocal_fx
             )
+            profile = profiles.profiles.get(line.character_id)
+            timbre = timbre_filter(profile.timbre if profile else 1.0, tts_engine.SAMPLE_RATE)
+            chain = f"{timbre},{chain}" if timbre else chain
             processed = path.with_suffix(".fx.wav")
             self.deps.runner.run(video_editor.build_vocal_cmd(path, processed, chain))
             os.replace(processed, path)
@@ -108,7 +113,7 @@ class Pipeline:
                 self.deps.tts,
                 work,
                 root=self.root,
-                profiles=load_profiles(self.root),
+                profiles=profiles,
                 pron=load_pronunciations(self.root),
                 post=vocal_post,
             )
