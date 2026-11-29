@@ -71,3 +71,6 @@ Thêm tầng I2V để MỌI shot có chuyển động thật (toàn thân, hàn
   medium`) lưu ở `assets/scenes/<id>/`. Kịch bản thêm `beat` sau một câu thoại (`description` tiếng Anh, 2–6s, `angle`
   tùy chọn) = cảnh hành động không lời. Mỗi góc máy dùng trong tập cần dựng thêm một khung nhóm (thêm thời gian render).
   Điều chỉnh flow "một cảnh đứng yên": thoại giữ máy chính, hành động được phép đổi góc.
+- **Chốt phương án A (2026-11-29):** góc máy bằng Qwen-Image-Edit 2511 + LoRA đổi góc là flow chính thức. Danh sách mô
+  hình end-to-end ở `docs/architecture.md`; tải bằng `models flow` (đã gộp vào `build`).
+- **Chuyển sang `podman-mnt`** (sau khi sinh xong ảnh): chép volume mô hình → build lại → kiểm tra → mới xóa bản cũ.

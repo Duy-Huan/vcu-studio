@@ -59,9 +59,7 @@ scripts/vcu-container.sh exec vcu init --from-html proposal-vu-tru-xom-lang.html
 **2.2 — Model ảnh và ComfyUI:**
 
 ```bash
-scripts/vcu-container.sh models dev        # FLUX.1-dev (txt2img master + cảnh)
-scripts/vcu-container.sh models kontext    # FLUX.1 Kontext (bộ diễn viên từ master)
-scripts/vcu-container.sh models joyvasa    # JoyVASA + LivePortrait (khẩu hình)
+scripts/vcu-container.sh models flow       # mọi mô hình của flow chính (build tự chạy; xem architecture.md)
 scripts/vcu-container.sh comfyui           # ComfyUI :8188
 ```
 

@@ -245,3 +245,22 @@ WebSocket đọc `job_logs` theo con trỏ id tăng dần mỗi giây và đóng
   `~/.claude.json`, `~/.gemini/antigravity/mcp_config.json`, `~/.codex/config.toml`, copy skill + `/vcu-episode`) + `docs/`.
 - **Git:** `main` = bản phát hành gắn tag; nhánh tính năng → PR → CI xanh → merge. Đồng bộ `fetch` + `pull --ff-only`
   trước mỗi phiên.
+
+## Flow chính thức end-to-end và mô hình cần thiết
+
+| Bước | Việc làm | Mô hình | Dung lượng | `models` |
+|---|---|---|---|---|
+| 1. Ảnh gốc | Master nhân vật, ảnh bối cảnh | FLUX.1-dev fp8 | 17,2 GB | `dev` |
+| 2. Bộ diễn viên AI | 24 ảnh/nhân vật từ master đã khóa | FLUX.1 Kontext, T5-XXL, CLIP-L, VAE | 17,4 GB | `kontext` |
+| 3. Góc máy | 5 góc quanh mỗi bối cảnh (**phương án A**) | Qwen-Image-Edit 2511, Qwen2.5-VL 7B, VAE, LoRA Lightning 4 bước, LoRA đổi góc (fal) | ~31 GB | `angles` |
+| 4. Kịch bản + giọng | Tool châm biếm, TTS | edge_tts (dịch vụ online) | – | – |
+| 5. Khung cả nhóm | Asset → một khung đủ dàn diễn viên | Phantom-Wan 14B, UMT5-XXL, Wan VAE | 22 GB | `wan` |
+| 6. Thoại + hành động | Khớp miệng, cử chỉ, cảnh hành động | Wan 2.1 I2V 14B 480p, InfiniteTalk multi, CLIP Vision H, LoRA lightx2v, wav2vec2 (+ UMT5, VAE ở bước 5) | 23,7 GB | `talk` |
+| 7. Phụ đề + dựng | Căn thời gian, ghép, -14 LUFS, cổng ≥ 61s | faster-whisper small; FFmpeg | ~0,5 GB | `whisper` |
+
+- Tải tất cả: `scripts/vcu-container.sh models flow`. `scripts/vcu-container.sh build` tự chạy bước này sau khi build image
+  (`VCU_SKIP_MODELS=1` để bỏ qua). File đã có thì không tải lại. Tổng khoảng 112 GB trong volume `vcu-studio-cache`.
+- Mô hình nằm trong volume, không nằm trong image.
+- JoyVASA/LivePortrait **không thuộc flow chính** (chỉ dùng cho bản nháp `video_engine: kenburns`).
+- Giấy phép: bước 3 là Apache-2.0. FLUX.1-dev và Kontext dùng giấy phép phi thương mại cho trọng số (ảnh đầu ra có điều
+  khoản riêng) — cần đọc lại trước khi bật kiếm tiền. Giấy phép bước 5–6 cần kiểm tra theo trang từng mô hình.

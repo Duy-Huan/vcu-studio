@@ -8,7 +8,7 @@
 #   scripts/vcu-container.sh test [args...]   pytest (pass --no-cov when selecting a subset)
 #   scripts/vcu-container.sh ci               full gate: ruff, ruff format --check, mypy, pytest
 #   scripts/vcu-container.sh mcp              start MCP SSE server on 127.0.0.1:8766
-#   scripts/vcu-container.sh models [dev|schnell|kontext|wan|talk|angles|joyvasa]  download FLUX / Wan video / JoyVASA weights into the cache volume
+#   scripts/vcu-container.sh models [flow|dev|schnell|kontext|angles|wan|talk|whisper|joyvasa]  download FLUX / Wan video / JoyVASA weights into the cache volume
 #   scripts/vcu-container.sh web              start the WebGUI dashboard on 127.0.0.1:8765
 #   scripts/vcu-container.sh comfyui          start ComfyUI on 127.0.0.1:8188 (needs GPU + models)
 #   scripts/vcu-container.sh status|logs|down|rm
@@ -35,6 +35,11 @@ fi
 log() { printf '[vcu-container] %s\n' "$*" >&2; }
 exists() { podman container exists "$NAME"; }
 running() { [[ "$(podman inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null)" == "true" ]]; }
+
+# Every weight the official end-to-end flow loads (docs/architecture.md). JoyVASA is not part of it.
+#   dev: FLUX scene + character masters · kontext: character model packs · angles: camera angles per location
+#   wan: the whole cast in one frame · talk: talking sitcom video · whisper: subtitle alignment
+FLOW_MODELS=(dev kontext angles wan talk whisper)
 
 build() {
   log "building $IMAGE from $PROJECT_DIR/Containerfile"
@@ -90,7 +95,9 @@ in_container() {
 
 cmd="${1:-}"; shift || true
 case "$cmd" in
-  build) build ;;
+  build) # image + every model of the official flow (VCU_SKIP_MODELS=1 builds the image only)
+    build
+    if [[ "${VCU_SKIP_MODELS:-0}" != 1 ]]; then "$0" models flow; fi ;;
   up) up ;;
   exec) [[ $# -gt 0 ]] || { echo "usage: $0 exec <cmd...>" >&2; exit 2; }; in_container "$@" ;;
   shell) in_container bash ;;
@@ -107,6 +114,16 @@ case "$cmd" in
   models)
     variant="${1:-dev}"
     hf=https://huggingface.co
+    if [[ "$variant" == flow ]]; then
+      for v in "${FLOW_MODELS[@]}"; do "$0" models "$v"; done
+      log "all models of the official flow are ready"
+      exit 0
+    fi
+    if [[ "$variant" == whisper ]]; then # cached under /root/.cache/huggingface, inside the model volume
+      ensure_up
+      podman exec "$NAME" python -c 'from faster_whisper import download_model; print(download_model("small"))'
+      exit 0
+    fi
     if [[ "$variant" == joyvasa ]]; then
       # LivePortrait (human + animals + insightface), JoyVASA motion generator, HuBERT audio encoders.
       ensure_up
@@ -128,7 +145,7 @@ print("joyvasa weights ready in", d)'
         "clip $hf/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn.safetensors"
         "clip $hf/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors"
         "vae $hf/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors") ;;
-      # Video: Phantom-Wan 14B (reference images -> video, the whole cast in one frame) (full-quality dual guidance).
+      # Video: Phantom-Wan 14B (reference images -> video, the whole cast in one frame).
       wan) files=(
         "unet $hf/Kijai/WanVideo_comfy/resolve/main/Phantom-Wan-14B_fp8_e4m3fn.safetensors"
         "clip $hf/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
@@ -147,7 +164,7 @@ print("joyvasa weights ready in", d)'
         "vae $hf/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors"
         "loras $hf/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
         "loras $hf/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA/resolve/main/qwen-image-edit-2511-multiple-angles-lora.safetensors") ;;
-      *) echo "usage: $0 models [dev|schnell|kontext|wan|talk|angles|joyvasa]" >&2; exit 2 ;;
+      *) echo "usage: $0 models [flow|dev|schnell|kontext|angles|wan|talk|whisper|joyvasa]" >&2; exit 2 ;;
     esac
     ensure_up
     for entry in "${files[@]}"; do
