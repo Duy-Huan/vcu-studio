@@ -323,6 +323,8 @@ def dialogue_guide(cast: list[Character]) -> DialogueGuide:
         rules=[
             "Ưu tiên tính hài hước kết hợp châm biếm trào phúng trực diện kiểu Số Đỏ / Chí Phèo (ẩn dụ dễ hiểu, ăn ngay); "
             "bám sát trend thời sự chính thống và neo chặt vào bối cảnh câu chuyện trong làng",
+            "Hình ảnh điện ảnh: tận dụng nguồn asset 5 góc máy bối cảnh để chuyển cảnh 1–2 lần mỗi tập qua `beat.angle`, "
+            "bố cục có chiều sâu tự nhiên và không xếp hàng ngang máy móc",
             "Giọng Quảng Nam qua từ ngữ: dùng tự nhiên ≥ 3 từ địa phương (răng, rứa, mô, tê, chừ...) trong cả tập",
             "Câu ngắn, ≤ 25 từ, đối đáp nhanh; mỗi nhân vật giữ đúng tính cách và câu cửa miệng",
             "Châm biếm hiện tượng, không nêu tên người thật, không xúc phạm cá nhân hay vùng miền",

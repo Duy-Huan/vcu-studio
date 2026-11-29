@@ -50,9 +50,7 @@ twist rơi từ trên trời; cùng một phản ứng/cử chỉ lặp lại; c
 - **Nhịp thở:** xen câu nhanh với khoảng lặng; đặt `pause_after_sec` theo kịch tính, không đặt đều nhau.
 - **`reactions`:** người đạo diễn tự viết (tiếng Anh) phản ứng của từng người nghe ở mỗi câu quan trọng, theo tâm lý
   và mâu thuẫn lúc đó. Danh sách xoay vòng trong code chỉ là phương án dự phòng.
-- **`beat` (cảnh hành động 2–6s):** chỉ khi hành động đẩy truyện sang bước mới; có chuẩn bị trước và để lại hậu quả ở
-  câu sau. Đổi `angle` khi cảm xúc đổi (low_angle = ra oai/đổ bể, reverse = người mới xuất hiện hoặc lật thế cờ),
-  tối đa 1–2 góc mỗi tập.
+- **`beat` (cảnh hành động 2–6s) & chuyển cảnh điện ảnh:** mỗi tập nên tận dụng bộ 5 góc máy bối cảnh có sẵn (`assets/scenes/<id>/<angle>.png`: `low_angle`, `reverse`, `side_left`, `side_right`, `medium`) để **chuyển cảnh 1–2 lần** tại các nhịp cao trào (`beat`, `twist`, `post_credit`), tránh giữ 1 khung đứng yên đơn điệu cả tập. Bố cục nhân vật phải có chiều sâu tự nhiên (tiền cảnh–trung cảnh, dáng nghiêng tương tác với đạo cụ), **không xếp hàng ngang máy móc**.
 - **Nối tập:** mở tập bằng hậu quả nhìn thấy được của post-credit tập trước, không tóm tắt lại bằng lời.
 
 **Đọc lại trước khi lưu:** Ai muốn gì? Câu nào bỏ được? Tắt tiếng thì còn hiểu chuyện đang xoay chiều ở đâu không?

@@ -1,4 +1,14 @@
 # Changelog
+## [1.1.0] - 2026-11-29
+- **Bố cục khung hình điện ảnh có chiều sâu (`engines/talk_video.py`):** nâng cấp `cast_prompt` sắp xếp nhân vật theo
+  vòng cung tiền cảnh–trung cảnh, dáng nghiêng 3/4 tương tác tự nhiên với bối cảnh & đạo cụ — loại bỏ kiểu xếp hàng ngang
+  máy móc (vẫn giữ quy ước trái → phải cho mask người nói).
+- **Chuyển cảnh 1–2 lần mỗi tập trong flow chính (`script_builder.py`, `satire_craft.py`, `vcu-director`, `AGENT.md`,
+  `README.md`):** cập nhật quy tắc tận dụng bộ 5 góc máy bối cảnh có sẵn (`assets/scenes/<id>/<angle>.png`) qua
+  `beat.angle` ở các điểm chuyển hồi cao trào.
+- **CI/CD & Gitignore:** đưa `assets/stages/` vào `.gitignore` và giới hạn GitHub Actions CI chỉ chạy khi có thay đổi
+  trong codebase/config/tài liệu kiểm định.
+
 ## [1.0.1] - 2026-11-29
 - **Fix cảnh không thoại (`beat` / `tail`) bị đen (`engines/talk_video.py`):** nhánh `speaker is None` chuyển sang dùng
   `WanImageToVideo` thuần (tránh lỗi `mask_2` toàn 0 gây NaN/khung đen trong `WanInfiniteTalkToVideo`).
