@@ -137,3 +137,8 @@ def test_plan_actions(sample_script: dict[str, Any]) -> None:
     new_acts = [p for p in plan[1:] if p.camera == "cutaway+closeup"]
     assert [p.layer for p in new_acts] == ["twist", "post_credit"]
     assert all(p.camera == "closeup" for p in plan[1:] if p not in new_acts)
+
+
+def test_dialogue_guide_prioritizes_humor_trend_and_village_context() -> None:
+    guide = sc.dialogue_guide([])
+    assert any("hài hước" in r and "trend thời sự" in r and "trong làng" in r for r in guide.rules)

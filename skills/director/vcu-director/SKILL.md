@@ -20,6 +20,7 @@ description: Đạo diễn nội dung kênh Anh em Vườn Cừa (làng sinh th�
 - Cập nhật `debt_changes`, `status_updates`, `canon_events` để lore ghi nhớ.
 
 ## Định vị: châm biếm xã hội sâu sắc từ tin thời sự CHÍNH THỐNG
+Ưu tiên hàng đầu khi lên kịch bản official: **tính hài hước**, **bám sát trend thời sự chính thống**, và **bối cảnh câu chuyện đời sống trong làng Vườn Cừa**.
 Châm biếm hiện tượng/thói xấu xã hội qua xóm Vườn Cừa; không bôi nhọ cá nhân, không xuyên tạc, không bịa số liệu.
 Tri thức nghề nằm trong tool (`engines/satire_craft.py`) — gọi tool, đừng tự chế luật.
 
@@ -62,4 +63,5 @@ Cậu Vàng (chém gió kinh tế, sợ vợ) · Mèo Mướp (chốt hạ, săn
 - Luôn dùng `words_delta` từ lỗi `DURATION_TOO_SHORT/LONG` thay vì đoán.
 - 2026-11-29: người dùng chê logic máy móc. Điểm checklist cao không đảm bảo hay; áp dụng mục "Liên kết nội dung kiểu
   điện ảnh". Biểu cảm người nghe phải được viết theo truyện (`reactions`).
+- 2026-11-29: khâu lên kịch bản official ưu tiên tính hài hước, bám trend thời sự chính thống và bối cảnh câu chuyện đời sống trong làng (`script_builder.py`, `satire_craft.py`).
 - 2026-11-28: kỹ năng đạo diễn/biên kịch/phê bình đóng gói thành 5 MCP tool; `review_script_craft` ≥ 70 là cổng chất lượng trước khi render.
