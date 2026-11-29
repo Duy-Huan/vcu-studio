@@ -29,10 +29,37 @@ Tri thức nghề nằm trong tool (`engines/satire_craft.py`) — gọi tool, �
 (sửa theo `hint` tới khi ok) → `save_and_validate_script` (sửa theo `words_delta`) → `plan_shot_actions`
 → `produce_episode_video` → `commit_episode_lore` → `upload_to_tiktok`.
 
+## Liên kết nội dung kiểu điện ảnh (người dùng yêu cầu 2026-11-29)
+Điểm số của `review_script_craft` chỉ là cổng tối thiểu. Đủ checklist mà đọc như điền mẫu thì **viết lại**.
+
+**Cấm kiểu máy móc:** nhân vật nói lần lượt theo vòng; mỗi câu một thông tin rời rạc; "Easter egg" nhét vào cho có;
+twist rơi từ trên trời; cùng một phản ứng/cử chỉ lặp lại; câu thoại giải thích điều khán giả đã thấy; nhân vật nói như
+đọc báo; hành động chèn vào chỉ để đổi hình.
+
+**Cách dựng:**
+- **Chuỗi nhân - quả:** nối các câu bằng "vì thế" hoặc "nhưng", không phải "rồi thì". Bỏ một câu mà truyện vẫn chạy
+  nghĩa là câu đó thừa.
+- **Mỗi nhân vật đang muốn một điều** trong cảnh (xù nợ, đòi nợ, chốt đơn, giữ sĩ diện). Thoại sinh ra từ cái muốn đó;
+  được ngắt lời, nói lấp lửng, im lặng, đánh trống lảng.
+- **Cho xem, đừng kể:** sự thật bóc ra bằng hành động/đồ vật (tờ 5 nghìn rơi ra, Bà Tám lẳng lặng mở sổ).
+- **Gieo - gặt:** vật ở hậu cảnh hoặc câu nói vu vơ đầu tập quay lại thành cú twist (ghế nhựa kêu rắc → ghế gãy).
+  Mô-típ mùa 1: sổ nợ, cái ghế đỏ, cái bàn trà đá (`docs/story/season1-main-arc.md`).
+- **Nhịp thở:** xen câu nhanh với khoảng lặng; đặt `pause_after_sec` theo kịch tính, không đặt đều nhau.
+- **`reactions`:** người đạo diễn tự viết (tiếng Anh) phản ứng của từng người nghe ở mỗi câu quan trọng, theo tâm lý
+  và mâu thuẫn lúc đó. Danh sách xoay vòng trong code chỉ là phương án dự phòng.
+- **`beat` (cảnh hành động 2–6s):** chỉ khi hành động đẩy truyện sang bước mới; có chuẩn bị trước và để lại hậu quả ở
+  câu sau. Đổi `angle` khi cảm xúc đổi (low_angle = ra oai/đổ bể, reverse = người mới xuất hiện hoặc lật thế cờ),
+  tối đa 1–2 góc mỗi tập.
+- **Nối tập:** mở tập bằng hậu quả nhìn thấy được của post-credit tập trước, không tóm tắt lại bằng lời.
+
+**Đọc lại trước khi lưu:** Ai muốn gì? Câu nào bỏ được? Tắt tiếng thì còn hiểu chuyện đang xoay chiều ở đâu không?
+
 ## Giọng nhân vật
 Cậu Vàng (chém gió kinh tế, sợ vợ) · Mèo Mướp (chốt hạ, săn sale) · Bà Tám (sổ nợ, ting-ting) · Bác Trưởng Thôn (từ hành chính, sợ đoàn kiểm tra) · Anh Ba Shiper (tin đồn từ phố) · Đen "Đất Đai" (khoe tiền đền bù) · Cu Tí (chân chất, yêu thầm Bé Na) · Thầy Hùng (thuật ngữ tiếng Anh, lỗ vì lý thuyết) · Bé Na (livestream, lộ bí mật) · Chị Dậu (nghiêm túc, âm thầm giúp Cu Tí).
 
 ## Evolution Log & Pitfalls
 - Kịch bản ~198 từ ≈ 72s (xem `tests/fixtures/sample_ep01.json`). Hook >19 từ dễ vượt 10s.
 - Luôn dùng `words_delta` từ lỗi `DURATION_TOO_SHORT/LONG` thay vì đoán.
+- 2026-11-29: người dùng chê logic máy móc. Điểm checklist cao không đảm bảo hay; áp dụng mục "Liên kết nội dung kiểu
+  điện ảnh". Biểu cảm người nghe phải được viết theo truyện (`reactions`).
 - 2026-11-28: kỹ năng đạo diễn/biên kịch/phê bình đóng gói thành 5 MCP tool; `review_script_craft` ≥ 70 là cổng chất lượng trước khi render.

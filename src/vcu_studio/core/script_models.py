@@ -28,6 +28,8 @@ class DialogueLine(BaseModel):
     vocal_fx: Literal["megaphone", "phone_call"] | None = None
     action: str | None = None  # body action for image-to-video ("đập bàn đứng dậy"); default from emotion
     beat: ActionBeat | None = None
+    # What each listener does during this line (character id -> English), written for the story, not rotated.
+    reactions: dict[str, str] = Field(default_factory=dict)
 
     def beat_seconds(self) -> float:
         return self.beat.seconds if self.beat else 0.0

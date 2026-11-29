@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from PIL import Image, ImageDraw
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from vcu_studio.core.duration_policy import DurationPolicy
 from vcu_studio.core.models import WorldBible
@@ -76,6 +76,7 @@ class Segment(BaseModel):
     emotion: str = "normal"
     action: str | None = None
     beat: bool = False  # non-verbal action shot
+    reactions: dict[str, str] = Field(default_factory=dict)  # authored listener reactions
     angle: str | None = None  # camera set-up other than the main one
 
 
@@ -99,6 +100,7 @@ def plan_segments(script: EpisodeScript, timeline: list[TimelineEntry], policy: 
         action: str | None,
         beat: bool = False,
         angle: str | None = None,
+        reactions: dict[str, str] | None = None,
     ) -> None:
         pieces = max(1, math.ceil((end - start) / MAX_SEGMENT_SEC - 1e-9))
         step = (end - start) / pieces
@@ -114,6 +116,7 @@ def plan_segments(script: EpisodeScript, timeline: list[TimelineEntry], policy: 
                     action=action,
                     beat=beat,
                     angle=angle,
+                    reactions=reactions or {},
                 )
             )
 
@@ -125,7 +128,7 @@ def plan_segments(script: EpisodeScript, timeline: list[TimelineEntry], policy: 
         line = lines[entry.index][1]
         end = timeline[i + 1].start if i + 1 < len(timeline) else entry.end + line.pause_after_sec + line.beat_seconds()
         spoken_until = end - line.beat_seconds()
-        add(cursor, spoken_until, entry.character_id, entry.layer, line.emotion, line.action)
+        add(cursor, spoken_until, entry.character_id, entry.layer, line.emotion, line.action, reactions=line.reactions)
         if line.beat:
             add(spoken_until, end, None, entry.layer, line.emotion, line.beat.description, True, line.beat.angle)
         cursor = end
@@ -210,7 +213,7 @@ def talk_prompt(segment: Segment, script: EpisodeScript, bible: WorldBible) -> s
     action = segment.action or GESTURES.get(segment.emotion, GESTURES["normal"])
     listeners = [c for c in script.characters if c != segment.speaker]
     reactions = " ".join(
-        f"The {appearance_of(by_id[cid])} listens with mouth closed and {reaction}."
+        f"The {appearance_of(by_id[cid])} listens with mouth closed and {segment.reactions.get(cid, reaction)}."
         for cid, reaction in zip(listeners, listener_reactions(segment, len(listeners)), strict=True)
     )
     return (

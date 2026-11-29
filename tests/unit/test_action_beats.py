@@ -82,3 +82,19 @@ def test_angle_beats_get_their_own_group_frame_and_do_not_break_continuity(setup
     assert after.image.endswith(f"seg_{beat.index - 1:03d}_last.png")  # back to the main camera where it left off
     assert sa.angle_path(loc.id, "low_angle") in str(tv.cast_references(script, bible, "low_angle"))
     assert sa.ANGLES["low_angle"] in tv.cast_prompt(script, bible, "low_angle")
+
+
+def test_the_director_writes_each_listeners_reaction(setup) -> None:  # type: ignore[no-untyped-def]
+    """Authored reactions beat the generic rotation: a listener's face must come from the story, not from a list."""
+    bible, _, script, tts = setup
+    index = next(i for i, (_, x) in enumerate(script.ordered_lines()) if x.character_id == "cau_vang")
+    layer, line = script.ordered_lines()[index]
+    authored = {"ba_tam": "slowly opens her debt ledger without looking up"}
+    changed = [x.model_copy(update={"reactions": authored}) if x is line else x for x in getattr(script, layer)]
+    script = script.model_copy(update={layer: changed})
+    segs = tv.plan_segments(script, tts.timeline, P).segments
+    seg = next(s for s in segs if s.speaker == "cau_vang" and s.reactions)
+    prompt = tv.talk_prompt(seg, script, bible)
+    assert "listens with mouth closed and slowly opens her debt ledger without looking up" in prompt
+    other = next(c for c in script.characters if c not in ("cau_vang", "ba_tam"))
+    assert other in script.characters and prompt.count("listens with mouth closed") == len(script.characters) - 1
