@@ -30,12 +30,12 @@
 | Bộ diễn viên AI, bối cảnh, biển cổng | Xong, đã commit |
 | Góc máy Qwen quán trà đá | Người dùng đồng ý ("ổn đó"). Còn lệch: `reverse` gần như lật gương, `medium` ra góc trên cao |
 | Góc máy 13 bối cảnh còn lại | Người dùng đã duyệt (sửa 2 pose lệch rồi sinh). Chưa sinh (~30–60s/ảnh): `vcu assets generate --backend comfyui --only angles --id <bối cảnh>` |
-| Khung cả nhóm tập 1 (Phantom) | Bản 30 bước: đúng 3 nhân vật + quán trà đá nhưng màu gắt, nhân vật nhỏ, Mèo Mướp đứng. Đang render bản chỉnh (20 bước) → `assets/stages/quan_tra_da_dau_ngo/`, xem `output/trial/sheet3.png`; **phải xem trước khi dùng** |
+| Khung cả nhóm tập 1 (Phantom) | Bản 20 bước HỎNG (đã loại). Đề xuất dùng bản 30 bước đã cắt khung + dịu màu: `output/trial/stage_fixed.png` — **chờ người dùng duyệt**, duyệt xong chép vào `assets/stages/quan_tra_da_dau_ngo/cau_vang-meo_muop-ba_tam.png` (engine dùng nguyên) và commit |
 | InfiniteTalk | Đã chạy 1 đoạn 5s (~16 phút). **Chưa nghiệm thu khớp miệng / đúng người nói**. Cảnh `beat` chưa thử GPU |
 | Tập 1 hoàn chỉnh bằng video AI | Chưa render (ước tính 3–4 giờ) |
 
 ## Việc tiếp theo (theo thứ tự)
-1. Xem khung cả nhóm mới; chỉ giữ file đạt trong `assets/stages/` (xóa bản hỏng), rồi commit.
+1. Chờ duyệt khung cả nhóm (bảng trên), chép vào `assets/stages/`, commit.
 2. Render thử 1 đoạn thoại từ khung đó (`output/trial/talk.py` trên máy local), nghe + xem khớp miệng; gửi người dùng duyệt.
    Nếu thứ tự chỗ ngồi sai thì mặt nạ người nói sẽ sai (giả định trái → phải theo `script.characters`).
 3. Viết lại kịch bản tập 1 theo quy tắc điện ảnh (thêm `reactions`, `beat`, `sources`, `fact_basis`; qua
