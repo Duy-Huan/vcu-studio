@@ -19,7 +19,7 @@ from vcu_studio.core.models import WorldBible
 from vcu_studio.core.runner import Runner
 from vcu_studio.core.script_models import DialogueLine, EpisodeScript
 from vcu_studio.core.voice_profiles import load_profiles, timbre_filter
-from vcu_studio.core.vram_guard import NullProbe, NvmlProbe, VramGuard, default_release
+from vcu_studio.core.vram_guard import STAGE_MB, NullProbe, NvmlProbe, VramGuard, default_release
 from vcu_studio.engines import lipsync_engine, tts_engine, video_editor
 from vcu_studio.engines.image_gen import HttpxClient, resolve_season
 from vcu_studio.engines.lipsync_engine import LipsyncBackend
@@ -75,7 +75,12 @@ def make_deps(cfg: StudioConfig, root: Path, runner: Runner, dry_run: bool) -> P
         if dry_run
         else lipsync_engine.make_lipsync(cfg.lipsync_engine, runner, THIRD_PARTY),
         aligner=video_editor.PassthroughAligner() if dry_run else video_editor.WhisperAligner(),
-        guard=VramGuard(NullProbe() if dry_run else NvmlProbe(), default_release()),
+        # edge-tts is an online service: it needs no VRAM, even while ComfyUI keeps its models loaded.
+        guard=VramGuard(
+            NullProbe() if dry_run else NvmlProbe(),
+            default_release(),
+            {**STAGE_MB, "tts": 0} if cfg.tts_engine == "edge_tts" else STAGE_MB,
+        ),
         prefer_gpu=not dry_run,
         fast=dry_run,
         fps=12 if dry_run else 30,

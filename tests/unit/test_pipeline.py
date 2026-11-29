@@ -201,3 +201,11 @@ def test_real_renders_use_the_video_engine_by_default(root: Path) -> None:
     assert isinstance(make_deps(StudioConfig(), root, FakeRunner(), dry_run=False).video, TalkVideoEngine)
     still = StudioConfig(video_engine="kenburns")
     assert make_deps(still, root, FakeRunner(), dry_run=False).video is None
+
+
+def test_online_tts_needs_no_gpu_memory(root: Path) -> None:
+    """ComfyUI keeps models loaded between jobs; edge-tts must not be refused for lack of VRAM."""
+    online = make_deps(StudioConfig(tts_engine="edge_tts"), root, FakeRunner(), dry_run=False)
+    assert online.guard.requirements["tts"] == 0 and online.guard.requirements["whisper"] > 0
+    local = make_deps(StudioConfig(tts_engine="f5_tts"), root, FakeRunner(), dry_run=False)
+    assert local.guard.requirements["tts"] >= 4000
