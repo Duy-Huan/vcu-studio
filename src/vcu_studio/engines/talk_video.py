@@ -24,7 +24,7 @@ from vcu_studio.core.models import WorldBible
 from vcu_studio.core.runner import Runner
 from vcu_studio.core.script_models import EpisodeScript
 from vcu_studio.engines import scene_angles as sa
-from vcu_studio.engines.image_gen import SCENE_PROMPTS, appearance_of
+from vcu_studio.engines.image_gen import SCENE_PROMPTS, CameraModels, appearance_of
 from vcu_studio.engines.satire_craft import GESTURES
 from vcu_studio.engines.shot_director import BASE_TAIL_SEC, Shot, ShotPlan
 from vcu_studio.engines.tts_engine import TimelineEntry, TtsResult
@@ -219,6 +219,18 @@ def cast_prompt(script: EpisodeScript, bible: WorldBible, angle: str | None = No
         "group shot: together they fill the frame, seen from the knees up, faces large and clear, natural soft "
         "colours, gentle overcast daylight. "
         f"{camera}The place: {SCENE_PROMPTS.get(location.id, location.name)} Static camera."
+    )
+
+
+def stage_angle_prompt(script: EpisodeScript, bible: WorldBible, angle: str) -> str:
+    """3D camera re-projection prompt: keep the exact cast & spatial layout from image1 inside image2's angle."""
+    location = next(loc for loc in bible.locations if loc.id == script.location_id)
+    return (
+        f"{sa.POSES[angle]}. Re-photograph the exact 3D scene and characters from image1 from this new camera "
+        f"angle, anchored naturally inside the matching location view in image2 ({sa.ANGLES[angle]}). "
+        f"{_cast_text(script, bible)} Keep every character's exact face, fur, clothing, props, and 3D relative "
+        f"positions from image1 consistent in space; natural overcast daylight matching "
+        f"{SCENE_PROMPTS.get(location.id, location.name)}."
     )
 
 
@@ -471,6 +483,47 @@ def silent_workflow(start_image: str, prompt: str, frames: int, seed: int, model
     return g.nodes
 
 
+def stage_angle_workflow(
+    stage_name: str, scene_angle_name: str, prompt: str, seed: int, models: CameraModels
+) -> dict[str, Any]:
+    """3D multi-angle stage projection: Qwen-Image-Edit 2511 + multiple-angles LoRA with master stage + scene angle."""
+    g = _Graph()
+    unet = g.add("UNETLoader", unet_name=models.unet, weight_dtype="default")
+    fast = g.add("LoraLoaderModelOnly", model=unet, lora_name=models.speed_lora, strength_model=1.0)
+    angled = g.add("LoraLoaderModelOnly", model=fast, lora_name=models.angle_lora, strength_model=0.9)
+    aura = g.add("ModelSamplingAuraFlow", model=angled, shift=3.1)
+    model = g.add("CFGNorm", model=aura, strength=1.0)
+    clip = g.add("CLIPLoader", clip_name=models.clip, type="qwen_image")
+    vae = g.add("VAELoader", vae_name=models.vae)
+    img1 = g.add("FluxKontextImageScale", image=g.add("LoadImage", image=stage_name))
+    img2 = g.add("FluxKontextImageScale", image=g.add("LoadImage", image=scene_angle_name))
+    pos_raw = g.add("TextEncodeQwenImageEditPlus", clip=clip, vae=vae, image1=img1, image2=img2, prompt=prompt)
+    neg_raw = g.add("TextEncodeQwenImageEditPlus", clip=clip, vae=vae, image1=img1, image2=img2, prompt="")
+    pos = g.add(
+        "FluxKontextMultiReferenceLatentMethod", conditioning=pos_raw, reference_latents_method="index_timestep_zero"
+    )
+    neg = g.add(
+        "FluxKontextMultiReferenceLatentMethod", conditioning=neg_raw, reference_latents_method="index_timestep_zero"
+    )
+    latent = g.add("EmptySD3LatentImage", width=WIDTH, height=HEIGHT, batch_size=1)
+    sampled = g.add(
+        "KSampler",
+        model=model,
+        positive=pos,
+        negative=neg,
+        latent_image=latent,
+        seed=seed,
+        steps=4,
+        cfg=1.0,
+        sampler_name="euler",
+        scheduler="simple",
+        denoise=1.0,
+    )
+    decoded = g.add("VAEDecode", samples=sampled, vae=vae)
+    g.add("SaveImage", filename_prefix="vcu_stage", images=decoded)
+    return g.nodes
+
+
 def verify_segment_clip(clip: Path, frame: Path, min_bytes: int = MIN_CLIP_BYTES) -> str | None:
     """Reject tiny or blank/solid-color clips before they ever enter the final edit."""
     size = clip.stat().st_size
@@ -530,7 +583,8 @@ class ComfyVideoClient:
         status = entry.get("status", {})
         if status.get("status_str") == "error":
             raise ComfyError(f"ComfyUI failed: {str(status.get('messages'))[-500:]}")
-        files = [f for node in entry["outputs"].values() for group in node.values() for f in group if _is_video(f)]
+        outputs = [f for node in entry["outputs"].values() for group in node.values() for f in group]
+        files = [f for f in outputs if _is_video(f)] or [f for f in outputs if _is_image(f)]
         if not files:
             raise ComfyError("ComfyUI produced no video")
         return self.http.get_bytes(f"{self.url}/view", {k: str(files[0][k]) for k in ("filename", "subfolder", "type")})
@@ -542,6 +596,10 @@ class ComfyVideoClient:
 
 def _is_video(item: Any) -> bool:
     return isinstance(item, dict) and str(item.get("filename", "")).endswith((".mp4", ".webm", ".mov"))
+
+
+def _is_image(item: Any) -> bool:
+    return isinstance(item, dict) and str(item.get("filename", "")).endswith((".png", ".jpg", ".jpeg", ".webp"))
 
 
 # ------------------------------------------------------------------ engine
@@ -560,24 +618,27 @@ class TalkVideoEngine:
         runner: Runner,
         cast_models: CastModels | None = None,
         talk_models: TalkModels | None = None,
+        camera_models: CameraModels | None = None,
     ) -> None:
         self.root, self.client, self.runner = root, client, runner
         self.cast_models = cast_models or CastModels()
         self.talk_models = talk_models or TalkModels()
+        self.camera_models = camera_models or CameraModels()
 
     def render(
         self, script: EpisodeScript, tts: TtsResult, bible: WorldBible, policy: DurationPolicy, work: Path
     ) -> ShotPlan:
         """Render every turn to a clip; finished clips are reused, so an interrupted render resumes."""
         plan = plan_segments(script, tts.timeline, policy)
-        angles: list[str | None] = [None, *sorted({s.angle for s in plan.segments if s.angle})]
-        references = {a: [self.root / rel for rel in cast_references(script, bible, a)] for a in angles}
-        for ref in (r for refs in references.values() for r in refs):
+        angles = sorted({s.angle for s in plan.segments if s.angle})
+        master_refs = [self.root / rel for rel in cast_references(script, bible, None)]
+        angle_scenes = {a: self.root / sa.angle_path(script.location_id, a) for a in angles}
+        for ref in [*master_refs, *angle_scenes.values()]:
             if not ref.exists():
                 raise TalkVideoError(f"missing asset: {ref.relative_to(self.root)}")
         work.mkdir(parents=True, exist_ok=True)
         try:
-            return self._render(script, tts, bible, plan, references, work)
+            return self._render(script, tts, bible, plan, master_refs, angle_scenes, work)
         finally:
             self.client.free()
 
@@ -587,10 +648,14 @@ class TalkVideoEngine:
         tts: TtsResult,
         bible: WorldBible,
         plan: SegmentPlan,
-        references: dict[str | None, list[Path]],
+        master_refs: list[Path],
+        angle_scenes: dict[str, Path],
         work: Path,
     ) -> ShotPlan:
-        stages = {a: self._group_frame(script, bible, refs, work, a) for a, refs in references.items()}
+        master_stage = self._group_frame(script, bible, master_refs, work, None)
+        stages: dict[str | None, Path] = {None: master_stage}
+        for angle, scene_angle in angle_scenes.items():
+            stages[angle] = self._angle_stage(script, bible, master_stage, scene_angle, angle)
         silence = work / "silence.wav"
         self.runner.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono", "-t", "0.500", str(silence)])
         shots: list[Shot] = []
@@ -639,6 +704,26 @@ class TalkVideoEngine:
         frame = work / f"group_{key}_group.png"
         self.runner.run(["ffmpeg", "-y", "-i", str(clip), "-frames:v", "1", "-update", "1", str(frame)])
         return frame
+
+    def _angle_stage(
+        self, script: EpisodeScript, bible: WorldBible, master_stage: Path, scene_angle: Path, angle: str
+    ) -> Path:
+        approved = self.root / approved_stage_path(script.location_id, script.characters, angle)
+        if approved.exists():
+            return approved
+        prompt = stage_angle_prompt(script, bible, angle)
+        key = _digest("stage_3d", angle, prompt, master_stage.read_bytes(), scene_angle.read_bytes())
+        stage_png = self.root / STAGE_DIR / script.location_id / f"stage_{key}@{angle}.png"
+        if not stage_png.exists():
+            stage_png.parent.mkdir(parents=True, exist_ok=True)
+            stage_name = self.client.upload(master_stage, f"{key}_master_{master_stage.name}")
+            scene_name = self.client.upload(scene_angle, f"{key}_scene_{scene_angle.name}")
+            self._generate(
+                stage_png,
+                int(key[:8], 16),
+                lambda s: stage_angle_workflow(stage_name, scene_name, prompt, s, self.camera_models),
+            )
+        return stage_png
 
     def _check_clip(self, clip: Path, probe: Path) -> str | None:
         self.runner.run(["ffmpeg", "-y", "-sseof", "-0.2", "-i", str(clip), "-update", "1", str(probe)])

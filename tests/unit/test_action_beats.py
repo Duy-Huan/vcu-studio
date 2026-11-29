@@ -75,13 +75,29 @@ def test_angle_beats_get_their_own_group_frame_and_do_not_break_continuity(setup
     plan = tv.TalkVideoEngine(tmp_path, client, FakeRunner()).render(script, tts, bible, P, tmp_path / "w")
     beat = next(s for s in tv.plan_segments(script, tts.timeline, P).segments if s.beat)
     casts = [g for g in client.graphs if any(n["class_type"] == "WanPhantomSubjectToVideo" for n in g.values())]
-    assert len(casts) == 2  # the main stage and the low angle
+    stage_3d = [g for g in client.graphs if any(n["class_type"] == "TextEncodeQwenImageEditPlus" for n in g.values())]
+    assert len(casts) == 1 and len(stage_3d) == 1  # 1 master stage + 1 3D-projected low_angle stage
     main = plan.shots[0].image
     assert plan.shots[beat.index].image != main
+    assert plan.shots[beat.index].image.endswith("@low_angle.png")
     after = plan.shots[beat.index + 1]
     assert after.image.endswith(f"seg_{beat.index - 1:03d}_last.png")  # back to the main camera where it left off
     assert sa.angle_path(loc.id, "low_angle") in str(tv.cast_references(script, bible, "low_angle"))
     assert sa.ANGLES["low_angle"] in tv.cast_prompt(script, bible, "low_angle")
+    # Second run reuses cached 3D angle stage PNG without calling Qwen-Image-Edit again
+    again = FakeClient()
+    tv.TalkVideoEngine(tmp_path, again, FakeRunner()).render(script, tts, bible, P, tmp_path / "w2")
+    assert not any(n["class_type"] == "TextEncodeQwenImageEditPlus" for g in again.graphs for n in g.values())
+    # Human-approved angle stage bypasses 3D projection completely
+    approved_angle = tmp_path / tv.approved_stage_path(script.location_id, script.characters, "low_angle")
+    approved_angle.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", (tv.WIDTH, tv.HEIGHT), "green").save(approved_angle)
+    approved_client = FakeClient()
+    approved_plan = tv.TalkVideoEngine(tmp_path, approved_client, FakeRunner()).render(
+        script, tts, bible, P, tmp_path / "w3"
+    )
+    assert approved_plan.shots[beat.index].image == str(approved_angle)
+    assert not any(n["class_type"] == "TextEncodeQwenImageEditPlus" for g in approved_client.graphs for n in g.values())
 
 
 def test_the_director_writes_each_listeners_reaction(setup) -> None:  # type: ignore[no-untyped-def]

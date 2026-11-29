@@ -281,9 +281,11 @@ def _done(status: str = "success", outputs: dict[str, Any] | None = None) -> dic
 
 def test_comfy_client(tmp_path: Path) -> None:
     video = {"9": {"images": [{"filename": "v.mp4", "subfolder": "", "type": "output"}]}}
-    http = FakeHttp([{}, _done(outputs=video)])
+    image = {"9": {"images": [{"filename": "stage.png", "subfolder": "", "type": "output"}]}}
+    http = FakeHttp([{}, _done(outputs=video), _done(outputs=image)])
     client = tv.ComfyVideoClient("http://x/", http, sleep=lambda _s: None)
     assert client.run({}) == b"v.mp4"
+    assert client.run({}) == b"stage.png"
     (tmp_path / "a.png").write_bytes(b"1")
     assert client.upload(tmp_path / "a.png", "a.png") == "a.png"
     assert client.upload(tmp_path / "a.png", "b.png") == "sub/b.png"
@@ -413,3 +415,18 @@ def test_spoken_line_can_switch_camera_angle_and_prompts_allow_dynamic_movement(
     twist_seg = next(s for s in segs if s.layer == "twist" and s.speaker)
     assert twist_seg.angle == "reverse"
     assert "stand up, lean in" in tv.talk_prompt(twist_seg, angled, bible)
+
+
+def test_stage_angle_workflow_and_prompt_project_master_into_3d_angle(setup) -> None:  # type: ignore[no-untyped-def]
+    bible, script, _ = setup
+    prompt = tv.stage_angle_prompt(script, bible, "side_left")
+    assert "<sks> left side view" in prompt and "image1" in prompt and "image2" in prompt
+    assert "3D relative positions" in prompt
+    wf = tv.stage_angle_workflow("master.png", "side_left.png", prompt, 42, tv.CameraModels())
+    nodes = list(wf.values())
+    assert sum(n["class_type"] == "LoadImage" for n in nodes) == 2
+    assert sum(n["class_type"] == "LoraLoaderModelOnly" for n in nodes) == 2
+    encodes = [n for n in nodes if n["class_type"] == "TextEncodeQwenImageEditPlus"]
+    assert len(encodes) == 2 and all("image1" in e["inputs"] and "image2" in e["inputs"] for e in encodes)
+    assert next(n for n in nodes if n["class_type"] == "KSampler")["inputs"]["seed"] == 42
+    assert any(n["class_type"] == "SaveImage" for n in nodes)

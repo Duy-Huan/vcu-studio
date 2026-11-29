@@ -1,4 +1,15 @@
 # Changelog
+## [1.4.0] - 2026-11-29
+- **Chuyển cảnh 3D đồng nhất không gian & nhân vật theo từng góc máy (`engines/talk_video.py`):**
+  - Sinh **1 master stage chuẩn duy nhất** bằng Phantom-Wan (hoặc dùng ảnh stage đã duyệt), cố định bố cục không gian 3D
+    của cả nhóm nhân vật.
+  - Mọi góc máy chuyển cảnh (`medium`, `side_left`, `side_right`, `low_angle`, `reverse`) được dựng bằng
+    `stage_angle_workflow` (`Qwen-Image-Edit 2511` + `multiple-angles LoRA`, 4 bước) truyền đồng thời `image1` (master
+    stage) và `image2` (`assets/scenes/<loc>/<angle>.png`), giúp đồng nhất nhân vật, trang phục và vị trí 3D giữa các
+    stage khác nhau đồng thời rút ngắn thời gian dựng stage phụ từ ~45 phút xuống ~30 giây.
+  - Hỗ trợ nhận đầu ra ảnh PNG trực tiếp trong `ComfyVideoClient` và cache `assets/stages/<loc>/stage_<key>@<angle>.png`
+    để tái sử dụng giữa các tập.
+
 ## [1.3.0] - 2026-11-29
 - **Hệ thống âm thanh môi trường & đạo cụ miễn phí (`engines/sfx_synth.py`):** tự động tổng hợp 12 file WAV không bản
   quyền bằng Python stdlib (0 VRAM) vào `assets/sfx/` — gồm gió tre, chim vườn, sông Tam Kỳ, mưa làng quê, xe máy chạy

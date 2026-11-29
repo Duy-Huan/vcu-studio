@@ -109,6 +109,10 @@ FLUX Kontext *từ master* (`scripts/vcu-container.sh models kontext`): 5 góc t
 Master đã khóa không bao giờ bị sinh lại (kể cả `--overwrite`); ảnh dẫn xuất của nhân vật chưa khóa bị `blocked`;
 master bị sửa sau khi khóa → lỗi. Agent **không tự lock/unlock** — chỉ khi người dùng duyệt. Video chỉ dựng từ bộ ảnh đã khóa.
 Mỗi tập cần keyframe nhân vật đúng bối cảnh (cũng sinh từ master): `vcu assets generate --only keyframes --location <loc> --id <char>`.
-Mỗi bối cảnh có 8 góc máy (`--only angles`, `engines/scene_angles.py`) dẫn xuất bằng Kontext từ ảnh bối cảnh gốc,
-lưu ở `assets/scenes/<id>/`; shot director dùng chúng cho cutaway và đoạn kết nhiều góc.
+Mỗi bối cảnh có bộ góc máy (`--only angles`, `engines/scene_angles.py`) dẫn xuất từ ảnh bối cảnh gốc,
+lưu ở `assets/scenes/<id>/<angle>.png`. Trong luồng dựng phim chính thức (`engines/talk_video.py`), mỗi nhóm nhân vật
+chỉ dựng **1 master stage 3D duy nhất** (Phantom-Wan hoặc ảnh đã duyệt); các góc máy chuyển cảnh (`low_angle`,
+`reverse`, `side_left`, `side_right`, `medium`) được chiếu lại không gian 3D bằng `Qwen-Image-Edit 2511` +
+`multiple-angles LoRA` (`stage_angle_workflow`) ghép đồng thời master stage (`image1`) và ảnh góc bối cảnh tương ứng
+(`image2`) để đồng nhất hoàn toàn nhân vật và vị trí 3D qua từng stage (cache tại `assets/stages/<loc>/stage_*@<angle>.png`).
 Mùa (`config.season`, mặc định `auto` theo tháng) đổi cả prompt lẫn grade hậu kỳ `huong_tra_<season>`.
