@@ -11,3 +11,17 @@
 - Bối cảnh nhiều góc máy: `--only angles` sinh 8 góc/bối cảnh (flycam, cao, thấp, ngược, hai bên, trung cảnh, cận chi tiết) bằng Kontext từ ảnh gốc vào `assets/scenes/<id>/` + sheet + manifest; shot director chèn cutaway đầu hồi twist/post-credit (lip-sync tua `-ss` đúng chỗ) và đoạn kết đổi góc ≤ 4s với chuyển động máy riêng.
 - Biển cổng làng ghi đúng "HƯƠNG TRÀ" (cấm chữ Hán, vẽ lại chữ bằng Pillow).
 - Bộ tool nghệ thuật (định vị: châm biếm xã hội từ tin thời sự chính thống): MCP `analyze_news_for_satire`, `plan_episode_story`, `get_dialogue_guide`, `review_script_craft`, `plan_shot_actions` + `vcu craft analyze|plan|voices|review|actions`; nguồn RSS chỉ báo chính thống (thêm VietnamPlus, Nhân Dân, VTV); kịch bản có `sources`, `fact_basis`, `action`.
+
+### 2026-11-29 (bàn giao: [docs/HANDOFF.md](docs/HANDOFF.md))
+- **BREAKING — Studio tách biệt:** `vcu-container.sh studio build --output <thư mục>` dựng `vcu-studio-app` (Claude CLI, `agy`,
+  Codex, MCP, mã nguồn; user thường; mô hình chỉ đọc). Container dev đổi tên `vcu-studio-dev`. MCP chỉ stdio trong container;
+  bỏ SSE, MCP bundle `packaging/`, `install-mcp`, `.mcp.json`. Quyền thư mục video bằng ACL (`keep-id` không chạy cùng GPU).
+- **Kho lưu:** `--podman` / `--podman-mnt` (mặc định ưu tiên `podman-mnt`); máy local đã chuyển sang `podman-mnt`.
+- **Video sitcom nói chuyện (`engines/talk_video.py`):** Phantom-Wan dựng khung cả nhóm từ asset → Wan I2V + InfiniteTalk
+  khớp miệng/cử chỉ theo từng lượt thoại, mặt nạ người nói, người nghe có biểu cảm riêng; cảnh hành động `beat` và
+  `reactions` trong kịch bản; khung nhóm lưu `assets/stages/` dùng lại; lỗi 3 lần → `I2V_FAILED`, không thay bằng ảnh tĩnh.
+- **Góc máy:** 5 góc/bối cảnh bằng Qwen-Image-Edit 2511 + LoRA đổi góc (thay FLUX Kontext). Quán trà đá đã nghiệm thu.
+- **Giọng:** giữ edge_tts; 7 giọng nam cố định âm sắc riêng (`VoiceProfile.timbre`).
+- **Nội dung:** cốt truyện mùa 1 (10 tập) đã duyệt; skill `vcu-director` thêm quy tắc kể chuyện điện ảnh.
+- **Mô hình:** `models flow` tải đủ bộ của flow chính; `build` tự chạy.
+- Asset: bộ diễn viên AI 10 nhân vật; sửa biển cổng làng "HƯƠNG TRÀ"; góc máy quán trà đá.
