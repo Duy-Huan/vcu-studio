@@ -19,8 +19,8 @@ from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.engines.character_model import grid
 
 ANGLES: dict[str, str] = {
-    "low_angle": "dramatic low angle from just above the ground looking up, the ground close in the foreground, trees "
-    "and roofs towering against the sky",
+    "low_angle": "very low camera placed 30 centimetres above the ground and tilted upward, the foreground furniture "
+    "looming large and seen from below its top, trees and roofs towering against the sky",
     "reverse": "reverse shot: the camera turned around 180 degrees, looking back the other way from the middle of the "
     "place towards where the original camera stood",
     "side_left": "view from the left side of the place, the camera moved 90 degrees around to the left",

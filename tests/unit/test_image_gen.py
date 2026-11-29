@@ -573,7 +573,9 @@ def test_scene_angle_requests(bible) -> None:  # type: ignore[no-untyped-def]
     for r in river:
         assert r.kind == "angle" and r.reference == master
         assert r.out_path == sa.angle_path("ben_song_tam_ky", r.shot.removeprefix("angle_"))
-        assert image_gen.KEEP_PLACE in r.prompt and image_gen.VIETNAMESE_SIGNS in r.prompt
+        # the stage props stay in view, and nothing invites the model to invent (garbled) signs
+        assert image_gen.KEEP_PLACE in r.prompt and image_gen.KEEP_PROPS in r.prompt
+        assert image_gen.VIETNAMESE_SIGNS not in r.prompt and image_gen.NO_NEW_LETTERING in r.prompt
         assert sa.ANGLES[r.shot.removeprefix("angle_")] in r.prompt and "leafless" in r.prompt
         assert r.negative == image_gen.SCENE_NEGATIVE and (r.width, r.height) == (1080, 1920)
     assert len({r.seed for r in river}) == len(sa.ANGLES)

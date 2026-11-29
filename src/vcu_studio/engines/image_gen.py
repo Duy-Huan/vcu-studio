@@ -65,6 +65,11 @@ KEEP_PLACE = (
     "Keep this exact same real place: same trees, same houses, roofs and walls, same road, river and props, same "
     "season, weather and light, still empty with no people and no animals. Only the camera position changes."
 )
+KEEP_PROPS = (
+    "The main foreground furniture and objects of the original picture (tables, stools, stalls, tools, vehicles and "
+    "what is on them) are all still there and clearly visible in the lower middle of the new view."
+)
+NO_NEW_LETTERING = "The walls, wires and sky stay plain: only decorations that are already in the original picture."
 STUDIO_BACKDROP = "plain flat light grey seamless studio background, soft even studio lighting"
 HERO_BACKDROP = (
     "in a photorealistic real-world street scene of Huong Tra village, Vườn Cừa (Vuon Cua), Tam Ky, Quang Nam, "
@@ -456,8 +461,8 @@ def build_requests(
                         kind="angle",
                         shot=f"angle_{angle}",
                         title=loc.name,
-                        prompt=f"{KEEP_PLACE} Move the camera to a {view}. Photorealistic, natural light, 35mm film "
-                        f"look, 9:16 vertical. {season_look} {VIETNAMESE_SIGNS}.",
+                        prompt=f"{KEEP_PLACE} Move the camera to a {view}. {KEEP_PROPS} {NO_NEW_LETTERING} "
+                        f"Photorealistic, natural light, 35mm film look, 9:16 vertical. {season_look}",
                         negative=SCENE_NEGATIVE,
                         seed=_seed(loc.id, f"angle_{angle}"),
                         out_path=sa.angle_path(loc.id, angle),
