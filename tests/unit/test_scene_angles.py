@@ -21,7 +21,9 @@ def test_paths_and_coverage() -> None:
     assert all(view and view[0].islower() for view in sa.ANGLES.values())
     assert set(sa.POSES) == set(sa.ANGLES)
     assert len(set(sa.POSES.values())) == len(sa.POSES)  # five really different camera positions
-    assert sa.POSES["reverse"] == "<sks> back view eye-level shot wide shot"
+    # tea stall review 2026-11-29: a straight "back view" came out as a mirror image, "elevated" looked from the roof
+    assert sa.POSES["reverse"] == "<sks> back-right quarter view eye-level shot wide shot"
+    assert sa.POSES["medium"] == "<sks> front-left quarter view eye-level shot medium shot"
 
 
 def test_every_angle_has_a_camera_move() -> None:

@@ -33,10 +33,10 @@ ANGLES: dict[str, str] = {
 # Camera positions in the exact prompt format of the multiple-angles LoRA: <sks> azimuth elevation distance.
 POSES: dict[str, str] = {
     "low_angle": "<sks> front-right quarter view low-angle shot medium shot",
-    "reverse": "<sks> back view eye-level shot wide shot",
+    "reverse": "<sks> back-right quarter view eye-level shot wide shot",
     "side_left": "<sks> left side view eye-level shot wide shot",
     "side_right": "<sks> right side view eye-level shot wide shot",
-    "medium": "<sks> front-left quarter view elevated shot medium shot",
+    "medium": "<sks> front-left quarter view eye-level shot medium shot",
 }
 
 
