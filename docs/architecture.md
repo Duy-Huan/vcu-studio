@@ -264,3 +264,9 @@ WebSocket đọc `job_logs` theo con trỏ id tăng dần mỗi giây và đóng
 - JoyVASA/LivePortrait **không thuộc flow chính** (chỉ dùng cho bản nháp `video_engine: kenburns`).
 - Giấy phép: bước 3 là Apache-2.0. FLUX.1-dev và Kontext dùng giấy phép phi thương mại cho trọng số (ảnh đầu ra có điều
   khoản riêng) — cần đọc lại trước khi bật kiếm tiền. Giấy phép bước 5–6 cần kiểm tra theo trang từng mô hình.
+
+**Sinh một lần, dùng mãi (asset):** master + bộ diễn viên (`assets/characters/`), bối cảnh + góc máy (`assets/scenes/`),
+khung cả nhóm theo (dàn diễn viên, bối cảnh, góc máy) (`assets/stages/<bối cảnh>/`). File đã có thì không sinh lại.
+**Mỗi tập chỉ làm:** kịch bản → giọng → video thoại/hành động (bước 6) → phụ đề và dựng (bước 7).
+Tổ hợp nhân vật hoặc bối cảnh mới sẽ dựng thêm khung nhóm một lần. Đổi mô tả bối cảnh, mô tả nhân vật hay ảnh tham
+chiếu thì khung được dựng lại.

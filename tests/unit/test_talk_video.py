@@ -304,3 +304,17 @@ def test_male_and_female_characters_get_different_voices(setup) -> None:  # type
     for c in bible.characters:
         expected = "vi-VN-HoaiMyNeural" if c.id in female else "vi-VN-NamMinhNeural"
         assert c.voice.edge_voice == expected, c.id
+
+
+def test_group_stage_is_a_shared_asset_rendered_only_once(setup, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    """Same cast at the same place (and camera) in a later episode reuses the stage: only the talking is rendered."""
+    bible, script, tts = setup
+    _art(tmp_path, bible, script)
+    first = FakeClient()
+    tv.TalkVideoEngine(tmp_path, first, FakeRunner()).render(script, tts, bible, P, tmp_path / "ep_001")
+    stages = list((tmp_path / "assets" / "stages" / script.location_id).glob("group_*.mp4"))
+    assert len(stages) == 1
+    later = FakeClient()
+    tv.TalkVideoEngine(tmp_path, later, FakeRunner()).render(script, tts, bible, P, tmp_path / "ep_002")
+    assert len(later.graphs) == len(first.graphs) - 1
+    assert not any(n["class_type"] == "WanPhantomSubjectToVideo" for g in later.graphs for n in g.values())

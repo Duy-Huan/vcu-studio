@@ -38,6 +38,7 @@ ESTABLISH_MIN_SEC = 0.4
 MAX_REFERENCES = 4  # Phantom's limit
 GROUP_FRAMES = 49
 ATTEMPTS = 3
+STAGE_DIR = "assets/stages"  # rendered cast stages, generated once and committed like other assets
 SEED_STEP = 1000
 STEPS = 6  # talking clips, with the lightx2v step-distilled LoRA
 # The cast clip is rendered once per episode at full quality: identity depends on Phantom's dual guidance.
@@ -561,8 +562,10 @@ class TalkVideoEngine:
     ) -> Path:
         prompt = cast_prompt(script, bible, angle)
         key = _digest(prompt, *(r.read_bytes() for r in references))
-        clip = work / f"group_{key}.mp4"
+        # A shared asset: any later episode with the same cast, place and camera reuses it.
+        clip = self.root / STAGE_DIR / script.location_id / f"group_{key}.mp4"
         if not clip.exists():
+            clip.parent.mkdir(parents=True, exist_ok=True)
             names = [self.client.upload(ref, f"{key}_{i}_{ref.name}") for i, ref in enumerate(references)]
             self._generate(clip, int(key[:8], 16), lambda s: cast_workflow(names, prompt, s, self.cast_models))
         frame = work / f"group_{key}_group.png"
