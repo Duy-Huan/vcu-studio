@@ -21,6 +21,9 @@ Hard constraints cho mọi AI Agent (Claude Code / Antigravity / Codex). `CLAUDE
 - **Cấm** `pip install`, `pytest`, `ruff`, `mypy`, `python -m vcu_studio`, `vcu ...` trực tiếp trên host hoặc trong
   sandbox `ai-agents`. Không tạo venv trên host. Không cài GPU lib lên host.
 - Đầu mỗi phiên (sau bước 0b): `scripts/vcu-container.sh up` (tự build image nếu chưa có).
+- **Kiểm tra trước & ưu tiên `podman-mnt`:** Luôn chạy `podman-mnt ps` (`-a`) và `podman ps` (`-a`) trước để kiểm tra
+  container đã được build/tồn tại chưa — nếu đã có thì tái sử dụng môi trường đang có, **không build lại**. Luôn ưu tiên
+  dùng `podman-mnt` (lưu dữ liệu container trên ổ mount `/mnt/nvme1n1p1`).
 - Đổi dependency → sửa `pyproject.toml` (nguồn duy nhất), rồi `scripts/vcu-container.sh rm && scripts/vcu-container.sh build && scripts/vcu-container.sh up`.
   Không `pip install` tay trong container để "chữa cháy" — sẽ mất khi tạo lại container.
 - Báo cáo kết quả test/CI chỉ hợp lệ khi chạy trong container. Nếu container không lên được: dừng lại và báo người dùng,
@@ -37,8 +40,7 @@ Adapter phần cứng/ngoài (CUDA, FFmpeg, Playwright, RSS, ComfyUI) đi qua Pr
 Đọc `skills/` trước mỗi task; cập nhật `## Evolution Log & Pitfalls` trong cùng commit khi gặp bài học mới.
 
 ## 4. Git
-`main` = release gắn tag `vX.Y.Z`, cấm commit trực tiếp. `dev` = tích hợp. Conventional Commits.
-(Phiên cloud hiện tại commit lên nhánh được giao `claude/clever-faraday-ay1h8o`.)
+`main` = release gắn tag `vX.Y.Z`, cấm commit trực tiếp. `dev` = nhánh tích hợp hiện tại. Conventional Commits.
 
 ## 5. Vũ trụ Vườn Cừa
 Kênh TikTok: **Anh em Vườn Cừa**. Mỗi tập độc lập nhưng phải: trả 1 `open_setup` cũ, cài 1 setup mới ở Post-Credit,

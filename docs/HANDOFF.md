@@ -18,7 +18,7 @@
 ## Môi trường
 - `vcu-studio-dev` (dev, mount repo) và `vcu-studio` (sản xuất, `Containerfile.studio`). Kho: `podman-mnt`.
 - Mọi lệnh dev: `scripts/vcu-container.sh exec|ci`. TDD, coverage 100%, ruff, mypy strict.
-- Nhánh `claude/clever-faraday-ay1h8o`, PR #2 (đang mở). `git fetch` + `pull --ff-only` trước khi làm.
+- Nhánh `dev` (đã đổi tên từ `claude/clever-faraday-ay1h8o`). `git fetch` + `pull --ff-only` trước khi làm.
 - `agy` cài bằng `curl -fsSL https://antigravity.google/cli/install.sh | bash` (trong studio đã cài sẵn). `agy` đọc MCP ở
   `~/.gemini/config/mcp_config.json`.
 - Studio chưa cài cho người dùng (bản thử đã gỡ): `scripts/vcu-container.sh --podman-mnt studio build --output <thư mục trống>`.
@@ -29,20 +29,16 @@
 |---|---|
 | Bộ diễn viên AI, bối cảnh, biển cổng | Xong, đã commit |
 | Góc máy Qwen quán trà đá | Người dùng đồng ý ("ổn đó"). Còn lệch: `reverse` gần như lật gương, `medium` ra góc trên cao |
-| Góc máy 14 bối cảnh (70 ảnh) | Xong, đã commit. Đã xem: karaoke `reverse` sinh lại (seed +1). Còn lệch: `medium` ở đa số bối cảnh gần giống ảnh gốc; biển cổng ở `side_left` méo chữ (tránh dùng làm cận cảnh) |
-| Khung cả nhóm tập 1 (Phantom) | Bản 20 bước HỎNG (đã loại). Đề xuất dùng bản 30 bước đã cắt khung + dịu màu: `output/trial/stage_fixed.png` — **chờ người dùng duyệt**, duyệt xong chép vào `assets/stages/quan_tra_da_dau_ngo/cau_vang-meo_muop-ba_tam.png` (engine dùng nguyên) và commit |
-| InfiniteTalk | Đoạn 5s mới từ `stage_fixed.png` (~16 phút), xem bằng khung hình: đúng 3 nhân vật, chỉ Mèo Mướp há miệng + tay cử động, 2 con còn lại phản ứng. Lỗi nhìn thấy: màu/độ tương phản gắt dần, bàn tay Mèo Mướp có lúc biến dạng. **Chờ người dùng nghe khớp miệng.** Clip: `output/trial/thu_thoai_moi.mp4`. Cảnh `beat` chưa thử. Đã sửa: TTS online không đòi VRAM; edge_tts thử lại 6 lần |
-| Tập 1 hoàn chỉnh bằng video AI | Chưa render (ước tính 3–4 giờ) |
+| Góc máy 14 bối cảnh (70 ảnh) | Xong, đã commit & **chốt giữ nguyên** làm tư liệu bối cảnh fix cứng (không sinh lại) |
+| Khung cả nhóm tập 1 (Phantom) | Đã chốt từ `output/trial/stage_fixed.png` → `assets/stages/quan_tra_da_dau_ngo/cau_vang-meo_muop-ba_tam.png` (480x832, engine dùng nguyên) |
+| InfiniteTalk | Đoạn 5s demo `output/trial/thu_thoai_moi.mp4` đã được người dùng đánh giá khá ổn. Cảnh `beat` chưa thử GPU. Đã sửa: TTS online không đòi VRAM; edge_tts thử lại 6 lần |
+| Tập 1 hoàn chỉnh bằng video AI | Chưa viết kịch bản chính thức & chưa render (ước tính 3–4 giờ) |
 
 ## Việc tiếp theo (theo thứ tự)
-1. Chờ duyệt khung cả nhóm (bảng trên), chép vào `assets/stages/`, commit.
-2. Render thử 1 đoạn thoại từ khung đó (`output/trial/talk.py` trên máy local), nghe + xem khớp miệng; gửi người dùng duyệt.
-   Nếu thứ tự chỗ ngồi sai thì mặt nạ người nói sẽ sai (giả định trái → phải theo `script.characters`).
-3. Viết lại kịch bản tập 1 theo quy tắc điện ảnh (thêm `reactions`, `beat`, `sources`, `fact_basis`; qua
+1. Viết kịch bản tập 1 theo quy tắc điện ảnh (thêm `reactions`, `beat`, `sources`, `fact_basis`; qua
    `review_script_craft` ≥ 70 và cổng 61–90s) → người dùng duyệt. `tests/fixtures/sample_ep01.json` chỉ là mẫu test.
-4. Render tập 1 (`vcu render --script ...`, cần ComfyUI; chạy lại sẽ dùng tiếp clip đã xong), kiểm tra ≥ 61s.
-5. (Tùy chọn) đổi pose `medium` cho khác ảnh gốc hơn — thử 1 ảnh trước.
-6. Merge PR #2, phát hành v1.0.0 (`scripts/release.sh`) — hỏi người dùng trước khi merge.
+2. Render tập 1 (`vcu render --script ...`, cần ComfyUI; chạy lại sẽ dùng tiếp clip đã xong), kiểm tra ≥ 61s.
+3. Mở PR `dev` → `main` và phát hành v1.0.0 (`scripts/release.sh`) — hỏi người dùng trước khi merge.
 
 ## Giới hạn đã biết
 - Phantom tối đa 4 ảnh tham chiếu → tối đa 4 nhân vật/cảnh (`CAST_TOO_LARGE`); crossover 10 nhân vật chưa làm được.
