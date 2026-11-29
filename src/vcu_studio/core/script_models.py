@@ -12,6 +12,14 @@ Layer = Literal["hook", "banter", "twist", "post_credit"]
 LAYERS: tuple[Layer, ...] = ("hook", "banter", "twist", "post_credit")
 
 
+class ActionBeat(BaseModel):
+    """A short non-verbal shot right after a line, so the story moves (a chair snaps, someone storms in)."""
+
+    description: str = Field(min_length=1)  # what happens, in English: the video model follows it best
+    seconds: float = Field(default=3.0, ge=2.0, le=6.0)
+    angle: Literal["low_angle", "reverse", "side_left", "side_right", "medium"] | None = None  # None = main camera
+
+
 class DialogueLine(BaseModel):
     character_id: str
     text: str = Field(min_length=1)
@@ -19,6 +27,10 @@ class DialogueLine(BaseModel):
     emotion: str = "normal"
     vocal_fx: Literal["megaphone", "phone_call"] | None = None
     action: str | None = None  # body action for image-to-video ("đập bàn đứng dậy"); default from emotion
+    beat: ActionBeat | None = None
+
+    def beat_seconds(self) -> float:
+        return self.beat.seconds if self.beat else 0.0
 
 
 class EpisodeScript(BaseModel):
@@ -50,7 +62,11 @@ class EpisodeScript(BaseModel):
         return sum(len(line.text.split()) for _, line in self.ordered_lines())
 
     def pause_total(self) -> float:
-        return sum(line.pause_after_sec for _, line in self.ordered_lines())
+        return sum(line.pause_after_sec + line.beat_seconds() for _, line in self.ordered_lines())
 
     def layer_seconds(self, layer: Layer, words_per_sec: float) -> float:
-        return float(sum(len(x.text.split()) / words_per_sec + x.pause_after_sec for x in getattr(self, layer)))
+        return float(
+            sum(
+                len(x.text.split()) / words_per_sec + x.pause_after_sec + x.beat_seconds() for x in getattr(self, layer)
+            )
+        )

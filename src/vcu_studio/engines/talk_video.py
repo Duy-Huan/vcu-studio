@@ -23,6 +23,7 @@ from vcu_studio.core.duration_policy import DurationPolicy
 from vcu_studio.core.models import WorldBible
 from vcu_studio.core.runner import Runner
 from vcu_studio.core.script_models import EpisodeScript
+from vcu_studio.engines import scene_angles as sa
 from vcu_studio.engines.image_gen import SCENE_PROMPTS, appearance_of
 from vcu_studio.engines.satire_craft import GESTURES
 from vcu_studio.engines.shot_director import BASE_TAIL_SEC, Shot, ShotPlan
@@ -74,6 +75,8 @@ class Segment(BaseModel):
     layer: str
     emotion: str = "normal"
     action: str | None = None
+    beat: bool = False  # non-verbal action shot
+    angle: str | None = None  # camera set-up other than the main one
 
 
 class SegmentPlan(BaseModel):
@@ -87,7 +90,16 @@ def plan_segments(script: EpisodeScript, timeline: list[TimelineEntry], policy: 
     lines = script.ordered_lines()
     turns: list[Segment] = []
 
-    def add(start: float, end: float, speaker: str | None, layer: str, emotion: str, action: str | None) -> None:
+    def add(
+        start: float,
+        end: float,
+        speaker: str | None,
+        layer: str,
+        emotion: str,
+        action: str | None,
+        beat: bool = False,
+        angle: str | None = None,
+    ) -> None:
         pieces = max(1, math.ceil((end - start) / MAX_SEGMENT_SEC - 1e-9))
         step = (end - start) / pieces
         for n in range(pieces):
@@ -100,6 +112,8 @@ def plan_segments(script: EpisodeScript, timeline: list[TimelineEntry], policy: 
                     layer=layer,
                     emotion=emotion,
                     action=action,
+                    beat=beat,
+                    angle=angle,
                 )
             )
 
@@ -109,8 +123,11 @@ def plan_segments(script: EpisodeScript, timeline: list[TimelineEntry], policy: 
         add(0.0, cursor, None, timeline[0].layer, "normal", None)
     for i, entry in enumerate(timeline):
         line = lines[entry.index][1]
-        end = timeline[i + 1].start if i + 1 < len(timeline) else entry.end + line.pause_after_sec
-        add(cursor, end, entry.character_id, entry.layer, line.emotion, line.action)
+        end = timeline[i + 1].start if i + 1 < len(timeline) else entry.end + line.pause_after_sec + line.beat_seconds()
+        spoken_until = end - line.beat_seconds()
+        add(cursor, spoken_until, entry.character_id, entry.layer, line.emotion, line.action)
+        if line.beat:
+            add(spoken_until, end, None, entry.layer, line.emotion, line.beat.description, True, line.beat.angle)
         cursor = end
     extension = policy.extension_needed(cursor + BASE_TAIL_SEC)
     total = cursor + BASE_TAIL_SEC + extension
@@ -137,13 +154,14 @@ def master_path(character_id: str) -> str:
     return f"assets/characters/{character_id}/model/master.png"
 
 
-def cast_references(script: EpisodeScript, bible: WorldBible) -> list[str]:
+def cast_references(script: EpisodeScript, bible: WorldBible, angle: str | None = None) -> list[str]:
     cast = script.characters
     if len(cast) > MAX_REFERENCES:
         raise CastTooLarge(f"{len(cast)} characters, the video model takes at most {MAX_REFERENCES} references")
     refs = [master_path(c) for c in cast]
     if len(refs) < MAX_REFERENCES:
-        refs.append(next(loc.scene_image for loc in bible.locations if loc.id == script.location_id))
+        location = next(loc for loc in bible.locations if loc.id == script.location_id)
+        refs.append(sa.angle_path(location.id, angle) if angle else location.scene_image)
     return refs
 
 
@@ -165,13 +183,14 @@ def _cast_text(script: EpisodeScript, bible: WorldBible) -> str:
     )
 
 
-def cast_prompt(script: EpisodeScript, bible: WorldBible) -> str:
+def cast_prompt(script: EpisodeScript, bible: WorldBible, angle: str | None = None) -> str:
+    camera = f"Camera: {sa.ANGLES[angle]}. " if angle else ""
     location = next(loc for loc in bible.locations if loc.id == script.location_id)
     return (
         f"A Vietnamese countryside sitcom, one wide eye-level shot of {len(script.characters)} anthropomorphic animal "
         f"villagers. {_cast_text(script, bible)} Each one keeps exactly their own face, fur and clothes from the "
         "reference pictures. They sit close together around one low table, all fully visible, chatting casually, hands "
-        f"and bodies moving naturally. The place: {SCENE_PROMPTS.get(location.id, location.name)} Static camera."
+        f"and bodies moving naturally. {camera}The place: {SCENE_PROMPTS.get(location.id, location.name)} Static camera."
     )
 
 
@@ -182,6 +201,8 @@ def listener_reactions(segment: Segment, count: int) -> list[str]:
 
 def talk_prompt(segment: Segment, script: EpisodeScript, bible: WorldBible) -> str:
     base = f"Vietnamese countryside sitcom, the whole group stays in frame. {_cast_text(script, bible)} Static camera."
+    if segment.beat:
+        return f"{base} An action moment, nobody speaks, mouths closed: {segment.action}. Big, clear body movement."
     if segment.speaker is None:
         return f"{base} For this moment nobody speaks: they sip tea, glance at each other, nod and laugh quietly."
     by_id = {c.id: c for c in bible.characters}
@@ -478,8 +499,9 @@ class TalkVideoEngine:
     ) -> ShotPlan:
         """Render every turn to a clip; finished clips are reused, so an interrupted render resumes."""
         plan = plan_segments(script, tts.timeline, policy)
-        references = [self.root / rel for rel in cast_references(script, bible)]
-        for ref in references:
+        angles: list[str | None] = [None, *sorted({s.angle for s in plan.segments if s.angle})]
+        references = {a: [self.root / rel for rel in cast_references(script, bible, a)] for a in angles}
+        for ref in (r for refs in references.values() for r in refs):
             if not ref.exists():
                 raise TalkVideoError(f"missing asset: {ref.relative_to(self.root)}")
         work.mkdir(parents=True, exist_ok=True)
@@ -494,21 +516,24 @@ class TalkVideoEngine:
         tts: TtsResult,
         bible: WorldBible,
         plan: SegmentPlan,
-        references: list[Path],
+        references: dict[str | None, list[Path]],
         work: Path,
     ) -> ShotPlan:
-        group = self._group_frame(script, bible, references, work)
+        stages = {a: self._group_frame(script, bible, refs, work, a) for a, refs in references.items()}
         silence = work / "silence.wav"
         self.runner.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono", "-t", "0.500", str(silence)])
         shots: list[Shot] = []
-        previous: Path | None = None
+        last: dict[str | None, Path] = {}  # continuity per camera
         layer = ""
         for segment in plan.segments:
-            start = group if previous is None or segment.layer != layer else previous
-            layer = segment.layer
+            if segment.layer != layer:
+                layer = segment.layer
+                last.clear()  # a new act restarts from the clean stage
+            start = last.get(segment.angle, stages[segment.angle])
             clip = self._segment_clip(script, tts, bible, segment, start, silence, work)
-            previous = work / f"seg_{segment.index:03d}_last.png"
-            self.runner.run(["ffmpeg", "-y", "-sseof", "-0.2", "-i", str(clip), "-update", "1", str(previous)])
+            frame = work / f"seg_{segment.index:03d}_last.png"
+            self.runner.run(["ffmpeg", "-y", "-sseof", "-0.2", "-i", str(clip), "-update", "1", str(frame)])
+            last[segment.angle] = frame
             shots.append(
                 Shot(
                     index=segment.index,
@@ -526,8 +551,10 @@ class TalkVideoEngine:
             )
         return ShotPlan(shots=shots, total_sec=plan.total_sec, extended_sec=plan.extended_sec)
 
-    def _group_frame(self, script: EpisodeScript, bible: WorldBible, references: list[Path], work: Path) -> Path:
-        prompt = cast_prompt(script, bible)
+    def _group_frame(
+        self, script: EpisodeScript, bible: WorldBible, references: list[Path], work: Path, angle: str | None
+    ) -> Path:
+        prompt = cast_prompt(script, bible, angle)
         key = _digest(prompt, *(r.read_bytes() for r in references))
         clip = work / f"group_{key}.mp4"
         if not clip.exists():

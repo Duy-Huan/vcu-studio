@@ -63,3 +63,11 @@ Thêm tầng I2V để MỌI shot có chuyển động thật (toàn thân, hàn
 - **Khẩu hình:** chỉ người đang nói mấp máy miệng, khớp tiếng; người nghe ngậm miệng, mỗi người một biểu cảm.
   Đã có trong prompt + mặt nạ người nói; **còn phải nghiệm thu trên video thật**.
 - **Cốt truyện chính:** 10 tập đầu dựng nền câu chuyện của làng — **đã duyệt**, xem `docs/story/season1-main-arc.md`.
+- **Chốt giọng (2026-11-29):** giữ edge_tts cho mùa 1, chỉ cần nghe phân biệt được nhân vật; ưu tiên chất lượng nội dung.
+  Không dùng Bud500 (giọng người thật, CC BY-NC-SA, chỉ cho nghiên cứu). F5-TTS chỉ làm khi có giọng thu được đồng ý.
+- **Flow video đã chốt (2026-11-29):** sitcom một cảnh, máy đứng yên, ít chuyển cảnh, dồn vào thoại: dựng 1 khung cả
+  nhóm từ asset → InfiniteTalk theo từng lượt thoại → ghép, phụ đề, âm thanh. Không thêm cutaway/đổi góc trong tầng video.
+- **Góc máy + cảnh hành động (2026-11-29):** mỗi bối cảnh 5 góc máy (`low_angle, reverse, side_left, side_right,
+  medium`) lưu ở `assets/scenes/<id>/`. Kịch bản thêm `beat` sau một câu thoại (`description` tiếng Anh, 2–6s, `angle`
+  tùy chọn) = cảnh hành động không lời. Mỗi góc máy dùng trong tập cần dựng thêm một khung nhóm (thêm thời gian render).
+  Điều chỉnh flow "một cảnh đứng yên": thoại giữ máy chính, hành động được phép đổi góc.

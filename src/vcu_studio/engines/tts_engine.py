@@ -232,7 +232,7 @@ def synthesize_script(
                     wav=wav_path,
                 )
             )
-            pause = int(line.pause_after_sec * SAMPLE_RATE)
+            pause = int((line.pause_after_sec + line.beat_seconds()) * SAMPLE_RATE)
             out.writeframes(b"\x00\x00" * pause)
             cursor += duration + pause / SAMPLE_RATE
     return TtsResult(timeline=timeline, dialogue_wav=dialogue, total_sec=cursor)
