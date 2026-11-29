@@ -1,7 +1,7 @@
 """Multi-angle coverage of each Hương Trà location, the way a film crew shoots a set from several camera set-ups.
 
 The scene master (assets/scenes/<id>.png) is the wide establishing shot. Every other camera angle is edited from it
-with FLUX Kontext, so the same trees, houses and road appear from the ground, from the reverse side, from either flank...
+with Qwen-Image-Edit and a camera-pose LoRA, so the same trees, houses and road appear from the ground, from the reverse side, from either flank...
 They live in assets/scenes/<id>/<angle>.png with a contact sheet and a manifest, like an AI actor's pack, and the
 shot director cuts to them (each with its own push-in / pull-out move) to keep a 60-90 s video visually varied.
 """
@@ -19,16 +19,25 @@ from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.engines.character_model import grid
 
 ANGLES: dict[str, str] = {
-    "low_angle": "very low camera placed 30 centimetres above the ground and tilted upward, the foreground furniture "
-    "looming large and seen from below its top, trees and roofs towering against the sky",
-    "reverse": "reverse shot: the camera turned around 180 degrees, looking back the other way from the middle of the "
-    "place towards where the original camera stood",
-    "side_left": "view from the left side of the place, the camera moved 90 degrees around to the left",
-    "side_right": "view from the right side of the place, the camera moved 90 degrees around to the right",
-    "medium": "closer medium shot, the camera moved forward into the centre of the place at eye level",
+    "low_angle": "a low view from knee height right next to the main spot of this place: its main objects large in the "
+    "foreground, trees and roofs towering above",
+    "reverse": "the view in the opposite direction: what you see after turning around at the main spot, looking away "
+    "along the path or open space of this place",
+    "side_left": "the view to the left: walking up to the buildings or features on the left side and facing them "
+    "straight on",
+    "side_right": "the view to the right: standing beside the features on the right side and looking across the place "
+    "from there",
+    "medium": "a much closer view of the main spot of this place: its main objects fill the middle of the picture, the "
+    "background softly out of focus",
 }
-# Set-ups that face the gate's name board, so it is repainted with the exact "HƯƠNG TRÀ".
-SIGN_ANGLES = ("low_angle", "medium")
+# Camera positions in the exact prompt format of the multiple-angles LoRA: <sks> azimuth elevation distance.
+POSES: dict[str, str] = {
+    "low_angle": "<sks> front-right quarter view low-angle shot medium shot",
+    "reverse": "<sks> back view eye-level shot wide shot",
+    "side_left": "<sks> left side view eye-level shot wide shot",
+    "side_right": "<sks> right side view eye-level shot wide shot",
+    "medium": "<sks> front-left quarter view elevated shot medium shot",
+}
 
 
 class CameraMove(BaseModel):

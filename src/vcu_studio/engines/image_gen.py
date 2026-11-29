@@ -61,15 +61,6 @@ KEEP_IDENTITY = (
     "proportions, same 3D animation style."
 )
 # Every camera angle of a location is edited from its scene master, so the place itself never changes.
-KEEP_PLACE = (
-    "Keep this exact same real place: same trees, same houses, roofs and walls, same road, river and props, same "
-    "season, weather and light, still empty with no people and no animals. Only the camera position changes."
-)
-KEEP_PROPS = (
-    "The main foreground furniture and objects of the original picture (tables, stools, stalls, tools, vehicles and "
-    "what is on them) are all still there and clearly visible in the lower middle of the new view."
-)
-NO_NEW_LETTERING = "The walls, wires and sky stay plain: only decorations that are already in the original picture."
 STUDIO_BACKDROP = "plain flat light grey seamless studio background, soft even studio lighting"
 HERO_BACKDROP = (
     "in a photorealistic real-world street scene of Huong Tra village, Vườn Cừa (Vuon Cua), Tam Ky, Quang Nam, "
@@ -454,20 +445,18 @@ def build_requests(
             )
     if only in (None, "angles"):
         for loc in bible.locations:
-            for angle, view in sa.ANGLES.items():
+            for angle in sa.ANGLES:
                 reqs.append(
                     ImageRequest(
                         id=loc.id,
                         kind="angle",
                         shot=f"angle_{angle}",
                         title=loc.name,
-                        prompt=f"{KEEP_PLACE} Move the camera to a {view}. {KEEP_PROPS} {NO_NEW_LETTERING} "
-                        f"Photorealistic, natural light, 35mm film look, 9:16 vertical. {season_look}",
+                        prompt=sa.POSES[angle],
                         negative=SCENE_NEGATIVE,
                         seed=_seed(loc.id, f"angle_{angle}"),
                         out_path=sa.angle_path(loc.id, angle),
                         reference=loc.scene_image,
-                        sign_text=SCENE_SIGNS.get(loc.id) if angle in sa.SIGN_ANGLES else None,
                     )
                 )
     if only == "keyframes":
@@ -696,6 +685,65 @@ def kontext_workflow(request: ImageRequest, image_name: str, models: KontextMode
     }
 
 
+class CameraModels(BaseModel):
+    """Qwen-Image-Edit 2511 + multiple-angles LoRA (`scripts/vcu-container.sh models angles`), Apache-2.0."""
+
+    unet: str = "qwen_image_edit_2511_fp8_e4m3fn_scaled.safetensors"
+    clip: str = "qwen_2.5_vl_7b_fp8_scaled.safetensors"
+    vae: str = "qwen_image_vae.safetensors"
+    speed_lora: str = "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+    angle_lora: str = "qwen-image-edit-2511-multiple-angles-lora.safetensors"
+
+
+def camera_workflow(request: ImageRequest, image_name: str, models: CameraModels) -> dict[str, Any]:
+    """Move the virtual camera around the place in the uploaded picture."""
+
+    def node(class_type: str, **inputs: Any) -> dict[str, Any]:
+        return {"class_type": class_type, "inputs": inputs}
+
+    def text(prompt: str) -> dict[str, Any]:
+        return node("TextEncodeQwenImageEditPlus", clip=["11", 0], vae=["12", 0], image1=["21", 0], prompt=prompt)
+
+    def method(conditioning: str) -> dict[str, Any]:
+        return node(
+            "FluxKontextMultiReferenceLatentMethod",
+            conditioning=[conditioning, 0],
+            reference_latents_method="index_timestep_zero",
+        )
+
+    return {
+        "10": node("UNETLoader", unet_name=models.unet, weight_dtype="default"),
+        "13": node("LoraLoaderModelOnly", model=["10", 0], lora_name=models.speed_lora, strength_model=1.0),
+        "14": node("LoraLoaderModelOnly", model=["13", 0], lora_name=models.angle_lora, strength_model=0.9),
+        "15": node("ModelSamplingAuraFlow", model=["14", 0], shift=3.1),
+        "16": node("CFGNorm", model=["15", 0], strength=1.0),
+        "11": node("CLIPLoader", clip_name=models.clip, type="qwen_image"),
+        "12": node("VAELoader", vae_name=models.vae),
+        "20": node("LoadImage", image=image_name),
+        "21": node("FluxKontextImageScale", image=["20", 0]),
+        "6": text(request.prompt),
+        "7": text(""),
+        "23": method("6"),
+        "24": method("7"),
+        "5": node("EmptySD3LatentImage", width=request.gen_width, height=request.gen_height, batch_size=1),
+        "3": node(
+            "KSampler",
+            model=["16", 0],
+            positive=["23", 0],
+            negative=["24", 0],
+            latent_image=["5", 0],
+            seed=request.seed,
+            steps=4,
+            cfg=1.0,
+            sampler_name="euler",
+            scheduler="simple",
+            denoise=1.0,
+        ),
+        "8": node("VAEDecode", samples=["3", 0], vae=["12", 0]),
+        "9": node("SaveImage", filename_prefix="vcu", images=["8", 0]),
+    }
+
+
 class ComfyUIBackend:
     """Zero-cost local backend: a ComfyUI server running in the `vcu-studio` container on the RTX 3060."""
 
@@ -716,6 +764,7 @@ class ComfyUIBackend:
         self.root, self.url, self.http, self.checkpoint = root, url.rstrip("/"), http, checkpoint
         self.model: ComfyModel = model
         self.kontext = kontext or KontextModels()
+        self.camera = CameraModels()
         self.sleep, self.max_polls, self.poll_interval = sleep, max_polls, poll_interval
 
     def _workflow(self, request: ImageRequest) -> dict[str, Any]:
@@ -726,6 +775,8 @@ class ComfyUIBackend:
             raise ImageGenError(f"reference image missing: {request.reference}")
         up = self.http.post_file(f"{self.url}/upload/image", f"{request.id}__{ref.name}", ref.read_bytes())
         name = f"{up['subfolder']}/{up['name']}" if up.get("subfolder") else str(up["name"])
+        if request.kind == "angle":
+            return camera_workflow(request, name, self.camera)
         return kontext_workflow(request, name, self.kontext)
 
     def generate(self, request: ImageRequest) -> Path:

@@ -8,7 +8,7 @@
 #   scripts/vcu-container.sh test [args...]   pytest (pass --no-cov when selecting a subset)
 #   scripts/vcu-container.sh ci               full gate: ruff, ruff format --check, mypy, pytest
 #   scripts/vcu-container.sh mcp              start MCP SSE server on 127.0.0.1:8766
-#   scripts/vcu-container.sh models [dev|schnell|kontext|wan|talk|joyvasa]  download FLUX / Wan video / JoyVASA weights into the cache volume
+#   scripts/vcu-container.sh models [dev|schnell|kontext|wan|talk|angles|joyvasa]  download FLUX / Wan video / JoyVASA weights into the cache volume
 #   scripts/vcu-container.sh web              start the WebGUI dashboard on 127.0.0.1:8765
 #   scripts/vcu-container.sh comfyui          start ComfyUI on 127.0.0.1:8188 (needs GPU + models)
 #   scripts/vcu-container.sh status|logs|down|rm
@@ -140,7 +140,14 @@ print("joyvasa weights ready in", d)'
         "clip_vision $hf/Comfy-Org/Wan-2.1/resolve/main/split_files/clip_vision/clip_vision_h.safetensors"
         "loras $hf/Kijai/WanVideo_comfy/resolve/main/Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors"
         "audio_encoders $hf/Kijai/wav2vec2_safetensors/resolve/main/wav2vec2-chinese-base_fp16.safetensors") ;;
-      *) echo "usage: $0 models [dev|schnell|kontext|wan|talk|joyvasa]" >&2; exit 2 ;;
+      # Camera angles around a location: Qwen-Image-Edit 2511 + multiple-angles LoRA (all Apache-2.0).
+      angles) files=(
+        "unet $hf/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/qwen_image_edit_2511_fp8_e4m3fn_scaled.safetensors"
+        "clip $hf/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors"
+        "vae $hf/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors"
+        "loras $hf/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
+        "loras $hf/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA/resolve/main/qwen-image-edit-2511-multiple-angles-lora.safetensors") ;;
+      *) echo "usage: $0 models [dev|schnell|kontext|wan|talk|angles|joyvasa]" >&2; exit 2 ;;
     esac
     ensure_up
     for entry in "${files[@]}"; do

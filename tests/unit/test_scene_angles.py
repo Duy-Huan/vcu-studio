@@ -19,7 +19,9 @@ def test_paths_and_coverage() -> None:
     # the wide establishing shot is the scene master itself; these are the extra camera set-ups
     assert list(sa.ANGLES) == ["low_angle", "reverse", "side_left", "side_right", "medium"]
     assert all(view and view[0].islower() for view in sa.ANGLES.values())
-    assert set(sa.SIGN_ANGLES) <= set(sa.ANGLES)
+    assert set(sa.POSES) == set(sa.ANGLES)
+    assert len(set(sa.POSES.values())) == len(sa.POSES)  # five really different camera positions
+    assert sa.POSES["reverse"] == "<sks> back view eye-level shot wide shot"
 
 
 def test_every_angle_has_a_camera_move() -> None:

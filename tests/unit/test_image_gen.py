@@ -573,16 +573,11 @@ def test_scene_angle_requests(bible) -> None:  # type: ignore[no-untyped-def]
     for r in river:
         assert r.kind == "angle" and r.reference == master
         assert r.out_path == sa.angle_path("ben_song_tam_ky", r.shot.removeprefix("angle_"))
-        # the stage props stay in view, and nothing invites the model to invent (garbled) signs
-        assert image_gen.KEEP_PLACE in r.prompt and image_gen.KEEP_PROPS in r.prompt
-        assert image_gen.VIETNAMESE_SIGNS not in r.prompt and image_gen.NO_NEW_LETTERING in r.prompt
-        assert sa.ANGLES[r.shot.removeprefix("angle_")] in r.prompt and "leafless" in r.prompt
+        # a real camera pose for the multiple-angles LoRA: its exact trigger format, nothing else
+        assert r.prompt == sa.POSES[r.shot.removeprefix("angle_")] and r.prompt.startswith("<sks> ")
         assert r.negative == image_gen.SCENE_NEGATIVE and (r.width, r.height) == (1080, 1920)
     assert len({r.seed for r in river}) == len(sa.ANGLES)
-    gate = [r for r in reqs if r.id == "cong_lang_bang_tin"]
-    assert {r.shot.removeprefix("angle_") for r in gate if r.sign_text == "HƯƠNG TRÀ"} == set(sa.SIGN_ANGLES)
-    assert all(r.sign_text is None for r in gate if r.shot.removeprefix("angle_") not in sa.SIGN_ANGLES)
-    assert all(r.sign_text is None for r in reqs if r.id != "cong_lang_bang_tin")
+    assert all(r.sign_text is None for r in reqs)  # an edited view keeps the board of the repaired master
 
 
 def test_generate_scene_angles_needs_the_master(bible, root: Path) -> None:  # type: ignore[no-untyped-def]
@@ -608,3 +603,28 @@ def test_httpx_client_post_empty_accepts_an_empty_reply() -> None:
 
     HttpxClient(httpx.MockTransport(handler)).post_empty("http://x/free", {"unload_models": True})
     assert seen == ["http://x/free"]
+
+
+def test_angle_requests_use_the_qwen_camera_workflow(bible, root: Path) -> None:  # type: ignore[no-untyped-def]
+    r = build_requests(bible, only="angles", ids=["ben_song_tam_ky"])[1]
+    wf = image_gen.camera_workflow(r, "vcu/master.png", image_gen.CameraModels())
+    nodes = list(wf.values())
+    kinds = [n["class_type"] for n in nodes]
+    loras = [n["inputs"]["lora_name"] for n in nodes if n["class_type"] == "LoraLoaderModelOnly"]
+    assert any("multiple-angles" in x for x in loras) and any("Lightning" in x for x in loras)
+    assert kinds.count("TextEncodeQwenImageEditPlus") == 2 and kinds.count("FluxKontextMultiReferenceLatentMethod") == 2
+    assert next(n for n in nodes if n["class_type"] == "CLIPLoader")["inputs"]["type"] == "qwen_image"
+    sampler = next(n for n in nodes if n["class_type"] == "KSampler")["inputs"]
+    assert (sampler["steps"], sampler["cfg"], sampler["seed"]) == (4, 1.0, r.seed)
+    assert next(n for n in nodes if n["class_type"] == "LoadImage")["inputs"]["image"] == "vcu/master.png"
+    assert "SaveImage" in kinds
+    ref = root / str(r.reference)
+    ref.parent.mkdir(parents=True, exist_ok=True)
+    ref.write_bytes(b"png")
+    backend = image_gen.ComfyUIBackend(root, "http://x", _UploadOnly())  # type: ignore[arg-type]
+    assert any(n["class_type"] == "TextEncodeQwenImageEditPlus" for n in backend._workflow(r).values())
+
+
+class _UploadOnly:
+    def post_file(self, url: str, filename: str, data: bytes) -> dict[str, str]:
+        return {"name": filename}
