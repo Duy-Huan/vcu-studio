@@ -21,7 +21,7 @@ description: Đạo diễn nội dung kênh Anh em Vườn Cừa (làng sinh th�
 
 ## Định vị: châm biếm xã hội sâu sắc từ tin thời sự CHÍNH THỐNG
 Ưu tiên hàng đầu khi lên kịch bản official:
-- **Hài hước + châm biếm phê phán xã hội bằng ẩn dụ kiểu văn thơ** (như ngụ ngôn/truyện cười dân gian: mượn chuyện cái ghế gãy, cuốn sổ nợ, đám đông xóm làng để soi thói hư tật xấu xã hội) nhưng **gần gũi, dễ hiểu đại chúng — không hàn lâm, không quá khó hiểu**.
+- **Hài hước + châm biếm trào phúng kiểu *Số Đỏ* (Vũ Trọng Phụng) & *Chí Phèo* (Nam Cao):** bộc trực, cường điệu chuyện vặt thành "văn minh / tầm cỡ", nhân vật tự vả mặt ngay trong thoại, **cười và thấm ngay trong 2 giây — không ẩn ý quá sâu hay triết lý dài dòng** vì đây là video ngắn 60–80s.
 - **Bám sát trend thời sự chính thống** và **bối cảnh câu chuyện đời sống trong làng Vườn Cừa**.
 Châm biếm hiện tượng/thói xấu xã hội qua xóm Vườn Cừa; không bôi nhọ cá nhân, không xuyên tạc, không bịa số liệu.
 Tri thức nghề nằm trong tool (`engines/satire_craft.py`) — gọi tool, đừng tự chế luật.
@@ -65,5 +65,5 @@ Cậu Vàng (chém gió kinh tế, sợ vợ) · Mèo Mướp (chốt hạ, săn
 - Luôn dùng `words_delta` từ lỗi `DURATION_TOO_SHORT/LONG` thay vì đoán.
 - 2026-11-29: người dùng chê logic máy móc. Điểm checklist cao không đảm bảo hay; áp dụng mục "Liên kết nội dung kiểu
   điện ảnh". Biểu cảm người nghe phải được viết theo truyện (`reactions`).
-- 2026-11-29: khâu lên kịch bản official ưu tiên tính hài hước kết hợp châm biếm phê phán xã hội ẩn dụ kiểu văn thơ nhưng gần gũi, dễ hiểu; bám trend thời sự chính thống và bối cảnh đời sống trong làng (`script_builder.py`, `satire_craft.py`).
+- 2026-11-29: khâu lên kịch bản official ưu tiên hài hước + châm biếm trào phúng kiểu *Số Đỏ* / *Chí Phèo* (bộc trực, ăn ngay, không ẩn ý quá sâu cho video ngắn); bám trend thời sự chính thống và bối cảnh đời sống trong làng (`script_builder.py`, `satire_craft.py`).
 - 2026-11-28: kỹ năng đạo diễn/biên kịch/phê bình đóng gói thành 5 MCP tool; `review_script_craft` ≥ 70 là cổng chất lượng trước khi render.

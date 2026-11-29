@@ -321,7 +321,7 @@ def dialogue_guide(cast: list[Character]) -> DialogueGuide:
         ],
         quang_words=QUANG_WORDS,
         rules=[
-            "Ưu tiên tính hài hước kết hợp châm biếm phê phán xã hội bằng ẩn dụ kiểu văn thơ nhưng dễ hiểu; "
+            "Ưu tiên tính hài hước kết hợp châm biếm trào phúng trực diện kiểu Số Đỏ / Chí Phèo (ẩn dụ dễ hiểu, ăn ngay); "
             "bám sát trend thời sự chính thống và neo chặt vào bối cảnh câu chuyện trong làng",
             "Giọng Quảng Nam qua từ ngữ: dùng tự nhiên ≥ 3 từ địa phương (răng, rứa, mô, tê, chừ...) trong cả tập",
             "Câu ngắn, ≤ 25 từ, đối đáp nhanh; mỗi nhân vật giữ đúng tính cách và câu cửa miệng",

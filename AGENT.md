@@ -39,8 +39,17 @@ Adapter phần cứng/ngoài (CUDA, FFmpeg, Playwright, RSS, ComfyUI) đi qua Pr
 ## 3. Skills tiến hóa
 Đọc `skills/` trước mỗi task; cập nhật `## Evolution Log & Pitfalls` trong cùng commit khi gặp bài học mới.
 
-## 4. Git
-`main` = release gắn tag `vX.Y.Z`, cấm commit trực tiếp. `dev` = nhánh tích hợp hiện tại. Conventional Commits.
+## 4. Git & Mô hình 3 nhánh (`main` / `dev` / `stories`)
+- `main`: bản phát hành gắn tag `vX.Y.Z` (mã nguồn, container, assets gốc, docs) — cấm commit trực tiếp, đóng băng sau release.
+- `dev`: nhánh tích hợp tính năng/sửa lỗi công cụ; chỉ merge vào `main` khi release. Conventional Commits.
+- `stories`: **orphan branch độc lập** lưu lịch sử câu chuyện từng mùa (`stories/season_XX/`, `data/universe_state.json`, `skills/vcu-director/SKILL.md`). Khi làm Season 2–3 bằng Studio container cài từ `main`, checkout nhánh `stories` vào thư mục làm việc (`--output`) và chỉ commit/push độc lập trên `stories`.
+
+## 4b. Flow MCP Hands-On cho Agent sản xuất tập mới (Season 2–3)
+1. Đọc resources: `vcu://bible/characters`, `vcu://bible/locations`, `vcu://state/lore`, `vcu://config/current`.
+2. `fetch_vn_trending_news` → `analyze_news_for_satire` → `plan_episode_story` → `get_dialogue_guide`.
+3. Viết `EpisodeScript` (61–90s, ~190–220 từ, tối đa 4 nhân vật/cảnh; phong cách **hài hước + trào phúng trực diện kiểu *Số Đỏ / Chí Phèo***, ăn ngay không ẩn ý vòng vo; đủ `sources`, `fact_basis`, `reactions`, `beat`, trả setup cũ & cài `new_setup`).
+4. `review_script_craft` (≥ 70) → `save_and_validate_script` → `produce_episode_video` + `get_job_status` (không chạy 2 job GPU cùng lúc).
+5. `commit_episode_lore` (từ chối ≤ 60s) → `upload_to_tiktok` (mặc định `private`, luôn có `--dry-run`, bật nhãn AI) → commit tiến độ lên nhánh `stories`.
 
 ## 5. Vũ trụ Vườn Cừa
 Kênh TikTok: **Anh em Vườn Cừa**. Mỗi tập độc lập nhưng phải: trả 1 `open_setup` cũ, cài 1 setup mới ở Post-Credit,
