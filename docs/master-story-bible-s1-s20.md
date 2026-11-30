@@ -57,24 +57,24 @@
 | :---: | :---: | :---: | :--- | :--- |
 | **GĐ 1** | **S1** | `001–010` | Cái Bàn Trà Đá Đầu Ngõ *(đã có)* | 10 nhân vật gốc, Sổ nợ Bà Tám, Ghế nhựa đỏ, Đại hội Họp Xóm |
 | **GĐ 1** | **S2** | `011–020` | Phố Biển Trong Mơ & Mùa Lũ *(đã có)* | Tin đồn lên phố, đổi địa chỉ, mùa mưa lũ Tam Kỳ |
-| **GĐ 1** | **S3** | `021–025` | Lật Mặt Xóm Trên *(đã có)* | AI giả mặt, karaoke, vàng giả, review bẩn → Clip viral kéo khách về làng |
-| **GĐ 2** | **S4** | `026–037` | Hàng Xóm Mới & "Cậu Vũ" Hồi Hương | Nhà Tám Còi–Bảy Lanh–Bé Bi về trọ; Cậu Vũ hồi hương tài trợ cổng làng |
-| **GĐ 2** | **S5** | `038–049` | Bàn Tiệc Ngoại Giao & Dây Tơ Rễ Má | Phòng VIP Hương Biển & 7 Quan chức Phố Biển; văn hóa phong bì & nói nước đôi |
-| **GĐ 2** | **S6** | `050–061` | Quả Bóng Thông Tin & Cuộc Tuyển Quân | Đài Loa Phường úp mở siêu dự án; Vũ lập đội cò đất; Cậu Ấm Poodle xuất hiện |
-| **GĐ 3** | **S7** | `062–073` | Địa Chấn Đường Sắt Cao Tốc | Bản đồ ga tàu cao tốc rò rỉ; Sàn BĐS Gốc Đa; vest + dép tổ ong gọi Chủ tịch |
-| **GĐ 3** | **S8** | `074–085` | Vòng Xoáy Dây Tơ & Cạm Bẫy COCC | Cắm sổ đỏ qua Cậu Ấm Poodle; ngâm hồ sơ, đất trùng chủ, tình làng rạn nứt |
-| **GĐ 3** | **S9** | `086–097` | Đóng Băng & Đổi Ván Bài | Thanh tra rà soát; Vũ rút chân & khoanh nợ tạo món nợ ân tình; *"bán giấc mơ"* |
-| **GĐ 4** | **S10** | `098–109` | Khởi Nghiệp Ảo & Du Lịch "Chữa Lành" | Lùa gà khóa học làm giàu, tiền ảo, thủ tục "trên trải thảm dưới rải đinh" |
-| **GĐ 4** | **S11** | `110–121` | Cuộc Chiến Vỉa Hè & Cán Bộ Cải Cách | Cán Bộ Trẻ Khỉ Kính Cận áp quy định ngoại nhập đụng độ nếp sống lão làng |
-| **GĐ 4** | **S12** | `122–133` | Đế Chế Truyền Thông & Quyền Lực Mềm | Vũ bắt tay Bà Công Đỏ tẩy trắng; drama sao kê & "xin lỗi bằng văn bản" |
-| **GĐ 4** | **S13** | `134–145` | Thế Hệ Kế Cận: Chạy Trường & Chạy Ghế | Bé Bi vào mùa thi; hội phụ huynh, lạm phát bằng cấp, suất ngoại giao Ông Cú Mèo |
-| **GĐ 4** | **S14** | `146–157` | Hộ Khẩu Thành Phố, Tâm Hồn Thôn Quê | Hợp nhất địa giới Phố Biển – Nam Sông; thành Phường Siêu Đô Thị dù hẻm ngập |
-| **GĐ 5** | **S15** | `158–169` | Cơn Lốc Tinh Gọn & Ghế Ít Mông Nhiều | Chính quyền 2 cấp; quan chức viết đề án giữ ghế; Vũ gom cựu sếp làm cố vấn |
-| **GĐ 5** | **S16** | `170–181` | Bão Chuyển Đổi Số & Chữ Ký Điện Tử | Sáo Máy 4.0, mã OTP, cò bấm app hộ, Sàn dữ liệu vườn cau |
-| **GĐ 5** | **S17** | `182–193` | Giấc Mộng Thu Nhập Cao & Áp Lực 2 Con Số | Giao KPI tăng trưởng 2 con số về quán trà đá; làm đẹp báo cáo con gà buồng cau |
-| **GĐ 5** | **S18** | `194–205` | Trung Tâm Tài Chính & Khu Thương Mại Tự Do | Mr. Mèo Anh "Việt Kiều"; Quỹ đầu tư Vườn Cừa, phái sinh, tài sản số, sandbox |
-| **GĐ 5** | **S19** | `206–217` | Chuyển Đổi Xanh & Thuế Khí Thải Chuồng Trại | Chuyên Viên Ếch Xanh đo carbon bếp củi; Vũ gom tín chỉ xanh bán tẩy xanh |
-| **GĐ 5** | **S20** | `223–234` | Vườn Cừa Giữa Kỷ Nguyên Mới | Tàu cao tốc chạy thử; đối thoại 3 thế hệ tại quán trà đá → **Kết mở S21+** |
+| **GĐ 1** | **S3** | `021–030` | Lật Mặt Xóm Trên *(đã có)* | AI giả mặt, karaoke, vàng giả, review bẩn → Clip viral kéo khách về làng |
+| **GĐ 2** | **S4** | `031–042` | Hàng Xóm Mới & "Cậu Vũ" Hồi Hương | Nhà Tám Còi–Bảy Lanh–Bé Bi về trọ; Cậu Vũ hồi hương tài trợ cổng làng |
+| **GĐ 2** | **S5** | `043–054` | Bàn Tiệc Ngoại Giao & Dây Tơ Rễ Má | Phòng VIP Hương Biển & 7 Quan chức Phố Biển; văn hóa phong bì & nói nước đôi |
+| **GĐ 2** | **S6** | `055–066` | Quả Bóng Thông Tin & Cuộc Tuyển Quân | Đài Loa Phường úp mở siêu dự án; Vũ lập đội cò đất; Cậu Ấm Poodle xuất hiện |
+| **GĐ 3** | **S7** | `067–078` | Địa Chấn Đường Sắt Cao Tốc | Bản đồ ga tàu cao tốc rò rỉ; Sàn BĐS Gốc Đa; vest + dép tổ ong gọi Chủ tịch |
+| **GĐ 3** | **S8** | `079–090` | Vòng Xoáy Dây Tơ & Cạm Bẫy COCC | Cắm sổ đỏ qua Cậu Ấm Poodle; ngâm hồ sơ, đất trùng chủ, tình làng rạn nứt |
+| **GĐ 3** | **S9** | `091–102` | Đóng Băng & Đổi Ván Bài | Thanh tra rà soát; Vũ rút chân & khoanh nợ tạo món nợ ân tình; *"bán giấc mơ"* |
+| **GĐ 4** | **S10** | `103–114` | Khởi Nghiệp Ảo & Du Lịch "Chữa Lành" | Lùa gà khóa học làm giàu, tiền ảo, thủ tục "trên trải thảm dưới rải đinh" |
+| **GĐ 4** | **S11** | `115–126` | Cuộc Chiến Vỉa Hè & Cán Bộ Cải Cách | Cán Bộ Trẻ Khỉ Kính Cận áp quy định ngoại nhập đụng độ nếp sống lão làng |
+| **GĐ 4** | **S12** | `127–138` | Đế Chế Truyền Thông & Quyền Lực Mềm | Vũ bắt tay Bà Công Đỏ tẩy trắng; drama sao kê & "xin lỗi bằng văn bản" |
+| **GĐ 4** | **S13** | `139–150` | Thế Hệ Kế Cận: Chạy Trường & Chạy Ghế | Bé Bi vào mùa thi; hội phụ huynh, lạm phát bằng cấp, suất ngoại giao Ông Cú Mèo |
+| **GĐ 4** | **S14** | `151–162` | Hộ Khẩu Thành Phố, Tâm Hồn Thôn Quê | Hợp nhất địa giới Phố Biển – Nam Sông; thành Phường Siêu Đô Thị dù hẻm ngập |
+| **GĐ 5** | **S15** | `163–174` | Cơn Lốc Tinh Gọn & Ghế Ít Mông Nhiều | Chính quyền 2 cấp; quan chức viết đề án giữ ghế; Vũ gom cựu sếp làm cố vấn |
+| **GĐ 5** | **S16** | `175–186` | Bão Chuyển Đổi Số & Chữ Ký Điện Tử | Sáo Máy 4.0, mã OTP, cò bấm app hộ, Sàn dữ liệu vườn cau |
+| **GĐ 5** | **S17** | `187–198` | Giấc Mộng Thu Nhập Cao & Áp Lực 2 Con Số | Giao KPI tăng trưởng 2 con số về quán trà đá; làm đẹp báo cáo con gà buồng cau |
+| **GĐ 5** | **S18** | `199–210` | Trung Tâm Tài Chính & Khu Thương Mại Tự Do | Mr. Mèo Anh "Việt Kiều"; Quỹ đầu tư Vườn Cừa, phái sinh, tài sản số, sandbox |
+| **GĐ 5** | **S19** | `211–222` | Chuyển Đổi Xanh & Thuế Khí Thải Chuồng Trại | Chuyên Viên Ếch Xanh đo carbon bếp củi; Vũ gom tín chỉ xanh bán tẩy xanh |
+| **GĐ 5** | **S20** | `228–239` | Vườn Cừa Giữa Kỷ Nguyên Mới | Tàu cao tốc chạy thử; đối thoại 3 thế hệ tại quán trà đá → **Kết mở S21+** |
 
 ---
 
