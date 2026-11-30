@@ -2,7 +2,7 @@
 ## Hồ sơ tóm tắt cốt truyện tổng thể — Season 1–36
 
 > **Phạm vi:** Tài liệu tổng hợp cốt truyện, tuyến nhân vật, mô-típ và định hướng nội dung của series *Anh Em Vườn Cừa*.  
-> **Quy ước:** Số tập được đánh lại liên tục theo thứ tự hiện hành: Season 1 bắt đầu ở ep_001, Season 2 ở ep_011, … Season 35 kết thúc ở ep_414. Season 3 gồm 10 tập, trong đó 5 tập cuối là phần cầu nối sang Season 4.  
+> **Quy ước:** Số tập được đánh lại liên tục theo thứ tự hiện hành: Season 1 bắt đầu ở ep_001, Season 2 ở ep_011, … Season 35 kết thúc ở ep_414 và Season 36 kết thúc ở ep_426. Season 3 gồm 10 tập, trong đó 5 tập cuối là phần cầu nối sang Season 4.  
 > **Lưu ý biên tập:** Đây là bản tóm tắt cốt truyện để kiểm tra nội dung, không phải kịch bản thoại từng tập.
 
 ---
@@ -15,7 +15,7 @@ Trung tâm cảm xúc vẫn là Vườn Cừa: nơi người dân sống bằng 
 
 Cậu Vũ là nhân vật trục xuyên suốt: một người giỏi tính toán, biết dùng quan hệ, truyền thông và ngôn ngữ quản trị để thao túng cuộc chơi. Ông Quân đại diện cho một dạng quyền lực khác, dựa vào gia tộc, địa bàn, bến bãi và luật ngầm. Hai người không hoàn toàn giống nhau, nhưng đều phải học rằng không thể cai trị một cộng đồng chỉ bằng tiền, quan hệ hay sức ép.
 
-Câu chuyện kết thúc ở Season 35 bằng sự hình thành Liên Khối Phố và tuyến đường ven sông, nhưng không khép lại mọi xung đột. Vườn Cừa giữ được bản sắc, còn Vũ và Quân bước vào một trạng thái hợp tác có giám sát, vẫn tồn tại cạnh tranh và nghi kỵ.
+Đến hết Season 36, Liên Khối Phố đã vận hành chung và tuyến đường ven sông đã thông xe, nhưng những câu hỏi về ưu tiên phát triển, phân bổ nguồn lực và trách nhiệm quản trị vẫn chưa khép lại. Vườn Cừa giữ được bản sắc, còn Vũ và Quân bước vào một trạng thái hợp tác có giám sát, vẫn tồn tại cạnh tranh và nghi kỵ.
 
 ---
 
@@ -277,6 +277,25 @@ Cậu Hải buộc phải học luật doanh nghiệp. Người dân kiến ngh�
 Kiến nghị của cư dân giúp giữ lại cây đa, quán cơm Bảy Lanh và xưởng Cu Tí. Lão Lương và Mèo Xiêm chính thức hóa việc phân chia hoạt động kinh doanh; hội chợ sản phẩm địa phương được tổ chức. Bé Bi và Munchkin đại diện thế hệ mới.
 
 Tuyến đường mở cửa, Anh Ba Shiper là người đầu tiên đi qua. Cậu Vàng đùa về 35 mùa; chiếc ghế nhựa đỏ vẫn còn đó. Vũ và Quân ngồi ở quán trà đá Bà Tám, nhìn bản đồ thương mại – logistics mới và nâng ly trà 5.000 đồng. Câu chuyện khép lại bằng sự cạnh tranh chưa kết thúc, nhưng bản sắc cộng đồng vẫn được giữ lại.
+
+### Season 36 — Liên Khối Phố: Ai là người được hưởng? (ep_415–ep_426)
+
+Season 36 mở ra giai đoạn Hương Trà và Hồng Lư chính thức vận hành chung. Xung đột không còn tập trung vào việc giành địa bàn mà chuyển sang những vấn đề quản trị đời sống: phân bổ ngân sách, tổ chức không gian công cộng, dịch vụ số, tác động của hạ tầng, môi trường, tham vấn người dân và trách nhiệm giải trình. Mùa gồm 12 tập, với 8 tập Main Arc và 4 tập Topical Filler.
+
+- **ep_415 — Ngày Đầu Tiên Của Liên Khối Phố (Main):** Khỉ Kính Cận khởi động kế hoạch vận hành chung. Vũ đề xuất dịch vụ thương mại, Quân ưu tiên logistics; Cậu Vàng hỏi ai chịu trách nhiệm nếu kế hoạch thất bại.
+- **ep_416 — Vỉa Hè Của Ai? (Filler):** Sắp xếp vỉa hè va chạm với sinh kế người bán hàng. Khỉ phải khảo sát giờ buôn bán và luồng đi bộ thay vì áp dụng mệnh lệnh đồng loạt.
+- **ep_417 — Bản Đồ Ngân Sách Hai Bờ (Main):** Lão Lương phát hiện nguy cơ tính trùng dự toán; các dự án lớn được đặt cạnh nhu cầu duy tu công trình dân sinh.
+- **ep_418 — Hồ Sơ Điện Tử, Người Dân Điện Đầu (Filler):** Bà Tám gặp khó với thủ tục số. Bé Bi đề xuất hỗ trợ trực tiếp và bảo vệ thông tin cá nhân.
+- **ep_419 — Con Đường Mới, Cửa Hàng Cũ (Main):** Tuyến đường ven sông đã thông xe nhưng luồng khách và giao nhận thay đổi; cư dân yêu cầu đánh giá tác động đến cửa hàng nhỏ.
+- **ep_420 — Báo Cáo Xanh Và Dòng Nước Đen (Main):** Báo cáo môi trường chưa phản ánh đầy đủ khu dân cư hạ lưu. Chuyên Viên Ếch Xanh đề xuất lấy mẫu bổ sung.
+- **ep_421 — Hội Nghị Người Dân Và Những Chiếc Ghế Trống (Filler):** Báo cáo tham vấn gộp người dự trực tiếp với người gửi biểu mẫu. Cậu Vàng phát hiện tên mình trong danh sách dù không dự họp.
+- **ep_422 — Ai Chịu Trách Nhiệm? (Main):** Bà Thanh Tra yêu cầu phân biệt người quyết định, người thực hiện và người giám sát. Khỉ nhận trách nhiệm thiết lập đầu mối và thời hạn phản hồi.
+- **ep_423 — Cuộc Đối Thoại Không Có Phông Bạt (Main):** Vũ và Quân đối thoại với cư dân tại quán trà đá; phản ánh đời sống được chuyển thành đầu việc cụ thể.
+- **ep_424 — Livestream Minh Bạch Và Cú Tự Vả (Filler):** Bé Na công khai đính chính khi bảng thông tin bị cắt chú thích và gây hiểu sai.
+- **ep_425 — Bản Cam Kết Trên Bàn Inox (Main):** Các bên thống nhất cam kết có người phụ trách, thời hạn, chỉ số kiểm tra, cơ chế công khai và điều khoản bảo vệ sinh kế.
+- **ep_426 — Liên Khối Phố Không Phải Hai Cái Bàn Chia Đôi (Main/Finale):** Bản cam kết bắt đầu triển khai. Dữ liệu của Bé Bi cho thấy các khu vực chưa được tham vấn, mở câu hỏi về quyền xác lập tiêu chí ưu tiên sang Season 37.
+
+Season 36 giữ nguyên những chuyển biến đã hình thành ở cuối Season 35: Hương Trà và Hồng Lư vận hành chung, tuyến đường ven sông đã thông xe, còn Vũ và Quân tiếp tục cạnh tranh trong khuôn khổ cam kết minh bạch. Cây đa, quán trà đá Bà Tám, quán cơm Bảy Lanh và xưởng Cu Tí vẫn là những điểm neo của đời sống cộng đồng. Quán trà đá tiếp tục là nơi hội tụ cuối mỗi tập. Mùa kết thúc bằng câu hỏi mở cho Season 37: khi đã có dữ liệu và cơ chế giám sát, ai có quyền đặt tiêu chí và quyết định thứ tự ưu tiên phát triển?
 
 ---
 
