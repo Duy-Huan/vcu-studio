@@ -11,25 +11,36 @@
   ],
   "hook": [
     {
-      "character_id": "anh_ba_shiper",
-      "text": "Alo cuối ngõ ơi! Shiper đường thủy tới rồi, giao hàng tận trốc đánh năm sao nghen!",
+      "character_id": "a",
+      "text": "n",
       "pause_after_sec": 0.35,
       "emotion": "happy",
       "vocal_fx": null,
       "action": "dips a wooden oar briskly from his rustic riverboat at Tam Ky pier while proudly wearing his faded green delivery helmet",
       "beat": null,
       "reactions": {
+        "anh_ba_shiper": "reacts in character to the speaker and scene",
         "ba_tam": "passes cardboard instant noodle boxes and clean water jugs carefully down into the boat",
         "meo_muop": "lounges on the dry stone pier filming with his phone wearing a cheeky grin",
         "chi_dau": "ticks off household names briskly on a waterproof clipboard beside the supply stack"
       },
       "angle": "side_left"
+    },
+    {
+      "character_id": "A",
+      "text": "l",
+      "reactions": {
+        "anh_ba_shiper": "reacts in character to the speaker and scene",
+        "ba_tam": "reacts in character to the speaker and scene",
+        "meo_muop": "reacts in character to the speaker and scene",
+        "chi_dau": "reacts in character to the speaker and scene"
+      }
     }
   ],
   "banter": [
     {
       "character_id": "ba_tam",
-      "text": "Bố khỉ thằng Ba, chèo xuồng giữa sông mà đội mũ bảo hiểm mần chi cho nặng trốc rứa hỉ? Cẩn thận ướt hết mấy thùng mì cuối xóm nghen!",
+      "text": "Đội mũ bảo hiểm chèo xuồng làm chi? Cẩn thận chứ hàng ướt là cả xóm tối nay ăn mì sống đó nghe.",
       "pause_after_sec": 0.3,
       "emotion": "laughing",
       "vocal_fx": null,
@@ -37,27 +48,27 @@
       "beat": null,
       "reactions": {
         "anh_ba_shiper": "knocks proudly on his green delivery helmet flashing a goofy grin",
-        "chi_dau": "smiles warmly knotting the tarp corners tight against the drizzle",
-        "meo_muop": "waves his glowing smartphone dramatically from the top stone step"
+        "meo_muop": "waves his glowing smartphone dramatically from the top stone step",
+        "chi_dau": "smiles warmly knotting the tarp corners tight against the drizzle"
       }
     },
     {
       "character_id": "anh_ba_shiper",
-      "text": "Nghề nghiệp nó ăn vô máu rồi bà Tám ơi! Xe máy chết bugi chứ tinh thần giao hàng không tắt mô! Ủa, có thêm đơn mới ting ting kìa!",
+      "text": "Xe chết bugi nhưng đơn hàng không chết. Tui giao đồ thiết yếu trước, còn ai đặt trà sữa thì chờ nước rút.",
       "pause_after_sec": 0.3,
       "emotion": "happy",
       "vocal_fx": null,
       "action": "leans down squinting at his zip-locked smartphone strapped straight onto the wooden paddle handle",
       "beat": null,
       "reactions": {
+        "ba_tam": "pauses hefting water jugs wondering who placed an order right beside the pier",
         "meo_muop": "puffs out his chest strutting down the stone steps like a VIP influencer",
-        "chi_dau": "leans over reading the fresh order notification as her brows snap into a sharp frown",
-        "ba_tam": "pauses hefting water jugs wondering who placed an order right beside the pier"
+        "chi_dau": "leans over reading the fresh order notification as her brows snap into a sharp frown"
       }
     },
     {
       "character_id": "meo_muop",
-      "text": "Đơn em đó anh Ba! Em mới đặt ly trà sữa không đồng, anh chèo qua trước cửa cho em quay trend TikTok shiper đường thủy nghen!",
+      "text": "Em đặt ly trà sữa không đồng để quay clip shipper đường thủy. Anh Ba ghé trước cửa em một chút nghen!",
       "pause_after_sec": 0.3,
       "emotion": "smug",
       "vocal_fx": null,
@@ -71,67 +82,76 @@
     },
     {
       "character_id": "chi_dau",
-      "text": "Cái đồ trời đánh Mèo Mướp đứng yên! Xuồng ni chở năm thùng mì, mười bình nước sạch cho nhà trũng, mi đặt trà sữa câu view răng hỉ?",
+      "text": "Mướp, xuồng đang chở mì với nước cho nhà trũng. Mi muốn quay clip thì xuống chèo phụ, đừng bắt người ta đổi việc vì một lượt xem.",
       "pause_after_sec": 0.5,
       "emotion": "angry",
       "vocal_fx": null,
       "action": "slaps her waterproof supply checklist and points straight at the packed relief crates filling the wooden boat",
       "beat": {
         "description": "Meo Muop's smug grin evaporates under everyone's silent stare on the pier; flushing beet-red, he jams his phone into his pocket, pulls out his wallet to buy two more noodle boxes from Ba Tam, and leaps straight into the wooden boat grabbing the spare oar",
-        "seconds": 3.0,
+        "seconds": 3,
         "angle": "side_left"
       },
       "reactions": {
-        "meo_muop": "turns bright red looking thoroughly stung by his own shameless prank",
         "anh_ba_shiper": "grins warmly scooting back to make room at the bow of the wooden boat",
-        "ba_tam": "chuckles softly handing down two extra noodle cartons at cost price"
+        "ba_tam": "chuckles softly handing down two extra noodle cartons at cost price",
+        "meo_muop": "turns bright red looking thoroughly stung by his own shameless prank"
+      }
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Em sai rồi. Bà Tám bán em hai thùng mì, em xuống chèo. Clip hôm nay quay cảnh phụ người, không quay cảnh làm phiền người.",
+      "reactions": {
+        "anh_ba_shiper": "reacts in character to the speaker and scene",
+        "ba_tam": "reacts in character to the speaker and scene",
+        "chi_dau": "reacts in character to the speaker and scene"
       }
     }
   ],
   "twist": [
     {
-      "character_id": "meo_muop",
-      "text": "Chết tiệt, em sai rồi chị Dậu ơi! Bà Tám bán em hai thùng mì bỏ lên xuồng liền đi, chừ em nhảy xuống chèo phụ anh Ba luôn!",
+      "character_id": "anh_ba_shiper",
+      "text": "Chèo đều tay nghen Mướp. Bữa ni đơn hàng quan trọng nhất là đưa đồ tới đúng nhà, không phải giao đúng góc máy.",
       "pause_after_sec": 0.4,
       "emotion": "sad",
       "vocal_fx": null,
       "action": "hoists two instant noodle boxes into the wooden boat and drops onto the front bench gripping the spare oar eagerly",
       "beat": null,
       "reactions": {
-        "chi_dau": "softens her glare nodding with genuine pride at Meo Muop",
         "ba_tam": "waves back half his cash smiling fondly at his sudden turnaround",
-        "anh_ba_shiper": "laughs heartily tossing Meo Muop a spare yellow raincoat"
+        "meo_muop": "reacts in character to the speaker and scene",
+        "chi_dau": "softens her glare nodding with genuine pride at Meo Muop"
       },
       "angle": "reverse"
     },
     {
-      "character_id": "anh_ba_shiper",
-      "text": "Rứa mới đáng đồng đội chớ! Chèo đều tay nghen Mướp, bữa ni hai anh em mình mần shiper tình nghĩa miễn phí ship tới tận ngõ mô!",
+      "character_id": "chi_dau",
+      "text": "Ghi lại nhà nào đã nhận, nhà nào còn thiếu. Cứu trợ phải công khai, không ai lấy hàng của dân làm nội dung quảng cáo.",
       "pause_after_sec": 0.55,
       "emotion": "happy",
       "vocal_fx": null,
       "action": "pushes the wooden boat cleanly off the stone pier as both dig their oars into the river in sync",
       "beat": null,
       "reactions": {
-        "meo_muop": "pulls his oar with gusto flashing a bright genuine smile",
+        "anh_ba_shiper": "reacts in character to the speaker and scene",
         "ba_tam": "waves them off from the stone steps beaming proudly",
-        "chi_dau": "glances at an urgent buzzing text on her phone and gasps aloud"
+        "meo_muop": "pulls his oar with gusto flashing a bright genuine smile"
       }
     }
   ],
   "post_credit": [
     {
-      "character_id": "chi_dau",
-      "text": "Chết rồi bà Tám ơi! Bé Na mới nhắn nước tràn vô sân kho livestream, đống thùng hàng dưới đất sắp ướt sạch trơn rồi!",
+      "character_id": "ba_tam",
+      "text": "Bé Na nhắn nước tràn vô kho livestream. Hàng còn dưới nền sắp ướt hết, gọi Cu Tí với Đen qua phụ gấp!",
       "pause_after_sec": 0.6,
       "emotion": "shocked",
       "vocal_fx": null,
       "action": "flashes her phone message to Ba Tam and breaks into a brisk jog toward Cu Ti's welding workshop",
       "beat": null,
       "reactions": {
-        "ba_tam": "gasps clasping her hands worrying about Be Na's stacked inventory",
         "anh_ba_shiper": "shouts back over the water promising to paddle straight over after unloading",
-        "meo_muop": "waves his oar yelling for Cu Ti to fire up his welder"
+        "meo_muop": "waves his oar yelling for Cu Ti to fire up his welder",
+        "chi_dau": "reacts in character to the speaker and scene"
       },
       "angle": "low_angle"
     }

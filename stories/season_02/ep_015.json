@@ -11,25 +11,36 @@
   ],
   "hook": [
     {
-      "character_id": "thay_giao_hung",
-      "text": "Rau muống phố biển Đà Thành đây! Bốn mươi nghìn một bó, quét mã chuẩn đô thị!",
+      "character_id": "t",
+      "text": "h",
       "pause_after_sec": 0.35,
       "emotion": "happy",
       "vocal_fx": null,
       "action": "stands proudly behind his wooden stall thrusting a glossy QR-tagged bunch of morning glory high beside his laptop",
       "beat": null,
       "reactions": {
-        "ba_tam": "squints hard pinching a limp wilted leaf between two skeptical fingers",
+        "thay_giao_hung": "reacts in character to the speaker and scene",
         "chi_dau": "pauses updating a villager's VNeID eyeing the flashy QR sticker suspiciously",
+        "ba_tam": "squints hard pinching a limp wilted leaf between two skeptical fingers",
         "bac_truong_thon": "hugs a thick brick of photocopied forms frowning at the commotion"
       },
       "angle": "side_right"
+    },
+    {
+      "character_id": "R",
+      "text": "a",
+      "reactions": {
+        "thay_giao_hung": "reacts in character to the speaker and scene",
+        "chi_dau": "reacts in character to the speaker and scene",
+        "ba_tam": "reacts in character to the speaker and scene",
+        "bac_truong_thon": "reacts in character to the speaker and scene"
+      }
     }
   ],
   "banter": [
     {
       "character_id": "ba_tam",
-      "text": "Đồ quỷ sứ thầy Hùng! Bó rau ngoài vườn hôm qua năm nghìn, răng bữa ni gắn chữ phố biển chém bốn mươi nghìn rứa hỉ?",
+      "text": "Rau ngoài vườn hôm qua năm nghìn, gắn chữ phố biển lên thành bốn mươi. Thầy trồng rau hay trồng giá vậy?",
       "pause_after_sec": 0.3,
       "emotion": "shocked",
       "vocal_fx": null,
@@ -43,42 +54,42 @@
     },
     {
       "character_id": "thay_giao_hung",
-      "text": "Cái ni gọi là rebranding nông sản á bà Tám! Nhập phố rồi phải chuyển đổi số, gắn mã truy xuất mới bán giá cao chớ bộ!",
+      "text": "Đây là chiến lược thương hiệu. Nông sản phải chuyển đổi số, bao bì và câu chuyện sản phẩm mới cạnh tranh được.",
       "pause_after_sec": 0.3,
       "emotion": "smug",
       "vocal_fx": null,
       "action": "taps the shiny paper QR sticker proudly with two fingers like a tech keynote speaker",
       "beat": null,
       "reactions": {
-        "ba_tam": "rolls her eyes completely immune to English marketing buzzwords",
         "chi_dau": "aims her smartphone camera squarely at the glossy QR code on the wilted stalks",
+        "ba_tam": "rolls her eyes completely immune to English marketing buzzwords",
         "bac_truong_thon": "scoffs loudly hefting his heavy brick of photocopied forms"
       }
     },
     {
       "character_id": "bac_truong_thon",
-      "text": "Số với má khỉ gió chi gấp! Cập nhật giấy tờ cứ photo ba bản kẹp con dấu đỏ cho chắc, điện thoại mất điện lấy mô coi!",
+      "text": "Tui vẫn photo ba bản cho chắc. Điện thoại hết pin thì lấy chi mà chứng minh? Con dấu vẫn là bạn thân.",
       "pause_after_sec": 0.3,
       "emotion": "angry",
       "vocal_fx": null,
       "action": "slams his thick stack of paper forms onto the wooden market stall sending dust flying",
       "beat": null,
       "reactions": {
+        "thay_giao_hung": "nods smugly until Chi Dau swings her camera right onto his QR sticker",
         "chi_dau": "smiles calmly tapping twice on Bac Truong Thon's own phone screen to complete his update",
-        "ba_tam": "leans in amazed watching the green VNeID confirmation tick pop up instantly",
-        "thay_giao_hung": "nods smugly until Chi Dau swings her camera right onto his QR sticker"
+        "ba_tam": "leans in amazed watching the green VNeID confirmation tick pop up instantly"
       }
     },
     {
       "character_id": "chi_dau",
-      "text": "Bác ngó nè, cập nhật VNeID mất ba mươi giây gọn ơ! Chừ em quét mã nông sản phố biển của thầy coi ra chi nghen!",
+      "text": "Bác cứ cập nhật VNeID theo hướng dẫn. Còn mã QR của thầy, em quét thử xem nguồn gốc rau ở đâu.",
       "pause_after_sec": 0.5,
       "emotion": "normal",
       "vocal_fx": null,
       "action": "scans Thay Hung's shiny QR sticker with a crisp beep and spins the glowing phone screen toward the crowd",
       "beat": {
         "description": "The smartphone beeps loudly and pops open a dusty old fertilizer sales page with an outdated address while the overpriced morning glory leaves droop completely limp over Ba Tam's basket, sending the whole morning market into roaring laughter",
-        "seconds": 3.0,
+        "seconds": 3,
         "angle": "side_right"
       },
       "reactions": {
@@ -86,12 +97,21 @@
         "ba_tam": "laughs until her shoulders shake waving the sad wilted bundle in the air",
         "bac_truong_thon": "chuckles peeking between his newly updated VNeID screen and the hilarious QR flop"
       }
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Quét đi. Mã này dẫn tới trang giới thiệu dự án của tui… Ủa, sao nó mở trang bán phân bón?",
+      "reactions": {
+        "chi_dau": "reacts in character to the speaker and scene",
+        "ba_tam": "reacts in character to the speaker and scene",
+        "bac_truong_thon": "reacts in character to the speaker and scene"
+      }
     }
   ],
   "twist": [
     {
       "character_id": "chi_dau",
-      "text": "Bố khỉ thầy ơi, quét mã rau sạch mà nhảy vô trang bán phân bón! Còn rau héo queo vì thầy mải vẽ logo quên tưới nước phải không?",
+      "text": "Mã dẫn sai, rau lại héo. Chuyển đổi số không phải dán cái ô vuông lên bó rau rồi tự nhận hiện đại.",
       "pause_after_sec": 0.4,
       "emotion": "laughing",
       "vocal_fx": null,
@@ -106,7 +126,7 @@
     },
     {
       "character_id": "ba_tam",
-      "text": "Thôi đưa đây tui giải cứu mười nghìn ba bó về luộc chấm mắm! Lần sau lo tưới rau trước rồi hãy mần nhãn phố biển nghen cha nội!",
+      "text": "Tui mua ba bó giá hợp lý, còn thầy về tưới vườn. Muốn bán được giá thì làm cho đáng giá trước đã.",
       "pause_after_sec": 0.55,
       "emotion": "happy",
       "vocal_fx": null,
@@ -122,16 +142,16 @@
   "post_credit": [
     {
       "character_id": "bac_truong_thon",
-      "text": "Ủa trời tối sầm rồi kìa! Loa vừa báo Tam Kỳ mưa lớn kéo dài mấy bữa ni, bà con dọn sạp lẹ nước sông sắp lên tê!",
+      "text": "Loa báo mưa lớn kéo dài ở Tam Kỳ. Bà con kê hàng, kiểm tra cống rãnh. Lần này đừng đợi nước vô tới nhà mới họp!",
       "pause_after_sec": 0.6,
       "emotion": "shocked",
       "vocal_fx": "megaphone",
       "action": "hoists his megaphone overhead pointing urgently at the dark rain squall sweeping in from Tam Ky river",
       "beat": null,
       "reactions": {
+        "thay_giao_hung": "clutches his laptop and leftover greens sprinting as big raindrops hit the market",
         "chi_dau": "zips her VNeID folder shut instantly switching into flood-watch coordinator mode",
-        "ba_tam": "flings a heavy blue plastic tarp over her grocery baskets against the rising wind",
-        "thay_giao_hung": "clutches his laptop and leftover greens sprinting as big raindrops hit the market"
+        "ba_tam": "flings a heavy blue plastic tarp over her grocery baskets against the rising wind"
       },
       "angle": "reverse"
     }
