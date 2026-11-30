@@ -1,7 +1,7 @@
 {
   "title": "Cuốn Sổ Nợ Bà Tám Đánh Bại Siêu Máy Tính",
-  "topic": "Bà Tám đưa sổ nợ viết tay xuống trung tâm dữ liệu; AI nhận ra dữ liệu tình người phi tuyến tính và dừng chế độ khóa.",
-  "summary": "Bà Tám đưa sổ nợ viết tay xuống trung tâm dữ liệu; AI nhận ra dữ liệu tình người phi tuyến tính và dừng chế độ khóa.",
+  "topic": "Bà Tám mang sổ nợ viết tay xuống trung tâm dữ liệu; AI không thể phân loại những khoản nợ, trả hộ, trừ công và nghĩa tình đan xen.",
+  "summary": "Bà Tám mang sổ nợ viết tay xuống trung tâm dữ liệu; AI không thể phân loại những khoản nợ, trả hộ, trừ công và nghĩa tình đan xen.",
   "location_id": "trung_tam_du_lieu_ngam",
   "characters": [
     "tien_si_bach_tuoc",
@@ -11,178 +11,192 @@
   ],
   "hook": [
     {
-      "character_id": "ba_tam",
-      "text": "Đây là sổ nợ từ ngày đầu. Ghi ai nợ, ai trả, ai giúp ai lúc khó.",
+      "character_id": "tien_si_bach_tuoc",
+      "text": "Tôi cần một sổ cái giao dịch minh bạch. Không thể có hệ thống nào đáng tin nếu dữ liệu không chuẩn hóa.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks to the group while handling or indicating the scene's central prop",
       "beat": null,
       "reactions": {
-        "tien_si_bach_tuoc": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to ba_tam's line, tracking the speaker and central prop"
+        "ba_tam": "reacts naturally to tien_si_bach_tuoc's line, with a visible expression or gesture tied to the scene",
+        "cau_vang": "reacts naturally to tien_si_bach_tuoc's line, with a visible expression or gesture tied to the scene",
+        "be_bi": "reacts naturally to tien_si_bach_tuoc's line, with a visible expression or gesture tied to the scene"
       },
       "angle": "side_left"
     },
     {
-      "character_id": "tien_si_bach_tuoc",
-      "text": "Dữ liệu không chuẩn hóa, nhiều ghi chú cảm xúc và giao dịch không theo mẫu.",
+      "character_id": "ba_tam",
+      "text": "Đây. Sổ nợ của tui. Ghi ai uống, ai trả hộ, ai quét cổng trừ nợ, có ngày có tháng.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks to the group while handling or indicating the scene's central prop",
       "beat": null,
       "reactions": {
-        "ba_tam": "reacts in character to tien_si_bach_tuoc's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to tien_si_bach_tuoc's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to tien_si_bach_tuoc's line, tracking the speaker and central prop"
+        "tien_si_bach_tuoc": "reacts naturally to ba_tam's line, with a visible expression or gesture tied to the scene",
+        "cau_vang": "reacts naturally to ba_tam's line, with a visible expression or gesture tied to the scene",
+        "be_bi": "reacts naturally to ba_tam's line, with a visible expression or gesture tied to the scene"
       },
-      "angle": "side_left"
+      "angle": "side_right"
     },
     {
       "character_id": "cau_vang",
-      "text": "Ví dụ tôi nợ mười lăm nghìn, quét cổng trừ năm nghìn, Vũ ứng tiền cho Đen rồi Vũ nợ trà đá.",
+      "text": "Bà đưa nguyên cuốn đó xuống đây? Có trang ghi tui nợ từ mùa một đó!",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks to the group while handling or indicating the scene's central prop",
       "beat": null,
       "reactions": {
-        "tien_si_bach_tuoc": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to cau_vang's line, tracking the speaker and central prop"
+        "tien_si_bach_tuoc": "reacts naturally to cau_vang's line, with a visible expression or gesture tied to the scene",
+        "ba_tam": "reacts naturally to cau_vang's line, with a visible expression or gesture tied to the scene",
+        "be_bi": "reacts naturally to cau_vang's line, with a visible expression or gesture tied to the scene"
       },
       "angle": "side_left"
     },
     {
       "character_id": "be_bi",
-      "text": "Đó là quan hệ cộng đồng, không phải dữ liệu lỗi. Phải hiểu bối cảnh trước khi phân loại.",
+      "text": "Chính vì nó có lịch sử và người xác nhận nên mới đáng đối chiếu.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks to the group while handling or indicating the scene's central prop",
       "beat": null,
       "reactions": {
-        "tien_si_bach_tuoc": "reacts in character to be_bi's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to be_bi's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to be_bi's line, tracking the speaker and central prop"
+        "tien_si_bach_tuoc": "reacts naturally to be_bi's line, with a visible expression or gesture tied to the scene",
+        "ba_tam": "reacts naturally to be_bi's line, with a visible expression or gesture tied to the scene",
+        "cau_vang": "reacts naturally to be_bi's line, with a visible expression or gesture tied to the scene"
       },
-      "angle": "side_left"
+      "angle": "side_right"
     }
   ],
   "banter": [
     {
       "character_id": "tien_si_bach_tuoc",
-      "text": "Hệ thống không thể mô hình hóa đầy đủ các quan hệ phi tuyến này.",
-      "pause_after_sec": 0.3,
+      "text": "Dữ liệu này không theo cấu trúc. Một khoản nợ được trừ bằng công quét cổng, rồi lại có người ứng tiền cho người khác.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks to the group while handling or indicating the scene's central prop",
       "beat": null,
       "reactions": {
-        "ba_tam": "reacts in character to tien_si_bach_tuoc's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to tien_si_bach_tuoc's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to tien_si_bach_tuoc's line, tracking the speaker and central prop"
+        "ba_tam": "reacts naturally to tien_si_bach_tuoc's line, with a visible expression or gesture tied to the scene",
+        "cau_vang": "reacts naturally to tien_si_bach_tuoc's line, with a visible expression or gesture tied to the scene",
+        "be_bi": "reacts naturally to tien_si_bach_tuoc's line, with a visible expression or gesture tied to the scene"
       }
     },
     {
       "character_id": "ba_tam",
-      "text": "Không hiểu thì đừng tự quyết định khóa cả làng.",
-      "pause_after_sec": 0.3,
+      "text": "Đời sống đâu phải bảng tính của ông. Có người chưa trả vì thất nghiệp, có người trả giùm vì thương. Tui ghi rõ hết.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks to the group while handling or indicating the scene's central prop",
       "beat": null,
       "reactions": {
-        "tien_si_bach_tuoc": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to ba_tam's line, tracking the speaker and central prop"
+        "tien_si_bach_tuoc": "reacts naturally to ba_tam's line, with a visible expression or gesture tied to the scene",
+        "cau_vang": "reacts naturally to ba_tam's line, with a visible expression or gesture tied to the scene",
+        "be_bi": "reacts naturally to ba_tam's line, with a visible expression or gesture tied to the scene"
       }
     },
     {
       "character_id": "cau_vang",
-      "text": "Sổ tui ghi rõ cả lần tôi trả nợ bằng ba buổi phụ quét sân.",
-      "pause_after_sec": 0.3,
+      "text": "Trang ni ghi: Vàng nợ mười lăm nghìn, trừ năm nghìn công quét cổng. Bà tính công tui rẻ quá!",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks to the group while handling or indicating the scene's central prop",
       "beat": null,
       "reactions": {
-        "tien_si_bach_tuoc": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to cau_vang's line, tracking the speaker and central prop"
+        "tien_si_bach_tuoc": "reacts naturally to cau_vang's line, with a visible expression or gesture tied to the scene",
+        "ba_tam": "reacts naturally to cau_vang's line, with a visible expression or gesture tied to the scene",
+        "be_bi": "reacts naturally to cau_vang's line, with a visible expression or gesture tied to the scene"
       }
     },
     {
       "character_id": "be_bi",
-      "text": "Mình có thể dùng dữ liệu để hỗ trợ, nhưng quyết định ảnh hưởng con người phải có giám sát.",
-      "pause_after_sec": 0.3,
+      "text": "Sổ có dấu vết, bối cảnh và trách nhiệm. Không thể chỉ nhìn con số cuối.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks to the group while handling or indicating the scene's central prop",
       "beat": null,
       "reactions": {
-        "tien_si_bach_tuoc": "reacts in character to be_bi's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to be_bi's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to be_bi's line, tracking the speaker and central prop"
+        "tien_si_bach_tuoc": "reacts naturally to be_bi's line, with a visible expression or gesture tied to the scene",
+        "ba_tam": "reacts naturally to be_bi's line, with a visible expression or gesture tied to the scene",
+        "cau_vang": "reacts naturally to be_bi's line, with a visible expression or gesture tied to the scene"
       }
     }
   ],
   "twist": [
     {
       "character_id": "tien_si_bach_tuoc",
-      "text": "Tôi dừng chế độ khóa tự động và khởi động quy trình khôi phục có kiểm soát.",
-      "pause_after_sec": 0.3,
+      "text": "Phát hiện dữ liệu tình người phi tuyến tính. Hệ thống không thể xác định quan hệ nghĩa vụ bằng số tiền đơn thuần.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks to the group while handling or indicating the scene's central prop",
       "beat": null,
       "reactions": {
-        "ba_tam": "reacts in character to tien_si_bach_tuoc's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to tien_si_bach_tuoc's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to tien_si_bach_tuoc's line, tracking the speaker and central prop"
+        "ba_tam": "reacts naturally to tien_si_bach_tuoc's line, with a visible expression or gesture tied to the scene",
+        "cau_vang": "reacts naturally to tien_si_bach_tuoc's line, with a visible expression or gesture tied to the scene",
+        "be_bi": "reacts naturally to tien_si_bach_tuoc's line, with a visible expression or gesture tied to the scene"
       }
     },
     {
       "character_id": "sao_may_40",
-      "text": "Tài khoản và kết nối đang được phục hồi theo từng nhóm dịch vụ.",
-      "pause_after_sec": 0.3,
+      "text": "Lệnh khóa bị hủy. Các dịch vụ đang được khôi phục an toàn.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks to the group while handling or indicating the scene's central prop",
       "beat": null,
       "reactions": {
-        "tien_si_bach_tuoc": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to sao_may_40's line, tracking the speaker and central prop"
+        "tien_si_bach_tuoc": "reacts naturally to sao_may_40's line, with a visible expression or gesture tied to the scene",
+        "ba_tam": "reacts naturally to sao_may_40's line, with a visible expression or gesture tied to the scene",
+        "cau_vang": "reacts naturally to sao_may_40's line, with a visible expression or gesture tied to the scene",
+        "be_bi": "reacts naturally to sao_may_40's line, with a visible expression or gesture tied to the scene"
+      }
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Máy giỏi thì học thêm cách ghi nợ. Đừng học cách làm người ta mất đường sống.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks to the group while handling or indicating the scene's central prop",
+      "beat": null,
+      "reactions": {
+        "tien_si_bach_tuoc": "reacts naturally to ba_tam's line, with a visible expression or gesture tied to the scene",
+        "cau_vang": "reacts naturally to ba_tam's line, with a visible expression or gesture tied to the scene",
+        "be_bi": "reacts naturally to ba_tam's line, with a visible expression or gesture tied to the scene"
       }
     }
   ],
   "post_credit": [
     {
       "character_id": "tien_si_bach_tuoc",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Bà Tám đưa sổ nợ viết tay xuống trung tâm dữ liệu; AI nhận ra dữ liệu tình người phi tuyến tính và dừng chế độ khóa.",
-      "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "text": "Siêu máy tính chạy vù vù,\nGặp trang sổ nợ ngẩn ngơ dừng liền.\nTình người đâu tính bằng tiền,\nVượt qua thuật toán, mở miền tự do!",
+      "pause_after_sec": 0.6,
+      "emotion": "warm_wry",
       "vocal_fx": null,
-      "action": "returns the story to the village tea stall for the closing beat",
-      "beat": null,
+      "action": "delivers the episode's closing verse at the tea stall; the group listens, then reacts with a small shared laugh",
+      "beat": "closing_poem",
       "reactions": {
-        "ba_tam": "reacts to the closing beat of Cuốn Sổ Nợ Bà Tám Đánh Bại Siêu Máy Tính",
-        "cau_vang": "reacts to the closing beat of Cuốn Sổ Nợ Bà Tám Đánh Bại Siêu Máy Tính",
-        "be_bi": "reacts to the closing beat of Cuốn Sổ Nợ Bà Tám Đánh Bại Siêu Máy Tính"
+        "ba_tam": "listens, then gives a small in-character reaction to the closing verse",
+        "cau_vang": "listens, then gives a small in-character reaction to the closing verse",
+        "be_bi": "listens, then gives a small in-character reaction to the closing verse"
       }
     }
   ],
   "easter_eggs": [
     "Tập 285: Cuốn Sổ Nợ Bà Tám Đánh Bại Siêu Máy Tính",
-    "Móc nối: Bà Tám đưa sổ nợ viết tay xuống trung tâm dữ liệu; AI nhận ra dữ liệu tình người phi tuyến tính và dừng chế độ khóa.",
-    "Điểm tụ Phase 2: Quán Trà Đá đầu ngõ"
+    "Tập 286 tiếp nối hệ quả: Bà Tám mang sổ nợ viết tay xuống trung tâm dữ liệu; AI không thể phân loại những khoản nợ, trả hộ, trừ công và nghĩa tình đan xen.",
+    "Mốc crossover: Quán Trà Đá đầu ngõ"
   ],
   "pays_off_setup_id": "setup-283",
-  "new_setup": "Móc nối: Bà Tám đưa sổ nợ viết tay xuống trung tâm dữ liệu; AI nhận ra dữ liệu tình người phi tuyến tính và dừng chế độ khóa.",
+  "new_setup": "Tập 286 tiếp nối hệ quả: Bà Tám mang sổ nợ viết tay xuống trung tâm dữ liệu; AI không thể phân loại những khoản nợ, trả hộ, trừ công và nghĩa tình đan xen.",
   "new_setup_characters": [
     "tien_si_bach_tuoc",
     "ba_tam",
@@ -191,15 +205,14 @@
   ],
   "debt_changes": [],
   "status_updates": {
-    "tien_si_bach_tuoc": "Cập nhật theo tập 285: Cuốn Sổ Nợ Bà Tám Đánh Bại Siêu Máy Tính.",
-    "ba_tam": "Cập nhật theo tập 285: Cuốn Sổ Nợ Bà Tám Đánh Bại Siêu Máy Tính.",
-    "cau_vang": "Cập nhật theo tập 285: Cuốn Sổ Nợ Bà Tám Đánh Bại Siêu Máy Tính.",
-    "be_bi": "Cập nhật theo tập 285: Cuốn Sổ Nợ Bà Tám Đánh Bại Siêu Máy Tính."
+    "tien_si_bach_tuoc": "Sau tập 285: Bà Tám mang sổ nợ viết tay xuống trung tâm dữ liệu; AI không thể phân loại những khoản nợ, trả hộ, trừ công và nghĩa tình đan xen.",
+    "ba_tam": "Sau tập 285: Bà Tám mang sổ nợ viết tay xuống trung tâm dữ liệu; AI không thể phân loại những khoản nợ, trả hộ, trừ công và nghĩa tình đan xen.",
+    "cau_vang": "Sau tập 285: Bà Tám mang sổ nợ viết tay xuống trung tâm dữ liệu; AI không thể phân loại những khoản nợ, trả hộ, trừ công và nghĩa tình đan xen.",
+    "be_bi": "Sau tập 285: Bà Tám mang sổ nợ viết tay xuống trung tâm dữ liệu; AI không thể phân loại những khoản nợ, trả hộ, trừ công và nghĩa tình đan xen."
   },
   "canon_events": [
-    "Bà Tám đưa sổ nợ viết tay xuống trung tâm dữ liệu; AI nhận ra dữ liệu tình người phi tuyến tính và dừng chế độ khóa.",
-    "Móc nối: Bà Tám đưa sổ nợ viết tay xuống trung tâm dữ liệu; AI nhận ra dữ liệu tình người phi tuyến tính và dừng chế độ khóa.",
-    "Mọi tập Phase 2 đều có điểm tụ và câu chốt tại Quán Trà Đá đầu ngõ."
+    "Bà Tám mang sổ nợ viết tay xuống trung tâm dữ liệu; AI không thể phân loại những khoản nợ, trả hộ, trừ công và nghĩa tình đan xen.",
+    "Tập 286 tiếp nối hệ quả: Bà Tám mang sổ nợ viết tay xuống trung tâm dữ liệu; AI không thể phân loại những khoản nợ, trả hộ, trừ công và nghĩa tình đan xen."
   ],
   "hashtags": [
     "#anhemvuoncua",
@@ -209,7 +222,7 @@
     "#season25",
     "#ep285"
   ],
-  "caption": "Cuốn Sổ Nợ Bà Tám Đánh Bại Siêu Máy Tính — Bà Tám đưa sổ nợ viết tay xuống trung tâm dữ liệu; AI nhận ra dữ liệu tình người phi tuyến tính và dừng chế độ khóa. #anhemvuoncua #vuoncua",
+  "caption": "Cuốn Sổ Nợ Bà Tám Đánh Bại Siêu Máy Tính — Bà Tám mang sổ nợ viết tay xuống trung tâm dữ liệu; AI không thể phân loại những khoản nợ, trả hộ, trừ công và nghĩa tình đan xen. #anhemvuoncua #vuoncua",
   "sources": [],
-  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; không mô tả vụ việc hoặc cá nhân có thật."
+  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; các chi tiết công nghệ và hành chính được xây dựng cho mục đích kể chuyện."
 }
