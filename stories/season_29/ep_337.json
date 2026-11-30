@@ -1,7 +1,7 @@
 {
   "title": "Hai Bóng Lớn Tiến Về Ranh Giới",
-  "topic": "Hoàng hôn tại Cây Cầu Nối, xe của Ông Quân và Vũ cùng tiến vào giữa cầu, mở màn đại chiến ranh giới.",
-  "summary": "Hoàng hôn tại Cây Cầu Nối, xe của Ông Quân và Vũ cùng tiến vào giữa cầu, mở màn đại chiến ranh giới.",
+  "topic": "Tại Cây Cầu Nối, đoàn xe Ông Quân và Cậu Vũ tiến vào từ hai đầu; cuộc chạm mặt mở đầu cuộc cạnh tranh tuyến đường huyết mạch.",
+  "summary": "Tại Cây Cầu Nối, đoàn xe Ông Quân và Cậu Vũ tiến vào từ hai đầu; cuộc chạm mặt mở đầu cuộc cạnh tranh tuyến đường huyết mạch.",
   "location_id": "cau_noi_huong_tra_hong_lu",
   "characters": [
     "ong_quan",
@@ -11,177 +11,191 @@
   ],
   "hook": [
     {
-      "character_id": "ba_tam",
-      "text": "Hai đoàn xe tới rồi. Bà con đứng xa, đừng chen ra lòng đường.",
+      "character_id": "cau_vu",
+      "text": "Ông Quân. Cuối cùng chúng ta cũng gặp nhau trên cùng một cây cầu.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "cau_vu": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "cau_hai": "reacts in character to ba_tam's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to cau_vu's line",
+        "cau_hai": "reacts in character to cau_vu's line",
+        "ba_tam": "reacts in character to cau_vu's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "ong_quan",
-      "text": "Chào cậu Vũ. Lâu rồi ta mới gặp trực tiếp.",
+      "text": "Tôi nghe nói cậu làm ăn bài bản. Hồng Lư muốn xem năng lực ấy có đứng vững trước thực tế không.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_vu": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "cau_hai": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to ong_quan's line, tracking the speaker and central prop"
+        "cau_vu": "reacts in character to ong_quan's line",
+        "cau_hai": "reacts in character to ong_quan's line",
+        "ba_tam": "reacts in character to ong_quan's line"
       },
-      "angle": "side_left"
-    },
-    {
-      "character_id": "cau_vu",
-      "text": "Ông Quân. Tôi nghe danh Hồng Lư đã lâu.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "responds naturally in the scene",
-      "beat": null,
-      "reactions": {
-        "ong_quan": "reacts in character to cau_vu's line, tracking the speaker and central prop",
-        "cau_hai": "reacts in character to cau_vu's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to cau_vu's line, tracking the speaker and central prop"
-      },
-      "angle": "side_left"
+      "angle": "side_right"
     },
     {
       "character_id": "cau_hai",
-      "text": "Tuyến đường này không phải ai muốn đi qua cũng được.",
+      "text": "Bố không cần khách sáo. Đường này ai mạnh thì người đó làm.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "cau_vu": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to cau_hai's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to cau_hai's line",
+        "cau_vu": "reacts in character to cau_hai's line",
+        "ba_tam": "reacts in character to cau_hai's line"
       },
       "angle": "side_left"
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Tui đứng xa mà còn nghe mùi cạnh tranh. Mong mấy ông đừng để dân chịu trận.",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "ong_quan": "reacts in character to ba_tam's line",
+        "cau_vu": "reacts in character to ba_tam's line",
+        "cau_hai": "reacts in character to ba_tam's line"
+      },
+      "angle": "side_right"
     }
   ],
   "banter": [
     {
       "character_id": "cau_vu",
-      "text": "Đường công cộng phải phục vụ người dân, không thuộc riêng một tập đoàn.",
-      "pause_after_sec": 0.3,
+      "text": "Dự án là của cộng đồng và phải theo quy trình công khai. Không ai có quyền nhận nó làm sân nhà.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to cau_vu's line, tracking the speaker and central prop",
-        "cau_hai": "reacts in character to cau_vu's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to cau_vu's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to cau_vu's line",
+        "cau_hai": "reacts in character to cau_vu's line",
+        "ba_tam": "reacts in character to cau_vu's line"
       }
     },
     {
       "character_id": "ong_quan",
-      "text": "Ta sẽ xem ai đủ năng lực và hồ sơ để tham gia dự án.",
-      "pause_after_sec": 0.3,
+      "text": "Tôi đồng ý về nguyên tắc. Nhưng ai cũng hiểu lợi ích nằm dọc tuyến đường.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_vu": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "cau_hai": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to ong_quan's line, tracking the speaker and central prop"
-      }
-    },
-    {
-      "character_id": "ba_tam",
-      "text": "Hai ông bắt tay hay tranh luận thì nhớ chừa lối cho xe cấp cứu.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "responds naturally in the scene",
-      "beat": null,
-      "reactions": {
-        "ong_quan": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "cau_vu": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "cau_hai": "reacts in character to ba_tam's line, tracking the speaker and central prop"
+        "cau_vu": "reacts in character to ong_quan's line",
+        "cau_hai": "reacts in character to ong_quan's line",
+        "ba_tam": "reacts in character to ong_quan's line"
       }
     },
     {
       "character_id": "cau_hai",
-      "text": "Tôi sẽ cho xe ben đứng chờ.",
-      "pause_after_sec": 0.3,
+      "text": "Con sẽ tham gia bằng năng lực của Quân Thị.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "cau_vu": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to cau_hai's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to cau_hai's line",
+        "cau_vu": "reacts in character to cau_hai's line",
+        "ba_tam": "reacts in character to cau_hai's line"
+      }
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Vậy bắt đầu bằng việc đừng làm bụi bay vào chén trà của dân.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "ong_quan": "reacts in character to ba_tam's line",
+        "cau_vu": "reacts in character to ba_tam's line",
+        "cau_hai": "reacts in character to ba_tam's line"
       }
     }
   ],
   "twist": [
     {
       "character_id": "ong_quan",
-      "text": "Ngày mai sẽ rõ ai kiểm soát được tuyến đường.",
-      "pause_after_sec": 0.3,
+      "text": "Chúng ta sẽ còn gặp nhau ở những bàn làm việc chính thức.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_vu": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "cau_hai": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to ong_quan's line, tracking the speaker and central prop"
+        "cau_vu": "reacts in character to ong_quan's line",
+        "cau_hai": "reacts in character to ong_quan's line",
+        "ba_tam": "reacts in character to ong_quan's line"
       }
     },
     {
       "character_id": "cau_vu",
-      "text": "Không ai kiểm soát được con đường của dân.",
-      "pause_after_sec": 0.3,
+      "text": "Tôi chờ hồ sơ, không chờ lời đồn.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to cau_vu's line, tracking the speaker and central prop",
-        "cau_hai": "reacts in character to cau_vu's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to cau_vu's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to cau_vu's line",
+        "cau_hai": "reacts in character to cau_vu's line",
+        "ba_tam": "reacts in character to cau_vu's line"
+      }
+    },
+    {
+      "character_id": "cau_hai",
+      "text": "Cuộc chơi mới bắt đầu.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "ong_quan": "reacts in character to cau_hai's line",
+        "cau_vu": "reacts in character to cau_hai's line",
+        "ba_tam": "reacts in character to cau_hai's line"
       }
     }
   ],
   "post_credit": [
     {
       "character_id": "ong_quan",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Hoàng hôn tại Cây Cầu Nối, xe của Ông Quân và Vũ cùng tiến vào giữa cầu, mở màn đại chiến ranh giới.",
-      "pause_after_sec": 0.3,
+      "text": "Hoàng hôn phủ bóng cầu quê,\nHai đoàn xe lớn cùng về một nơi.\nBắt tay cười nói rạng ngời,\nMà trong ánh mắt sấm trời sắp vang!",
+      "pause_after_sec": 0.6,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "returns the story to the village tea stall for the closing beat",
-      "beat": null,
+      "action": "recites the closing verse; the group reacts",
+      "beat": "closing_poem",
       "reactions": {
-        "cau_vu": "reacts to the closing beat of Hai Bóng Lớn Tiến Về Ranh Giới",
-        "cau_hai": "reacts to the closing beat of Hai Bóng Lớn Tiến Về Ranh Giới",
-        "ba_tam": "reacts to the closing beat of Hai Bóng Lớn Tiến Về Ranh Giới"
+        "cau_vu": "listens and reacts naturally",
+        "cau_hai": "listens and reacts naturally",
+        "ba_tam": "listens and reacts naturally"
       }
     }
   ],
   "easter_eggs": [
     "Tập 337: Hai Bóng Lớn Tiến Về Ranh Giới",
-    "Mở Season 30: Ranh Giới Hương Trà – Hồng Lư, cuộc đối đầu trực diện tại dự án đường ven sông.",
-    "Điểm tụ Phase 3: Quán Trà Đá đầu ngõ"
+    "Season 30: Ranh Giới Hương Trà – Hồng Lư; Ông Quân và Cậu Vũ đối đầu trong cuộc đua giành tuyến đường huyết mạch.",
+    "Điểm tụ liên mùa: Quán Trà Đá Vườn Cừa"
   ],
   "pays_off_setup_id": "setup-336",
-  "new_setup": "Mở Season 30: Ranh Giới Hương Trà – Hồng Lư, cuộc đối đầu trực diện tại dự án đường ven sông.",
+  "new_setup": "Season 30: Ranh Giới Hương Trà – Hồng Lư; Ông Quân và Cậu Vũ đối đầu trong cuộc đua giành tuyến đường huyết mạch.",
   "new_setup_characters": [
     "ong_quan",
     "cau_vu",
@@ -190,14 +204,14 @@
   ],
   "debt_changes": [],
   "status_updates": {
-    "ong_quan": "Cập nhật theo tập 337: Hai Bóng Lớn Tiến Về Ranh Giới.",
-    "cau_vu": "Cập nhật theo tập 337: Hai Bóng Lớn Tiến Về Ranh Giới.",
-    "cau_hai": "Cập nhật theo tập 337: Hai Bóng Lớn Tiến Về Ranh Giới.",
-    "ba_tam": "Cập nhật theo tập 337: Hai Bóng Lớn Tiến Về Ranh Giới."
+    "ong_quan": "Sau tập 337: Tại Cây Cầu Nối, đoàn xe Ông Quân và Cậu Vũ tiến vào từ hai đầu; cuộc chạm mặt mở đầu cuộc cạnh tranh tuyến đường huyết mạch.",
+    "cau_vu": "Sau tập 337: Tại Cây Cầu Nối, đoàn xe Ông Quân và Cậu Vũ tiến vào từ hai đầu; cuộc chạm mặt mở đầu cuộc cạnh tranh tuyến đường huyết mạch.",
+    "cau_hai": "Sau tập 337: Tại Cây Cầu Nối, đoàn xe Ông Quân và Cậu Vũ tiến vào từ hai đầu; cuộc chạm mặt mở đầu cuộc cạnh tranh tuyến đường huyết mạch.",
+    "ba_tam": "Sau tập 337: Tại Cây Cầu Nối, đoàn xe Ông Quân và Cậu Vũ tiến vào từ hai đầu; cuộc chạm mặt mở đầu cuộc cạnh tranh tuyến đường huyết mạch."
   },
   "canon_events": [
-    "Hoàng hôn tại Cây Cầu Nối, xe của Ông Quân và Vũ cùng tiến vào giữa cầu, mở màn đại chiến ranh giới.",
-    "Mở Season 30: Ranh Giới Hương Trà – Hồng Lư, cuộc đối đầu trực diện tại dự án đường ven sông."
+    "Tại Cây Cầu Nối, đoàn xe Ông Quân và Cậu Vũ tiến vào từ hai đầu; cuộc chạm mặt mở đầu cuộc cạnh tranh tuyến đường huyết mạch.",
+    "Season 30: Ranh Giới Hương Trà – Hồng Lư; Ông Quân và Cậu Vũ đối đầu trong cuộc đua giành tuyến đường huyết mạch."
   ],
   "hashtags": [
     "#anhemvuoncua",
@@ -207,7 +221,7 @@
     "#season29",
     "#ep337"
   ],
-  "caption": "Hai Bóng Lớn Tiến Về Ranh Giới — Hoàng hôn tại Cây Cầu Nối, xe của Ông Quân và Vũ cùng tiến vào giữa cầu, mở màn đại chiến ranh giới. #anhemvuoncua #vuoncua",
+  "caption": "Hai Bóng Lớn Tiến Về Ranh Giới — Tại Cây Cầu Nối, đoàn xe Ông Quân và Cậu Vũ tiến vào từ hai đầu; cuộc chạm mặt mở đầu cuộc cạnh tranh tuyến đường huyết mạch. #anhemvuoncua #vuoncua",
   "sources": [],
-  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; không mô tả vụ việc hoặc cá nhân có thật."
+  "fact_basis": "Kịch bản hư cấu châm biếm văn hóa phông bạt, quyền lực và cạnh tranh kinh doanh; không mô tả cá nhân có thật."
 }
