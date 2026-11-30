@@ -1,4 +1,4 @@
-# SEASON 14: HỘ KHẨU THÀNH PHỐ, TÂM HỒN THÔN QUÊ (Tập 156–Tập 167)
+# SEASON 14: HỘ KHẨU THÀNH PHỐ, TÂM HỒN THÔN QUÊ (Tập 151–Tập 162)
 
 > **Giai đoạn 4 — Đô Thị Hóa Toàn Diện & Truyền Thông Ảo**  
 > **Nối trực tiếp từ Finale Season 13 (`ep_150`):** Sự kiện lịch sử **hợp nhất địa giới Phố Biển – Nam Sông** (ẩn dụ Đà Nẵng – Quảng Nam). Làng Vườn Cừa chính thức mang hộ khẩu **Phường thuộc Siêu Đô Thị** — cả làng rần rần đổi giấy tờ, biển số nhà, vỗ ngực dân thành phố dù hẻm vẫn ngập nước.

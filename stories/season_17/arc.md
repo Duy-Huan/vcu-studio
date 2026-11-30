@@ -1,4 +1,4 @@
-# SEASON 17: GIẤC MỘNG THU NHẬP CAO & ÁP LỰC 2 CON SỐ (Tập 192–Tập 203)
+# SEASON 17: GIẤC MỘNG THU NHẬP CAO & ÁP LỰC 2 CON SỐ (Tập 187–Tập 198)
 
 > **Giai đoạn 5 — Kỷ Nguyên Siêu Đô Thị & Chuyển Đổi Số**  
 > **Nối trực tiếp từ Finale Season 16 (`ep_186`):** Chỉ tiêu tăng trưởng 2 con số và mức thu nhập bình quân chuẩn quốc tế lan tới quán trà đá. Cán bộ xuống giao KPI cho làng; cả xóm thi nhau "làm đẹp báo cáo" giá trị con gà, buồng cau trong khi Chị Bảy Lanh vẫn phải tính từng đồng tiền chợ.
