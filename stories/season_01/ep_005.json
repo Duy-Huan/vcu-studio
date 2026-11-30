@@ -11,53 +11,64 @@
   ],
   "hook": [
     {
-      "character_id": "bac_truong_thon",
-      "text": "Khẩn trương bà con ơi! Đẩy hoa giấy che cống rãnh lẹ, dựng làng văn hóa cấp tốc!",
+      "character_id": "b",
+      "text": "a",
       "pause_after_sec": 0.3,
       "emotion": "shocked",
       "vocal_fx": null,
       "action": "paces briskly under the freshly hung banner waving a handheld megaphone while pointing frantically at the roadside drain",
       "beat": null,
       "reactions": {
+        "bac_truong_thon": "reacts in character, following the speaker and central prop",
         "chi_dau": "stops beside the notice board pressing a hand to her temple while gripping her inspection clipboard",
         "ba_tam": "stands with arms folded tightly over her thick debt ledger, glaring skeptically",
         "cau_vang": "leans dramatically on a bamboo broom striking a heroic pose for show"
       },
       "angle": "side_left"
+    },
+    {
+      "character_id": "B",
+      "text": "à",
+      "reactions": {
+        "bac_truong_thon": "reacts in character, following the speaker and central prop",
+        "chi_dau": "reacts in character, following the speaker and central prop",
+        "ba_tam": "reacts in character, following the speaker and central prop",
+        "cau_vang": "reacts in character, following the speaker and central prop"
+      }
     }
   ],
   "banter": [
     {
       "character_id": "cau_vang",
-      "text": "Bác cứ yên tâm! Tui quét bóng loáng đầu ngõ rồi, Bà Tám trừ liền năm nghìn vô sổ nợ cho tui nghen!",
+      "text": "Tui quét đầu ngõ rồi, bác ghi công nghen. Còn đống rác sau bảng tin là… vật liệu cảnh quan chưa phân loại.",
       "pause_after_sec": 0.3,
       "emotion": "happy",
       "vocal_fx": null,
       "action": "swings his broom over one shoulder, wipes fake sweat from his brow, and steps proudly toward Ba Tam",
       "beat": null,
       "reactions": {
-        "ba_tam": "flips open her worn debt ledger reluctantly and jots a minus mark with a short stubby pen",
         "bac_truong_thon": "flashes Cau Vang a brisk thumbs-up while glancing nervously at his wristwatch",
-        "chi_dau": "steps sideways squinting at the suspiciously bulging banana bush behind the notice board"
+        "chi_dau": "steps sideways squinting at the suspiciously bulging banana bush behind the notice board",
+        "ba_tam": "flips open her worn debt ledger reluctantly and jots a minus mark with a short stubby pen"
       }
     },
     {
       "character_id": "ba_tam",
-      "text": "Ừ, trừ năm nghìn còn mười nghìn! Cái đồ trời đánh ni, răng cậu nhét đống rác vô bụi chuối sau bảng tin rứa hỉ?",
+      "text": "Cảnh quan chi mà ruồi bay thành đàn? Bụi chuối che rác, ghế quấn băng keo, nhìn vô biết ai làm màu liền.",
       "pause_after_sec": 0.35,
       "emotion": "angry",
       "vocal_fx": null,
       "action": "slaps her debt ledger shut and jabs a sharp finger past Cau Vang toward the overflowing trash behind the board",
       "beat": null,
       "reactions": {
-        "cau_vang": "freezes grinning sheepishly while trying to sidestep in front of the banana bush",
         "bac_truong_thon": "hurries over waving both hands dismissively to smooth over the discovery",
-        "chi_dau": "marches closer clicking her pen sharply and writing a stern note on her clipboard"
+        "chi_dau": "marches closer clicking her pen sharply and writing a stern note on her clipboard",
+        "cau_vang": "freezes grinning sheepishly while trying to sidestep in front of the banana bush"
       }
     },
     {
       "character_id": "bac_truong_thon",
-      "text": "Ấy, đó là 'giấu rác có quy hoạch phục vụ mỹ quan tổng thể'! Đoàn chỉ đứng cổng chụp tấm ảnh báo cáo thôi mà!",
+      "text": "Tui muốn làng có hình ảnh đẹp. Nhưng đẹp trên ảnh mà dân đi ngang phải bịt mũi thì báo cáo cũng vô nghĩa.",
       "pause_after_sec": 0.35,
       "emotion": "smug",
       "vocal_fx": null,
@@ -71,7 +82,7 @@
     },
     {
       "character_id": "chi_dau",
-      "text": "Bác ơi, mần văn minh phông bạt nớ đẹp đúng một tấm hình, mai lại ngập rác. Dân sống thiệt chứ sống trên giấy mô!",
+      "text": "Đoàn kiểm tra đi một vòng, dân ở đây sống cả năm. Đừng dọn cho người ta coi, dọn để mình khỏi sống chung với rác.",
       "pause_after_sec": 0.4,
       "emotion": "angry",
       "vocal_fx": null,
@@ -79,20 +90,20 @@
       "beat": null,
       "reactions": {
         "bac_truong_thon": "clears his throat awkwardly shifting his weight and avoiding her direct gaze",
-        "cau_vang": "plants his duct-taped red plastic stool firmly and plops down with a smug grin",
-        "ba_tam": "nods vigorously in sharp agreement, clutching her ledger under one arm"
+        "ba_tam": "nods vigorously in sharp agreement, clutching her ledger under one arm",
+        "cau_vang": "plants his duct-taped red plastic stool firmly and plops down with a smug grin"
       }
     },
     {
       "character_id": "cau_vang",
-      "text": "Chị Dậu khó tính chi rứa! Mặt tiền đẹp là lãnh bằng khen liền, chừ tui ngồi ghế canh…",
+      "text": "Tui ngồi thử cái ghế canh cổng thôi. Ghế ni dán băng keo chắc như lời hứa…",
       "pause_after_sec": 0.25,
       "emotion": "smug",
       "vocal_fx": null,
       "action": "leans way back on his duct-taped red plastic stool clasping both paws behind his head cockily",
       "beat": {
         "description": "The duct-taped red plastic stool beneath Cau Vang snaps with a sharp crack; he tumbles backward straight into the row of potted bougainvillea, ripping down the entire CLEAN AND CIVILIZED banner and tipping over the notice board to spill the hidden mountain of garbage right across the village gate",
-        "seconds": 3.0,
+        "seconds": 3,
         "angle": "low_angle"
       },
       "reactions": {
@@ -104,23 +115,23 @@
   ],
   "twist": [
     {
-      "character_id": "bac_truong_thon",
-      "text": "Bà nội cha nó! Cái ghế nhựa quấn băng keo mà phá banh luôn công trình mỹ quan cấp thôn của tui rồi!",
+      "character_id": "ba_tam",
+      "text": "Ghế gãy, phông rớt, rác lòi ra. Làng văn hóa dựng trong một đêm còn chưa kịp chụp đã tự khai hết rồi!",
       "pause_after_sec": 0.5,
       "emotion": "shocked",
       "vocal_fx": null,
       "action": "clutches his head with both hands stomping in dismay beside the collapsed banner and exposed trash heap",
       "beat": null,
       "reactions": {
-        "cau_vang": "pokes his head out from under the tangled red banner grinning sheepishly",
-        "ba_tam": "points straight down at the snapped plastic stool legs shaking her head",
-        "chi_dau": "walks calmly through the mess setting her clipboard onto a dry brick pillar"
+        "bac_truong_thon": "reacts in character, following the speaker and central prop",
+        "chi_dau": "walks calmly through the mess setting her clipboard onto a dry brick pillar",
+        "cau_vang": "pokes his head out from under the tangled red banner grinning sheepishly"
       },
       "angle": "low_angle"
     },
     {
       "character_id": "chi_dau",
-      "text": "Điên máu thiệt! Rác nhét sau bảng, ghế quấn băng keo, chưa kịp chụp đã sập cái rầm! Khỏi diễn kịch nữa, dọn thiệt đi!",
+      "text": "Khỏi dựng thêm bảng. Bác, Cậu Vàng, mỗi người cầm cây chổi. Dọn sạch thật rồi hãy nói chuyện danh hiệu.",
       "pause_after_sec": 0.55,
       "emotion": "normal",
       "vocal_fx": null,
@@ -128,24 +139,24 @@
       "beat": null,
       "reactions": {
         "bac_truong_thon": "lowers his megaphone looking thoroughly humbled and bends down to right a flower pot",
-        "cau_vang": "scrambles out from the tangled banner grabbing his broom in a hurry",
-        "ba_tam": "nods approvingly stepping in to help gather the scattered plastic bags"
+        "ba_tam": "nods approvingly stepping in to help gather the scattered plastic bags",
+        "cau_vang": "scrambles out from the tangled banner grabbing his broom in a hurry"
       }
     }
   ],
   "post_credit": [
     {
       "character_id": "chi_dau",
-      "text": "À Bà Tám ơi, tiện đợt rà soát ni, em ghi quán trà đá đầu ngõ vô danh sách lấn chiếm vỉa hè luôn nghen!",
+      "text": "Bà Tám, em rà vỉa hè thấy quán mình lấn ra một đoạn. Mai mình đo lại, bàn cách sắp xếp cho gọn, đừng để chuyện nhỏ thành chuyện lớn.",
       "pause_after_sec": 0.6,
       "emotion": "normal",
       "vocal_fx": null,
       "action": "picks up her clipboard flipping to a fresh inspection form and turning squarely toward Ba Tam's corner stall",
       "beat": null,
       "reactions": {
+        "bac_truong_thon": "stiffens awkwardly darting his eyes back and forth between Chi Dau and Ba Tam",
         "ba_tam": "freezes wide-eyed hugging her thick debt ledger tightly against her chest",
-        "cau_vang": "gasps loudly dropping his broom straight onto his own foot",
-        "bac_truong_thon": "stiffens awkwardly darting his eyes back and forth between Chi Dau and Ba Tam"
+        "cau_vang": "gasps loudly dropping his broom straight onto his own foot"
       },
       "angle": "medium"
     }
