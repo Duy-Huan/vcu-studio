@@ -17,14 +17,15 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Protocol
 
-from PIL import Image, ImageDraw, ImageStat
+from PIL import Image, ImageDraw, ImageOps, ImageStat
 from pydantic import BaseModel, Field
 
 from vcu_studio.core.duration_policy import DurationPolicy
 from vcu_studio.core.models import WorldBible
 from vcu_studio.core.runner import Runner
-from vcu_studio.core.script_models import EpisodeScript
+from vcu_studio.core.script_models import CameraShot, EpisodeScript
 from vcu_studio.engines import scene_angles as sa
+from vcu_studio.engines import storyboard as sb
 from vcu_studio.engines import wardrobe as wb_engine
 from vcu_studio.engines.image_gen import SCENE_PROMPTS, CameraModels, appearance_of
 from vcu_studio.engines.satire_craft import GESTURES
@@ -86,6 +87,7 @@ class Segment(BaseModel):
     beat: bool = False  # non-verbal action shot
     reactions: dict[str, str] = Field(default_factory=dict)  # authored listener reactions
     angle: str | None = None  # camera set-up other than the main one
+    shot: CameraShot | None = None  # film-style storyboard shot
 
 
 class SegmentPlan(BaseModel):
@@ -109,6 +111,7 @@ def plan_segments(script: EpisodeScript, timeline: list[TimelineEntry], policy: 
         beat: bool = False,
         angle: str | None = None,
         reactions: dict[str, str] | None = None,
+        shot: CameraShot | None = None,
     ) -> None:
         pieces = max(1, math.ceil((end - start) / MAX_SEGMENT_SEC - 1e-9))
         step = (end - start) / pieces
@@ -125,13 +128,14 @@ def plan_segments(script: EpisodeScript, timeline: list[TimelineEntry], policy: 
                     beat=beat,
                     angle=angle,
                     reactions=reactions or {},
+                    shot=shot,
                 )
             )
 
     cursor = 0.0
     if timeline[0].start >= ESTABLISH_MIN_SEC:
         cursor = timeline[0].start
-        add(0.0, cursor, None, timeline[0].layer, "normal", None)
+        add(0.0, cursor, None, timeline[0].layer, "normal", None, shot=lines[timeline[0].index][1].shot)
     for i, entry in enumerate(timeline):
         line = lines[entry.index][1]
         end = timeline[i + 1].start if i + 1 < len(timeline) else entry.end + line.pause_after_sec + line.beat_seconds()
@@ -145,14 +149,16 @@ def plan_segments(script: EpisodeScript, timeline: list[TimelineEntry], policy: 
             line.action,
             angle=line.angle,
             reactions=line.reactions,
+            shot=line.shot,
         )
         if line.beat:
-            add(spoken_until, end, None, entry.layer, line.emotion, line.beat.description, True, line.beat.angle)
+            beat = line.beat
+            add(spoken_until, end, None, entry.layer, line.emotion, beat.description, True, beat.angle, shot=beat.shot)
         cursor = end
     extension = policy.extension_needed(cursor + BASE_TAIL_SEC)
     total = cursor + BASE_TAIL_SEC + extension
     policy.check(total)
-    add(cursor, total, None, timeline[-1].layer, "happy", None)
+    add(cursor, total, None, timeline[-1].layer, "happy", None, shot=turns[-1].shot)  # stay on the last picture
     return SegmentPlan(segments=turns, total_sec=total, extended_sec=extension)
 
 
@@ -285,6 +291,29 @@ def talk_prompt(segment: Segment, script: EpisodeScript, bible: WorldBible) -> s
         f"{base} Dynamic sitcom acting: characters can stand up, lean in, shift posture or move naturally for comedic "
         f"timing. Only the {speaker} is talking, with clear mouth movements, {action}, hand gestures and body "
         f"language following the voice. {reactions}"
+    )
+
+
+def cinematic_prompt(segment: Segment, shot: CameraShot, bible: WorldBible) -> str:
+    """Video prompt of one storyboard shot: the picture is already composed, so only the performance is described."""
+    by_id = {c.id: c for c in bible.characters}
+    base = (
+        f"Cinematic 3D animated feature film. {sb.FRAMINGS[shot.framing]}. {shot.staging}. Subtle cinematic camera, "
+        "natural weight and body language, the characters keep their exact look."
+    )
+    if segment.beat:
+        return f"{base} Nobody speaks, mouths closed. Action: {segment.action}."
+    others = [c for c in shot.characters if c != segment.speaker]
+    reactions = " ".join(
+        f"The {appearance_of(by_id[cid])} keeps their mouth closed and {segment.reactions.get(cid, reaction)}."
+        for cid, reaction in zip(others, listener_reactions(segment, len(others)), strict=True)
+    )
+    if segment.speaker not in shot.characters:
+        return f"{base} A voice is heard off screen; nobody in frame speaks. {reactions}"
+    action = segment.action or GESTURES.get(segment.emotion, GESTURES["normal"])
+    return (
+        f"{base} Only the {appearance_of(by_id[segment.speaker])} is talking, with clear mouth movements, {action}. "
+        f"{reactions}"
     )
 
 
@@ -631,6 +660,26 @@ def _is_image(item: Any) -> bool:
 
 
 # ------------------------------------------------------------------ engine
+def _same_take(before: Segment, now: Segment) -> bool:
+    return before.speaker == now.speaker and before.shot == now.shot and not before.beat
+
+
+def _edit_shot(segment: Segment, start: Path, clip: Path) -> Shot:
+    return Shot(
+        index=segment.index,
+        start=segment.start,
+        end=segment.end,
+        shot_type="ensemble",
+        image=str(start),
+        focus=(0.5, 0.5),
+        zoom_from=1.0,
+        zoom_to=1.0,
+        speaker=segment.speaker,
+        layer=segment.layer,
+        lip_clip=str(clip),
+    )
+
+
 def _digest(*parts: bytes | str) -> str:
     h = hashlib.sha256()
     for part in parts:
@@ -658,6 +707,8 @@ class TalkVideoEngine:
     ) -> ShotPlan:
         """Render every turn to a clip; finished clips are reused, so an interrupted render resumes."""
         plan = plan_segments(script, tts.timeline, policy)
+        if sb.is_storyboarded(script):
+            return self._render_storyboard(script, tts, bible, plan, work)
         angles = sorted({s.angle for s in plan.segments if s.angle})
         ep = _episode_from_path(work)
         master_refs = [self.root / rel for rel in cast_references(script, bible, None, root=self.root, episode=ep)]
@@ -685,8 +736,7 @@ class TalkVideoEngine:
         stages: dict[str | None, Path] = {None: master_stage}
         for angle, scene_angle in angle_scenes.items():
             stages[angle] = self._angle_stage(script, bible, master_stage, scene_angle, angle)
-        silence = work / "silence.wav"
-        self.runner.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono", "-t", "0.500", str(silence)])
+        silence = self._silence(work)
         shots: list[Shot] = []
         last: dict[str | None, Path] = {}  # continuity per camera
         layer = ""
@@ -699,22 +749,108 @@ class TalkVideoEngine:
             frame = work / f"seg_{segment.index:03d}_last.png"
             self.runner.run(["ffmpeg", "-y", "-sseof", "-0.2", "-i", str(clip), "-update", "1", str(frame)])
             last[segment.angle] = frame
-            shots.append(
-                Shot(
-                    index=segment.index,
-                    start=segment.start,
-                    end=segment.end,
-                    shot_type="ensemble",
-                    image=str(start),
-                    focus=(0.5, 0.5),
-                    zoom_from=1.0,
-                    zoom_to=1.0,
-                    speaker=segment.speaker,
-                    layer=segment.layer,
-                    lip_clip=str(clip),
-                )
-            )
+            shots.append(_edit_shot(segment, start, clip))
         return ShotPlan(shots=shots, total_sec=plan.total_sec, extended_sec=plan.extended_sec)
+
+    # ---------------------------------------------------------------- film-style storyboard
+    def storyboard(
+        self, script: EpisodeScript, tts: TtsResult, bible: WorldBible, policy: DurationPolicy, work: Path
+    ) -> sb.Storyboard:
+        """Compose the opening picture of every shot (cheap) so the director can approve them before the video."""
+        segments = plan_segments(script, tts.timeline, policy).segments
+        try:
+            frames = self._keyframes(script, bible, sb.shots_for(segments), work)
+        finally:
+            self.client.free()
+        labels = [
+            f"{s.index:02d} {s.speaker or ('action' if s.beat else '-')} {s.shot.framing if s.shot else ''}"
+            for s in segments
+        ]
+        sheet = sb.contact_sheet(frames, labels, sb.board_dir(work) / "storyboard.png")
+        return sb.Storyboard(frames=frames, sheet=sheet)
+
+    def _shot_references(self, script: EpisodeScript, bible: WorldBible, shot: CameraShot, work: Path) -> list[Path]:
+        location = sb.validate_shot(shot, script, bible)
+        framed = script.model_copy(update={"characters": shot.characters, "location_id": location})
+        episode = _episode_from_path(work)
+        refs = [self.root / r for r in cast_references(framed, bible, shot.angle, root=self.root, episode=episode)]
+        for ref in refs:
+            if not ref.exists():
+                raise TalkVideoError(f"missing asset: {ref.relative_to(self.root)}")
+        return refs
+
+    def _keyframes(self, script: EpisodeScript, bible: WorldBible, shots: list[CameraShot], work: Path) -> list[Path]:
+        references = [self._shot_references(script, bible, shot, work) for shot in shots]  # all art, before the GPU
+        folder = sb.board_dir(work)
+        folder.mkdir(parents=True, exist_ok=True)
+        return [self._keyframe(bible, shot, refs, folder) for shot, refs in zip(shots, references, strict=True)]
+
+    def _keyframe(self, bible: WorldBible, shot: CameraShot, refs: list[Path], folder: Path) -> Path:
+        *characters, scene = refs
+        first = shot.characters[:2]
+        pictures = [*characters[:2], scene]
+        picture = self._picture(folder, pictures, sb.keyframe_prompt(shot, first, bible, len(pictures)), shot.take)
+        for cid, ref in zip(shot.characters[2:], characters[2:], strict=True):
+            prompt = sb.add_character_prompt(shot, cid, bible)
+            picture = self._picture(folder, [picture, ref], prompt, shot.take)
+        return picture
+
+    def _picture(self, folder: Path, pictures: list[Path], prompt: str, take: int) -> Path:
+        key = _digest(prompt, str(take), *(p.read_bytes() for p in pictures))
+        out = folder / f"kf_{key}.png"
+        if not out.exists():
+            names = [self.client.upload(p, f"{key}_{i}_{p.name}") for i, p in enumerate(pictures)]
+            self._generate(
+                out, int(key[:8], 16), lambda seed: sb.keyframe_workflow(names, prompt, seed, self.camera_models)
+            )
+        return out
+
+    def _render_storyboard(
+        self, script: EpisodeScript, tts: TtsResult, bible: WorldBible, plan: SegmentPlan, work: Path
+    ) -> ShotPlan:
+        shots = sb.shots_for(plan.segments)
+        work.mkdir(parents=True, exist_ok=True)
+        try:
+            frames = self._keyframes(script, bible, shots, work)
+            silence = self._silence(work)
+            clips: list[Shot] = []
+            previous: tuple[Segment, Path] | None = None
+            for segment, shot, frame in zip(plan.segments, shots, frames, strict=True):
+                if previous and not segment.beat and _same_take(previous[0], segment):
+                    start = previous[1]  # a long line split in pieces: carry on from where the last piece ended
+                else:
+                    start = self._fit_start(frame, work)
+                speaking = segment.speaker if segment.speaker in shot.characters else None
+                clip = self._segment_clip(
+                    script.model_copy(update={"characters": shot.characters}),
+                    tts,
+                    bible,
+                    segment.model_copy(update={"speaker": speaking}),
+                    start,
+                    silence,
+                    work,
+                    prompt=cinematic_prompt(segment, shot, bible),
+                )
+                last = work / f"seg_{segment.index:03d}_last.png"
+                self.runner.run(["ffmpeg", "-y", "-sseof", "-0.2", "-i", str(clip), "-update", "1", str(last)])
+                previous = (segment, last)
+                clips.append(_edit_shot(segment, start, clip))
+        finally:
+            self.client.free()
+        return ShotPlan(shots=clips, total_sec=plan.total_sec, extended_sec=plan.extended_sec)
+
+    def _fit_start(self, frame: Path, work: Path) -> Path:
+        """The video model works at 480x832: crop the storyboard picture to that shape."""
+        out = work / f"start_{frame.stem}.png"
+        if not out.exists():
+            with Image.open(frame) as img:
+                ImageOps.fit(img.convert("RGB"), (WIDTH, HEIGHT)).save(out)
+        return out
+
+    def _silence(self, work: Path) -> Path:
+        silence = work / "silence.wav"
+        self.runner.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=16000:cl=mono", "-t", "0.500", str(silence)])
+        return silence
 
     def _group_frame(
         self, script: EpisodeScript, bible: WorldBible, references: list[Path], work: Path, angle: str | None
@@ -767,10 +903,11 @@ class TalkVideoEngine:
         start: Path,
         silence: Path,
         work: Path,
+        prompt: str | None = None,
     ) -> Path:
         duration = segment.end - segment.start
         frames = math.ceil(duration * FPS)
-        prompt = talk_prompt(segment, script, bible)
+        prompt = prompt or talk_prompt(segment, script, bible)
         probe = work / f"seg_{segment.index:03d}_check.png"
         if segment.speaker is None:
             key = _digest("silent", segment.model_dump_json(), prompt, start.read_bytes())

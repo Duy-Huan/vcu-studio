@@ -401,3 +401,15 @@ def test_assets_generate_reports_quality_warnings(inited: Path, monkeypatch: pyt
     monkeypatch.setattr(cli, "generate_assets", flagged)
     r = runner.invoke(app, ["assets", "generate", "--only", "scenes", "--id", "tap_hoa_ba_tam"])
     assert r.exit_code == 0 and "QC warning tap_hoa_ba_tam/" in r.output and "drifted" in r.output
+
+
+def test_storyboard_command(ready: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from vcu_studio.engines.pipeline import Pipeline
+    from vcu_studio.engines.storyboard import Storyboard
+
+    r = runner.invoke(app, ["storyboard", "--script", str(SAMPLE), "--dry-run"])
+    assert r.exit_code == 1 and "video engine" in r.output
+    board = Storyboard(frames=[ready / "a.png", ready / "a.png", ready / "b.png"], sheet=ready / "sheet.png")
+    monkeypatch.setattr(Pipeline, "stage_storyboard", lambda self, script, out: board)
+    r = runner.invoke(app, ["storyboard", "--script", str(SAMPLE)])
+    assert r.exit_code == 0 and "3 segments, 2 pictures" in r.output and "sheet.png" in r.output

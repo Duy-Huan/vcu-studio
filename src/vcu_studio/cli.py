@@ -34,6 +34,8 @@ from vcu_studio.engines.script_builder import (
     script_to_commit,
     validate_and_save_script,
 )
+from vcu_studio.engines.storyboard import StoryboardError
+from vcu_studio.engines.talk_video import TalkVideoError
 from vcu_studio.engines.tiktok_uploader import auth_check
 from vcu_studio.engines.tts_engine import TtsError
 from vcu_studio.engines.video_editor import EditorError
@@ -414,6 +416,8 @@ RENDER_ERRORS = (
     EditorError,
     CommandError,
     VramError,
+    StoryboardError,
+    TalkVideoError,
     OSError,
     ValueError,
 )
@@ -443,6 +447,21 @@ def render(
         _say_result(pipeline.render(parsed, target, episode))
     except RENDER_ERRORS as exc:
         raise fail(str(exc)) from exc
+
+
+@app.command()
+def storyboard(
+    script: Path = typer.Option(..., "--script", help="validated script JSON with a shot on every line"),
+    dry_run: bool = typer.Option(False, "--dry-run"),
+    out_dir: Path | None = typer.Option(None, "--out-dir"),
+) -> None:
+    """Compose the opening picture of every shot for the director to review (no video yet)."""
+    try:
+        pipeline, parsed, target, _ = _prepare(script, dry_run, out_dir)
+        board = pipeline.stage_storyboard(parsed, target)
+    except RENDER_ERRORS as exc:
+        raise fail(str(exc)) from exc
+    say(f"storyboard: {len(board.frames)} segments, {len(set(board.frames))} pictures -> {board.sheet}")
 
 
 @app.command()
