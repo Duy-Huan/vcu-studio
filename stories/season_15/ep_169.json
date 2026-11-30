@@ -1,0 +1,226 @@
+{
+  "title": "Tiếng Chào Của Sáo Máy 4.0",
+  "topic": "Ki-ốt kính giữa sân làng bật sáng, Sáo Máy 4.0 yêu cầu quét khuôn mặt và nhập OTP; Bác Trưởng Thôn và Bà Tám đứng hình.",
+  "summary": "Ki-ốt kính giữa sân làng bật sáng, Sáo Máy 4.0 yêu cầu quét khuôn mặt và nhập OTP; Bác Trưởng Thôn và Bà Tám đứng hình.",
+  "location_id": "tram_hanh_chinh_so",
+  "characters": [
+    "sao_may_40",
+    "bac_truong_thon",
+    "ba_tam",
+    "cau_vang"
+  ],
+  "hook": [
+    {
+      "character_id": "sao_may_40",
+      "text": "Xin chào quý công dân! Từ hôm nay mọi thủ tục 100% trực tuyến. Vui lòng quét khuôn mặt và nhập mã OTP!",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "responds naturally in the scene",
+      "beat": null,
+      "reactions": {
+        "bac_truong_thon": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
+        "ba_tam": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
+        "cau_vang": "reacts in character to sao_may_40's line, tracking the speaker and central prop"
+      },
+      "angle": "side_left"
+    },
+    {
+      "character_id": "bac_truong_thon",
+      "text": "OTP là ông Tám Phường mô? Tôi gọi bác ấy ra nhập giúp được không?",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "responds naturally in the scene",
+      "beat": null,
+      "reactions": {
+        "sao_may_40": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop",
+        "ba_tam": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop",
+        "cau_vang": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop"
+      },
+      "angle": "side_left"
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Tui chỉ có điện thoại nút bấm. Quét mặt xong nó có quét luôn nếp nhăn không?",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "responds naturally in the scene",
+      "beat": null,
+      "reactions": {
+        "sao_may_40": "reacts in character to ba_tam's line, tracking the speaker and central prop",
+        "bac_truong_thon": "reacts in character to ba_tam's line, tracking the speaker and central prop",
+        "cau_vang": "reacts in character to ba_tam's line, tracking the speaker and central prop"
+      },
+      "angle": "side_left"
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Máy nói 100% trực tuyến. Vậy ai hướng dẫn 100% người chưa biết dùng?",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "responds naturally in the scene",
+      "beat": null,
+      "reactions": {
+        "sao_may_40": "reacts in character to cau_vang's line, tracking the speaker and central prop",
+        "bac_truong_thon": "reacts in character to cau_vang's line, tracking the speaker and central prop",
+        "ba_tam": "reacts in character to cau_vang's line, tracking the speaker and central prop"
+      },
+      "angle": "side_left"
+    }
+  ],
+  "banter": [
+    {
+      "character_id": "sao_may_40",
+      "text": "Vui lòng nhập mã OTP gồm sáu chữ số. Không chia sẻ mã cho bất kỳ ai.",
+      "pause_after_sec": 0.3,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "responds naturally in the scene",
+      "beat": null,
+      "reactions": {
+        "bac_truong_thon": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
+        "ba_tam": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
+        "cau_vang": "reacts in character to sao_may_40's line, tracking the speaker and central prop"
+      }
+    },
+    {
+      "character_id": "bac_truong_thon",
+      "text": "Tôi vừa nhận mã, nhưng chữ nhỏ quá, phải mượn kính của Khỉ.",
+      "pause_after_sec": 0.3,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "responds naturally in the scene",
+      "beat": null,
+      "reactions": {
+        "sao_may_40": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop",
+        "ba_tam": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop",
+        "cau_vang": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop"
+      }
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Có người giả danh cán bộ gọi xin OTP thì sao?",
+      "pause_after_sec": 0.3,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "responds naturally in the scene",
+      "beat": null,
+      "reactions": {
+        "sao_may_40": "reacts in character to ba_tam's line, tracking the speaker and central prop",
+        "bac_truong_thon": "reacts in character to ba_tam's line, tracking the speaker and central prop",
+        "cau_vang": "reacts in character to ba_tam's line, tracking the speaker and central prop"
+      }
+    },
+    {
+      "character_id": "sao_may_40",
+      "text": "Không cung cấp OTP cho người khác. Cán bộ hỗ trợ không được yêu cầu công dân đọc mã bí mật.",
+      "pause_after_sec": 0.3,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "responds naturally in the scene",
+      "beat": null,
+      "reactions": {
+        "bac_truong_thon": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
+        "ba_tam": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
+        "cau_vang": "reacts in character to sao_may_40's line, tracking the speaker and central prop"
+      }
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Con chim máy này nói được câu có ích. Tôi bắt đầu thấy nó đáng sợ.",
+      "pause_after_sec": 0.3,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "responds naturally in the scene",
+      "beat": null,
+      "reactions": {
+        "sao_may_40": "reacts in character to cau_vang's line, tracking the speaker and central prop",
+        "bac_truong_thon": "reacts in character to cau_vang's line, tracking the speaker and central prop",
+        "ba_tam": "reacts in character to cau_vang's line, tracking the speaker and central prop"
+      }
+    }
+  ],
+  "twist": [
+    {
+      "character_id": "sao_may_40",
+      "text": "Thiết lập hoàn tất. Quý công dân có thể chọn hỗ trợ trực tiếp tại quầy khi cần.",
+      "pause_after_sec": 0.3,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "responds naturally in the scene",
+      "beat": null,
+      "reactions": {
+        "bac_truong_thon": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
+        "ba_tam": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
+        "cau_vang": "reacts in character to sao_may_40's line, tracking the speaker and central prop"
+      }
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "May quá, máy cũng biết người già không phải ai cũng có điện thoại thông minh.",
+      "pause_after_sec": 0.3,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "responds naturally in the scene",
+      "beat": null,
+      "reactions": {
+        "sao_may_40": "reacts in character to ba_tam's line, tracking the speaker and central prop",
+        "bac_truong_thon": "reacts in character to ba_tam's line, tracking the speaker and central prop",
+        "cau_vang": "reacts in character to ba_tam's line, tracking the speaker and central prop"
+      }
+    }
+  ],
+  "post_credit": [
+    {
+      "character_id": "sao_may_40",
+      "text": "Ki-ốt kính giữa sân làng bật sáng, Sáo Máy 4.0 yêu cầu quét khuôn mặt và nhập OTP; Bác Trưởng Thôn và Bà Tám đứng hình.",
+      "pause_after_sec": 0.3,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "holds on the final visual beat",
+      "beat": null,
+      "reactions": {
+        "bac_truong_thon": "reacts to the closing beat of Tiếng Chào Của Sáo Máy 4.0",
+        "ba_tam": "reacts to the closing beat of Tiếng Chào Của Sáo Máy 4.0",
+        "cau_vang": "reacts to the closing beat of Tiếng Chào Của Sáo Máy 4.0"
+      }
+    }
+  ],
+  "easter_eggs": [
+    "Tập 169: Tiếng Chào Của Sáo Máy 4.0",
+    "Mở Season 16: bão chuyển đổi số, chữ ký điện tử và nỗi khổ mã OTP của các cụ làng."
+  ],
+  "pays_off_setup_id": "setup-168",
+  "new_setup": "Mở Season 16: bão chuyển đổi số, chữ ký điện tử và nỗi khổ mã OTP của các cụ làng.",
+  "new_setup_characters": [
+    "sao_may_40",
+    "bac_truong_thon",
+    "ba_tam",
+    "cau_vang"
+  ],
+  "debt_changes": [],
+  "status_updates": {
+    "sao_may_40": "Cập nhật theo tập 169: Tiếng Chào Của Sáo Máy 4.0.",
+    "bac_truong_thon": "Cập nhật theo tập 169: Tiếng Chào Của Sáo Máy 4.0.",
+    "ba_tam": "Cập nhật theo tập 169: Tiếng Chào Của Sáo Máy 4.0.",
+    "cau_vang": "Cập nhật theo tập 169: Tiếng Chào Của Sáo Máy 4.0."
+  },
+  "canon_events": [
+    "Ki-ốt kính giữa sân làng bật sáng, Sáo Máy 4.0 yêu cầu quét khuôn mặt và nhập OTP; Bác Trưởng Thôn và Bà Tám đứng hình.",
+    "Mở Season 16: bão chuyển đổi số, chữ ký điện tử và nỗi khổ mã OTP của các cụ làng."
+  ],
+  "hashtags": [
+    "#anhemvuoncua",
+    "#vuoncua",
+    "#datquang",
+    "#chambiem",
+    "#season15",
+    "#ep169"
+  ],
+  "caption": "Tiếng Chào Của Sáo Máy 4.0 — Ki-ốt kính giữa sân làng bật sáng, Sáo Máy 4.0 yêu cầu quét khuôn mặt và nhập OTP; Bác Trưởng Thôn và Bà Tám đứng hình. #anhemvuoncua #vuoncua",
+  "sources": [],
+  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; không mô tả vụ việc hoặc cá nhân có thật."
+}
