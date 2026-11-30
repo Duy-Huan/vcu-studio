@@ -1,0 +1,222 @@
+{
+  "title": "Đêm Không Ngủ Trước Cơn Địa Chấn",
+  "topic": "Cơn sốt đất bùng nổ khi tin đồn vượt khỏi tầm kiểm soát.",
+  "summary": "Đen đem ảnh bản đồ nhà ga sát Vườn Cừa ra cổng làng, Cậu Vàng và Mèo Mướp dựng băng-rôn lập sàn giao dịch tự phát. Bảy Lanh nhận ra cơn bão tin đồn đã tràn về làng, còn người dân bắt đầu hỏi giá đất thay vì hỏi nguồn tin.",
+  "location_id": "cong_lang_bang_tin",
+  "characters": [
+    "den_dat_dai",
+    "cau_vang",
+    "meo_muop",
+    "bay_lanh"
+  ],
+  "hook": [
+    {
+      "character_id": "den_dat_dai",
+      "text": "Đây rồi! Nhà ga cao tốc sát rìa Vườn Cừa. Ai đặt cọc trước hôm nay được ưu tiên chọn lô, mai giá khác!",
+      "pause_after_sec": 0.25,
+      "emotion": "shouting",
+      "vocal_fx": null,
+      "action": "giơ điện thoại",
+      "beat": null,
+      "reactions": {
+        "cau_vang": "reacts in character to den_dat_dai's line, tracking the speaker and the scene's central prop",
+        "meo_muop": "reacts in character to den_dat_dai's line, tracking the speaker and the scene's central prop",
+        "bay_lanh": "reacts in character to den_dat_dai's line, tracking the speaker and the scene's central prop"
+      },
+      "angle": "side_left"
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Tao xin làm trưởng ban giao dịch. Chưa có văn phòng nhưng có băng-rôn, chưa có giấy phép nhưng có tinh thần.",
+      "pause_after_sec": 0.25,
+      "emotion": "excited",
+      "vocal_fx": null,
+      "action": "buộc băng-rôn",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "reacts in character to cau_vang's line, tracking the speaker and the scene's central prop",
+        "meo_muop": "reacts in character to cau_vang's line, tracking the speaker and the scene's central prop",
+        "bay_lanh": "reacts in character to cau_vang's line, tracking the speaker and the scene's central prop"
+      }
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Em mở livestream rồi. Ai comment chữ 'GA' em gửi vị trí. Vị trí trên bản đồ nháp nha, đừng bắt em chịu trách nhiệm địa lý.",
+      "pause_after_sec": 0.25,
+      "emotion": "hyped",
+      "vocal_fx": null,
+      "action": "bật ring light",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "reacts in character to meo_muop's line, tracking the speaker and the scene's central prop",
+        "cau_vang": "reacts in character to meo_muop's line, tracking the speaker and the scene's central prop",
+        "bay_lanh": "reacts in character to meo_muop's line, tracking the speaker and the scene's central prop"
+      }
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Mấy đứa dừng lại. Ảnh này không có nguồn, không có số văn bản. Mi đang bán cái gì, ngoài nỗi sợ bị người khác mua trước?",
+      "pause_after_sec": 0.25,
+      "emotion": "stern",
+      "vocal_fx": null,
+      "action": "đưa tay chắn",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "reacts in character to bay_lanh's line, tracking the speaker and the scene's central prop",
+        "cau_vang": "reacts in character to bay_lanh's line, tracking the speaker and the scene's central prop",
+        "meo_muop": "reacts in character to bay_lanh's line, tracking the speaker and the scene's central prop"
+      }
+    }
+  ],
+  "banter": [
+    {
+      "character_id": "den_dat_dai",
+      "text": "Chị không thấy người ta gọi tới cháy máy à? Cơ hội lớn thì phải nhanh. Ai chậm là đứng ngoài.",
+      "pause_after_sec": 0.3,
+      "emotion": "arrogant",
+      "vocal_fx": null,
+      "action": "điện thoại rung liên tục",
+      "beat": null,
+      "reactions": {
+        "cau_vang": "reacts in character to den_dat_dai's line, tracking the speaker and the scene's central prop",
+        "meo_muop": "reacts in character to den_dat_dai's line, tracking the speaker and the scene's central prop",
+        "bay_lanh": "reacts in character to den_dat_dai's line, tracking the speaker and the scene's central prop"
+      }
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Điện thoại rung không chứng minh dự án có thật. Nó chỉ chứng minh nhiều người đang sợ bỏ lỡ cùng một lúc.",
+      "pause_after_sec": 0.3,
+      "emotion": "firm",
+      "vocal_fx": null,
+      "action": "nhìn đám đông",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "reacts in character to bay_lanh's line, tracking the speaker and the scene's central prop",
+        "cau_vang": "reacts in character to bay_lanh's line, tracking the speaker and the scene's central prop",
+        "meo_muop": "reacts in character to bay_lanh's line, tracking the speaker and the scene's central prop"
+      }
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Bảy nói đúng, nhưng tao đã in băng-rôn rồi. Tiền in băng-rôn không hoàn lại, hay mình chuyển thành hội chợ?",
+      "pause_after_sec": 0.3,
+      "emotion": "uneasy",
+      "vocal_fx": null,
+      "action": "nhìn cuộn vải",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "reacts in character to cau_vang's line, tracking the speaker and the scene's central prop",
+        "meo_muop": "reacts in character to cau_vang's line, tracking the speaker and the scene's central prop",
+        "bay_lanh": "reacts in character to cau_vang's line, tracking the speaker and the scene's central prop"
+      }
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Livestream đang lên mười nghìn mắt xem. Có người hỏi cọc bao nhiêu, có người hỏi nhà ga ở đâu. Em chưa biết trả lời câu nào trước.",
+      "pause_after_sec": 0.3,
+      "emotion": "nervous",
+      "vocal_fx": null,
+      "action": "nhìn bình luận",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "reacts in character to meo_muop's line, tracking the speaker and the scene's central prop",
+        "cau_vang": "reacts in character to meo_muop's line, tracking the speaker and the scene's central prop",
+        "bay_lanh": "reacts in character to meo_muop's line, tracking the speaker and the scene's central prop"
+      }
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Cứ nhận số điện thoại, mai xác minh. Người ta đặt cọc giữ chỗ, không phải mua đất. Khác nhau mà!",
+      "pause_after_sec": 0.3,
+      "emotion": "defensive",
+      "vocal_fx": null,
+      "action": "giấu màn hình",
+      "beat": null,
+      "reactions": {
+        "cau_vang": "reacts in character to den_dat_dai's line, tracking the speaker and the scene's central prop",
+        "meo_muop": "reacts in character to den_dat_dai's line, tracking the speaker and the scene's central prop",
+        "bay_lanh": "reacts in character to den_dat_dai's line, tracking the speaker and the scene's central prop"
+      }
+    }
+  ],
+  "twist": [
+    {
+      "character_id": "bay_lanh",
+      "text": "Giữ chỗ cho cái gì? Không có chủ đầu tư, không có ranh giới, không có quyết định. Mi đang thu tiền cho một dấu chấm đỏ.",
+      "pause_after_sec": 0.3,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "chỉ vào ảnh",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "reacts in character to bay_lanh's line, tracking the speaker and the scene's central prop",
+        "cau_vang": "reacts in character to bay_lanh's line, tracking the speaker and the scene's central prop",
+        "meo_muop": "reacts in character to bay_lanh's line, tracking the speaker and the scene's central prop"
+      }
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Nếu mai không có gì… thì em trả lại. Chắc vậy.",
+      "pause_after_sec": 0.3,
+      "emotion": "uncertain",
+      "vocal_fx": null,
+      "action": "hạ điện thoại",
+      "beat": null,
+      "reactions": {
+        "cau_vang": "reacts in character to den_dat_dai's line, tracking the speaker and the scene's central prop",
+        "meo_muop": "reacts in character to den_dat_dai's line, tracking the speaker and the scene's central prop",
+        "bay_lanh": "reacts in character to den_dat_dai's line, tracking the speaker and the scene's central prop"
+      }
+    }
+  ],
+  "post_credit": [
+    {
+      "character_id": "bay_lanh",
+      "text": "Cơn bão ở phố cuối cùng cũng đổ về tới đây. Mà lần này, nó không mang mưa; nó mang hóa đơn và những lời hứa không ai nhận.",
+      "pause_after_sec": 0.3,
+      "emotion": "somber",
+      "vocal_fx": null,
+      "action": "nhìn băng-rôn bay",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "reacts in character to bay_lanh's line, tracking the speaker and the scene's central prop",
+        "cau_vang": "reacts in character to bay_lanh's line, tracking the speaker and the scene's central prop",
+        "meo_muop": "reacts in character to bay_lanh's line, tracking the speaker and the scene's central prop"
+      }
+    }
+  ],
+  "easter_eggs": [
+    "Tập 61: Cơn sốt đất bùng nổ khi tin đồn vượt khỏi tầm kiểm soát.",
+    "Móc nối: Sàn BĐS Gốc Đa khai trương trong cơn sốt đất; Season 7 mở ra cuộc chiến giữa đầu cơ, xác minh và sinh kế."
+  ],
+  "pays_off_setup_id": "setup-060",
+  "new_setup": "Sàn BĐS Gốc Đa khai trương trong cơn sốt đất; Season 7 mở ra cuộc chiến giữa đầu cơ, xác minh và sinh kế.",
+  "new_setup_characters": [
+    "den_dat_dai",
+    "cau_vang",
+    "meo_muop",
+    "bay_lanh"
+  ],
+  "debt_changes": [],
+  "status_updates": {
+    "den_dat_dai": "Tình trạng được cập nhật qua sự kiện tập 61.",
+    "cau_vang": "Tình trạng được cập nhật qua sự kiện tập 61.",
+    "meo_muop": "Tình trạng được cập nhật qua sự kiện tập 61.",
+    "bay_lanh": "Tình trạng được cập nhật qua sự kiện tập 61."
+  },
+  "canon_events": [
+    "Đen đem ảnh bản đồ nhà ga sát Vườn Cừa ra cổng làng, Cậu Vàng và Mèo Mướp dựng băng-rôn lập sàn giao dịch tự phát. Bảy Lanh nhận ra cơn bão tin đồn đã tràn về làng, còn người dân bắt đầu hỏi giá đất thay vì hỏi nguồn tin."
+  ],
+  "hashtags": [
+    "#anhemvuoncua",
+    "#vuoncua",
+    "#datquang",
+    "#chambiem",
+    "#season6",
+    "#ep61"
+  ],
+  "caption": "Đêm Không Ngủ Trước Cơn Địa Chấn — Cơn sốt đất bùng nổ khi tin đồn vượt khỏi tầm kiểm soát. #anhemvuoncua #vuoncua",
+  "sources": [],
+  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; không mô tả vụ việc hoặc cá nhân có thật."
+}
