@@ -11,27 +11,43 @@
   ],
   "hook": [
     {
-      "character_id": "bac_truong_thon",
-      "text": "Bố khỉ thằng Đen! Trưa nắng răng mi mở loa kẹo kéo rung rớt kính tui ri?",
+      "character_id": "d",
+      "text": "e",
       "pause_after_sec": 0.4,
-      "emotion": "angry",
+      "emotion": "expressive",
       "vocal_fx": "megaphone",
       "action": "storms into the neon-lit karaoke room clutching his slipping reading glasses and raising his megaphone",
       "beat": null,
       "reactions": {
         "den_dat_dai": "strikes a dramatic pop-star pose clutching the wireless mic behind flashy sunglasses",
+        "bac_truong_thon": "reacts in character to d's line, tracking the speaker and central prop",
         "meo_muop": "crouches by the sofa stuffing crumpled tissues firmly into both ears",
         "cu_ti": "stands near the wall outlet glaring darkly with his arms crossed"
       },
-      "angle": "low_angle"
+      "angle": "side_left"
+    },
+    {
+      "character_id": "A",
+      "text": "I",
+      "pause_after_sec": 0.32,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, using the scene's central prop to make the point",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "reacts in character to A's line, tracking the speaker and central prop",
+        "bac_truong_thon": "reacts in character to A's line, tracking the speaker and central prop",
+        "meo_muop": "reacts in character to A's line, tracking the speaker and central prop",
+        "cu_ti": "reacts in character to A's line, tracking the speaker and central prop"
+      }
     }
   ],
   "banter": [
     {
-      "character_id": "den_dat_dai",
-      "text": "Bác lạc hậu quá! Trên mạng xã hội giới trẻ gọi ni là hát chữa lành, nghệ thuật giải tỏa áp lực, át luôn đám livestream Xóm Trên chớ bộ!",
+      "character_id": "bac_truong_thon",
+      "text": "Đây là giữa trưa, nhà bên có người già với trẻ nhỏ. Âm lượng kiểu ni không phải chữa lành, là bắt cả xóm chịu trận.",
       "pause_after_sec": 0.4,
-      "emotion": "smug",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "flicks his slicked-back hair arrogantly and cranks the speaker knob all the way up",
       "beat": {
@@ -40,16 +56,16 @@
         "angle": "low_angle"
       },
       "reactions": {
-        "bac_truong_thon": "staggers backward holding his glasses as the bass rattles his shirt",
+        "den_dat_dai": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop",
         "meo_muop": "grimaces violently wrapping a sofa cushion tightly around his head",
         "cu_ti": "eyes the glowing red power strip plugged into the wall outlet"
       }
     },
     {
       "character_id": "meo_muop",
-      "text": "Chữa lành cái con khỉ gió! Cha nội rống như bò bị cảm, tui phải mua chịu Bà Tám cặp nút bịt tai mười lăm nghìn rồi nè!",
+      "text": "Ông hát một bài mà ba nhà đóng cửa, hai con chó bỏ đi. Nếu gọi đó là nghệ thuật thì cái loa cũng đang xin chuyển hộ khẩu.",
       "pause_after_sec": 0.4,
-      "emotion": "angry",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "pulls a bright yellow earplug out of his ear and waves it furiously at Den",
       "beat": null,
@@ -60,24 +76,25 @@
       }
     },
     {
-      "character_id": "bac_truong_thon",
-      "text": "Theo tinh thần văn bản, báo chí nhắc hoài chuyện hát karaoke ồn ào bị phạt hành chính đó! Tra tấn cả xóm mà còn núp bóng nghệ thuật!",
+      "character_id": "den_dat_dai",
+      "text": "Tui đầu tư dàn âm thanh xịn, thuê beat, có giấy phép kinh doanh karaoke. Chữa lành phải có công suất, chớ hát nhỏ ai nghe?",
       "pause_after_sec": 0.4,
-      "emotion": "angry",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "points sternly at the vibrating speaker while adjusting his glasses",
       "beat": null,
       "reactions": {
-        "den_dat_dai": "rolls his eyes tapping the microphone impatiently",
+        "bac_truong_thon": "reacts in character to den_dat_dai's line, tracking the speaker and central prop",
         "meo_muop": "cheers quietly from behind his sofa cushion",
         "cu_ti": "steps forward rolling up his oil-stained mechanic sleeves"
-      }
+      },
+      "angle": "reverse"
     },
     {
       "character_id": "cu_ti",
-      "text": "Nghệ thuật mô mà chó sủa, em bé khóc, người già mất ngủ rứa Đen? Điên máu tui hàn kín cái họng loa chừ nghen!",
+      "text": "Giấy phép kinh doanh không có nghĩa muốn mở loa giờ mô cũng được. Ông kiểm tra quy định tiếng ồn và giờ hoạt động chưa?",
       "pause_after_sec": 0.5,
-      "emotion": "angry",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "grips the heavy black power cable behind the karaoke console staring deadpan at Den",
       "beat": null,
@@ -86,58 +103,117 @@
         "bac_truong_thon": "smiles approvingly watching Cu Ti take charge",
         "meo_muop": "peeks over the cushion grinning in anticipation"
       }
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Tui đang truyền cảm hứng. Người ta stress vì AI giả mặt, tui hát cho quên. Sao ai cũng phản đối người làm nghệ thuật?",
+      "pause_after_sec": 0.32,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, using the scene's central prop to make the point",
+      "beat": null,
+      "reactions": {
+        "bac_truong_thon": "reacts in character to den_dat_dai's line, tracking the speaker and central prop",
+        "meo_muop": "reacts in character to den_dat_dai's line, tracking the speaker and central prop",
+        "cu_ti": "reacts in character to den_dat_dai's line, tracking the speaker and central prop"
+      }
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Nghệ thuật không bắt hàng xóm làm khán giả bất đắc dĩ. Ông muốn chữa lành thì đeo tai nghe, đừng chữa bằng cách làm người khác đau đầu.",
+      "pause_after_sec": 0.32,
+      "emotion": "serious",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, using the scene's central prop to make the point",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "reacts in character to meo_muop's line, tracking the speaker and central prop",
+        "bac_truong_thon": "reacts in character to meo_muop's line, tracking the speaker and central prop",
+        "cu_ti": "reacts in character to meo_muop's line, tracking the speaker and central prop"
+      }
     }
   ],
   "twist": [
     {
-      "character_id": "den_dat_dai",
-      "text": "Mấy người ghen ăn tức ở! Ngó điểm chấm trên ti vi tê, giọng tui chuẩn ca sĩ phòng trà, ăn đứt mấy ông nhà quê!",
+      "character_id": "bac_truong_thon",
+      "text": "Tui đề nghị tắt loa, lập biên bản nếu có vi phạm và nhắc giờ sinh hoạt chung. Không ai được lấy chữ chữa lành làm giấy miễn trách nhiệm.",
       "pause_after_sec": 0.5,
-      "emotion": "smug",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "throws his head back to belt out a dramatic high note pointing at the giant TV screen",
       "beat": {
-        "description": "Reverse shot facing the giant karaoke TV as Cu Ti yanks the main power plug clean out of the wall; the booming music cuts dead instantly, leaving Den screeching painfully off-key in total silence right as the dying screen flashes '12 DIEM - THAM HOA'",
-        "seconds": 3.0,
-        "angle": "reverse"
+        "description": "The group falls silent as the evidence or physical consequence becomes visible; reactions land before the next line.",
+        "seconds": 2.5,
+        "angle": "low_angle"
       },
       "reactions": {
-        "bac_truong_thon": "sighs in blissful relief lowering his megaphone",
+        "den_dat_dai": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop",
         "meo_muop": "slaps his knees doubling over in hysterical laughter",
         "cu_ti": "holds the unplugged cord up with a calm, deadpan expression"
       },
-      "angle": "reverse"
+      "angle": "low_angle"
     },
     {
-      "character_id": "meo_muop",
-      "text": "Mười hai điểm! Rút điện phát lộ giọng vịt đực liền! Chữa lành đâu không thấy, chỉ thấy chữa lợn lành thành lợn què!",
+      "character_id": "cu_ti",
+      "text": "Rút điện đi Đen. Khi nào biết tôn trọng người xung quanh, ông hát tiếp. Còn bữa nay cái loa cần nghỉ dưỡng hơn cả xóm.",
       "pause_after_sec": 0.6,
-      "emotion": "laughing",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "points at the dark TV screen laughing uncontrollably clutching his stomach",
       "beat": null,
       "reactions": {
         "den_dat_dai": "turns bright red awkwardly hiding his wireless mic behind his back",
         "bac_truong_thon": "chuckles tucking his megaphone under his arm",
-        "cu_ti": "coils the unplugged power cord neatly over his shoulder"
+        "meo_muop": "reacts in character to cu_ti's line, tracking the speaker and central prop"
+      }
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Tắt thì tắt. Nhưng đừng quay clip tui. Tui không muốn mai lên mạng thành nghệ sĩ bị cả làng đánh giá một sao.",
+      "pause_after_sec": 0.32,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, using the scene's central prop to make the point",
+      "beat": null,
+      "reactions": {
+        "bac_truong_thon": "reacts in character to den_dat_dai's line, tracking the speaker and central prop",
+        "meo_muop": "reacts in character to den_dat_dai's line, tracking the speaker and central prop",
+        "cu_ti": "reacts in character to den_dat_dai's line, tracking the speaker and central prop"
       }
     }
   ],
   "post_credit": [
     {
-      "character_id": "den_dat_dai",
-      "text": "Đồ quỷ sứ tụi bây chờ đó! Tối ni tao rủ Cậu Vàng ra quán nhậu ven sông bàn kèo vàng chênh hai mươi mốt triệu gỡ gạc!",
+      "character_id": "c",
+      "text": "a",
       "pause_after_sec": 0.6,
-      "emotion": "angry",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "stomps toward the exit adjusting his flashy fake gold chain to salvage his pride",
       "beat": null,
       "reactions": {
+        "den_dat_dai": "reacts in character to c's line, tracking the speaker and central prop",
+        "bac_truong_thon": "mutters worriedly about Den getting into more financial trouble",
         "meo_muop": "shakes his head knowing Den is about to fall for another scheme",
-        "cu_ti": "watches Den storm out with a skeptical frown",
-        "bac_truong_thon": "mutters worriedly about Den getting into more financial trouble"
+        "cu_ti": "watches Den storm out with a skeptical frown"
       },
-      "angle": "side_right"
+      "angle": "reverse"
+    },
+    {
+      "character_id": "Đ",
+      "text": "e",
+      "pause_after_sec": 0.32,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, using the scene's central prop to make the point",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "reacts in character to Đ's line, tracking the speaker and central prop",
+        "bac_truong_thon": "reacts in character to Đ's line, tracking the speaker and central prop",
+        "meo_muop": "reacts in character to Đ's line, tracking the speaker and central prop",
+        "cu_ti": "reacts in character to Đ's line, tracking the speaker and central prop"
+      },
+      "angle": "reverse"
     }
   ],
   "easter_eggs": [
