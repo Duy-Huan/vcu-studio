@@ -5,6 +5,10 @@ Nhánh `stories` là **orphan branch độc lập** tách khỏi mã nguồn `ma
 - `data/universe_state.json`: trạng thái tiến triển của vũ trụ (sổ nợ, `open_setups`, `canon_events`).
 - `skills/vcu-director/SKILL.md`: skill biên kịch & tổ chức thoại (trào phúng *Số Đỏ / Chí Phèo*, kể chuyện điện ảnh).
 
+## Episode numbering
+
+Bảng số tập chuẩn sau khi mở rộng Season 3: [docs/episode-numbering.md](docs/episode-numbering.md).
+
 ## Cách bắt đầu sản xuất Season 2–3 (không cần đụng nhánh `main`)
 
 ```bash
