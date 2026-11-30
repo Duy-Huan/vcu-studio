@@ -11,25 +11,36 @@
   ],
   "hook": [
     {
-      "character_id": "den_dat_dai",
-      "text": "Chấm dứt đời cầm que hàn! Bãi bờ đê ni sắp thành mặt tiền phố biển rồi!",
+      "character_id": "d",
+      "text": "e",
       "pause_after_sec": 0.35,
       "emotion": "smug",
       "vocal_fx": null,
       "action": "snaps open a huge bright red land map across a concrete survey stake, puffing out his chest to flash his chunky gold chain",
       "beat": null,
       "reactions": {
+        "den_dat_dai": "reacts in character to the speaker and scene",
         "cu_ti": "stands silently gripping his yellow steel tape measure with a calm deadpan stare",
         "thay_giao_hung": "pushes up his round glasses tapping feverishly on his sticker-covered laptop",
         "cau_vang": "squints across the soggy grass field with a wickedly amused smirk"
       },
       "angle": "low_angle"
+    },
+    {
+      "character_id": "T",
+      "text": "u",
+      "reactions": {
+        "den_dat_dai": "reacts in character to the speaker and scene",
+        "cu_ti": "reacts in character to the speaker and scene",
+        "thay_giao_hung": "reacts in character to the speaker and scene",
+        "cau_vang": "reacts in character to the speaker and scene"
+      }
     }
   ],
   "banter": [
     {
       "character_id": "cau_vang",
-      "text": "Bố khỉ thằng Đen! Mùa trước mất trắng tiền cọc chưa tởn răng mà bữa ni bày trò sốt đất phân lô bãi bùn ni rứa?",
+      "text": "Mùa trước mi mất cọc chưa đủ đau à? Đất trũng mà mi quảng cáo mặt tiền, chắc cá rô là khách hàng mục tiêu.",
       "pause_after_sec": 0.3,
       "emotion": "laughing",
       "vocal_fx": null,
@@ -37,13 +48,13 @@
       "beat": null,
       "reactions": {
         "den_dat_dai": "scoffs loudly brushing Cau Vang's hand off his polo shirt",
-        "thay_giao_hung": "raises one lecturing finger eager to unleash buzzwords",
-        "cu_ti": "walks calmly past them toward a tall concrete utility pole at the muddy edge"
+        "cu_ti": "walks calmly past them toward a tall concrete utility pole at the muddy edge",
+        "thay_giao_hung": "raises one lecturing finger eager to unleash buzzwords"
       }
     },
     {
       "character_id": "thay_giao_hung",
-      "text": "Cậu Vàng chưa hiểu mindset đô thị mở rộng rồi! Theo biểu đồ quy hoạch trên máy tui, đất ni nhập phố xong giá tăng vù vù chớ bộ!",
+      "text": "Biểu đồ không thay được khảo sát địa hình, pháp lý và rủi ro ngập. Anh có dữ liệu nào chứng minh khu này được phép phân lô?",
       "pause_after_sec": 0.3,
       "emotion": "happy",
       "vocal_fx": null,
@@ -51,13 +62,13 @@
       "beat": null,
       "reactions": {
         "den_dat_dai": "beams triumphantly slapping Thay Hung's back so hard his glasses bounce",
-        "cau_vang": "leans in squinting sarcastically at the wildly drawn spreadsheet arrow",
-        "cu_ti": "plants the hook of his steel tape measure on the mud right beside the concrete pole"
+        "cu_ti": "plants the hook of his steel tape measure on the mud right beside the concrete pole",
+        "cau_vang": "leans in squinting sarcastically at the wildly drawn spreadsheet arrow"
       }
     },
     {
       "character_id": "den_dat_dai",
-      "text": "Nghe thầy phán chưa! Cu Tí đừng cản nghen, đất là vàng mà vàng là đất, tui gom cọc xong mua lại xưởng hàn cho mi mần chủ!",
+      "text": "Tin sáp nhập là cơ hội. Người nhanh tay mới có phần, cứ ngồi chờ giấy tờ thì đời nào giàu.",
       "pause_after_sec": 0.3,
       "emotion": "smug",
       "vocal_fx": null,
@@ -71,14 +82,14 @@
     },
     {
       "character_id": "cu_ti",
-      "text": "Tui hổng biết biểu đồ khỉ gió chi hết. Mi lại đây ngó giùm tui cái vạch bùn trên cột điện ni cao tới mô!",
+      "text": "Tui không cãi chuyện giàu nghèo. Mi nhìn vạch nước lũ năm ngoái trên cột điện đi, nó cao tới ngực mi đó.",
       "pause_after_sec": 0.5,
       "emotion": "normal",
       "vocal_fx": null,
       "action": "taps the razor-clear brown high-water flood mark etched on the concrete pole squarely at Den's chest level",
       "beat": {
         "description": "Den steps proudly beside the concrete pole and freezes cold: the dark flood stain from last year slices straight across his shiny fake gold chain while his counterfeit designer slide sandals sink ankle-deep into thick river mud with a loud squelch",
-        "seconds": 3.0,
+        "seconds": 3,
         "angle": "low_angle"
       },
       "reactions": {
@@ -86,12 +97,21 @@
         "thay_giao_hung": "quietly shuts his laptop lid clearing his throat in deep embarrassment",
         "cau_vang": "slaps his knee howling with laughter at the instant reality check"
       }
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Tui thấy rồi… nhưng người ta nói đường sẽ nâng nền. Có ai xác nhận chưa? Hay tui lại nghe lời cò?",
+      "reactions": {
+        "cu_ti": "reacts in character to the speaker and scene",
+        "thay_giao_hung": "reacts in character to the speaker and scene",
+        "cau_vang": "reacts in character to the speaker and scene"
+      }
     }
   ],
   "twist": [
     {
-      "character_id": "cu_ti",
-      "text": "Mặt tiền phố biển chi mà mùa mưa thành mặt tiền sông Tam Kỳ! Bán nền phân lô xong khách ở bằng xuồng chớ đi mô hỉ?",
+      "character_id": "thay_giao_hung",
+      "text": "Nếu chưa có hồ sơ quy hoạch và đánh giá thoát lũ, đừng đặt cọc. Giá đất tăng trên lời đồn không làm nước rút nhanh hơn.",
       "pause_after_sec": 0.4,
       "emotion": "normal",
       "vocal_fx": null,
@@ -99,14 +119,14 @@
       "beat": null,
       "reactions": {
         "den_dat_dai": "hangs his head sheepishly yanking the heavy fake gold chain off his neck",
-        "cau_vang": "nods admiringly giving quiet Cu Ti a respectful clap on the shoulder",
-        "thay_giao_hung": "tucks his shut laptop tightly under his arm dodging eye contact"
+        "cu_ti": "reacts in character to the speaker and scene",
+        "cau_vang": "nods admiringly giving quiet Cu Ti a respectful clap on the shoulder"
       },
       "angle": "side_right"
     },
     {
       "character_id": "den_dat_dai",
-      "text": "Bà nội cha nó, tui nhớ vụ mất trắng năm ngoái rồi! Về xưởng hàn thôi Cu Tí ơi, chừ ai kêu phân lô tui chạy mất dép luôn!",
+      "text": "Thôi, tui về xưởng. Tui thà hàn cái giàn có thật còn hơn bán nền cho người ta ngồi trên nóc nhà tránh lũ.",
       "pause_after_sec": 0.55,
       "emotion": "scared",
       "vocal_fx": null,
@@ -114,24 +134,24 @@
       "beat": null,
       "reactions": {
         "cu_ti": "smiles warmly tossing Den a clean workshop rag for his muddy feet",
-        "cau_vang": "chuckles watching Den finally pick honest welding over paper castles",
-        "thay_giao_hung": "perks up suddenly with a dangerous new lightbulb gleam behind his round glasses"
+        "thay_giao_hung": "perks up suddenly with a dangerous new lightbulb gleam behind his round glasses",
+        "cau_vang": "chuckles watching Den finally pick honest welding over paper castles"
       }
     }
   ],
   "post_credit": [
     {
       "character_id": "thay_giao_hung",
-      "text": "Đất trũng không bán được thì tui đổi nhãn vườn rau thành nông sản phố biển! Sáng mai ra chợ Hương Trà nhờ Chị Dậu duyệt liền nghen!",
+      "text": "Đất không bán được thì đừng đổi nhãn cho rau. Sáng mai ra chợ, ai bán nông sản cũng phải ghi nguồn gốc cho rõ nghen!",
       "pause_after_sec": 0.6,
       "emotion": "happy",
       "vocal_fx": null,
       "action": "flips his laptop back open typing wildly as he sprints off toward his vegetable garden",
       "beat": null,
       "reactions": {
-        "cau_vang": "slaps his forehead groaning at Thay Hung's next guaranteed disaster",
+        "den_dat_dai": "shakes his head thanking his lucky stars he isn't buying Thay Hung's charts again",
         "cu_ti": "chuckles softly walking home alongside Den",
-        "den_dat_dai": "shakes his head thanking his lucky stars he isn't buying Thay Hung's charts again"
+        "cau_vang": "slaps his forehead groaning at Thay Hung's next guaranteed disaster"
       },
       "angle": "reverse"
     }
