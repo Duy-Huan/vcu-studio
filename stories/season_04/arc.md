@@ -1,7 +1,7 @@
 # SEASON 4: HÀNG XÓM MỚI & "CẬU VŨ" HỒI HƯƠNG (Tập 31–Tập 42)
 
 > **Giai đoạn 2 — Người Cũ Trở Về & Mạng Lưới Ngầm**  
-> **Nối trực tiếp từ Post-Credit Tập 25 (`ep_030`):** Clip bóc phốt đường dây Xóm Trên lên xu hướng toàn quốc, kéo đoàn làm phim và khách du lịch sinh thái đổ về Làng Vườn Cừa.  
+> **Nối trực tiếp từ Post-Credit Tập 30 (`ep_030`):** Clip bóc phốt đường dây Xóm Trên lên xu hướng toàn quốc, kéo đoàn làm phim và khách du lịch sinh thái đổ về Làng Vườn Cừa.  
 > **Cấu trúc 12 tập:** 9 tập Mạch Chính (`MAIN_ARC`: 31, 32, 33, 35, 36, 38, 39, 41, 42) + 3 tập Thời Sự Độc Lập (`TOPICAL_FILLER`: 34, 37, 40).  
 > **Nhân vật mới ra mắt:** `tam_coi` (Anh Tám Còi), `bay_lanh` (Chị Bảy Lanh), `be_bi` (Bé Bi), `cau_vu` (Vũ Mèo Rừng — "Cậu Vũ").  
 > **Bối cảnh mới ra mắt:** `nha_tro_tam_bay` (SC_09), `biet_phu_cau_vu` (SC_08).
