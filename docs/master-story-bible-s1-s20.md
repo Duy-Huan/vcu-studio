@@ -74,7 +74,7 @@
 | **GĐ 5** | **S17** | `187–198` | Giấc Mộng Thu Nhập Cao & Áp Lực 2 Con Số | Giao KPI tăng trưởng 2 con số về quán trà đá; làm đẹp báo cáo con gà buồng cau |
 | **GĐ 5** | **S18** | `199–210` | Trung Tâm Tài Chính & Khu Thương Mại Tự Do | Mr. Mèo Anh "Việt Kiều"; Quỹ đầu tư Vườn Cừa, phái sinh, tài sản số, sandbox |
 | **GĐ 5** | **S19** | `211–222` | Chuyển Đổi Xanh & Thuế Khí Thải Chuồng Trại | Chuyên Viên Ếch Xanh đo carbon bếp củi; Vũ gom tín chỉ xanh bán tẩy xanh |
-| **GĐ 5** | **S20** | `228–239` | Vườn Cừa Giữa Kỷ Nguyên Mới | Tàu cao tốc chạy thử; đối thoại 3 thế hệ tại quán trà đá → **Kết mở S21+** |
+| **GĐ 5** | **S20** | `223–234` | Vườn Cừa Giữa Kỷ Nguyên Mới | Tàu cao tốc chạy thử; đối thoại 3 thế hệ tại quán trà đá → **Kết mở S21+** |
 
 ---
 
