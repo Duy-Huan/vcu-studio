@@ -1,4 +1,4 @@
-# SEASON 31 (PHASE 4): CUỘC CHIẾN ĐẤU THẦU & VẬT LIỆU (Tập 360–Tập 371)
+# SEASON 31 (PHASE 4): CUỘC CHIẾN ĐẤU THẦU & VẬT LIỆU (Tập 355–Tập 366)
 
 > **Phase 4 — Hương Trà Đại Chiến Hồng Lư**  
 > **Nối trực tiếp từ Finale Phase 3 (`ep_354`):** Hai phe tranh giành gói thầu cung cấp vật liệu và giải phóng mặt bằng tuyến đường nối hai khối phố. Cậu Vũ dùng *Quyền lực mềm* ("hồ sơ xanh, tiêu chuẩn quốc tế, quan hệ sở ngành") ép giá; Cậu Hải dùng *Quyền lực cứng* (lập trạm chốt chặn đường làng gây khó dễ cho xe vật liệu Vườn Cừa).

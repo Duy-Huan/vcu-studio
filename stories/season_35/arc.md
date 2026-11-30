@@ -1,4 +1,4 @@
-# SEASON 35 (PHASE 4 FINALE): PHÁN XỬ CUỐI CÙNG & KỶ NGUYÊN LIÊN KHỐI PHỐ (Tập 408–Tập 419)
+# SEASON 35 (PHASE 4 FINALE): PHÁN XỬ CUỐI CÙNG & KỶ NGUYÊN LIÊN KHỐI PHỐ (Tập 403–Tập 414)
 
 > **Phase 4 Grand Finale — Khép Trọn Đại Chiến Hương Trà – Hồng Lư → Mở Vô Hạn Season 36+**  
 > **Nối trực tiếp từ Finale Season 34 (`ep_402`):** Đại hội quy hoạch liên khối phố **Hương Trà – Hồng Lư** chính thức diễn ra. Sau hàng loạt màn đấu trí, thỏa hiệp ngầm và sự giám sát của tuyến thanh tra – quan chức, ranh giới hành chính giữa hai làng bị xóa nhòa trên bản đồ đô thị mới.  

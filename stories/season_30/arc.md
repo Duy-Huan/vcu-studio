@@ -1,4 +1,4 @@
-# SEASON 30 (PHASE 3 FINALE): RANH GIỚI HƯƠNG TRÀ – HỒNG LƯ (Tập 348–Tập 359)
+# SEASON 30 (PHASE 3 FINALE): RANH GIỚI HƯƠNG TRÀ – HỒNG LƯ (Tập 343–Tập 354)
 
 > **Phase 3 Finale — Đỉnh Cao Chạm Mặt Trước Đại Chiến Phase 4**  
 > **Nối trực tiếp từ Finale Season 29 (`ep_342`):** Siêu dự án mở rộng trục đường ven sông nối liền **Khối phố Hồng Lư** và **Khối phố Hương Trà (Vườn Cừa)** chính thức công bố. Tại lễ khởi công/đấu thầu trên **Cây Cầu Nối** (`cau_noi_huong_tra_hong_lu`), **Ông Quân** và **Cậu Vũ** lần đầu chạm mặt trực diện — bắt tay cười nói trước ống kính Đài Loa Phường nhưng ngầm tuyên chiến!  

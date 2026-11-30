@@ -1,4 +1,4 @@
-# SEASON 32 (PHASE 4): ĐẤU KHẨU NGẦM TẠI QUÁN TRÀ ĐÁ (Tập 372–Tập 383)
+# SEASON 32 (PHASE 4): ĐẤU KHẨU NGẦM TẠI QUÁN TRÀ ĐÁ (Tập 367–Tập 378)
 
 > **Phase 4 — Hương Trà Đại Chiến Hồng Lư**  
 > **Nối trực tiếp từ Finale Season 31 (`ep_366`):** Quán trà đá đầu ngõ Vườn Cừa (`quan_tra_da_dau_ngo`) trở thành vùng trung lập. Ông Quân và lão làng Vườn Cừa tìm thấy sự đồng điệu về cờ tướng và chữ nghĩa, trong khi ở bàn bên cạnh, Cậu Vũ và Cậu Hải liên tục đấu khẩu ngầm, khoe mẽ tiềm lực và lôi kéo đám thanh niên hai khối phố về phe mình.

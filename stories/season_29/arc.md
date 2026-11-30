@@ -1,4 +1,4 @@
-# SEASON 29 (PHASE 3): NGỰA NON HÁU ĐÁ — GIANG HỒ F2 SỐNG ẢO (Tập 336–Tập 347)
+# SEASON 29 (PHASE 3): NGỰA NON HÁU ĐÁ — GIANG HỒ F2 SỐNG ẢO (Tập 331–Tập 342)
 
 > **Phase 3 — Vương Triều Hồng Lư**  
 > **Nối trực tiếp từ Finale Season 28 (`ep_330`):** Muốn vượt mặt Cậu Vũ, Cậu Hải tự ý mở chuỗi karaoke, tiệm cầm đồ 4.0 (`tiem_cam_do_quan_thi`) và thầu bến bãi. Hai đệ tử **Bảo "Ngáo"** & **Tuấn "Sẹo"** nghiện TikTok và thích livestream khoe mẽ liên tục làm hỏng việc, buộc **Lão Lương** phải âm thầm dọn hậu quả.  

@@ -1,4 +1,4 @@
-# SEASON 33 (PHASE 4): BẪY TÍN DỤNG & VÒNG XOÁY NỢ CHÉO (Tập 384–Tập 395)
+# SEASON 33 (PHASE 4): BẪY TÍN DỤNG & VÒNG XOÁY NỢ CHÉO (Tập 379–Tập 390)
 
 > **Phase 4 — Hương Trà Đại Chiến Hồng Lư**  
 > **Nối trực tiếp từ Finale Season 32 (`ep_378`):** Thanh niên cả hai khối phố Hương Trà và Hồng Lư thua lỗ nặng vì app đầu tư tài chính ảo do phe Cậu Vũ bày ra, phải kéo sang chuỗi **Tiệm Cầm Đồ "Quân Thị 24/7"** (`tiem_cam_do_quan_thi`) của Cậu Hải vay nóng gỡ gạc. Cả hai làng rơi vào vòng lặp tàn nhẫn của kinh tế ngầm: nợ tài chính số lẫn nợ xã hội!

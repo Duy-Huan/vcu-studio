@@ -1,4 +1,4 @@
-# SEASON 34 (PHASE 4): BẮT TAY NGẦM & CÚ LẬT MẶT (Tập 396–Tập 407)
+# SEASON 34 (PHASE 4): BẮT TAY NGẦM & CÚ LẬT MẶT (Tập 391–Tập 402)
 
 > **Phase 4 — Hương Trà Đại Chiến Hồng Lư**  
 > **Nối trực tiếp từ Finale Season 33 (`ep_390`):** Đứng trước tập đoàn tài phiệt khổng lồ bên ngoài (có bóng dáng Lão Hạc Đen) muốn nuốt trọn quỹ đất ven sông cả Hương Trà và Hồng Lư, **Ông Quân** và **Cậu Vũ** ký "Hiệp ước Liên minh Tạm thời" trên Cây Cầu Nối — nhưng sau lưng mỗi người đều thủ sẵn kế hoạch đẩy đối phương ra chịu trận trước đoàn thanh tra!
