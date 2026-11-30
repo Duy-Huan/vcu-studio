@@ -1,7 +1,7 @@
 # MASTER STORY BIBLE & HƯỚNG DẪN VẬN HÀNH AGENT (SEASON 1 – SEASON 20)
 
 * **Dự án:** Anh Em Vườn Cừa (`anhemvuoncua` / `vcu-studio`)
-* **Quy mô:** Season 1 – Season 20 (**229 tập chính thức**: 25 tập S1–S3 hiện có + **204 tập mới S4–S20** theo chuẩn 12 tập/mùa + hệ thống clip thời sự mở vô hạn từ Season 21+)
+* **Quy mô:** Season 1 – Season 20 (**234 tập chính thức**: 30 tập S1–S3 hiện có + **204 tập mới S4–S20** theo chuẩn 12 tập/mùa + hệ thống clip thời sự mở vô hạn từ Season 21+)
 * **Tốc độ sản xuất & phát hành:** 2–3 tập/tuần (~4–6 tuần/season; hoàn thành 20 season trong khoảng 1,5 – 2,3 năm)
 * **Mục đích tài liệu:** Bộ nhớ cốt lõi (System Knowledge Base) cho AI Agent tự động lên ý tưởng, viết kịch bản `EpisodeScript` (`script.json`), xuất prompt tạo hình 3D/video và chuẩn hóa lời thoại TTS.
 
@@ -36,13 +36,13 @@
 
 ## PHẦN 2: CẦU NỐI MIX TỪ SEASON 1–3 HIỆN CÓ SANG SEASON 4–20
 
-### 2.1. Hiện trạng Canon đã hoàn thành (25 tập trên nhánh `stories`)
+### 2.1. Hiện trạng Canon đã hoàn thành (30 tập trên nhánh `stories`)
 * **Season 1 (`ep_001` – `ep_010`, 10 tập):** *Cái bàn trà đá đầu ngõ* — Thiết lập 10 nhân vật gốc, Sổ nợ Bà Tám (Cậu Vàng tất toán 15k ở Tập 10), chiếc ghế nhựa đỏ gãy được Cu Tí hàn thép, cặp đôi Cu Tí – Bé Na, Đen "Đất Đai" mất trắng cọc dự án ma và hoàn lương phụ xưởng Cu Tí.
 * **Season 2 (`ep_011` – `ep_020`, 10 tập):** *Phố Biển Trong Mơ & Mùa Lũ Vườn Cừa* — Cơn sốt "lên phố" giai đoạn tin đồn/thử nghiệm đổi địa chỉ sáp nhập và mùa mưa lũ Tam Kỳ gắn kết tình xóm làng.
-* **Season 3 (`ep_021` – `ep_025`, 5 tập):** *Lật Mặt Xóm Trên* — Bóc trần đường dây AI giả mặt, karaoke loa kẹo kéo "chữa lành", vàng giả chênh giá, review bẩn ăn tiền booking. **Post-Credit `ep_025`:** Clip bóc phốt lên xu hướng toàn quốc, kéo **đoàn làm phim và khách du lịch sinh thái** đòi đổ về Làng Vườn Cừa.
+* **Season 3 (`ep_021` – `ep_030`, 10 tập):** *Kỷ Nguyên AI, Review Bẩn & Cú Lật Mặt Xóm Trên* — Bóc trần AI giả mặt, karaoke loa kẹo kéo, cò mồi vàng, review bẩn; 5 tập mở rộng xử lý làn sóng du lịch, homestay phông bạt, tour đặt cọc ảo, quỹ cộng đồng và chiếc xe đen bí ẩn. **Post-Credit `ep_030`:** Đoàn khách và một gia đình từ Phố Biển chuẩn bị tới Vườn Cừa, mở tuyến người cũ trở về.
 
-### 2.2. Mạch Mix mượt mà sang Season 4 (`ep_026`)
-* **Nối thẳng Post-Credit `ep_025`:** Nhờ clip viral cuối Mùa 3, Vườn Cừa trở thành điểm nóng trên mạng. Đúng lúc Cậu Vàng tự phong hướng dẫn viên đón khách, **Gia đình nhập cư (Anh Tám Còi – Chị Bảy Lanh – Bé Bi)** từ Phố Biển vỡ nợ lướt sóng đất dạt về thuê nhà trọ cuối hẻm (`nha_tro_tam_bay`), CÙNG LÚC **Vũ Mèo Rừng ("Cậu Vũ")** — người con gốc Vườn Cừa thành đạt trên Phố Biển — đánh xe sang hồi hương với danh nghĩa *"tài trợ chỉnh trang cổng làng đón khách du lịch sinh thái"*.
+### 2.2. Mạch Mix mượt mà sang Season 4 (`ep_031`)
+* **Nối thẳng Post-Credit `ep_030`:** Nhờ clip viral cuối Mùa 3, Vườn Cừa trở thành điểm nóng trên mạng. Đúng lúc Cậu Vàng tự phong hướng dẫn viên đón khách, **Gia đình nhập cư (Anh Tám Còi – Chị Bảy Lanh – Bé Bi)** từ Phố Biển vỡ nợ lướt sóng đất dạt về thuê nhà trọ cuối hẻm (`nha_tro_tam_bay`), CÙNG LÚC **Vũ Mèo Rừng ("Cậu Vũ")** — người con gốc Vườn Cừa thành đạt trên Phố Biển — đánh xe sang hồi hương với danh nghĩa *"tài trợ chỉnh trang cổng làng đón khách du lịch sinh thái"*.
 * **Ba sợi chỉ gốc tiếp tục sống xuyên suốt S4–S20:**
   1. **Sổ nợ Bà Tám** (Big Data xóm làng — đối trọng với mọi báo cáo tài chính/sổ sách của quan chức & Cậu Vũ).
   2. **Chiếc ghế nhựa đỏ hàn thép của Cậu Vàng** (vẫn kêu rắc mỗi khi chém gió quá đà, biểu tượng của sự thật thà trước cơn bão đô thị hóa).
@@ -51,7 +51,7 @@
 
 ---
 
-## PHẦN 3: BẢNG TỔNG QUAN 20 SEASON (229 TẬP)
+## PHẦN 3: BẢNG TỔNG QUAN 20 SEASON (234 TẬP)
 
 | Giai đoạn | Season | Tập | Tên Mùa | Trọng tâm & Bước ngoặt |
 | :---: | :---: | :---: | :--- | :--- |
@@ -74,7 +74,7 @@
 | **GĐ 5** | **S17** | `182–193` | Giấc Mộng Thu Nhập Cao & Áp Lực 2 Con Số | Giao KPI tăng trưởng 2 con số về quán trà đá; làm đẹp báo cáo con gà buồng cau |
 | **GĐ 5** | **S18** | `194–205` | Trung Tâm Tài Chính & Khu Thương Mại Tự Do | Mr. Mèo Anh "Việt Kiều"; Quỹ đầu tư Vườn Cừa, phái sinh, tài sản số, sandbox |
 | **GĐ 5** | **S19** | `206–217` | Chuyển Đổi Xanh & Thuế Khí Thải Chuồng Trại | Chuyên Viên Ếch Xanh đo carbon bếp củi; Vũ gom tín chỉ xanh bán tẩy xanh |
-| **GĐ 5** | **S20** | `218–229` | Vườn Cừa Giữa Kỷ Nguyên Mới | Tàu cao tốc chạy thử; đối thoại 3 thế hệ tại quán trà đá → **Kết mở S21+** |
+| **GĐ 5** | **S20** | `223–234` | Vườn Cừa Giữa Kỷ Nguyên Mới | Tàu cao tốc chạy thử; đối thoại 3 thế hệ tại quán trà đá → **Kết mở S21+** |
 
 ---
 
