@@ -1,4 +1,4 @@
-# SEASON 13: THẾ HỆ KẾ CẬN: CHẠY TRƯỜNG & CHẠY GHẾ (Tập 144–Tập 155)
+# SEASON 13: THẾ HỆ KẾ CẬN: CHẠY TRƯỜNG & CHẠY GHẾ (Tập 139–Tập 150)
 
 > **Giai đoạn 4 — Đô Thị Hóa Toàn Diện & Truyền Thông Ảo**  
 > **Nối trực tiếp từ Finale Season 12 (`ep_138`):** Bé Bi và lứa cún mèo con vào tuổi thi cử; châm biếm hội phụ huynh, chạy trường điểm, lạm phát bằng cấp và việc Cậu Vũ sắp xếp "suất ngoại giao" cho đàn em vào bộ máy qua Ông Cú Mèo.

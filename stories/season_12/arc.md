@@ -1,4 +1,4 @@
-# SEASON 12: ĐẾ CHẾ TRUYỀN THÔNG & QUYỀN LỰC MỀM (Tập 132–Tập 143)
+# SEASON 12: ĐẾ CHẾ TRUYỀN THÔNG & QUYỀN LỰC MỀM (Tập 127–Tập 138)
 
 > **Giai đoạn 4 — Đô Thị Hóa Toàn Diện & Truyền Thông Ảo**  
 > **Nối trực tiếp từ Finale Season 11 (`ep_126`):** Cậu Vũ bắt tay Bà Công Đỏ dùng Đài Loa Phường và KOLs tẩy trắng dự án; thanh niên làng tập làm livestreamer dính drama sao kê và văn hóa "xin lỗi bằng văn bản".
