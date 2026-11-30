@@ -1,0 +1,178 @@
+{
+  "title": "Ngày Đầu Tiên Của Liên Khối Phố",
+  "topic": "Vận hành địa bàn hợp nhất và khoảng cách giữa khẩu hiệu với trách nhiệm",
+  "summary": "Ngày đầu vận hành Liên Khối Phố, Vũ và Quân cùng tranh nhau định hình ưu tiên phát triển. Khi Khỉ Kính Cận hỏi ai chịu trách nhiệm nếu kế hoạch thất bại, cả hai lập tức muốn lập thêm tổ nghiên cứu.",
+  "location_id": "san_dinh_lang",
+  "characters": [
+    "khi_kinh_can",
+    "cau_vu",
+    "ong_quan",
+    "cau_vang"
+  ],
+  "hook": [
+    {
+      "character_id": "khi_kinh_can",
+      "text": "Bà con chú ý! Hương Trà với Hồng Lư vận hành chung từ hôm nay. Một địa bàn, một mục tiêu!",
+      "pause_after_sec": 0.4,
+      "emotion": "confident",
+      "action": "unrolls a large planning banner",
+      "reactions": {
+        "cau_vu": "Studies the banner and quietly checks where his proposal will appear",
+        "ong_quan": "Keeps his hands folded, watching the crowd rather than the slogan",
+        "cau_vang": "Squints at the banner, trying to find where ordinary residents are mentioned"
+      }
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Nghe hoành tráng. Rứa mai tui uống trà bên ni, qua bên tê có tính tiền hai lần không?",
+      "pause_after_sec": 0.6,
+      "emotion": "curious",
+      "reactions": {
+        "khi_kinh_can": "Pauses, caught off guard by the practical question",
+        "cau_vu": "Smiles as if already preparing a polished answer",
+        "ong_quan": "Glances at the tea-stall ledger tucked under the chair"
+      }
+    }
+  ],
+  "banter": [
+    {
+      "character_id": "cau_vu",
+      "text": "Chuyện nhỏ tính sau. Phải có trung tâm thương mại, kéo khách, kéo vốn, tạo hệ sinh thái.",
+      "pause_after_sec": 0.3,
+      "emotion": "persuasive",
+      "action": "steps toward the map and circles the market area",
+      "angle": "side_left",
+      "reactions": {
+        "khi_kinh_can": "Looks from the map to the residents, waiting for a concrete benefit",
+        "ong_quan": "Narrows his eyes at the marked transport corridor",
+        "cau_vang": "Moves his red plastic chair closer to the map"
+      }
+    },
+    {
+      "character_id": "ong_quan",
+      "text": "Trung tâm đẹp mà xe hàng không vô được thì khách mua bằng mắt à? Ưu tiên kho bãi, đường gom.",
+      "pause_after_sec": 0.4,
+      "emotion": "calm",
+      "angle": "reverse",
+      "reactions": {
+        "cau_vu": "Stops smiling but does not interrupt",
+        "khi_kinh_can": "Notes that both proposals depend on the same limited budget",
+        "cau_vang": "Looks toward the road, imagining trucks passing his chair"
+      }
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Tôi đâu phản đối vận tải. Nhưng phải có thứ tạo hình ảnh, chứ toàn xe tải thì ai gọi phát triển?",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "reactions": {
+        "ong_quan": "Raises one eyebrow, unimpressed",
+        "khi_kinh_can": "Turns the map around so both men can see the residential blocks",
+        "cau_vang": "Taps the chair leg, which gives a familiar creak"
+      }
+    },
+    {
+      "character_id": "khi_kinh_can",
+      "text": "Nếu làm xong mà dân vẫn lội qua cống nghẹt, ai đứng ra nhận trách nhiệm?",
+      "pause_after_sec": 0.8,
+      "emotion": "serious",
+      "angle": "low_angle",
+      "reactions": {
+        "cau_vu": "Looks down at the budget sheet, searching for a safer phrase",
+        "ong_quan": "Falls silent and studies the drainage marks",
+        "cau_vang": "Stops rocking the red chair and listens"
+      }
+    }
+  ],
+  "twist": [
+    {
+      "character_id": "cau_vu",
+      "text": "Việc này cần đánh giá đa chiều, có tổ chuyên môn, có lộ trình tham vấn...",
+      "pause_after_sec": 0.3,
+      "emotion": "hesitant",
+      "reactions": {
+        "ong_quan": "Turns slightly toward Vũ, recognizing the familiar retreat",
+        "khi_kinh_can": "Waits without rescuing him",
+        "cau_vang": "Counts the new committees on his fingers"
+      }
+    },
+    {
+      "character_id": "ong_quan",
+      "text": "Đồng ý lập tổ. Nhưng phải có doanh nghiệp tham gia, tránh quyết định trên giấy.",
+      "pause_after_sec": 0.4,
+      "emotion": "composed",
+      "reactions": {
+        "cau_vu": "Nods quickly, relieved to share the delay",
+        "khi_kinh_can": "Writes down the condition but leaves the responsibility column blank",
+        "cau_vang": "Looks from one man to the other"
+      }
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Rứa hợp nhất được hai khối phố, còn trách nhiệm thì hai ông chia thành tổ nhỏ hả?",
+      "pause_after_sec": 0.7,
+      "emotion": "teasing",
+      "beat": {
+        "description": "The red plastic chair creaks loudly as Cậu Vàng leans back; everyone turns toward it",
+        "seconds": 3,
+        "angle": "medium"
+      },
+      "reactions": {
+        "cau_vu": "Looks away to hide a reluctant smile",
+        "ong_quan": "Lets out a short breath through his nose",
+        "khi_kinh_can": "Finally smiles, then points back to the blank responsibility column"
+      }
+    }
+  ],
+  "post_credit": [
+    {
+      "character_id": "khi_kinh_can",
+      "text": "Ngày mai tôi cần danh sách việc dân đang cần, không phải dự án hai ông muốn làm.",
+      "pause_after_sec": 0.5,
+      "emotion": "determined",
+      "reactions": {
+        "cau_vu": "Folds his proposal rather than putting it away",
+        "ong_quan": "Takes a photo of the drainage marks on the map",
+        "cau_vang": "Pulls his chair back toward the tea stall"
+      }
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Tui ghi trước một việc: sửa cái cống gần quán. Cá dưới đó chắc cũng xin chuyển hộ khẩu rồi!",
+      "pause_after_sec": 0.6,
+      "emotion": "playful"
+    }
+  ],
+  "easter_eggs": [
+    "Chiếc ghế nhựa đỏ của Cậu Vàng tiếp tục phát ra tiếng kêu rắc mỗi khi cậu ngả người",
+    "Cuốn sổ nợ Bà Tám lộ ra dưới ghế, nhắc rằng hợp nhất địa giới không làm biến mất những khoản nợ đời thường"
+  ],
+  "pays_off_setup_id": null,
+  "new_setup": "Khỉ Kính Cận yêu cầu các nhóm gửi danh sách nhu cầu dân sinh; cuộc rà soát đầu tiên sẽ chạm tới việc sắp xếp vỉa hè ở chợ sáng.",
+  "new_setup_characters": [
+    "khi_kinh_can",
+    "ba_tam",
+    "chi_dau",
+    "cau_vang"
+  ],
+  "debt_changes": [],
+  "status_updates": {
+    "khi_kinh_can": "Bắt đầu vận hành Liên Khối Phố và yêu cầu kế hoạch phải gắn với nhu cầu dân sinh",
+    "cau_vu": "Đề xuất trung tâm dịch vụ thương mại, nhưng chưa xác định trách nhiệm khi dự án không đạt mục tiêu",
+    "ong_quan": "Đề xuất ưu tiên logistics và hạ tầng vận tải; chấp nhận tham gia tổ rà soát",
+    "cau_vang": "Tiếp tục dùng chiếc ghế nhựa đỏ làm điểm quan sát và bình luận"
+  },
+  "canon_events": [
+    "Liên Khối Phố chính thức bước vào giai đoạn vận hành chung",
+    "Khỉ Kính Cận yêu cầu lập danh sách nhu cầu dân sinh trước khi chốt danh mục dự án"
+  ],
+  "hashtags": [
+    "#anhemvuoncua",
+    "#lienkhoipho",
+    "#cham biemxahoi"
+  ],
+  "caption": "Hợp nhất địa bàn thì nhanh, hợp nhất trách nhiệm mới khó. #anhemvuoncua",
+  "sources": [],
+  "fact_basis": "",
+  "wardrobe_overrides": {}
+}
