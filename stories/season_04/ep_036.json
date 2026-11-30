@@ -1,0 +1,159 @@
+{
+  "title": "Chiếc Ghế Thép Và Chén Rượu Trầm Hương",
+  "topic": "Châm biếm thói bỏ nghề lao động chân chính chạy theo danh hão 'trợ lý đại gia' và bóng dáng đối tác cũ ở Phố Biển",
+  "summary": "Đen mặc áo mới Cậu Vũ tặng ghé xưởng hàn Cu Tí khoe sắp đổi đời làm trợ lý đại gia. Bé Na lo Đen lại sập bẫy như Mùa 1; đúng lúc Chị Bảy Lanh ghé nhờ Cu Tí hàn bản lề cửa, nghe Đen buột miệng nhắc tên công ty đối tác cũ của Vũ liền tái mặt nhận ra người quen hồi vỡ nợ ở phố.",
+  "location_id": "xuong_han_cu_ti",
+  "characters": [
+    "cu_ti",
+    "be_na",
+    "den_dat_dai",
+    "bay_lanh"
+  ],
+  "hook": [
+    {
+      "character_id": "den_dat_dai",
+      "text": "Cu Tí ơi, tui xin nghỉ hàn nghen! Chừ tui lên trợ lý Cậu Vũ rồi!",
+      "pause_after_sec": 0.3,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "struts into the metal workshop popping the collar of his brand-new dark polo shirt from Cau Vu",
+      "beat": null,
+      "reactions": {
+        "cu_ti": "flips up his welding mask slowly looking at Den with quiet concern",
+        "be_na": "drops her packing tape frowning deeply at Den's sudden flashiness",
+        "bay_lanh": "walks up to the workshop doorway carrying a rusty metal door hinge"
+      },
+      "angle": "side_right"
+    }
+  ],
+  "banter": [
+    {
+      "character_id": "be_na",
+      "text": "Trời ơi anh Đen! Mới hồi Mùa Một mất sạch cọc đất phải xin phụ xưởng, răng chừ nghe mật ngọt lại bỏ nghề đi theo người ta rứa?",
+      "pause_after_sec": 0.35,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "steps forward planting her hands on her hips staring squarely at Den's flashy shirt",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "waves her off laughing loudly with misplaced confidence",
+        "cu_ti": "sets his welding torch safely on the metal bench listening quietly",
+        "bay_lanh": "stops beside the workbench laying the rusty hinge down and listening intently"
+      }
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Khỉ gió, lần ni khác chớ Na! Cậu Vũ hồi xưa làm chung công ty địa ốc 'Sóng Vàng' lớn nhất Phố Biển đó, uy tín trốc trời luôn!",
+      "pause_after_sec": 0.35,
+      "emotion": "excited",
+      "vocal_fx": null,
+      "action": "puffs out his chest boastfully snapping his fingers as he drops the big-city company name",
+      "beat": {
+        "description": "Bay Lanh freezes dead in her tracks at the name 'Song Vang'; the rusty metal hinge slips from her grip with a sharp metallic clang onto the concrete floor as Cu Ti and Be Na turn toward her in sudden alarm",
+        "seconds": 3.0,
+        "angle": "low_angle"
+      },
+      "reactions": {
+        "bay_lanh": "turns pale dropping the iron hinge with a startled clatter",
+        "cu_ti": "steps immediately beside Bay Lanh sensing something serious",
+        "be_na": "gasps glancing sharply between Bay Lanh and Den"
+      }
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Cậu vừa nhắc công ty chi? 'Sóng Vàng' Phố Biển hả? Bố khỉ, chính cái tên công ty nớ lừa nhà tui mất trắng căn nhà phố năm xưa đó cha nội!",
+      "pause_after_sec": 0.4,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "points a trembling, urgent finger straight at Den with fierce intensity",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "blinks awkwardly trying to brush it off as a coincidence",
+        "be_na": "covers her mouth wide-eyed connecting the dots",
+        "cu_ti": "grips his heavy welding pliers with a grave, protective expression"
+      }
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Chắc… chắc trùng tên thôi chị Bảy ơi! Chứ Cậu Vũ trả nợ giùm tui năm chục nghìn, ăn nói hiền khô à, làm chi có chuyện lừa lọc mô!",
+      "pause_after_sec": 0.35,
+      "emotion": "scared",
+      "vocal_fx": null,
+      "action": "backs slowly toward the workshop doorway nervously straightening his new polo collar",
+      "beat": null,
+      "reactions": {
+        "bay_lanh": "shakes her head grimly knowing Den is blinded by gratitude",
+        "be_na": "sighs heavily watching Den run straight into another trap",
+        "cu_ti": "rests a steady hand on his steel workbench speaking calmly to Den"
+      }
+    }
+  ],
+  "twist": [
+    {
+      "character_id": "cu_ti",
+      "text": "Đen muốn đi anh không cản, nhưng nhớ lời ni: Xưởng hàn tia lửa bắn ra, mồ hôi rớt xuống mới là của mình. Áo sang ai khoác lên hình, đừng quên món nợ ân tình khó trả!",
+      "pause_after_sec": 0.6,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "picks up Bay Lanh's rusty hinge and sets it firmly on the anvil ready to weld",
+      "beat": null,
+      "reactions": {
+        "den_dat_dai": "hesitates at the gate for one second before hurrying away",
+        "be_na": "places a gentle, supportive hand on Cu Ti's arm",
+        "bay_lanh": "nods deeply appreciating Cu Ti's quiet wisdom"
+      },
+      "angle": "medium"
+    }
+  ],
+  "post_credit": [
+    {
+      "character_id": "bay_lanh",
+      "text": "Cu Tí hàn giùm chị cái bản lề nghen! Tối ni chị phải kêu anh Tám lục lại xấp giấy nợ cũ ở phố coi có dấu tay Cậu Vũ trong nớ không!",
+      "pause_after_sec": 0.6,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "clenches her fist determinedly turning briskly down the lane toward her rental house",
+      "beat": null,
+      "reactions": {
+        "cu_ti": "nods firmly pulling down his welding mask to start work",
+        "be_na": "watches after Bay Lanh sensing a huge secret is about to surface",
+        "den_dat_dai": "is already gone toward Cau Vu's garden villa"
+      },
+      "angle": "reverse"
+    }
+  ],
+  "easter_eggs": [
+    "Nối trực tiếp từ Tập 30 khi Đen nhận áo mới và xin nghỉ phụ xưởng Cu Tí",
+    "Nhắc lại cú sập cọc dự án ma Mùa 1 của Đen và khoản 50k Cậu Vũ vừa ứng giùm ở Tập 27",
+    "Hé lộ mối liên hệ giữa Cậu Vũ và công ty địa ốc 'Sóng Vàng' từng khiến nhà Tám Còi vỡ nợ"
+  ],
+  "pays_off_setup_id": "setup-030",
+  "new_setup": "Chị Bảy Lanh hẹn Anh Tám Còi tối nay lục lại xấp hồ sơ vỡ nợ cũ ở Phố Biển để truy tìm dấu tay của Cậu Vũ",
+  "new_setup_characters": [
+    "tam_coi",
+    "bay_lanh",
+    "thay_giao_hung",
+    "chi_dau"
+  ],
+  "debt_changes": [],
+  "status_updates": {
+    "den_dat_dai": "Chính thức rời xưởng Cu Tí sang làm trợ lý cho Cậu Vũ",
+    "bay_lanh": "Phát hiện manh mối công ty 'Sóng Vàng' liên quan tới Cậu Vũ và quyết điều tra hồ sơ cũ"
+  },
+  "canon_events": [
+    "Đen Đất Đai buột miệng tiết lộ Cậu Vũ từng làm chung công ty 'Sóng Vàng' ở Phố Biển",
+    "Chị Bảy Lanh nhận ra đó chính là cái tên từng khiến gia đình mình vỡ nợ nhà phố"
+  ],
+  "hashtags": [
+    "#anhemvuoncua",
+    "#cuti",
+    "#baylanh",
+    "#season4",
+    "#chambiemsahoi"
+  ],
+  "caption": "Xưởng hàn tia lửa bắn ra, mồ hôi rớt xuống mới là của mình! Hé lộ bí mật cũ của Cậu Vũ ở Phố Biển! #anhemvuoncua #season4",
+  "sources": [
+    "https://thanhnien.vn/canh-bao-nhieu-doi-tuong-moi-gioi-doi-ten-du-an-quay-lai-lua-dao-tai-dia-ban-moi-185260120.htm"
+  ],
+  "fact_basis": "Báo chí chính thống Việt Nam phản ánh thực trạng nhiều nhóm môi giới từng gây thua lỗ ở địa bàn này lại thay đổi vỏ bọc, sang địa bàn vùng ven khác tiếp tục lập dự án mới."
+}
