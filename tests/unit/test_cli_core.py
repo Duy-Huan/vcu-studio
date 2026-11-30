@@ -1,6 +1,7 @@
 import json
 import shutil
 from pathlib import Path
+from typing import Any
 
 import pytest
 from typer.testing import CliRunner
@@ -84,7 +85,7 @@ def test_assets_prompts_and_check_and_generate(inited: Path) -> None:
     missing = runner.invoke(app, ["assets", "check"])
     assert missing.exit_code == 1 and "MISSING" in missing.output
     gen = runner.invoke(app, ["assets", "generate", "--backend", "placeholder"])
-    assert gen.exit_code == 0 and "334" in gen.output and "blocked 240" in gen.output
+    assert gen.exit_code == 0 and "406" in gen.output and "blocked 270" in gen.output
     assert "vcu assets lock" in gen.output
     assert runner.invoke(app, ["assets", "check"]).exit_code == 1  # heroes wait for locked masters
     for cid in ("cau_vang", "meo_muop", "ba_tam", "bac_truong_thon", "anh_ba_shiper", "den_dat_dai", "cu_ti"):
@@ -92,7 +93,7 @@ def test_assets_prompts_and_check_and_generate(inited: Path) -> None:
     for cid in ("thay_giao_hung", "be_na", "chi_dau"):
         assert runner.invoke(app, ["assets", "lock", cid]).exit_code == 0
     gen = runner.invoke(app, ["assets", "generate", "--only", "model", "--backend", "placeholder"])
-    assert gen.exit_code == 0 and "generated 240" in gen.output and "blocked 0" in gen.output
+    assert gen.exit_code == 0 and "generated 270" in gen.output and "blocked 0" in gen.output
     ok = runner.invoke(app, ["assets", "check"])
     assert ok.exit_code == 0 and "warn" in ok.output.lower()
     (inited / "assets" / "voices" / "cau_vang").mkdir(parents=True, exist_ok=True)
@@ -110,7 +111,7 @@ def test_assets_generate_options(inited: Path) -> None:
     assert runner.invoke(app, ["assets", "generate", "--id", "zzz"]).exit_code == 1
     assert runner.invoke(app, ["assets", "generate", "--backend", "bogus"]).exit_code == 1
     r = runner.invoke(app, ["assets", "generate", "--only", "angles", "--id", "ben_song_tam_ky"])
-    assert r.exit_code == 0 and "blocked 5" in r.output and "scene master" in r.output
+    assert r.exit_code == 0 and "blocked 8" in r.output and "scene master" in r.output
     assert "vcu assets lock" not in r.output  # scenes are never locked like characters
 
 
@@ -388,3 +389,15 @@ def test_craft_commands(inited: Path, sample_script: dict) -> None:  # type: ign
     assert r.exit_code == 1 and "SOURCES_OFFICIAL" in r.output
     r = runner.invoke(app, ["craft", "actions", "--script", str(script)])
     assert r.exit_code == 0 and "wide" in r.output
+
+
+def test_assets_generate_reports_quality_warnings(inited: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """An angle that still fails the quality gate after every re-roll must be reported, not accepted silently."""
+    real = cli.generate_assets
+
+    def flagged(*args: Any, **kwargs: Any) -> Any:
+        return [r.model_copy(update={"warning": "angle drifted from its master"}) for r in real(*args, **kwargs)]
+
+    monkeypatch.setattr(cli, "generate_assets", flagged)
+    r = runner.invoke(app, ["assets", "generate", "--only", "scenes", "--id", "tap_hoa_ba_tam"])
+    assert r.exit_code == 0 and "QC warning tap_hoa_ba_tam/" in r.output and "drifted" in r.output

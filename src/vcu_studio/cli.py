@@ -23,7 +23,7 @@ from vcu_studio.core.lore_manager import LoreError, LoreManager
 from vcu_studio.core.runner import CommandError, Runner, SubprocessRunner
 from vcu_studio.core.script_models import EpisodeScript
 from vcu_studio.core.vram_guard import VramError
-from vcu_studio.engines import image_gen, news_scraper, video_editor, wardrobe
+from vcu_studio.engines import asset_qc, image_gen, news_scraper, video_editor, wardrobe
 from vcu_studio.engines.image_gen import ImageGenError, build_requests, generate_assets, write_prompt_pack
 from vcu_studio.engines.lipsync_engine import LipsyncError
 from vcu_studio.engines.pipeline import Pipeline, PipelineError, RenderResult, prepare_render
@@ -266,6 +266,9 @@ def assets_generate(
         f"{len(results)} assets via {engine.name} ({resolved}): generated {made}, skipped {skipped}, "
         f"blocked {len(blocked)}"
     )
+    for r in results:
+        if r.warning:
+            say(f"QC warning {r.request.id}/{r.request.shot}: {r.warning}")
     waiting_scenes = sorted({r.request.id for r in blocked if r.request.kind == "angle"})
     if waiting_scenes:
         say(f"angles wait for their scene master (run --only scenes first): {' '.join(waiting_scenes)}")
@@ -299,6 +302,25 @@ def assets_locks() -> None:
         say("no locked characters yet")
     for cid, lock in locks.items():
         say(f"{cid}: {lock['master']} sha256 {lock['sha256'][:12]} locked {lock['locked_at']}")
+
+
+@assets_app.command("coverage")
+def assets_coverage() -> None:
+    """Every character pack and every location angle set: what exists, what is missing, what is blank."""
+    root = project_root()
+    try:
+        bible = LoreManager(root).load_bible()
+    except LoreError as exc:
+        raise fail(str(exc)) from exc
+    report = asset_qc.coverage_report(root, bible)
+    say(f"characters: {report.character_images}/{report.character_expected} images")
+    say(f"locations: {report.scene_images}/{report.scene_expected} images")
+    for path in report.missing:
+        say(f"MISSING {path}")
+    for path in report.blank:
+        say(f"BLANK {path}")
+    if not report.complete:
+        raise typer.Exit(1)
 
 
 @assets_app.command("check")

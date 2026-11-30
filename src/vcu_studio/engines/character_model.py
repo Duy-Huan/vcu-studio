@@ -28,7 +28,12 @@ ANGLES: dict[str, str] = {
     "back": "back view, seen directly from behind",
     "three_quarter_right": "three-quarter view, body turned 45 degrees towards the right side of the image",
     "profile_right": "full side profile view facing the right side of the image",
+    "low_angle_body": "low-angle view from knee height looking up at the standing character, body towards the camera",
+    "high_angle_body": "high-angle view from above head height looking down at the standing character",
+    "walk_cycle_side": "full side profile view facing the left side of the image, caught mid-stride while walking",
 }
+# Poses that replace the relaxed neutral A-pose of the turnaround prompt.
+ANGLE_POSES: dict[str, str] = {"walk_cycle_side": "natural walking pose, one foot forward, arms swinging"}
 EXPRESSIONS: dict[str, str] = {
     "happy": "happy, a big warm grin",
     "angry": "angry, a furious frown with bared teeth",

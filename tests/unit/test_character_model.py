@@ -23,7 +23,9 @@ def test_paths() -> None:
     assert cm.part_path("cau_vang", "expr", "smug") == "assets/characters/cau_vang/model/expr_smug.png"
     assert cm.sheet_path("cau_vang") == "assets/characters/cau_vang_sheet.png"
     assert cm.expressions_path("cau_vang") == "assets/characters/cau_vang_expressions.png"
-    assert len(cm.ANGLES) == 5 and "back" in cm.ANGLES and "front" not in cm.ANGLES
+    assert len(cm.ANGLES) == 8 and "back" in cm.ANGLES and "front" not in cm.ANGLES
+    assert {"low_angle_body", "high_angle_body", "walk_cycle_side"} <= set(cm.ANGLES)
+    assert set(cm.ANGLE_POSES) <= set(cm.ANGLES)
     assert len(cm.EXPRESSIONS) == 9 and "smug" in cm.EXPRESSIONS
     assert list(cm.FACE_ANGLES) == [
         "front",
@@ -35,7 +37,7 @@ def test_paths() -> None:
     assert list(cm.VISEMES) == ["closed", "a", "o", "e"]  # mouth shapes for lip-sync
     assert cm.faces_path("cau_vang") == "assets/characters/cau_vang_faces.png"
     assert cm.manifest_path("cau_vang") == "assets/characters/cau_vang/model/manifest.json"
-    assert len(cm.all_parts("cau_vang")) == 5 + 9 + 5 + 4
+    assert len(cm.all_parts("cau_vang")) == 8 + 9 + 5 + 4
     assert cm.all_parts("cau_vang")[0] == (
         "angle",
         "three_quarter_left",
@@ -86,7 +88,7 @@ def test_compose_sheets(root: Path) -> None:
     written = cm.compose_model_sheets(root, "cau_vang")
     assert written == [root / cm.sheet_path("cau_vang")]  # expressions still incomplete
     sheet = Image.open(written[0])
-    assert sheet.size == (1080, 1920)
+    assert sheet.size == (1080, 2880)  # master + 8 angles, 3x3
     assert sheet.getpixel((180, 320))[0] > 200  # first cell = the locked master (red)
     assert sheet.getpixel((540, 320))[1] > 100  # second cell = an angle (green)
     for expr in cm.EXPRESSIONS:
@@ -116,7 +118,7 @@ def test_manifest_lists_the_actor_pack(root: Path) -> None:
     assert data["hero"] == "assets/characters/cau_vang.png"
     assert data["expr"] == {"smug": cm.part_path("cau_vang", "expr", "smug")}  # only parts that exist
     assert data["angle"] == {} and data["face"] == {} and data["mouth"] == {}
-    assert data["missing"] == 5 + 8 + 5 + 4
+    assert data["missing"] == 8 + 8 + 5 + 4
     (root / "assets/characters/cau_vang.png").unlink()
     cm.unlock_character(root, "cau_vang")
     later = cm.write_manifest(root, "cau_vang")

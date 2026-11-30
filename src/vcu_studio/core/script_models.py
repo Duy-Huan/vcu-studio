@@ -10,7 +10,9 @@ from vcu_studio.core.models import DebtChange
 
 Layer = Literal["hook", "banter", "twist", "post_credit"]
 LAYERS: tuple[Layer, ...] = ("hook", "banter", "twist", "post_credit")
-CameraAngle = Literal["low_angle", "reverse", "side_left", "side_right", "medium"]
+CameraAngle = Literal[
+    "low_angle", "reverse", "side_left", "side_right", "medium", "high_angle", "close_detail", "wide_dolly"
+]
 
 
 class ActionBeat(BaseModel):

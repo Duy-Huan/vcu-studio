@@ -17,13 +17,24 @@ def test_paths_and_coverage() -> None:
     assert sa.sheet_path("ben_song_tam_ky") == "assets/scenes/ben_song_tam_ky/sheet.png"
     assert sa.manifest_path("ben_song_tam_ky") == "assets/scenes/ben_song_tam_ky/manifest.json"
     # the wide establishing shot is the scene master itself; these are the extra camera set-ups
-    assert list(sa.ANGLES) == ["low_angle", "reverse", "side_left", "side_right", "medium"]
+    assert list(sa.ANGLES) == [
+        "low_angle",
+        "reverse",
+        "side_left",
+        "side_right",
+        "medium",
+        "high_angle",
+        "close_detail",
+        "wide_dolly",
+    ]
     assert all(view and view[0].islower() for view in sa.ANGLES.values())
     assert set(sa.POSES) == set(sa.ANGLES)
-    assert len(set(sa.POSES.values())) == len(sa.POSES)  # five really different camera positions
+    assert len(set(sa.POSES.values())) == len(sa.POSES)  # eight really different camera positions
     # tea stall review 2026-11-29: a straight "back view" came out as a mirror image, "elevated" looked from the roof
     assert sa.POSES["reverse"] == "<sks> back-right quarter view eye-level shot wide shot"
     assert sa.POSES["medium"] == "<sks> front-left quarter view eye-level shot medium shot"
+    assert sa.POSES["high_angle"] == "<sks> front view high-angle shot wide shot"
+    assert sa.POSES["close_detail"].endswith("close-up") and sa.POSES["wide_dolly"].endswith("wide shot")
 
 
 def test_every_angle_has_a_camera_move() -> None:
@@ -34,6 +45,7 @@ def test_every_angle_has_a_camera_move() -> None:
         assert 0.0 < move.focus[0] < 1.0 and 0.0 < move.focus[1] < 1.0
     assert sa.CAMERA_MOVES["reverse"].zoom_from > sa.CAMERA_MOVES["reverse"].zoom_to  # pulls back
     assert sa.CAMERA_MOVES["low_angle"].zoom_from < sa.CAMERA_MOVES["low_angle"].zoom_to  # dolly push-in
+    assert sa.CAMERA_MOVES["wide_dolly"].zoom_from > sa.CAMERA_MOVES["wide_dolly"].zoom_to  # dolly out
 
 
 def test_available_angles_keeps_the_canonical_order() -> None:
@@ -57,5 +69,5 @@ def test_sheet_and_manifest(root: Path) -> None:
     sheet = sa.compose_angle_sheet(root, "x", "assets/scenes/x.png")
     assert sheet == root / sa.sheet_path("x")
     with Image.open(sheet) as im:
-        assert im.size == (3 * 360, 2 * 640)  # master + 5 angles in a 3x2 contact sheet
+        assert im.size == (3 * 360, 3 * 640)  # master + 8 angles in a 3x3 contact sheet
     assert sa.write_manifest(root, "x", "assets/scenes/x.png")["missing"] == 0
