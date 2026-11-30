@@ -11,8 +11,8 @@
   ],
   "hook": [
     {
-      "character_id": "be_na",
-      "text": "Anh Tí ơi… năm trăm mắt xem thả tim hồi nãy, dính phốt cái họ chạy sạch rồi.",
+      "character_id": "b",
+      "text": "e",
       "pause_after_sec": 0.45,
       "emotion": "sad",
       "vocal_fx": null,
@@ -20,16 +20,27 @@
       "beat": null,
       "reactions": {
         "cu_ti": "sets his heavy welding pliers down on the bench and steps over handing her a clean shop cloth",
+        "be_na": "reacts in character to the speaker and scene",
         "den_dat_dai": "pauses awkwardly at the open workshop doorway wearing a plain faded t-shirt",
         "cau_vang": "is not yet inside, hurrying down the village lane outside the workshop"
       },
       "angle": "medium"
+    },
+    {
+      "character_id": "A",
+      "text": "n",
+      "reactions": {
+        "cu_ti": "reacts in character to the speaker and scene",
+        "be_na": "reacts in character to the speaker and scene",
+        "den_dat_dai": "reacts in character to the speaker and scene",
+        "cau_vang": "reacts in character to the speaker and scene"
+      }
     }
   ],
   "banter": [
     {
       "character_id": "cu_ti",
-      "text": "Trên mạng người ta tới hóng drama thôi Na, tắt đèn là ai về nhà nấy. Có chuyện chi thì xóm mình ngồi lại gỡ nghen.",
+      "text": "Mạng xã hội tắt được, chuyện mình làm thì không tự biến mất. Em xin lỗi người bị ảnh hưởng, rồi sửa từng việc một.",
       "pause_after_sec": 0.35,
       "emotion": "normal",
       "vocal_fx": null,
@@ -43,35 +54,35 @@
     },
     {
       "character_id": "den_dat_dai",
-      "text": "Tui không giận em mô Na. Hồi có tiền tui cũng nổ banh làng, mất sạch mới sáng mắt: ngoài mấy câu chém gió tui chẳng có chi.",
+      "text": "Tui không cần ai thương hại. Tui cần công việc thật để trả nợ, chớ không muốn sống bằng mấy câu khoe giàu nữa.",
       "pause_after_sec": 0.45,
       "emotion": "sad",
       "vocal_fx": null,
       "action": "walks slowly toward the workbench with his hands clasped humbly in front of his plain shirt",
       "beat": null,
       "reactions": {
-        "be_na": "stands up abruptly off the crate with wide surprised eyes touched by his honesty",
         "cu_ti": "looks up at Den nodding with quiet, newfound respect",
+        "be_na": "stands up abruptly off the crate with wide surprised eyes touched by his honesty",
         "cau_vang": "reaches the workshop entrance panting hard from running"
       }
     },
     {
       "character_id": "be_na",
-      "text": "Em xin lỗi anh Đen thiệt lòng luôn! Chừ anh tính mần chi để kiếm tiền trả nợ đây?",
+      "text": "Em xin lỗi anh Đen. Em lấy lúc anh yếu nhất để câu tương tác. Từ nay em muốn bán hàng bằng thông tin rõ ràng.",
       "pause_after_sec": 0.35,
       "emotion": "sad",
       "vocal_fx": null,
       "action": "steps toward Den and bows her head sincerely with genuine remorse",
       "beat": null,
       "reactions": {
-        "den_dat_dai": "rubs the back of his neck sheepishly glancing over at Cu Ti's iron workbench",
         "cu_ti": "stands up giving Den a small, encouraging nod",
+        "den_dat_dai": "rubs the back of his neck sheepishly glancing over at Cu Ti's iron workbench",
         "cau_vang": "bursts up to the open workshop gate waving a red-stamped notice paper"
       }
     },
     {
       "character_id": "den_dat_dai",
-      "text": "Tui xin phụ xưởng Cu Tí trả nợ Bà Tám, dẹp tiệm nghề doanh nhân giấy luôn. Chừ tui nhường Na cho ông thợ hàn đó hỉ!",
+      "text": "Cho tui phụ xưởng Cu Tí. Tui biết mình từng nói nhiều hơn làm, giờ làm trước rồi tính chuyện người ta tin sau.",
       "pause_after_sec": 0.35,
       "emotion": "normal",
       "vocal_fx": null,
@@ -85,14 +96,14 @@
     },
     {
       "character_id": "be_na",
-      "text": "Khỉ gió, ai thèm cha nội nhường! Em tự chọn người ở lại khi tắt đèn live chứ bộ!",
+      "text": "Còn chuyện anh Tí, em tự chọn. Em không cần ai nhường ai, em muốn người ở cạnh em lúc camera tắt.",
       "pause_after_sec": 0.35,
       "emotion": "happy",
       "vocal_fx": null,
       "action": "steps right beside Cu Ti with a playful glare at Den and a warm, determined smile",
       "beat": {
         "description": "Cau Vang storms frantically into the workshop carrying his snapped red plastic stool from Episode 1 in one hand and waving a bright red village meeting invitation in the other; he slams the broken stool onto Cu Ti's metal workbench sending up a puff of iron dust",
-        "seconds": 3.0,
+        "seconds": 3,
         "angle": "low_angle"
       },
       "reactions": {
@@ -105,7 +116,7 @@
   "twist": [
     {
       "character_id": "cau_vang",
-      "text": "Bố khỉ Cu Tí ơi, cứu nguy! Hàn gấp cho tui cái ghế nhựa đỏ ni, sáng mai ra đình làng đối chất!",
+      "text": "Hai người tâm sự xong chưa? Hàn giùm tui cái ghế đỏ! Mai ra đình họp, tui không thể ngồi ghế gãy mà phát biểu đoàn kết.",
       "pause_after_sec": 0.35,
       "emotion": "shocked",
       "vocal_fx": null,
@@ -113,14 +124,14 @@
       "beat": null,
       "reactions": {
         "cu_ti": "steps to the workbench lifting the broken red stool calmly to inspect the cracked legs",
-        "den_dat_dai": "exchanges a grave look with Be Na over the red-stamped meeting notice",
-        "be_na": "leans over the bench anxiously reading the village seal on the paper"
+        "be_na": "leans over the bench anxiously reading the village seal on the paper",
+        "den_dat_dai": "exchanges a grave look with Be Na over the red-stamped meeting notice"
       },
       "angle": "low_angle"
     },
     {
       "character_id": "cu_ti",
-      "text": "Trên mạng năm trăm đứa thả tim không bằng ngoài đời ông thợ hàn cầm kìm! Đưa cái ghế ni đây tui gia cố thép cho chắc.",
+      "text": "Đưa đây. Ghế hỏng thì hàn lại, lòng tin hỏng thì sửa bằng việc làm. Cái nào cũng không có keo dán thần kỳ.",
       "pause_after_sec": 0.55,
       "emotion": "normal",
       "vocal_fx": null,
@@ -136,7 +147,7 @@
   "post_credit": [
     {
       "character_id": "cau_vang",
-      "text": "Sáng mai Đại hội Họp Xóm ở sân đình! Họ tính dẹp thiệt quán trà đá đầu ngõ rồi, cả làng mình tính răng đây rứa?",
+      "text": "Mai Đại hội Họp Xóm ở sân đình. Người ta tính dẹp quán Bà Tám thiệt đó. Lần này nói chuyện cho ra lẽ, không phải livestream.",
       "pause_after_sec": 0.6,
       "emotion": "thinking",
       "vocal_fx": null,
