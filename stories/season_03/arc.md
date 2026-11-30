@@ -1,6 +1,6 @@
-# MÙA 3 — KỶ NGUYÊN AI, REVIEW BẨN & CÚ LẬT MẶT XÓM TRÊN (Tập 21 → Tập 25)
+# MÙA 3 — KỶ NGUYÊN AI, REVIEW BẨN & CÚ LẬT MẶT XÓM TRÊN (Tập 21 → Tập 30)
 
-## 1. Tổng quan Mùa 3 (5 tập cô đọng, sát sườn thời sự)
+## 1. Tổng quan Mùa 3 (10 tập cô đọng, sát sườn thời sự)
 - **Điểm nối từ Mùa 2 (Post-Credit Tập 20):** Sau khi nước lũ rút và Bà Tám xóa sạch khoản nợ 20.000đ cho Cậu Vàng ở Sân Đình Làng, Chị Dậu hốt hoảng đưa điện thoại cho cả xóm xem: **Xóm Trên vừa thuê dàn AI livestream bán đặc sản cạnh tranh trực tiếp với kho Bé Na và quán Bà Tám.**
 - **Chủ đề xuyên suốt:** Lên án trực diện các thói hư tật xấu & mặt trái hot trend TikTok / đời sống xã hội 2026:
   1. **AI deepfake giả mặt/giả giọng** ăn cắp chất xám, lừa bán hàng dỏm.
@@ -16,7 +16,7 @@
 
 ---
 
-## 2. Cấu trúc 5 tập & Đường dây liên kết nhân–quả
+## 2. Cấu trúc 10 tập & Đường dây liên kết nhân–quả
 
 | Tập | Tên tập | Bối cảnh (`location_id`) | Nhân vật (≤ 4) | Trọng tâm châm biếm & lên án | Góc chuyển cảnh (`beat.angle`) | Nối tập (Gieo → Gặt) |
 |---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@
 | **22** | *Karaoke Loa Kẹo Kéo "Chữa Lành" Cả Xóm* | `quan_karaoke_xom` | `den_dat_dai`, `bac_truong_thon`, `meo_muop`, `cu_ti` | Tệ nạn hát karaoke loa thùng tra tấn xóm làng nhưng đội lốt "chữa lành / nghệ thuật" | `low_angle`, `reverse` | Nối Tập 21 (Đen chơi trội) → Gieo: Đen bị cắt điện, rủ Cậu Vàng & Anh Ba ra Quán Nhậu Ven Sông bàn kèo "vàng chênh 21 triệu" |
 | **23** | *Vàng 'Ế' Chênh Hai Mươi Mốt Triệu Trên Bàn Nhậu* | `quan_nhau_ven_song` | `den_dat_dai`, `cau_vang`, `anh_ba_shiper`, `thay_giao_hung` | Giá vàng trong nước chênh thế giới hơn 21 triệu/lượng (Thanh Niên 29/11/2026) & trò lùa gà góp vốn đầu tư trên bàn nhậu (Tuổi Trẻ) | `side_right`, `medium` | Nối Tập 22 (Đen rủ nhậu gỡ gạc) → Gieo: Anh Ba giao thùng "thần dược review bẩn" tới Tạp Hóa Bà Tám |
 | **24** | *Review Bẩn Ăn Tiền Booking* | `tap_hoa_ba_tam` | `ba_tam`, `be_na`, `meo_muop`, `anh_ba_shiper` | TikToker nhận tiền booking review láo, dìm hàng tử tế, tiếp tay bán thực phẩm/hàng giả gây hại sức khỏe | `side_left`, `reverse` | Nối Tập 23 (thùng hàng lậu) → Gieo: Bé Na lần ra dấu vết AI giả mặt + review bẩn + thổi giá đều chung một ổ Xóm Trên, hẹn lật bài ở Sân Đình |
-| **25** | *Tắt Filter Lộ Mặt Thật* (Finale Mùa 3) | `san_dinh_lang` | `cau_vang`, `chi_dau`, `be_na`, `ba_tam` | Tổng bóc phốt đường dây AI giả mặt + review bẩn + thổi giá Xóm Trên; lên án văn hóa tiền bẩn & view ảo | `low_angle`, `medium` | Khép Mùa 3 trọn vẹn → Gieo Mùa 4: Clip bóc phốt viral kéo đoàn làm phim & khách du lịch sinh thái đổ về Vườn Cừa |
+| **25** | *Tắt Filter Lộ Mặt Thật* (Finale Mùa 3) | `san_dinh_lang` | `cau_vang`, `chi_dau`, `be_na`, `ba_tam` | Tổng bóc phốt đường dây AI giả mặt + review bẩn + thổi giá Xóm Trên; lên án văn hóa tiền bẩn & view ảo | `low_angle`, `medium` | Khép Mùa 3 trọn vẹn → Gieo Mùa 4: Clip bóc phốt viral kéo đoàn làm phim & khách du lịch sinh thái đổ về Vườn Cừa; quỹ quảng bá tử tế và một chiếc xe đen bí ẩn mở tuyến Season 4 |
 
 ---
 
@@ -34,3 +34,20 @@
 - **Tập 23:** Đen "Đất Đai" bể kèo khoe dây chuyền vàng giả hút nam châm, phải ghi nợ Bà Tám 50.000đ tiền ứng mồi nhậu (`den_dat_dai: +50000`).
 - **Tập 24:** Mèo Mướp dính chưởng hộp "thần dược" mua theo clip review bẩn, phải ứng thêm 30.000đ thuốc đau bụng & mì tôm chỗ Bà Tám (`meo_muop: +30000`).
 - **Tập 25:** Đường dây Xóm Trên sập tiệm, khách quay lại đặt đặc sản thật của Vườn Cừa; cả xóm lập quỹ "Livestream Tử Tế", mở sang Mùa 4 (*Du Lịch Sinh Thái & Cơn Sốt Check-in Vườn Cừa*).
+
+
+## 4. Năm tập mở rộng — Cầu nối sang Season 4 (Tập 26–30)
+
+| Tập | Tên tập | Bối cảnh | Trọng tâm | Nối tập |
+|---|---|---|---|---|
+| **26** | Làng Viral, Ai Được Hưởng? | Cổng làng | Khách du lịch kéo tới sau clip viral; quyền riêng tư, sinh kế và lợi ích cộng đồng | Mở tranh luận về homestay tự phát |
+| **27** | Homestay Ngàn Sao, Nhà Vệ Sinh Một Sao | Nhà trọ | Bóc trần quảng cáo lưu trú phông bạt, thiếu an toàn và tiện nghi | Lộ lời mời góp vốn tour/homestay |
+| **28** | Đặt Cọc View Đồng, Nhận Về Bãi Cỏ | Bờ đê | Cảnh báo tour ảo, đặt cọc dịch vụ và tài khoản cá nhân | Đặt vấn đề quản trị quỹ quảng bá |
+| **29** | Quỹ Livestream Tử Tế Và Cái Két Không Đáy | Quán trà đá | Lập quỹ cộng đồng có quy chế, chứng từ, giám sát độc lập | Chiếc xe đen xuất hiện quanh làng |
+| **30** | Chiếc Xe Đen Và Tấm Danh Thiếp Không Ghi Tên | Cổng làng | Người giàu bí ẩn dò hỏi đất, mở tuyến người cũ trở về | Dẫn thẳng sang Season 4, tập 31 |
+
+### Nguyên tắc cầu nối
+- Không xác nhận danh tính người trong xe đen trước khi Season 4 mở màn.
+- Quỹ Livestream Tử Tế là quỹ cộng đồng có quy chế, không phải công cụ đánh bóng cá nhân.
+- Làn sóng du lịch là cơ hội nhưng không tự động biến đất công, nhà dân hay hình ảnh cư dân thành tài sản khai thác.
+- Season 4 bắt đầu tại tập 31; toàn bộ tập Season 4–35 đã được dịch số thêm 5 để giữ thứ tự phát hành.
