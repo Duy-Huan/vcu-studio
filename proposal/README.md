@@ -1,5 +1,5 @@
 # ANH EM VƯỜN CỪA
-## Hồ sơ tóm tắt cốt truyện tổng thể — Season 1–35
+## Hồ sơ tóm tắt cốt truyện tổng thể — Season 1–36
 
 > **Phạm vi:** Tài liệu tổng hợp cốt truyện, tuyến nhân vật, các mô-típ và những điểm continuity cần rà soát của series *Anh Em Vườn Cừa*.  
 > **Quy ước:** Số tập được đánh lại liên tục theo thứ tự hiện hành: Season 1 bắt đầu ở ep_001, Season 2 ở ep_011, … Season 35 kết thúc ở ep_414. Season 3 gồm 10 tập, trong đó 5 tập cuối là phần cầu nối sang Season 4.  
@@ -434,3 +434,40 @@ flowchart LR
 - Kết thúc mở cho Modular Season 36+: chủ đề thời sự có thể thay đổi, nhưng nhân vật lõi, quan hệ và điểm tụ phải nhất quán.
 
 **Thông điệp cốt lõi:** Một địa phương có thể đổi tên, đổi địa giới, đổi công nghệ và đổi cách vận hành; nhưng cộng đồng chỉ thực sự phát triển khi người dân không bị biến thành đạo cụ trong những dự án của người khác.
+
+
+---
+
+# VIII. SEASON 36 — LIÊN KHỐI PHỐ: AI LÀ NGƯỜI ĐƯỢC HƯỞNG? (ep_415–ep_426)
+
+Season 36 là mùa đầu tiên sau khi Hương Trà và Hồng Lư chính thức vận hành chung. Trọng tâm chuyển từ tranh chấp địa bàn và liên minh quyền lực sang câu hỏi quản trị: khi một khu vực được hợp nhất, ai xác định ưu tiên, ngân sách đi đâu, người dân được tham gia đến mức nào và ai chịu trách nhiệm khi cam kết không thành hiện thực?
+
+Mùa gồm 12 tập, chia thành **8 tập Main Arc và 4 tập Topical Filler**. Các câu chuyện thời sự được đặt trong đời sống thường ngày, không tạo thêm một phản diện toàn năng hay một âm mưu lớn mới. Vũ và Quân vẫn cạnh tranh, nhưng cam kết minh bạch từ Season 35 tiếp tục ràng buộc hành động của cả hai. Khỉ Kính Cận phải trưởng thành từ tư duy điều hành sang năng lực lắng nghe, giám sát và giải trình.
+
+### Tóm tắt 12 tập
+
+- **ep_415 — Ngày Đầu Tiên Của Liên Khối Phố (Main):** Khỉ Kính Cận khởi động kế hoạch vận hành chung. Vũ đề xuất dịch vụ thương mại, Quân ưu tiên logistics; Cậu Vàng hỏi ai chịu trách nhiệm nếu kế hoạch thất bại.
+- **ep_416 — Vỉa Hè Của Ai? (Filler):** Việc sắp xếp vỉa hè va chạm với sinh kế người bán hàng. Khỉ phải khảo sát giờ buôn bán và luồng đi bộ thay vì áp dụng một mệnh lệnh đồng loạt.
+- **ep_417 — Bản Đồ Ngân Sách Hai Bờ (Main):** Lão Lương phát hiện nguy cơ tính trùng dự toán. Các đề xuất dự án lớn bị đặt cạnh nhu cầu duy tu cống, đèn đường và công trình dân sinh.
+- **ep_418 — Hồ Sơ Điện Tử, Người Dân Điện Đầu (Filler):** Bà Tám gặp khó với thủ tục số. Bé Bi đề xuất điểm hỗ trợ trực tiếp, bảo vệ thông tin cá nhân và duy trì phương án phục vụ người chưa thành thạo công nghệ.
+- **ep_419 — Con Đường Mới, Cửa Hàng Cũ (Main):** Tuyến đường ven sông đã thông xe nhưng luồng khách và giao nhận thay đổi. Cư dân yêu cầu đánh giá tác động đến cửa hàng nhỏ, không chỉ quảng bá thành tích hạ tầng.
+- **ep_420 — Báo Cáo Xanh Và Dòng Nước Đen (Main):** Báo cáo môi trường chưa phản ánh đầy đủ khu dân cư hạ lưu. Chuyên Viên Ếch Xanh đề xuất lấy mẫu bổ sung theo vị trí và thời điểm.
+- **ep_421 — Hội Nghị Người Dân Và Những Chiếc Ghế Trống (Filler):** Báo cáo tham vấn gộp người dự trực tiếp với người gửi biểu mẫu. Cậu Vàng phát hiện tên mình có trong danh sách dù không dự họp; quy trình phải đính chính và phản hồi ý kiến.
+- **ep_422 — Ai Chịu Trách Nhiệm? (Main):** Bà Thanh Tra yêu cầu phân biệt người quyết định, người thực hiện và người giám sát. Khỉ nhận trách nhiệm thiết lập đầu mối và thời hạn trả lời.
+- **ep_423 — Cuộc Đối Thoại Không Có Phông Bạt (Main):** Vũ và Quân đối thoại với cư dân tại quán trà đá. Những vấn đề như cống nghẹt, sinh kế và lịch khảo sát được chuyển thành đầu việc cụ thể.
+- **ep_424 — Livestream Minh Bạch Và Cú Tự Vả (Filler):** Bé Na livestream dữ liệu nhưng một bảng bị cắt mất chú thích, gây hiểu sai. Cô công khai đính chính và nhận trách nhiệm về ngữ cảnh thông tin.
+- **ep_425 — Bản Cam Kết Trên Bàn Inox (Main):** Các bên thống nhất cam kết có người phụ trách, thời hạn, chỉ số kiểm tra, cơ chế công khai và điều khoản thông báo trước khi thay đổi ảnh hưởng sinh kế.
+- **ep_426 — Liên Khối Phố Không Phải Hai Cái Bàn Chia Đôi (Main/Finale):** Bản cam kết bắt đầu triển khai. Dữ liệu của Bé Bi cho thấy vẫn có khu vực chưa được tham vấn; câu hỏi ai có quyền xác lập tiêu chí ưu tiên mở sang Season 37.
+
+### Trục phát triển và continuity sau Season 35
+
+1. **Liên Khối Phố đã vận hành chung:** Hương Trà và Hồng Lư không còn là hai địa bàn tách biệt trong các quyết định chung. Không được viết lại như thể việc hợp nhất vẫn chưa diễn ra.
+2. **Tuyến đường ven sông đã thông xe:** Season 36 khai thác hệ quả vận hành, lưu lượng, sinh kế và môi trường; không quay lại mô-típ tranh chấp thi công như các mùa 30–35.
+3. **Vũ và Quân vẫn cạnh tranh có ràng buộc:** Hai người bảo vệ lợi ích riêng nhưng phải đối diện cam kết minh bạch và cơ chế giám sát từ Season 35.
+4. **Khỉ Kính Cận trưởng thành:** Không lặp lại kiểu cải cách máy móc của Season 11. Khỉ phải học cách khảo sát, tham vấn, giải trình và chịu trách nhiệm về chất lượng điều hành.
+5. **Bà Thanh Tra tiếp tục giám sát:** Vai trò của Thanh Tra là buộc các bên cung cấp chứng cứ và xác định trách nhiệm, không phải xuất hiện để kết luận thay cho toàn bộ câu chuyện.
+6. **Bé Bi và Munchkin là thế hệ kiểm chứng:** Dữ liệu giúp phát hiện điểm mù nhưng không tự quyết định thay cộng đồng; thiếu dữ liệu không đồng nghĩa với không có nhu cầu.
+7. **Các điểm neo được giữ nguyên:** Cây đa, quán trà đá Bà Tám, quán cơm Bảy Lanh và xưởng Cu Tí tiếp tục tồn tại. Quán trà đá là điểm hội tụ cuối mỗi tập.
+8. **Không leo thang phản diện:** Xung đột đến từ lợi ích, quy trình, năng lực thực thi và khoảng cách giữa báo cáo với đời sống; không cần thêm âm mưu thống trị mới.
+
+**Hướng mở Season 37:** Khi đã có dữ liệu, cam kết và cơ chế giám sát, câu hỏi tiếp theo không còn chỉ là “ai làm?”, mà là “ai có quyền đặt tiêu chí và quyết định thứ tự ưu tiên phát triển?”.
