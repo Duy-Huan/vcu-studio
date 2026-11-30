@@ -1,7 +1,7 @@
 {
   "title": "Cậu Vàng Mở \"Phòng Phán Xử Ghế Nhựa Đỏ\"",
-  "topic": "Vàng giả làm người phán xử vụ tranh miếng bánh tráng cuối, rồi ăn luôn phần đó làm phí hòa giải.",
-  "summary": "Vàng giả làm người phán xử vụ tranh miếng bánh tráng cuối, rồi ăn luôn phần đó làm phí hòa giải.",
+  "topic": "Vàng bắt chước Ông Quân phân xử vụ miếng bánh tráng cuối rồi ăn luôn phần thắng làm phí hòa giải.",
+  "summary": "Vàng bắt chước Ông Quân phân xử vụ miếng bánh tráng cuối rồi ăn luôn phần thắng làm phí hòa giải.",
   "location_id": "quan_tra_da_dau_ngo",
   "characters": [
     "cau_vang",
@@ -12,147 +12,176 @@
   "hook": [
     {
       "character_id": "cau_vang",
-      "text": "Tòa án ghế nhựa đỏ khai mạc. Hai bên trình bày vụ tranh miếng bánh tráng cuối.",
+      "text": "Phiên xử ghế nhựa đỏ bắt đầu! Ai ăn miếng bánh tráng cuối cùng phải giải trình.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "meo_muop": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to cau_vang's line, tracking the speaker and central prop"
+        "meo_muop": "reacts in character to cau_vang's line",
+        "ba_tam": "reacts in character to cau_vang's line",
+        "be_bi": "reacts in character to cau_vang's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "meo_muop",
-      "text": "Tôi ăn trước, nhưng không nhớ có ăn. Đề nghị xét xử công bằng.",
+      "text": "Tôi ăn trước, nhưng Anh Ba nói miếng đó để dành cho ảnh.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_vang": "reacts in character to meo_muop's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to meo_muop's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to meo_muop's line, tracking the speaker and central prop"
+        "cau_vang": "reacts in character to meo_muop's line",
+        "ba_tam": "reacts in character to meo_muop's line",
+        "be_bi": "reacts in character to meo_muop's line"
+      },
+      "angle": "side_right"
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Hai đứa tự chia đôi, đừng kéo tui vô vụ án bánh tráng.",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "cau_vang": "reacts in character to ba_tam's line",
+        "meo_muop": "reacts in character to ba_tam's line",
+        "be_bi": "reacts in character to ba_tam's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "be_bi",
-      "text": "Chú Vàng có quyền lợi liên quan, không được ngồi ghế phân xử.",
+      "text": "Chú Vàng có quyền phân xử hay chỉ có quyền ngồi ghế?",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_vang": "reacts in character to be_bi's line, tracking the speaker and central prop",
-        "meo_muop": "reacts in character to be_bi's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to be_bi's line, tracking the speaker and central prop"
+        "cau_vang": "reacts in character to be_bi's line",
+        "meo_muop": "reacts in character to be_bi's line",
+        "ba_tam": "reacts in character to be_bi's line"
       },
-      "angle": "side_left"
+      "angle": "side_right"
     }
   ],
   "banter": [
     {
       "character_id": "cau_vang",
-      "text": "Miếng bánh thuộc về người có lý lẽ thuyết phục nhất.",
-      "pause_after_sec": 0.3,
+      "text": "Tôi tuyên bố bánh thuộc về người có lý lẽ thuyết phục nhất.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "meo_muop": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to cau_vang's line, tracking the speaker and central prop"
-      }
-    },
-    {
-      "character_id": "ba_tam",
-      "text": "Cái bánh còn nguyên trên tay mi, đừng diễn.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "responds naturally in the scene",
-      "beat": null,
-      "reactions": {
-        "cau_vang": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "meo_muop": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to ba_tam's line, tracking the speaker and central prop"
+        "meo_muop": "reacts in character to cau_vang's line",
+        "ba_tam": "reacts in character to cau_vang's line",
+        "be_bi": "reacts in character to cau_vang's line"
       }
     },
     {
       "character_id": "meo_muop",
-      "text": "Tôi xin nhường cho người có bụng đói nhất.",
-      "pause_after_sec": 0.3,
+      "text": "Vậy em xin nói: người xử không được ăn tang vật.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_vang": "reacts in character to meo_muop's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to meo_muop's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to meo_muop's line, tracking the speaker and central prop"
+        "cau_vang": "reacts in character to meo_muop's line",
+        "ba_tam": "reacts in character to meo_muop's line",
+        "be_bi": "reacts in character to meo_muop's line"
+      }
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Tòa quyết định thu giữ tang vật để bảo quản.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "meo_muop": "reacts in character to cau_vang's line",
+        "ba_tam": "reacts in character to cau_vang's line",
+        "be_bi": "reacts in character to cau_vang's line"
+      }
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Mi vừa nuốt mất rồi!",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "cau_vang": "reacts in character to ba_tam's line",
+        "meo_muop": "reacts in character to ba_tam's line",
+        "be_bi": "reacts in character to ba_tam's line"
       }
     }
   ],
   "twist": [
     {
-      "character_id": "cau_vang",
-      "text": "Tôi nhận sai. Phí hòa giải là miếng bánh, tôi mua đền hai cái.",
-      "pause_after_sec": 0.3,
+      "character_id": "be_bi",
+      "text": "Phán quyết bị hủy vì thẩm phán có xung đột lợi ích.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "meo_muop": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "ba_tam": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to cau_vang's line, tracking the speaker and central prop"
+        "cau_vang": "reacts in character to be_bi's line",
+        "meo_muop": "reacts in character to be_bi's line",
+        "ba_tam": "reacts in character to be_bi's line"
       }
     },
     {
       "character_id": "ba_tam",
-      "text": "Đúng luật quán: ăn thì trả tiền.",
-      "pause_after_sec": 0.3,
+      "text": "Phí hòa giải là mi rửa hết ly trà cho tui.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_vang": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "meo_muop": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to ba_tam's line, tracking the speaker and central prop"
+        "cau_vang": "reacts in character to ba_tam's line",
+        "meo_muop": "reacts in character to ba_tam's line",
+        "be_bi": "reacts in character to ba_tam's line"
       }
     }
   ],
   "post_credit": [
     {
       "character_id": "cau_vang",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Vàng giả làm người phán xử vụ tranh miếng bánh tráng cuối, rồi ăn luôn phần đó làm phí hòa giải.",
-      "pause_after_sec": 0.3,
+      "text": "Học đòi phán xử oai phong,\nXử xong ăn sạch phần ngon của người.\nBà Tám lườm nhẹ bật cười,\nGhế thép chưa chắc chịu lời bất công!",
+      "pause_after_sec": 0.6,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "returns the story to the village tea stall for the closing beat",
-      "beat": null,
+      "action": "recites the closing verse; the group reacts",
+      "beat": "closing_poem",
       "reactions": {
-        "meo_muop": "reacts to the closing beat of Cậu Vàng Mở \"Phòng Phán Xử Ghế Nhựa Đỏ\"",
-        "ba_tam": "reacts to the closing beat of Cậu Vàng Mở \"Phòng Phán Xử Ghế Nhựa Đỏ\"",
-        "be_bi": "reacts to the closing beat of Cậu Vàng Mở \"Phòng Phán Xử Ghế Nhựa Đỏ\""
+        "meo_muop": "listens and reacts naturally",
+        "ba_tam": "listens and reacts naturally",
+        "be_bi": "listens and reacts naturally"
       }
     }
   ],
   "easter_eggs": [
     "Tập 317: Cậu Vàng Mở \"Phòng Phán Xử Ghế Nhựa Đỏ\"",
-    "Móc nối: Vàng giả làm người phán xử vụ tranh miếng bánh tráng cuối, rồi ăn luôn phần đó làm phí hòa giải.",
-    "Điểm tụ Phase 3: Quán Trà Đá đầu ngõ"
+    "Hệ quả nối tập: Vàng bắt chước Ông Quân phân xử vụ miếng bánh tráng cuối rồi ăn luôn phần thắng làm phí hòa giải.",
+    "Điểm tụ liên mùa: Quán Trà Đá Vườn Cừa"
   ],
   "pays_off_setup_id": "independent",
-  "new_setup": "Móc nối: Vàng giả làm người phán xử vụ tranh miếng bánh tráng cuối, rồi ăn luôn phần đó làm phí hòa giải.",
+  "new_setup": "Hệ quả nối tập: Vàng bắt chước Ông Quân phân xử vụ miếng bánh tráng cuối rồi ăn luôn phần thắng làm phí hòa giải.",
   "new_setup_characters": [
     "cau_vang",
     "meo_muop",
@@ -161,14 +190,14 @@
   ],
   "debt_changes": [],
   "status_updates": {
-    "cau_vang": "Cập nhật theo tập 317: Cậu Vàng Mở \"Phòng Phán Xử Ghế Nhựa Đỏ\".",
-    "meo_muop": "Cập nhật theo tập 317: Cậu Vàng Mở \"Phòng Phán Xử Ghế Nhựa Đỏ\".",
-    "ba_tam": "Cập nhật theo tập 317: Cậu Vàng Mở \"Phòng Phán Xử Ghế Nhựa Đỏ\".",
-    "be_bi": "Cập nhật theo tập 317: Cậu Vàng Mở \"Phòng Phán Xử Ghế Nhựa Đỏ\"."
+    "cau_vang": "Sau tập 317: Vàng bắt chước Ông Quân phân xử vụ miếng bánh tráng cuối rồi ăn luôn phần thắng làm phí hòa giải.",
+    "meo_muop": "Sau tập 317: Vàng bắt chước Ông Quân phân xử vụ miếng bánh tráng cuối rồi ăn luôn phần thắng làm phí hòa giải.",
+    "ba_tam": "Sau tập 317: Vàng bắt chước Ông Quân phân xử vụ miếng bánh tráng cuối rồi ăn luôn phần thắng làm phí hòa giải.",
+    "be_bi": "Sau tập 317: Vàng bắt chước Ông Quân phân xử vụ miếng bánh tráng cuối rồi ăn luôn phần thắng làm phí hòa giải."
   },
   "canon_events": [
-    "Vàng giả làm người phán xử vụ tranh miếng bánh tráng cuối, rồi ăn luôn phần đó làm phí hòa giải.",
-    "Móc nối: Vàng giả làm người phán xử vụ tranh miếng bánh tráng cuối, rồi ăn luôn phần đó làm phí hòa giải."
+    "Vàng bắt chước Ông Quân phân xử vụ miếng bánh tráng cuối rồi ăn luôn phần thắng làm phí hòa giải.",
+    "Hệ quả nối tập: Vàng bắt chước Ông Quân phân xử vụ miếng bánh tráng cuối rồi ăn luôn phần thắng làm phí hòa giải."
   ],
   "hashtags": [
     "#anhemvuoncua",
@@ -178,7 +207,7 @@
     "#season28",
     "#ep317"
   ],
-  "caption": "Cậu Vàng Mở \"Phòng Phán Xử Ghế Nhựa Đỏ\" — Vàng giả làm người phán xử vụ tranh miếng bánh tráng cuối, rồi ăn luôn phần đó làm phí hòa giải. #anhemvuoncua #vuoncua",
+  "caption": "Cậu Vàng Mở \"Phòng Phán Xử Ghế Nhựa Đỏ\" — Vàng bắt chước Ông Quân phân xử vụ miếng bánh tráng cuối rồi ăn luôn phần thắng làm phí hòa giải. #anhemvuoncua #vuoncua",
   "sources": [],
-  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; không mô tả vụ việc hoặc cá nhân có thật."
+  "fact_basis": "Kịch bản hư cấu châm biếm quyền lực tư nhân, tín dụng và tâm lý ngại thủ tục; không mô tả cá nhân có thật."
 }

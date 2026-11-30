@@ -1,7 +1,7 @@
 {
   "title": "Đòi Nợ Kiểu \"Mời Uống Trà Tâm Sự\"",
-  "topic": "Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân ngăn lại, mời lên biệt phủ nói chuyện, tạo áp lực giao giấy xe.",
-  "summary": "Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân ngăn lại, mời lên biệt phủ nói chuyện, tạo áp lực giao giấy xe.",
+  "topic": "Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân đổi thành lời mời lên biệt phủ, nhưng sức ép vẫn hiện rõ.",
+  "summary": "Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân đổi thành lời mời lên biệt phủ, nhưng sức ép vẫn hiện rõ.",
   "location_id": "biet_phu_hong_lu",
   "characters": [
     "ong_quan",
@@ -12,147 +12,190 @@
   "hook": [
     {
       "character_id": "cau_hai",
-      "text": "Nó trễ hạn. Cho người tới nhà lấy xe về.",
+      "text": "Nó trễ hạn ba kỳ. Cho người tới nhà lấy giấy xe về.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to cau_hai's line, tracking the speaker and central prop"
-      },
-      "angle": "side_left"
-    },
-    {
-      "character_id": "bao_ngao",
-      "text": "Em gọi đội bến bãi đi ngay.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "responds naturally in the scene",
-      "beat": null,
-      "reactions": {
-        "ong_quan": "reacts in character to bao_ngao's line, tracking the speaker and central prop",
-        "cau_hai": "reacts in character to bao_ngao's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to bao_ngao's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to cau_hai's line",
+        "bao_ngao": "reacts in character to cau_hai's line",
+        "tuan_seo": "reacts in character to cau_hai's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "ong_quan",
-      "text": "Không ai được tự ý lấy tài sản. Mời người ta lên nói chuyện theo lịch hẹn.",
+      "text": "Không ai tới nhà đe dọa. Mời lên đây uống trà, nói chuyện gia đình.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to ong_quan's line, tracking the speaker and central prop"
+        "cau_hai": "reacts in character to ong_quan's line",
+        "bao_ngao": "reacts in character to ong_quan's line",
+        "tuan_seo": "reacts in character to ong_quan's line"
+      },
+      "angle": "side_right"
+    },
+    {
+      "character_id": "bao_ngao",
+      "text": "Em gọi là giấy mời hay giấy triệu tập?",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "ong_quan": "reacts in character to bao_ngao's line",
+        "cau_hai": "reacts in character to bao_ngao's line",
+        "tuan_seo": "reacts in character to bao_ngao's line"
       },
       "angle": "side_left"
+    },
+    {
+      "character_id": "tuan_seo",
+      "text": "Nếu người ta không tới thì sao?",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "ong_quan": "reacts in character to tuan_seo's line",
+        "cau_hai": "reacts in character to tuan_seo's line",
+        "bao_ngao": "reacts in character to tuan_seo's line"
+      },
+      "angle": "side_right"
     }
   ],
   "banter": [
     {
       "character_id": "ong_quan",
-      "text": "Đối chiếu hợp đồng, khoản đã trả và khả năng thương lượng.",
-      "pause_after_sec": 0.3,
+      "text": "Ta cần thu hồi khoản nợ, không cần tạo thêm chuyện.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to ong_quan's line, tracking the speaker and central prop"
+        "cau_hai": "reacts in character to ong_quan's line",
+        "bao_ngao": "reacts in character to ong_quan's line",
+        "tuan_seo": "reacts in character to ong_quan's line"
       }
     },
     {
       "character_id": "cau_hai",
-      "text": "Chỉ cần mời uống trà, người ta tự hiểu.",
-      "pause_after_sec": 0.3,
+      "text": "Chỉ cần ngồi trước mặt mình là họ tự hiểu.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to cau_hai's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to cau_hai's line",
+        "bao_ngao": "reacts in character to cau_hai's line",
+        "tuan_seo": "reacts in character to cau_hai's line"
+      }
+    },
+    {
+      "character_id": "bao_ngao",
+      "text": "Nhưng họ đang ký giấy giao xe để được về. Đó có phải tự nguyện không?",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "ong_quan": "reacts in character to bao_ngao's line",
+        "cau_hai": "reacts in character to bao_ngao's line",
+        "tuan_seo": "reacts in character to bao_ngao's line"
       }
     },
     {
       "character_id": "tuan_seo",
-      "text": "Em chuẩn bị trà hay biên bản?",
-      "pause_after_sec": 0.3,
+      "text": "Nên có người tư vấn độc lập và phương án trả nợ rõ ràng.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "cau_hai": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to tuan_seo's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to tuan_seo's line",
+        "cau_hai": "reacts in character to tuan_seo's line",
+        "bao_ngao": "reacts in character to tuan_seo's line"
       }
     }
   ],
   "twist": [
     {
       "character_id": "ong_quan",
-      "text": "Tôi yêu cầu thu hồi mọi giấy nhận tài sản không tự nguyện và làm việc đúng quy trình.",
-      "pause_after_sec": 0.3,
+      "text": "Dừng việc nhận tài sản khi chưa xác minh căn cứ. Lập phương án thương lượng bằng văn bản.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to ong_quan's line, tracking the speaker and central prop"
+        "cau_hai": "reacts in character to ong_quan's line",
+        "bao_ngao": "reacts in character to ong_quan's line",
+        "tuan_seo": "reacts in character to ong_quan's line"
       }
     },
     {
       "character_id": "cau_hai",
-      "text": "Bố càng ngày càng mềm.",
-      "pause_after_sec": 0.3,
+      "text": "Ba lúc nào cũng làm mọi thứ phức tạp.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to cau_hai's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to cau_hai's line",
+        "bao_ngao": "reacts in character to cau_hai's line",
+        "tuan_seo": "reacts in character to cau_hai's line"
+      }
+    },
+    {
+      "character_id": "ong_quan",
+      "text": "Phức tạp còn hơn sai.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "cau_hai": "reacts in character to ong_quan's line",
+        "bao_ngao": "reacts in character to ong_quan's line",
+        "tuan_seo": "reacts in character to ong_quan's line"
       }
     }
   ],
   "post_credit": [
     {
       "character_id": "ong_quan",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân ngăn lại, mời lên biệt phủ nói chuyện, tạo áp lực giao giấy xe.",
-      "pause_after_sec": 0.3,
+      "text": "Không cần lớn tiếng quát la,\nChỉ mời một chén trà hoa nói chuyện.\nUy quyền đè nặng tâm can,\nĐứng lên giao sổ, ngỡ ngàng bước ra!",
+      "pause_after_sec": 0.6,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "returns the story to the village tea stall for the closing beat",
-      "beat": null,
+      "action": "recites the closing verse; the group reacts",
+      "beat": "closing_poem",
       "reactions": {
-        "cau_hai": "reacts to the closing beat of Đòi Nợ Kiểu \"Mời Uống Trà Tâm Sự\"",
-        "bao_ngao": "reacts to the closing beat of Đòi Nợ Kiểu \"Mời Uống Trà Tâm Sự\"",
-        "tuan_seo": "reacts to the closing beat of Đòi Nợ Kiểu \"Mời Uống Trà Tâm Sự\""
+        "cau_hai": "listens and reacts naturally",
+        "bao_ngao": "listens and reacts naturally",
+        "tuan_seo": "listens and reacts naturally"
       }
     }
   ],
   "easter_eggs": [
     "Tập 318: Đòi Nợ Kiểu \"Mời Uống Trà Tâm Sự\"",
-    "Móc nối: Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân ngăn lại, mời lên biệt phủ nói chuyện, tạo áp lực giao giấy xe.",
-    "Điểm tụ Phase 3: Quán Trà Đá đầu ngõ"
+    "Hệ quả nối tập: Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân đổi thành lời mời lên biệt phủ, nhưng sức ép vẫn hiện rõ.",
+    "Điểm tụ liên mùa: Quán Trà Đá Vườn Cừa"
   ],
   "pays_off_setup_id": "setup-316",
-  "new_setup": "Móc nối: Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân ngăn lại, mời lên biệt phủ nói chuyện, tạo áp lực giao giấy xe.",
+  "new_setup": "Hệ quả nối tập: Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân đổi thành lời mời lên biệt phủ, nhưng sức ép vẫn hiện rõ.",
   "new_setup_characters": [
     "ong_quan",
     "cau_hai",
@@ -161,14 +204,14 @@
   ],
   "debt_changes": [],
   "status_updates": {
-    "ong_quan": "Cập nhật theo tập 318: Đòi Nợ Kiểu \"Mời Uống Trà Tâm Sự\".",
-    "cau_hai": "Cập nhật theo tập 318: Đòi Nợ Kiểu \"Mời Uống Trà Tâm Sự\".",
-    "bao_ngao": "Cập nhật theo tập 318: Đòi Nợ Kiểu \"Mời Uống Trà Tâm Sự\".",
-    "tuan_seo": "Cập nhật theo tập 318: Đòi Nợ Kiểu \"Mời Uống Trà Tâm Sự\"."
+    "ong_quan": "Sau tập 318: Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân đổi thành lời mời lên biệt phủ, nhưng sức ép vẫn hiện rõ.",
+    "cau_hai": "Sau tập 318: Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân đổi thành lời mời lên biệt phủ, nhưng sức ép vẫn hiện rõ.",
+    "bao_ngao": "Sau tập 318: Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân đổi thành lời mời lên biệt phủ, nhưng sức ép vẫn hiện rõ.",
+    "tuan_seo": "Sau tập 318: Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân đổi thành lời mời lên biệt phủ, nhưng sức ép vẫn hiện rõ."
   },
   "canon_events": [
-    "Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân ngăn lại, mời lên biệt phủ nói chuyện, tạo áp lực giao giấy xe.",
-    "Móc nối: Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân ngăn lại, mời lên biệt phủ nói chuyện, tạo áp lực giao giấy xe."
+    "Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân đổi thành lời mời lên biệt phủ, nhưng sức ép vẫn hiện rõ.",
+    "Hệ quả nối tập: Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân đổi thành lời mời lên biệt phủ, nhưng sức ép vẫn hiện rõ."
   ],
   "hashtags": [
     "#anhemvuoncua",
@@ -178,7 +221,7 @@
     "#season28",
     "#ep318"
   ],
-  "caption": "Đòi Nợ Kiểu \"Mời Uống Trà Tâm Sự\" — Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân ngăn lại, mời lên biệt phủ nói chuyện, tạo áp lực giao giấy xe. #anhemvuoncua #vuoncua",
+  "caption": "Đòi Nợ Kiểu \"Mời Uống Trà Tâm Sự\" — Cậu Hải định cho đàn em tới nhà con nợ; Ông Quân đổi thành lời mời lên biệt phủ, nhưng sức ép vẫn hiện rõ. #anhemvuoncua #vuoncua",
   "sources": [],
-  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; không mô tả vụ việc hoặc cá nhân có thật."
+  "fact_basis": "Kịch bản hư cấu châm biếm quyền lực tư nhân, tín dụng và tâm lý ngại thủ tục; không mô tả cá nhân có thật."
 }

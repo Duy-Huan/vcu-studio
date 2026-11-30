@@ -1,7 +1,7 @@
 {
-  "title": "Ngựa Non Tung Vó — Khai Trương \"Quân Thị 24/7\"",
-  "topic": "Cậu Hải khai trương tiệm cầm đồ 4.0; Bảo Ngáo livestream thách thức Vườn Cừa, Vàng phát hiện camera quay ngược.",
-  "summary": "Cậu Hải khai trương tiệm cầm đồ 4.0; Bảo Ngáo livestream thách thức Vườn Cừa, Vàng phát hiện camera quay ngược.",
+  "title": "Ngựa Non Tung Vó — Khai Trương Quân Thị 24/7",
+  "topic": "Cậu Hải livestream khai trương tiệm cầm đồ 4.0 thách thức Vườn Cừa; Vàng phát hiện camera quay ngược và hỏi về giấy phép.",
+  "summary": "Cậu Hải livestream khai trương tiệm cầm đồ 4.0 thách thức Vườn Cừa; Vàng phát hiện camera quay ngược và hỏi về giấy phép.",
   "location_id": "tiem_cam_do_quan_thi",
   "characters": [
     "cau_hai",
@@ -12,147 +12,176 @@
   "hook": [
     {
       "character_id": "cau_hai",
-      "text": "Quân Thị 24/7 khai trương! Hồng Lư bước vào kỷ nguyên dịch vụ tài chính mới.",
+      "text": "Quân Thị 24/7 chính thức khai trương! Dịch vụ nhanh, gọn, không để ai phải chờ.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "bao_ngao": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to cau_hai's line, tracking the speaker and central prop"
+        "bao_ngao": "reacts in character to cau_hai's line",
+        "tuan_seo": "reacts in character to cau_hai's line",
+        "cau_vang": "reacts in character to cau_hai's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "bao_ngao",
-      "text": "Livestream đang chạy. Em sẽ quay toàn cảnh cửa hàng.",
+      "text": "Livestream đang lên! Em đã quay toàn cảnh mặt tiền.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to bao_ngao's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to bao_ngao's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to bao_ngao's line, tracking the speaker and central prop"
+        "cau_hai": "reacts in character to bao_ngao's line",
+        "tuan_seo": "reacts in character to bao_ngao's line",
+        "cau_vang": "reacts in character to bao_ngao's line"
+      },
+      "angle": "side_right"
+    },
+    {
+      "character_id": "tuan_seo",
+      "text": "Máy quay đang hướng vào tường. Người xem chỉ thấy bảng điện.",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "cau_hai": "reacts in character to tuan_seo's line",
+        "bao_ngao": "reacts in character to tuan_seo's line",
+        "cau_vang": "reacts in character to tuan_seo's line"
       },
       "angle": "side_left"
     },
     {
-      "character_id": "tuan_seo",
-      "text": "Anh đang quay ngược camera. Người xem chỉ thấy mặt anh.",
+      "character_id": "cau_vang",
+      "text": "Hai ông đệ tử quay ngược camera kìa!",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to tuan_seo's line, tracking the speaker and central prop"
+        "cau_hai": "reacts in character to cau_vang's line",
+        "bao_ngao": "reacts in character to cau_vang's line",
+        "tuan_seo": "reacts in character to cau_vang's line"
       },
-      "angle": "side_left"
+      "angle": "side_right"
     }
   ],
   "banter": [
     {
       "character_id": "cau_hai",
-      "text": "Tắt live đi! Đừng để người Vườn Cừa cười.",
-      "pause_after_sec": 0.3,
+      "text": "Chỉnh lại máy! Hôm nay phải cho Vườn Cừa thấy Hồng Lư làm ăn lớn.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "bao_ngao": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to cau_hai's line, tracking the speaker and central prop"
-      }
-    },
-    {
-      "character_id": "bao_ngao",
-      "text": "Em tưởng camera trước là camera chính.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "responds naturally in the scene",
-      "beat": null,
-      "reactions": {
-        "cau_hai": "reacts in character to bao_ngao's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to bao_ngao's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to bao_ngao's line, tracking the speaker and central prop"
+        "bao_ngao": "reacts in character to cau_hai's line",
+        "tuan_seo": "reacts in character to cau_hai's line",
+        "cau_vang": "reacts in character to cau_hai's line"
       }
     },
     {
       "character_id": "tuan_seo",
-      "text": "Bình luận đang hỏi giấy phép và lãi suất công khai đâu.",
-      "pause_after_sec": 0.3,
+      "text": "Bảng giá chưa niêm yết, hồ sơ hoạt động chưa đủ. Mình nên kiểm tra trước khi nhận tài sản.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to tuan_seo's line, tracking the speaker and central prop"
+        "cau_hai": "reacts in character to tuan_seo's line",
+        "bao_ngao": "reacts in character to tuan_seo's line",
+        "cau_vang": "reacts in character to tuan_seo's line"
+      }
+    },
+    {
+      "character_id": "bao_ngao",
+      "text": "Comment hỏi lãi suất, phí và điều kiện chuộc. Em trả lời sao?",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "cau_hai": "reacts in character to bao_ngao's line",
+        "tuan_seo": "reacts in character to bao_ngao's line",
+        "cau_vang": "reacts in character to bao_ngao's line"
+      }
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Trả lời thật. Đừng lấy filter làm giấy phép.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "cau_hai": "reacts in character to cau_vang's line",
+        "bao_ngao": "reacts in character to cau_vang's line",
+        "tuan_seo": "reacts in character to cau_vang's line"
       }
     }
   ],
   "twist": [
     {
-      "character_id": "cau_vang",
-      "text": "Ngựa non tung vó, nhưng trước tiên phải học quay camera đúng chiều.",
-      "pause_after_sec": 0.3,
+      "character_id": "cau_hai",
+      "text": "Tạm dừng nhận hồ sơ cho tới khi rà soát điều kiện kinh doanh và công khai hợp đồng mẫu.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to cau_vang's line, tracking the speaker and central prop"
+        "bao_ngao": "reacts in character to cau_hai's line",
+        "tuan_seo": "reacts in character to cau_hai's line",
+        "cau_vang": "reacts in character to cau_hai's line"
       }
     },
     {
-      "character_id": "tuan_seo",
-      "text": "Và đọc kỹ hợp đồng trước khi ký.",
-      "pause_after_sec": 0.3,
+      "character_id": "cau_vang",
+      "text": "Ngựa non tung vó, camera quay tường. Mùa sau coi ai phải sửa bài.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to tuan_seo's line, tracking the speaker and central prop"
+        "cau_hai": "reacts in character to cau_vang's line",
+        "bao_ngao": "reacts in character to cau_vang's line",
+        "tuan_seo": "reacts in character to cau_vang's line"
       }
     }
   ],
   "post_credit": [
     {
       "character_id": "cau_hai",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Cậu Hải khai trương tiệm cầm đồ 4.0; Bảo Ngáo livestream thách thức Vườn Cừa, Vàng phát hiện camera quay ngược.",
-      "pause_after_sec": 0.3,
+      "text": "Phán xử tạm khép màn đầu,\nNgựa non háu đá nhảy vào đấu chơi.\nCầm đồ, loa kẹo khắp nơi,\nLive khoe quá trớn, dở cười mùa sau!",
+      "pause_after_sec": 0.6,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "returns the story to the village tea stall for the closing beat",
-      "beat": null,
+      "action": "recites the closing verse; the group reacts",
+      "beat": "closing_poem",
       "reactions": {
-        "bao_ngao": "reacts to the closing beat of Ngựa Non Tung Vó — Khai Trương \"Quân Thị 24/7\"",
-        "tuan_seo": "reacts to the closing beat of Ngựa Non Tung Vó — Khai Trương \"Quân Thị 24/7\"",
-        "cau_vang": "reacts to the closing beat of Ngựa Non Tung Vó — Khai Trương \"Quân Thị 24/7\""
+        "bao_ngao": "listens and reacts naturally",
+        "tuan_seo": "listens and reacts naturally",
+        "cau_vang": "listens and reacts naturally"
       }
     }
   ],
   "easter_eggs": [
-    "Tập 325: Ngựa Non Tung Vó — Khai Trương \"Quân Thị 24/7\"",
-    "Mở Season 29: Ngựa Non Háu Đá — Cậu Hải lập chuỗi karaoke, cầm đồ 4.0 và cặp Bảo Ngáo–Tuấn Sẹo gây họa trên TikTok.",
-    "Điểm tụ Phase 3: Quán Trà Đá đầu ngõ"
+    "Tập 325: Ngựa Non Tung Vó — Khai Trương Quân Thị 24/7",
+    "Season 29: Ngựa Non Háu Đá — Cậu Hải mở rộng chuỗi karaoke và cầm đồ 4.0, đối đầu Vườn Cừa.",
+    "Điểm tụ liên mùa: Quán Trà Đá Vườn Cừa"
   ],
   "pays_off_setup_id": "setup-324",
-  "new_setup": "Mở Season 29: Ngựa Non Háu Đá — Cậu Hải lập chuỗi karaoke, cầm đồ 4.0 và cặp Bảo Ngáo–Tuấn Sẹo gây họa trên TikTok.",
+  "new_setup": "Season 29: Ngựa Non Háu Đá — Cậu Hải mở rộng chuỗi karaoke và cầm đồ 4.0, đối đầu Vườn Cừa.",
   "new_setup_characters": [
     "cau_hai",
     "bao_ngao",
@@ -161,14 +190,14 @@
   ],
   "debt_changes": [],
   "status_updates": {
-    "cau_hai": "Cập nhật theo tập 325: Ngựa Non Tung Vó — Khai Trương \"Quân Thị 24/7\".",
-    "bao_ngao": "Cập nhật theo tập 325: Ngựa Non Tung Vó — Khai Trương \"Quân Thị 24/7\".",
-    "tuan_seo": "Cập nhật theo tập 325: Ngựa Non Tung Vó — Khai Trương \"Quân Thị 24/7\".",
-    "cau_vang": "Cập nhật theo tập 325: Ngựa Non Tung Vó — Khai Trương \"Quân Thị 24/7\"."
+    "cau_hai": "Sau tập 325: Cậu Hải livestream khai trương tiệm cầm đồ 4.0 thách thức Vườn Cừa; Vàng phát hiện camera quay ngược và hỏi về giấy phép.",
+    "bao_ngao": "Sau tập 325: Cậu Hải livestream khai trương tiệm cầm đồ 4.0 thách thức Vườn Cừa; Vàng phát hiện camera quay ngược và hỏi về giấy phép.",
+    "tuan_seo": "Sau tập 325: Cậu Hải livestream khai trương tiệm cầm đồ 4.0 thách thức Vườn Cừa; Vàng phát hiện camera quay ngược và hỏi về giấy phép.",
+    "cau_vang": "Sau tập 325: Cậu Hải livestream khai trương tiệm cầm đồ 4.0 thách thức Vườn Cừa; Vàng phát hiện camera quay ngược và hỏi về giấy phép."
   },
   "canon_events": [
-    "Cậu Hải khai trương tiệm cầm đồ 4.0; Bảo Ngáo livestream thách thức Vườn Cừa, Vàng phát hiện camera quay ngược.",
-    "Mở Season 29: Ngựa Non Háu Đá — Cậu Hải lập chuỗi karaoke, cầm đồ 4.0 và cặp Bảo Ngáo–Tuấn Sẹo gây họa trên TikTok."
+    "Cậu Hải livestream khai trương tiệm cầm đồ 4.0 thách thức Vườn Cừa; Vàng phát hiện camera quay ngược và hỏi về giấy phép.",
+    "Season 29: Ngựa Non Háu Đá — Cậu Hải mở rộng chuỗi karaoke và cầm đồ 4.0, đối đầu Vườn Cừa."
   ],
   "hashtags": [
     "#anhemvuoncua",
@@ -178,7 +207,7 @@
     "#season28",
     "#ep325"
   ],
-  "caption": "Ngựa Non Tung Vó — Khai Trương \"Quân Thị 24/7\" — Cậu Hải khai trương tiệm cầm đồ 4.0; Bảo Ngáo livestream thách thức Vườn Cừa, Vàng phát hiện camera quay ngược. #anhemvuoncua #vuoncua",
+  "caption": "Ngựa Non Tung Vó — Khai Trương Quân Thị 24/7 — Cậu Hải livestream khai trương tiệm cầm đồ 4.0 thách thức Vườn Cừa; Vàng phát hiện camera quay ngược và hỏi về giấy phép. #anhemvuoncua #vuoncua",
   "sources": [],
-  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; không mô tả vụ việc hoặc cá nhân có thật."
+  "fact_basis": "Kịch bản hư cấu châm biếm quyền lực tư nhân, tín dụng và tâm lý ngại thủ tục; không mô tả cá nhân có thật."
 }

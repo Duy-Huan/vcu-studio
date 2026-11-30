@@ -1,7 +1,7 @@
 {
   "title": "Mâu Thuẫn Cha Con Giữa Phòng Gỗ Lim",
-  "topic": "Cậu Hải chê cha giữ cách phán xử cũ, muốn cạnh tranh Vũ bằng tài chính công nghệ; Ông Quân cảnh báo con nóng vội.",
-  "summary": "Cậu Hải chê cha giữ cách phán xử cũ, muốn cạnh tranh Vũ bằng tài chính công nghệ; Ông Quân cảnh báo con nóng vội.",
+  "topic": "Cậu Hải so sánh mình với Cậu Vũ, đòi quyền tự chủ; Ông Quân cảnh báo con chưa hiểu dòng tiền và trách nhiệm.",
+  "summary": "Cậu Hải so sánh mình với Cậu Vũ, đòi quyền tự chủ; Ông Quân cảnh báo con chưa hiểu dòng tiền và trách nhiệm.",
   "location_id": "biet_phu_hong_lu",
   "characters": [
     "ong_quan",
@@ -12,147 +12,176 @@
   "hook": [
     {
       "character_id": "cau_hai",
-      "text": "Bố cứ giữ kiểu phán xử cổ lỗ sĩ. Thằng Vũ dưới Vườn Cừa chơi tài chính công nghệ giàu gấp ba rồi!",
+      "text": "Bố cứ giữ kiểu phán xử cũ. Thằng Vũ dưới Vườn Cừa chơi tài chính công nghệ, nghe nói giàu gấp ba rồi.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "ba_lan": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "lao_luong": "reacts in character to cau_hai's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to cau_hai's line",
+        "ba_lan": "reacts in character to cau_hai's line",
+        "lao_luong": "reacts in character to cau_hai's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "ong_quan",
-      "text": "Giàu nhanh không có nghĩa bền. Con có biết dòng tiền chạy qua đâu không?",
+      "text": "Nó có đội ngũ và hệ thống. Con có gì ngoài nóng nảy?",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "ba_lan": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "lao_luong": "reacts in character to ong_quan's line, tracking the speaker and central prop"
+        "cau_hai": "reacts in character to ong_quan's line",
+        "ba_lan": "reacts in character to ong_quan's line",
+        "lao_luong": "reacts in character to ong_quan's line"
+      },
+      "angle": "side_right"
+    },
+    {
+      "character_id": "lao_luong",
+      "text": "Dòng tiền, công nợ và tài sản bảo đảm phải được rà soát trước khi mở rộng.",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "ong_quan": "reacts in character to lao_luong's line",
+        "cau_hai": "reacts in character to lao_luong's line",
+        "ba_lan": "reacts in character to lao_luong's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "ba_lan",
-      "text": "Hai cha con nói chuyện như đấu giá, ăn cơm trước đã.",
+      "text": "Hai cha con nói chuyện như đang tranh ghế, trong khi cơm nguội hết rồi.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to ba_lan's line, tracking the speaker and central prop",
-        "cau_hai": "reacts in character to ba_lan's line, tracking the speaker and central prop",
-        "lao_luong": "reacts in character to ba_lan's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to ba_lan's line",
+        "cau_hai": "reacts in character to ba_lan's line",
+        "lao_luong": "reacts in character to ba_lan's line"
       },
-      "angle": "side_left"
+      "angle": "side_right"
     }
   ],
   "banter": [
     {
       "character_id": "cau_hai",
-      "text": "Con muốn tự lập đế chế riêng, không cần bố duyệt từng chuyện.",
-      "pause_after_sec": 0.3,
+      "text": "Con muốn tự làm, không muốn cả đời đứng sau bố.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "ba_lan": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "lao_luong": "reacts in character to cau_hai's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to cau_hai's line",
+        "ba_lan": "reacts in character to cau_hai's line",
+        "lao_luong": "reacts in character to cau_hai's line"
       }
     },
     {
       "character_id": "ong_quan",
-      "text": "Tự lập không có nghĩa rút vốn tập đoàn rồi làm theo ý mình.",
-      "pause_after_sec": 0.3,
+      "text": "Tự làm không có nghĩa tự ý rút vốn. Con phải chịu trách nhiệm với người góp tiền.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "ba_lan": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "lao_luong": "reacts in character to ong_quan's line, tracking the speaker and central prop"
+        "cau_hai": "reacts in character to ong_quan's line",
+        "ba_lan": "reacts in character to ong_quan's line",
+        "lao_luong": "reacts in character to ong_quan's line"
       }
     },
     {
       "character_id": "lao_luong",
-      "text": "Tôi cần báo cáo dòng tiền và nghĩa vụ của từng mảng.",
-      "pause_after_sec": 0.3,
+      "text": "Tôi có thể lập báo cáo dòng tiền dự phòng để hai bên cùng xem.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to lao_luong's line, tracking the speaker and central prop",
-        "cau_hai": "reacts in character to lao_luong's line, tracking the speaker and central prop",
-        "ba_lan": "reacts in character to lao_luong's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to lao_luong's line",
+        "cau_hai": "reacts in character to lao_luong's line",
+        "ba_lan": "reacts in character to lao_luong's line"
+      }
+    },
+    {
+      "character_id": "ba_lan",
+      "text": "Đừng lấy gan lì thay cho kế hoạch.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "ong_quan": "reacts in character to ba_lan's line",
+        "cau_hai": "reacts in character to ba_lan's line",
+        "lao_luong": "reacts in character to ba_lan's line"
       }
     }
   ],
   "twist": [
     {
       "character_id": "cau_hai",
-      "text": "Tôi sẽ tự kiểm tra quỹ dự phòng. Không ai được giấu số liệu.",
-      "pause_after_sec": 0.3,
+      "text": "Lão Lương, kiểm tra dòng tiền mặt dự phòng. Nhưng đừng báo bố trước.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ong_quan": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "ba_lan": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "lao_luong": "reacts in character to cau_hai's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to cau_hai's line",
+        "ba_lan": "reacts in character to cau_hai's line",
+        "lao_luong": "reacts in character to cau_hai's line"
       }
     },
     {
-      "character_id": "ong_quan",
-      "text": "Đừng để nóng nảy thành quyết định không thể quay lại.",
-      "pause_after_sec": 0.3,
+      "character_id": "lao_luong",
+      "text": "Tôi sẽ lập báo cáo theo quy trình và gửi đúng người có thẩm quyền.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "ba_lan": "reacts in character to ong_quan's line, tracking the speaker and central prop",
-        "lao_luong": "reacts in character to ong_quan's line, tracking the speaker and central prop"
+        "ong_quan": "reacts in character to lao_luong's line",
+        "cau_hai": "reacts in character to lao_luong's line",
+        "ba_lan": "reacts in character to lao_luong's line"
       }
     }
   ],
   "post_credit": [
     {
       "character_id": "ong_quan",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Cậu Hải chê cha giữ cách phán xử cũ, muốn cạnh tranh Vũ bằng tài chính công nghệ; Ông Quân cảnh báo con nóng vội.",
-      "pause_after_sec": 0.3,
+      "text": "Cha chuộng nếp cũ uy nghi,\nCon đòi bứt phá sánh bì làng bên.\nNgựa non háu đá chưa bền,\nCầm cương không khéo dễ nghiêng cỗ xe!",
+      "pause_after_sec": 0.6,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "returns the story to the village tea stall for the closing beat",
-      "beat": null,
+      "action": "recites the closing verse; the group reacts",
+      "beat": "closing_poem",
       "reactions": {
-        "cau_hai": "reacts to the closing beat of Mâu Thuẫn Cha Con Giữa Phòng Gỗ Lim",
-        "ba_lan": "reacts to the closing beat of Mâu Thuẫn Cha Con Giữa Phòng Gỗ Lim",
-        "lao_luong": "reacts to the closing beat of Mâu Thuẫn Cha Con Giữa Phòng Gỗ Lim"
+        "cau_hai": "listens and reacts naturally",
+        "ba_lan": "listens and reacts naturally",
+        "lao_luong": "listens and reacts naturally"
       }
     }
   ],
   "easter_eggs": [
     "Tập 321: Mâu Thuẫn Cha Con Giữa Phòng Gỗ Lim",
-    "Móc nối: Cậu Hải chê cha giữ cách phán xử cũ, muốn cạnh tranh Vũ bằng tài chính công nghệ; Ông Quân cảnh báo con nóng vội.",
-    "Điểm tụ Phase 3: Quán Trà Đá đầu ngõ"
+    "Hệ quả nối tập: Cậu Hải so sánh mình với Cậu Vũ, đòi quyền tự chủ; Ông Quân cảnh báo con chưa hiểu dòng tiền và trách nhiệm.",
+    "Điểm tụ liên mùa: Quán Trà Đá Vườn Cừa"
   ],
   "pays_off_setup_id": "setup-319",
-  "new_setup": "Móc nối: Cậu Hải chê cha giữ cách phán xử cũ, muốn cạnh tranh Vũ bằng tài chính công nghệ; Ông Quân cảnh báo con nóng vội.",
+  "new_setup": "Hệ quả nối tập: Cậu Hải so sánh mình với Cậu Vũ, đòi quyền tự chủ; Ông Quân cảnh báo con chưa hiểu dòng tiền và trách nhiệm.",
   "new_setup_characters": [
     "ong_quan",
     "cau_hai",
@@ -161,14 +190,14 @@
   ],
   "debt_changes": [],
   "status_updates": {
-    "ong_quan": "Cập nhật theo tập 321: Mâu Thuẫn Cha Con Giữa Phòng Gỗ Lim.",
-    "cau_hai": "Cập nhật theo tập 321: Mâu Thuẫn Cha Con Giữa Phòng Gỗ Lim.",
-    "ba_lan": "Cập nhật theo tập 321: Mâu Thuẫn Cha Con Giữa Phòng Gỗ Lim.",
-    "lao_luong": "Cập nhật theo tập 321: Mâu Thuẫn Cha Con Giữa Phòng Gỗ Lim."
+    "ong_quan": "Sau tập 321: Cậu Hải so sánh mình với Cậu Vũ, đòi quyền tự chủ; Ông Quân cảnh báo con chưa hiểu dòng tiền và trách nhiệm.",
+    "cau_hai": "Sau tập 321: Cậu Hải so sánh mình với Cậu Vũ, đòi quyền tự chủ; Ông Quân cảnh báo con chưa hiểu dòng tiền và trách nhiệm.",
+    "ba_lan": "Sau tập 321: Cậu Hải so sánh mình với Cậu Vũ, đòi quyền tự chủ; Ông Quân cảnh báo con chưa hiểu dòng tiền và trách nhiệm.",
+    "lao_luong": "Sau tập 321: Cậu Hải so sánh mình với Cậu Vũ, đòi quyền tự chủ; Ông Quân cảnh báo con chưa hiểu dòng tiền và trách nhiệm."
   },
   "canon_events": [
-    "Cậu Hải chê cha giữ cách phán xử cũ, muốn cạnh tranh Vũ bằng tài chính công nghệ; Ông Quân cảnh báo con nóng vội.",
-    "Móc nối: Cậu Hải chê cha giữ cách phán xử cũ, muốn cạnh tranh Vũ bằng tài chính công nghệ; Ông Quân cảnh báo con nóng vội."
+    "Cậu Hải so sánh mình với Cậu Vũ, đòi quyền tự chủ; Ông Quân cảnh báo con chưa hiểu dòng tiền và trách nhiệm.",
+    "Hệ quả nối tập: Cậu Hải so sánh mình với Cậu Vũ, đòi quyền tự chủ; Ông Quân cảnh báo con chưa hiểu dòng tiền và trách nhiệm."
   ],
   "hashtags": [
     "#anhemvuoncua",
@@ -178,7 +207,7 @@
     "#season28",
     "#ep321"
   ],
-  "caption": "Mâu Thuẫn Cha Con Giữa Phòng Gỗ Lim — Cậu Hải chê cha giữ cách phán xử cũ, muốn cạnh tranh Vũ bằng tài chính công nghệ; Ông Quân cảnh báo con nóng vội. #anhemvuoncua #vuoncua",
+  "caption": "Mâu Thuẫn Cha Con Giữa Phòng Gỗ Lim — Cậu Hải so sánh mình với Cậu Vũ, đòi quyền tự chủ; Ông Quân cảnh báo con chưa hiểu dòng tiền và trách nhiệm. #anhemvuoncua #vuoncua",
   "sources": [],
-  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; không mô tả vụ việc hoặc cá nhân có thật."
+  "fact_basis": "Kịch bản hư cấu châm biếm quyền lực tư nhân, tín dụng và tâm lý ngại thủ tục; không mô tả cá nhân có thật."
 }

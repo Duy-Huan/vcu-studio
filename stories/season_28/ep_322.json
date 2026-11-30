@@ -1,7 +1,7 @@
 {
   "title": "Chị Bảy Lanh & Bà Tám Cảnh Báo Xóm Dưới",
-  "topic": "Bà Tám và Bảy Lanh cảnh báo xóm tránh tiệm cầm đồ 24/7, đừng để nợ trà thành nợ cầm đồ.",
-  "summary": "Bà Tám và Bảy Lanh cảnh báo xóm tránh tiệm cầm đồ 24/7, đừng để nợ trà thành nợ cầm đồ.",
+  "topic": "Bà Tám và Bảy Lanh cảnh báo xóm về tiệm cầm đồ Quân Thị sắp mở gần ranh giới, khuyên đọc kỹ hợp đồng và tránh vay nóng.",
+  "summary": "Bà Tám và Bảy Lanh cảnh báo xóm về tiệm cầm đồ Quân Thị sắp mở gần ranh giới, khuyên đọc kỹ hợp đồng và tránh vay nóng.",
   "location_id": "quan_tra_da_dau_ngo",
   "characters": [
     "ba_tam",
@@ -12,147 +12,176 @@
   "hook": [
     {
       "character_id": "ba_tam",
-      "text": "Nghe nói Cậu Hải mở tiệm cầm đồ suốt ngày đêm ngay đường ranh. Bà con cẩn thận.",
+      "text": "Nghe nói bên kia sắp mở tiệm cầm đồ suốt ngày đêm. Ai đang kẹt tiền nhớ đừng ký vội.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "bay_lanh": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "meo_muop": "reacts in character to ba_tam's line, tracking the speaker and central prop"
+        "bay_lanh": "reacts in character to ba_tam's line",
+        "cau_vang": "reacts in character to ba_tam's line",
+        "meo_muop": "reacts in character to ba_tam's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "bay_lanh",
-      "text": "Vay cầm đồ mà không hiểu phí thì thành chuyện lớn.",
+      "text": "Hỏi rõ lãi, phí, thời hạn, điều kiện chuộc và xử lý tài sản. Không hiểu thì đừng ký.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ba_tam": "reacts in character to bay_lanh's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to bay_lanh's line, tracking the speaker and central prop",
-        "meo_muop": "reacts in character to bay_lanh's line, tracking the speaker and central prop"
+        "ba_tam": "reacts in character to bay_lanh's line",
+        "cau_vang": "reacts in character to bay_lanh's line",
+        "meo_muop": "reacts in character to bay_lanh's line"
+      },
+      "angle": "side_right"
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Nợ trà đá năm nghìn còn thương lượng được. Nợ cầm đồ mà không đọc giấy là mất ngủ dài hạn.",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "ba_tam": "reacts in character to cau_vang's line",
+        "bay_lanh": "reacts in character to cau_vang's line",
+        "meo_muop": "reacts in character to cau_vang's line"
       },
       "angle": "side_left"
     },
     {
-      "character_id": "cau_vang",
-      "text": "Tôi có cái đồng hồ cũ. Có nên đem cầm không?",
+      "character_id": "meo_muop",
+      "text": "Em chỉ định cầm cái điện thoại cũ, chắc không sao đâu.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ba_tam": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "bay_lanh": "reacts in character to cau_vang's line, tracking the speaker and central prop",
-        "meo_muop": "reacts in character to cau_vang's line, tracking the speaker and central prop"
+        "ba_tam": "reacts in character to meo_muop's line",
+        "bay_lanh": "reacts in character to meo_muop's line",
+        "cau_vang": "reacts in character to meo_muop's line"
       },
-      "angle": "side_left"
+      "angle": "side_right"
     }
   ],
   "banter": [
     {
       "character_id": "bay_lanh",
-      "text": "Đọc kỹ hợp đồng, lãi, phí, thời hạn chuộc và hậu quả quá hạn.",
-      "pause_after_sec": 0.3,
+      "text": "Điện thoại là phương tiện liên lạc, làm việc. Đừng cầm nếu chưa tính được cách chuộc.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ba_tam": "reacts in character to bay_lanh's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to bay_lanh's line, tracking the speaker and central prop",
-        "meo_muop": "reacts in character to bay_lanh's line, tracking the speaker and central prop"
+        "ba_tam": "reacts in character to bay_lanh's line",
+        "cau_vang": "reacts in character to bay_lanh's line",
+        "meo_muop": "reacts in character to bay_lanh's line"
       }
     },
     {
       "character_id": "ba_tam",
-      "text": "Đừng đưa giấy tờ hay tài sản cho người không rõ tư cách.",
-      "pause_after_sec": 0.3,
+      "text": "Và không giao giấy tờ gốc cho người lạ giữ khi chưa hiểu thỏa thuận.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "bay_lanh": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "meo_muop": "reacts in character to ba_tam's line, tracking the speaker and central prop"
+        "bay_lanh": "reacts in character to ba_tam's line",
+        "cau_vang": "reacts in character to ba_tam's line",
+        "meo_muop": "reacts in character to ba_tam's line"
       }
     },
     {
       "character_id": "meo_muop",
-      "text": "Anh còn chưa trả tiền trà, cầm đồng hồ xong lấy gì chuộc?",
-      "pause_after_sec": 0.3,
+      "text": "Em sẽ hỏi người thân và so sánh nơi có giấy phép trước.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ba_tam": "reacts in character to meo_muop's line, tracking the speaker and central prop",
-        "bay_lanh": "reacts in character to meo_muop's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to meo_muop's line, tracking the speaker and central prop"
+        "ba_tam": "reacts in character to meo_muop's line",
+        "bay_lanh": "reacts in character to meo_muop's line",
+        "cau_vang": "reacts in character to meo_muop's line"
+      }
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Tui có thể cho mượn năm nghìn, nhưng phải trả bằng một lần rửa ly.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "ba_tam": "reacts in character to cau_vang's line",
+        "bay_lanh": "reacts in character to cau_vang's line",
+        "meo_muop": "reacts in character to cau_vang's line"
       }
     }
   ],
   "twist": [
     {
       "character_id": "ba_tam",
-      "text": "Tôi sẽ dán thông tin cảnh báo và nơi tư vấn đáng tin cậy.",
-      "pause_after_sec": 0.3,
+      "text": "Cả xóm chia sẻ thông tin, không ai bị chê vì đang khó khăn.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "bay_lanh": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to ba_tam's line, tracking the speaker and central prop",
-        "meo_muop": "reacts in character to ba_tam's line, tracking the speaker and central prop"
+        "bay_lanh": "reacts in character to ba_tam's line",
+        "cau_vang": "reacts in character to ba_tam's line",
+        "meo_muop": "reacts in character to ba_tam's line"
       }
     },
     {
       "character_id": "bay_lanh",
-      "text": "Đừng để khó khăn nhỏ thành món nợ dài.",
-      "pause_after_sec": 0.3,
+      "text": "Đừng để một lúc túng thiếu thành món nợ kéo dài.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "ba_tam": "reacts in character to bay_lanh's line, tracking the speaker and central prop",
-        "cau_vang": "reacts in character to bay_lanh's line, tracking the speaker and central prop",
-        "meo_muop": "reacts in character to bay_lanh's line, tracking the speaker and central prop"
+        "ba_tam": "reacts in character to bay_lanh's line",
+        "cau_vang": "reacts in character to bay_lanh's line",
+        "meo_muop": "reacts in character to bay_lanh's line"
       }
     }
   ],
   "post_credit": [
     {
       "character_id": "ba_tam",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Bà Tám và Bảy Lanh cảnh báo xóm tránh tiệm cầm đồ 24/7, đừng để nợ trà thành nợ cầm đồ.",
-      "pause_after_sec": 0.3,
+      "text": "Trà đá ghi sổ cho vui,\nCầm đồ mở cửa chớ chui đầu vào.\nHai bà dặn kỹ từng câu,\nGiữ yên mái ấm kẻo sầu trăm năm!",
+      "pause_after_sec": 0.6,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "returns the story to the village tea stall for the closing beat",
-      "beat": null,
+      "action": "recites the closing verse; the group reacts",
+      "beat": "closing_poem",
       "reactions": {
-        "bay_lanh": "reacts to the closing beat of Chị Bảy Lanh & Bà Tám Cảnh Báo Xóm Dưới",
-        "cau_vang": "reacts to the closing beat of Chị Bảy Lanh & Bà Tám Cảnh Báo Xóm Dưới",
-        "meo_muop": "reacts to the closing beat of Chị Bảy Lanh & Bà Tám Cảnh Báo Xóm Dưới"
+        "bay_lanh": "listens and reacts naturally",
+        "cau_vang": "listens and reacts naturally",
+        "meo_muop": "listens and reacts naturally"
       }
     }
   ],
   "easter_eggs": [
     "Tập 322: Chị Bảy Lanh & Bà Tám Cảnh Báo Xóm Dưới",
-    "Móc nối: Bà Tám và Bảy Lanh cảnh báo xóm tránh tiệm cầm đồ 24/7, đừng để nợ trà thành nợ cầm đồ.",
-    "Điểm tụ Phase 3: Quán Trà Đá đầu ngõ"
+    "Hệ quả nối tập: Bà Tám và Bảy Lanh cảnh báo xóm về tiệm cầm đồ Quân Thị sắp mở gần ranh giới, khuyên đọc kỹ hợp đồng và tránh vay nóng.",
+    "Điểm tụ liên mùa: Quán Trà Đá Vườn Cừa"
   ],
   "pays_off_setup_id": "setup-321",
-  "new_setup": "Móc nối: Bà Tám và Bảy Lanh cảnh báo xóm tránh tiệm cầm đồ 24/7, đừng để nợ trà thành nợ cầm đồ.",
+  "new_setup": "Hệ quả nối tập: Bà Tám và Bảy Lanh cảnh báo xóm về tiệm cầm đồ Quân Thị sắp mở gần ranh giới, khuyên đọc kỹ hợp đồng và tránh vay nóng.",
   "new_setup_characters": [
     "ba_tam",
     "bay_lanh",
@@ -161,14 +190,14 @@
   ],
   "debt_changes": [],
   "status_updates": {
-    "ba_tam": "Cập nhật theo tập 322: Chị Bảy Lanh & Bà Tám Cảnh Báo Xóm Dưới.",
-    "bay_lanh": "Cập nhật theo tập 322: Chị Bảy Lanh & Bà Tám Cảnh Báo Xóm Dưới.",
-    "cau_vang": "Cập nhật theo tập 322: Chị Bảy Lanh & Bà Tám Cảnh Báo Xóm Dưới.",
-    "meo_muop": "Cập nhật theo tập 322: Chị Bảy Lanh & Bà Tám Cảnh Báo Xóm Dưới."
+    "ba_tam": "Sau tập 322: Bà Tám và Bảy Lanh cảnh báo xóm về tiệm cầm đồ Quân Thị sắp mở gần ranh giới, khuyên đọc kỹ hợp đồng và tránh vay nóng.",
+    "bay_lanh": "Sau tập 322: Bà Tám và Bảy Lanh cảnh báo xóm về tiệm cầm đồ Quân Thị sắp mở gần ranh giới, khuyên đọc kỹ hợp đồng và tránh vay nóng.",
+    "cau_vang": "Sau tập 322: Bà Tám và Bảy Lanh cảnh báo xóm về tiệm cầm đồ Quân Thị sắp mở gần ranh giới, khuyên đọc kỹ hợp đồng và tránh vay nóng.",
+    "meo_muop": "Sau tập 322: Bà Tám và Bảy Lanh cảnh báo xóm về tiệm cầm đồ Quân Thị sắp mở gần ranh giới, khuyên đọc kỹ hợp đồng và tránh vay nóng."
   },
   "canon_events": [
-    "Bà Tám và Bảy Lanh cảnh báo xóm tránh tiệm cầm đồ 24/7, đừng để nợ trà thành nợ cầm đồ.",
-    "Móc nối: Bà Tám và Bảy Lanh cảnh báo xóm tránh tiệm cầm đồ 24/7, đừng để nợ trà thành nợ cầm đồ."
+    "Bà Tám và Bảy Lanh cảnh báo xóm về tiệm cầm đồ Quân Thị sắp mở gần ranh giới, khuyên đọc kỹ hợp đồng và tránh vay nóng.",
+    "Hệ quả nối tập: Bà Tám và Bảy Lanh cảnh báo xóm về tiệm cầm đồ Quân Thị sắp mở gần ranh giới, khuyên đọc kỹ hợp đồng và tránh vay nóng."
   ],
   "hashtags": [
     "#anhemvuoncua",
@@ -178,7 +207,7 @@
     "#season28",
     "#ep322"
   ],
-  "caption": "Chị Bảy Lanh & Bà Tám Cảnh Báo Xóm Dưới — Bà Tám và Bảy Lanh cảnh báo xóm tránh tiệm cầm đồ 24/7, đừng để nợ trà thành nợ cầm đồ. #anhemvuoncua #vuoncua",
+  "caption": "Chị Bảy Lanh & Bà Tám Cảnh Báo Xóm Dưới — Bà Tám và Bảy Lanh cảnh báo xóm về tiệm cầm đồ Quân Thị sắp mở gần ranh giới, khuyên đọc kỹ hợp đồng và tránh vay nóng. #anhemvuoncua #vuoncua",
   "sources": [],
-  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; không mô tả vụ việc hoặc cá nhân có thật."
+  "fact_basis": "Kịch bản hư cấu châm biếm quyền lực tư nhân, tín dụng và tâm lý ngại thủ tục; không mô tả cá nhân có thật."
 }

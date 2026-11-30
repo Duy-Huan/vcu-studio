@@ -1,7 +1,7 @@
 {
   "title": "Tuấn Sẹo Học Nói Tiếng Anh Giao Tiếp Doanh Nhân",
-  "topic": "Cậu Hải bắt đàn em nói tiếng Anh; Tuấn Sẹo phát âm Boss thành Bót, Contract thành Con trạch.",
-  "summary": "Cậu Hải bắt đàn em nói tiếng Anh; Tuấn Sẹo phát âm Boss thành Bót, Contract thành Con trạch.",
+  "topic": "Cậu Hải bắt đàn em nói tiếng Anh cho ra dáng tập đoàn; Tuấn Sẹo đọc sai Boss và Contract thành màn tấu hài.",
+  "summary": "Cậu Hải bắt đàn em nói tiếng Anh cho ra dáng tập đoàn; Tuấn Sẹo đọc sai Boss và Contract thành màn tấu hài.",
   "location_id": "ben_cat_ven_song",
   "characters": [
     "tuan_seo",
@@ -12,147 +12,176 @@
   "hook": [
     {
       "character_id": "tuan_seo",
-      "text": "Từ nay phải nói tiếng Anh cho chuẩn tập đoàn 4.0. Boss, contract, supply chain.",
+      "text": "Good morning, boss! Welcome to our… bến cát experience!",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "bao_ngao": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "anh_ba_shiper": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to tuan_seo's line, tracking the speaker and central prop"
+        "bao_ngao": "reacts in character to tuan_seo's line",
+        "anh_ba_shiper": "reacts in character to tuan_seo's line",
+        "be_bi": "reacts in character to tuan_seo's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "bao_ngao",
-      "text": "Em nhớ boss là bót, contract là con trạch.",
+      "text": "Cậu Hải dặn phải nói tiếng Anh cho chuẩn tập đoàn 4.0.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "tuan_seo": "reacts in character to bao_ngao's line, tracking the speaker and central prop",
-        "anh_ba_shiper": "reacts in character to bao_ngao's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to bao_ngao's line, tracking the speaker and central prop"
+        "tuan_seo": "reacts in character to bao_ngao's line",
+        "anh_ba_shiper": "reacts in character to bao_ngao's line",
+        "be_bi": "reacts in character to bao_ngao's line"
+      },
+      "angle": "side_right"
+    },
+    {
+      "character_id": "be_bi",
+      "text": "Contract đọc là con-trắc, không phải con trạch. Boss là sếp, không phải cái bót điện.",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "tuan_seo": "reacts in character to be_bi's line",
+        "bao_ngao": "reacts in character to be_bi's line",
+        "anh_ba_shiper": "reacts in character to be_bi's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "anh_ba_shiper",
-      "text": "Con trạch là món ăn hay hợp đồng?",
+      "text": "Hai ông nói tiếng Việt đi, tôi giao hàng chứ không giao giáo trình.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "tuan_seo": "reacts in character to anh_ba_shiper's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to anh_ba_shiper's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to anh_ba_shiper's line, tracking the speaker and central prop"
+        "tuan_seo": "reacts in character to anh_ba_shiper's line",
+        "bao_ngao": "reacts in character to anh_ba_shiper's line",
+        "be_bi": "reacts in character to anh_ba_shiper's line"
       },
-      "angle": "side_left"
+      "angle": "side_right"
     }
   ],
   "banter": [
     {
-      "character_id": "be_bi",
-      "text": "Contract là hợp đồng. Supply chain là chuỗi cung ứng. Boss là sếp.",
-      "pause_after_sec": 0.3,
+      "character_id": "tuan_seo",
+      "text": "Em muốn nói: please sign the contract, nhưng cứ nhớ tới con trạch dưới sông.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "tuan_seo": "reacts in character to be_bi's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to be_bi's line, tracking the speaker and central prop",
-        "anh_ba_shiper": "reacts in character to be_bi's line, tracking the speaker and central prop"
+        "bao_ngao": "reacts in character to tuan_seo's line",
+        "anh_ba_shiper": "reacts in character to tuan_seo's line",
+        "be_bi": "reacts in character to tuan_seo's line"
       }
     },
     {
-      "character_id": "tuan_seo",
-      "text": "Tôi sẽ nói với đối tác: welcome to our con trạch.",
-      "pause_after_sec": 0.3,
+      "character_id": "bao_ngao",
+      "text": "Tôi thì cứ gọi boss thành bốt, nghe như đang xin dựng trạm điện.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "bao_ngao": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "anh_ba_shiper": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to tuan_seo's line, tracking the speaker and central prop"
+        "tuan_seo": "reacts in character to bao_ngao's line",
+        "anh_ba_shiper": "reacts in character to bao_ngao's line",
+        "be_bi": "reacts in character to bao_ngao's line"
+      }
+    },
+    {
+      "character_id": "be_bi",
+      "text": "Học ngoại ngữ để giao tiếp rõ ràng, không phải để làm người khác tưởng mình chuyên nghiệp.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "tuan_seo": "reacts in character to be_bi's line",
+        "bao_ngao": "reacts in character to be_bi's line",
+        "anh_ba_shiper": "reacts in character to be_bi's line"
       }
     },
     {
       "character_id": "anh_ba_shiper",
-      "text": "Nói tiếng Việt rõ ràng đôi khi hiệu quả hơn chêm từ chưa hiểu.",
-      "pause_after_sec": 0.3,
+      "text": "Nói tiếng Việt mà làm đúng hợp đồng còn hơn nói tiếng Anh rồi giao thiếu cát.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "tuan_seo": "reacts in character to anh_ba_shiper's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to anh_ba_shiper's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to anh_ba_shiper's line, tracking the speaker and central prop"
+        "tuan_seo": "reacts in character to anh_ba_shiper's line",
+        "bao_ngao": "reacts in character to anh_ba_shiper's line",
+        "be_bi": "reacts in character to anh_ba_shiper's line"
       }
     }
   ],
   "twist": [
     {
       "character_id": "tuan_seo",
-      "text": "Tôi sẽ học từ vựng theo tình huống, không học thuộc để khoe.",
-      "pause_after_sec": 0.3,
+      "text": "Từ nay em học phát âm trước, không học thuộc mấy câu cho oai.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "bao_ngao": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "anh_ba_shiper": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to tuan_seo's line, tracking the speaker and central prop"
+        "bao_ngao": "reacts in character to tuan_seo's line",
+        "anh_ba_shiper": "reacts in character to tuan_seo's line",
+        "be_bi": "reacts in character to tuan_seo's line"
       }
     },
     {
       "character_id": "bao_ngao",
-      "text": "Em học chung, nhưng xin học từ dễ trước.",
-      "pause_after_sec": 0.3,
+      "text": "Em đăng ký lớp chung. Có phụ đề tiếng Việt càng tốt.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "tuan_seo": "reacts in character to bao_ngao's line, tracking the speaker and central prop",
-        "anh_ba_shiper": "reacts in character to bao_ngao's line, tracking the speaker and central prop",
-        "be_bi": "reacts in character to bao_ngao's line, tracking the speaker and central prop"
+        "tuan_seo": "reacts in character to bao_ngao's line",
+        "anh_ba_shiper": "reacts in character to bao_ngao's line",
+        "be_bi": "reacts in character to bao_ngao's line"
       }
     }
   ],
   "post_credit": [
     {
       "character_id": "tuan_seo",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Cậu Hải bắt đàn em nói tiếng Anh; Tuấn Sẹo phát âm Boss thành Bót, Contract thành Con trạch.",
-      "pause_after_sec": 0.3,
+      "text": "Đòi làm tập đoàn bốn không,\nĐọc sai tiếng ngoại thành dòng tấu hài.\nChữ quê mộc mạc lâu dài,\nChêm Tây nửa mùa chẳng ai hiểu gì!",
+      "pause_after_sec": 0.6,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "returns the story to the village tea stall for the closing beat",
-      "beat": null,
+      "action": "recites the closing verse; the group reacts",
+      "beat": "closing_poem",
       "reactions": {
-        "bao_ngao": "reacts to the closing beat of Tuấn Sẹo Học Nói Tiếng Anh Giao Tiếp Doanh Nhân",
-        "anh_ba_shiper": "reacts to the closing beat of Tuấn Sẹo Học Nói Tiếng Anh Giao Tiếp Doanh Nhân",
-        "be_bi": "reacts to the closing beat of Tuấn Sẹo Học Nói Tiếng Anh Giao Tiếp Doanh Nhân"
+        "bao_ngao": "listens and reacts naturally",
+        "anh_ba_shiper": "listens and reacts naturally",
+        "be_bi": "listens and reacts naturally"
       }
     }
   ],
   "easter_eggs": [
     "Tập 323: Tuấn Sẹo Học Nói Tiếng Anh Giao Tiếp Doanh Nhân",
-    "Móc nối: Cậu Hải bắt đàn em nói tiếng Anh; Tuấn Sẹo phát âm Boss thành Bót, Contract thành Con trạch.",
-    "Điểm tụ Phase 3: Quán Trà Đá đầu ngõ"
+    "Hệ quả nối tập: Cậu Hải bắt đàn em nói tiếng Anh cho ra dáng tập đoàn; Tuấn Sẹo đọc sai Boss và Contract thành màn tấu hài.",
+    "Điểm tụ liên mùa: Quán Trà Đá Vườn Cừa"
   ],
   "pays_off_setup_id": "independent",
-  "new_setup": "Móc nối: Cậu Hải bắt đàn em nói tiếng Anh; Tuấn Sẹo phát âm Boss thành Bót, Contract thành Con trạch.",
+  "new_setup": "Hệ quả nối tập: Cậu Hải bắt đàn em nói tiếng Anh cho ra dáng tập đoàn; Tuấn Sẹo đọc sai Boss và Contract thành màn tấu hài.",
   "new_setup_characters": [
     "tuan_seo",
     "bao_ngao",
@@ -161,14 +190,14 @@
   ],
   "debt_changes": [],
   "status_updates": {
-    "tuan_seo": "Cập nhật theo tập 323: Tuấn Sẹo Học Nói Tiếng Anh Giao Tiếp Doanh Nhân.",
-    "bao_ngao": "Cập nhật theo tập 323: Tuấn Sẹo Học Nói Tiếng Anh Giao Tiếp Doanh Nhân.",
-    "anh_ba_shiper": "Cập nhật theo tập 323: Tuấn Sẹo Học Nói Tiếng Anh Giao Tiếp Doanh Nhân.",
-    "be_bi": "Cập nhật theo tập 323: Tuấn Sẹo Học Nói Tiếng Anh Giao Tiếp Doanh Nhân."
+    "tuan_seo": "Sau tập 323: Cậu Hải bắt đàn em nói tiếng Anh cho ra dáng tập đoàn; Tuấn Sẹo đọc sai Boss và Contract thành màn tấu hài.",
+    "bao_ngao": "Sau tập 323: Cậu Hải bắt đàn em nói tiếng Anh cho ra dáng tập đoàn; Tuấn Sẹo đọc sai Boss và Contract thành màn tấu hài.",
+    "anh_ba_shiper": "Sau tập 323: Cậu Hải bắt đàn em nói tiếng Anh cho ra dáng tập đoàn; Tuấn Sẹo đọc sai Boss và Contract thành màn tấu hài.",
+    "be_bi": "Sau tập 323: Cậu Hải bắt đàn em nói tiếng Anh cho ra dáng tập đoàn; Tuấn Sẹo đọc sai Boss và Contract thành màn tấu hài."
   },
   "canon_events": [
-    "Cậu Hải bắt đàn em nói tiếng Anh; Tuấn Sẹo phát âm Boss thành Bót, Contract thành Con trạch.",
-    "Móc nối: Cậu Hải bắt đàn em nói tiếng Anh; Tuấn Sẹo phát âm Boss thành Bót, Contract thành Con trạch."
+    "Cậu Hải bắt đàn em nói tiếng Anh cho ra dáng tập đoàn; Tuấn Sẹo đọc sai Boss và Contract thành màn tấu hài.",
+    "Hệ quả nối tập: Cậu Hải bắt đàn em nói tiếng Anh cho ra dáng tập đoàn; Tuấn Sẹo đọc sai Boss và Contract thành màn tấu hài."
   ],
   "hashtags": [
     "#anhemvuoncua",
@@ -178,7 +207,7 @@
     "#season28",
     "#ep323"
   ],
-  "caption": "Tuấn Sẹo Học Nói Tiếng Anh Giao Tiếp Doanh Nhân — Cậu Hải bắt đàn em nói tiếng Anh; Tuấn Sẹo phát âm Boss thành Bót, Contract thành Con trạch. #anhemvuoncua #vuoncua",
+  "caption": "Tuấn Sẹo Học Nói Tiếng Anh Giao Tiếp Doanh Nhân — Cậu Hải bắt đàn em nói tiếng Anh cho ra dáng tập đoàn; Tuấn Sẹo đọc sai Boss và Contract thành màn tấu hài. #anhemvuoncua #vuoncua",
   "sources": [],
-  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; không mô tả vụ việc hoặc cá nhân có thật."
+  "fact_basis": "Kịch bản hư cấu châm biếm quyền lực tư nhân, tín dụng và tâm lý ngại thủ tục; không mô tả cá nhân có thật."
 }

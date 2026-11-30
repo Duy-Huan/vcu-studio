@@ -1,7 +1,7 @@
 {
-  "title": "Đêm Cậu Hải Tự Ý Rút Vốn Lập Đế Chế Riêng",
-  "topic": "Cậu Hải tự rút vốn mở tiệm cầm đồ Quân Thị 24/7 và chuỗi karaoke; Lão Lương cảnh báo hậu quả.",
-  "summary": "Cậu Hải tự rút vốn mở tiệm cầm đồ Quân Thị 24/7 và chuỗi karaoke; Lão Lương cảnh báo hậu quả.",
+  "title": "Đêm Cậu Hải Tự Ý Rút Vốn Lập \"Quân Thị 24/7\"",
+  "topic": "Cậu Hải tự ý dùng vốn mở tiệm cầm đồ và karaoke 24/7; Lão Lương phát hiện dòng tiền không được phê duyệt.",
+  "summary": "Cậu Hải tự ý dùng vốn mở tiệm cầm đồ và karaoke 24/7; Lão Lương phát hiện dòng tiền không được phê duyệt.",
   "location_id": "tiem_cam_do_quan_thi",
   "characters": [
     "cau_hai",
@@ -12,147 +12,176 @@
   "hook": [
     {
       "character_id": "cau_hai",
-      "text": "Đèn neon bật lên! Quân Thị 24/7 chính thức khai trương. Từ nay tôi tự quyết.",
+      "text": "Bảng hiệu lên đèn! Quân Thị 24/7, cầm đồ, karaoke, dịch vụ tài chính một cửa.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "bao_ngao": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "lao_luong": "reacts in character to cau_hai's line, tracking the speaker and central prop"
+        "bao_ngao": "reacts in character to cau_hai's line",
+        "tuan_seo": "reacts in character to cau_hai's line",
+        "lao_luong": "reacts in character to cau_hai's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "bao_ngao",
-      "text": "Em đã chuẩn bị băng rôn và livestream.",
+      "text": "Em đã bật livestream khai trương. Đèn neon sáng tới tận bờ sông.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to bao_ngao's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to bao_ngao's line, tracking the speaker and central prop",
-        "lao_luong": "reacts in character to bao_ngao's line, tracking the speaker and central prop"
+        "cau_hai": "reacts in character to bao_ngao's line",
+        "tuan_seo": "reacts in character to bao_ngao's line",
+        "lao_luong": "reacts in character to bao_ngao's line"
+      },
+      "angle": "side_right"
+    },
+    {
+      "character_id": "tuan_seo",
+      "text": "Nhưng tiền đặt cọc mặt bằng lấy từ tài khoản dự phòng tập đoàn.",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "cau_hai": "reacts in character to tuan_seo's line",
+        "bao_ngao": "reacts in character to tuan_seo's line",
+        "lao_luong": "reacts in character to tuan_seo's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "lao_luong",
-      "text": "Tôi chưa thấy nghị quyết phê duyệt khoản rút vốn này.",
+      "text": "Cậu Hải, khoản chi này chưa được phê duyệt. Hồ sơ nguồn vốn đâu?",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to lao_luong's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to lao_luong's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to lao_luong's line, tracking the speaker and central prop"
+        "cau_hai": "reacts in character to lao_luong's line",
+        "bao_ngao": "reacts in character to lao_luong's line",
+        "tuan_seo": "reacts in character to lao_luong's line"
       },
-      "angle": "side_left"
+      "angle": "side_right"
     }
   ],
   "banter": [
     {
       "character_id": "cau_hai",
-      "text": "Tôi dùng tiền tập đoàn rồi sẽ hoàn lại. Cơ hội không chờ ai.",
-      "pause_after_sec": 0.3,
+      "text": "Con dùng tiền nhà mình, mở thêm ngành kinh doanh thôi.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "bao_ngao": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "lao_luong": "reacts in character to cau_hai's line, tracking the speaker and central prop"
-      }
-    },
-    {
-      "character_id": "tuan_seo",
-      "text": "Nếu cửa hàng hoạt động, phải có giấy phép, hợp đồng và kiểm soát.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "responds naturally in the scene",
-      "beat": null,
-      "reactions": {
-        "cau_hai": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to tuan_seo's line, tracking the speaker and central prop",
-        "lao_luong": "reacts in character to tuan_seo's line, tracking the speaker and central prop"
+        "bao_ngao": "reacts in character to cau_hai's line",
+        "tuan_seo": "reacts in character to cau_hai's line",
+        "lao_luong": "reacts in character to cau_hai's line"
       }
     },
     {
       "character_id": "lao_luong",
-      "text": "Rút vốn không đúng thẩm quyền có thể gây thiệt hại và trách nhiệm cá nhân.",
-      "pause_after_sec": 0.3,
+      "text": "Đó là vốn tập đoàn, có nghĩa vụ với cổ đông và chủ nợ. Không phải ví cá nhân.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to lao_luong's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to lao_luong's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to lao_luong's line, tracking the speaker and central prop"
+        "cau_hai": "reacts in character to lao_luong's line",
+        "bao_ngao": "reacts in character to lao_luong's line",
+        "tuan_seo": "reacts in character to lao_luong's line"
+      }
+    },
+    {
+      "character_id": "bao_ngao",
+      "text": "Em đã đăng clip nói đây là dự án chính thức của Quân Thị. Có cần đính chính không?",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "cau_hai": "reacts in character to bao_ngao's line",
+        "tuan_seo": "reacts in character to bao_ngao's line",
+        "lao_luong": "reacts in character to bao_ngao's line"
+      }
+    },
+    {
+      "character_id": "tuan_seo",
+      "text": "Nếu chưa được duyệt, phải nói rõ tình trạng, đừng để khách hiểu sai.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, grounded in the scene",
+      "beat": null,
+      "reactions": {
+        "cau_hai": "reacts in character to tuan_seo's line",
+        "bao_ngao": "reacts in character to tuan_seo's line",
+        "lao_luong": "reacts in character to tuan_seo's line"
       }
     }
   ],
   "twist": [
     {
       "character_id": "lao_luong",
-      "text": "Tôi sẽ báo cáo Ông Quân và yêu cầu đối chiếu giao dịch ngay.",
-      "pause_after_sec": 0.3,
+      "text": "Tôi sẽ lập báo cáo giao dịch và yêu cầu tạm dừng hoạt động chưa đủ điều kiện.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "cau_hai": "reacts in character to lao_luong's line, tracking the speaker and central prop",
-        "bao_ngao": "reacts in character to lao_luong's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to lao_luong's line, tracking the speaker and central prop"
+        "cau_hai": "reacts in character to lao_luong's line",
+        "bao_ngao": "reacts in character to lao_luong's line",
+        "tuan_seo": "reacts in character to lao_luong's line"
       }
     },
     {
       "character_id": "cau_hai",
-      "text": "Để xem ai mới là người làm nên chuyện ở Hồng Lư.",
-      "pause_after_sec": 0.3,
+      "text": "Không. Đã mở thì phải chạy.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, grounded in the scene",
       "beat": null,
       "reactions": {
-        "bao_ngao": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "tuan_seo": "reacts in character to cau_hai's line, tracking the speaker and central prop",
-        "lao_luong": "reacts in character to cau_hai's line, tracking the speaker and central prop"
+        "bao_ngao": "reacts in character to cau_hai's line",
+        "tuan_seo": "reacts in character to cau_hai's line",
+        "lao_luong": "reacts in character to cau_hai's line"
       }
     }
   ],
   "post_credit": [
     {
       "character_id": "cau_hai",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Cậu Hải tự rút vốn mở tiệm cầm đồ Quân Thị 24/7 và chuỗi karaoke; Lão Lương cảnh báo hậu quả.",
-      "pause_after_sec": 0.3,
+      "text": "Đèn neon sáng rực ranh làng,\nThiếu gia tự ý mở hàng cầm đồ.\nQuân sư đứng lặng âu lo,\nNgựa non tung vó, họa to sắp về!",
+      "pause_after_sec": 0.6,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "returns the story to the village tea stall for the closing beat",
-      "beat": null,
+      "action": "recites the closing verse; the group reacts",
+      "beat": "closing_poem",
       "reactions": {
-        "bao_ngao": "reacts to the closing beat of Đêm Cậu Hải Tự Ý Rút Vốn Lập Đế Chế Riêng",
-        "tuan_seo": "reacts to the closing beat of Đêm Cậu Hải Tự Ý Rút Vốn Lập Đế Chế Riêng",
-        "lao_luong": "reacts to the closing beat of Đêm Cậu Hải Tự Ý Rút Vốn Lập Đế Chế Riêng"
+        "bao_ngao": "listens and reacts naturally",
+        "tuan_seo": "listens and reacts naturally",
+        "lao_luong": "listens and reacts naturally"
       }
     }
   ],
   "easter_eggs": [
-    "Tập 324: Đêm Cậu Hải Tự Ý Rút Vốn Lập Đế Chế Riêng",
-    "Móc nối: Cậu Hải tự rút vốn mở tiệm cầm đồ Quân Thị 24/7 và chuỗi karaoke; Lão Lương cảnh báo hậu quả.",
-    "Điểm tụ Phase 3: Quán Trà Đá đầu ngõ"
+    "Tập 324: Đêm Cậu Hải Tự Ý Rút Vốn Lập \"Quân Thị 24/7\"",
+    "Hệ quả nối tập: Cậu Hải tự ý dùng vốn mở tiệm cầm đồ và karaoke 24/7; Lão Lương phát hiện dòng tiền không được phê duyệt.",
+    "Điểm tụ liên mùa: Quán Trà Đá Vườn Cừa"
   ],
   "pays_off_setup_id": "setup-322",
-  "new_setup": "Móc nối: Cậu Hải tự rút vốn mở tiệm cầm đồ Quân Thị 24/7 và chuỗi karaoke; Lão Lương cảnh báo hậu quả.",
+  "new_setup": "Hệ quả nối tập: Cậu Hải tự ý dùng vốn mở tiệm cầm đồ và karaoke 24/7; Lão Lương phát hiện dòng tiền không được phê duyệt.",
   "new_setup_characters": [
     "cau_hai",
     "bao_ngao",
@@ -161,14 +190,14 @@
   ],
   "debt_changes": [],
   "status_updates": {
-    "cau_hai": "Cập nhật theo tập 324: Đêm Cậu Hải Tự Ý Rút Vốn Lập Đế Chế Riêng.",
-    "bao_ngao": "Cập nhật theo tập 324: Đêm Cậu Hải Tự Ý Rút Vốn Lập Đế Chế Riêng.",
-    "tuan_seo": "Cập nhật theo tập 324: Đêm Cậu Hải Tự Ý Rút Vốn Lập Đế Chế Riêng.",
-    "lao_luong": "Cập nhật theo tập 324: Đêm Cậu Hải Tự Ý Rút Vốn Lập Đế Chế Riêng."
+    "cau_hai": "Sau tập 324: Cậu Hải tự ý dùng vốn mở tiệm cầm đồ và karaoke 24/7; Lão Lương phát hiện dòng tiền không được phê duyệt.",
+    "bao_ngao": "Sau tập 324: Cậu Hải tự ý dùng vốn mở tiệm cầm đồ và karaoke 24/7; Lão Lương phát hiện dòng tiền không được phê duyệt.",
+    "tuan_seo": "Sau tập 324: Cậu Hải tự ý dùng vốn mở tiệm cầm đồ và karaoke 24/7; Lão Lương phát hiện dòng tiền không được phê duyệt.",
+    "lao_luong": "Sau tập 324: Cậu Hải tự ý dùng vốn mở tiệm cầm đồ và karaoke 24/7; Lão Lương phát hiện dòng tiền không được phê duyệt."
   },
   "canon_events": [
-    "Cậu Hải tự rút vốn mở tiệm cầm đồ Quân Thị 24/7 và chuỗi karaoke; Lão Lương cảnh báo hậu quả.",
-    "Móc nối: Cậu Hải tự rút vốn mở tiệm cầm đồ Quân Thị 24/7 và chuỗi karaoke; Lão Lương cảnh báo hậu quả."
+    "Cậu Hải tự ý dùng vốn mở tiệm cầm đồ và karaoke 24/7; Lão Lương phát hiện dòng tiền không được phê duyệt.",
+    "Hệ quả nối tập: Cậu Hải tự ý dùng vốn mở tiệm cầm đồ và karaoke 24/7; Lão Lương phát hiện dòng tiền không được phê duyệt."
   ],
   "hashtags": [
     "#anhemvuoncua",
@@ -178,7 +207,7 @@
     "#season28",
     "#ep324"
   ],
-  "caption": "Đêm Cậu Hải Tự Ý Rút Vốn Lập Đế Chế Riêng — Cậu Hải tự rút vốn mở tiệm cầm đồ Quân Thị 24/7 và chuỗi karaoke; Lão Lương cảnh báo hậu quả. #anhemvuoncua #vuoncua",
+  "caption": "Đêm Cậu Hải Tự Ý Rút Vốn Lập \"Quân Thị 24/7\" — Cậu Hải tự ý dùng vốn mở tiệm cầm đồ và karaoke 24/7; Lão Lương phát hiện dòng tiền không được phê duyệt. #anhemvuoncua #vuoncua",
   "sources": [],
-  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; không mô tả vụ việc hoặc cá nhân có thật."
+  "fact_basis": "Kịch bản hư cấu châm biếm quyền lực tư nhân, tín dụng và tâm lý ngại thủ tục; không mô tả cá nhân có thật."
 }
