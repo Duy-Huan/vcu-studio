@@ -1,7 +1,7 @@
 {
   "title": "Chuyện Đi Khám Bảo Hiểm & Xếp Hàng Từ 5 Giờ",
-  "topic": "Bác Trưởng Thôn dùng Sáo Máy đặt lịch khám trước, giảm cảnh chờ lâu; cả quán mừng vì công nghệ được dùng đúng cách.",
-  "summary": "Bác Trưởng Thôn dùng Sáo Máy đặt lịch khám trước, giảm cảnh chờ lâu; cả quán mừng vì công nghệ được dùng đúng cách.",
+  "topic": "Bác Trưởng Thôn dùng hệ thống đặt lịch khám hợp lệ, tránh xếp hàng từ sáng sớm; Sáo Máy hướng dẫn cách dùng nhưng nhắc vẫn cần hỗ trợ trực tiếp.",
+  "summary": "Bác Trưởng Thôn dùng hệ thống đặt lịch khám hợp lệ, tránh xếp hàng từ sáng sớm; Sáo Máy hướng dẫn cách dùng nhưng nhắc vẫn cần hỗ trợ trực tiếp.",
   "location_id": "quan_tra_da_dau_ngo",
   "characters": [
     "tam_coi",
@@ -12,176 +12,176 @@
   "hook": [
     {
       "character_id": "bac_truong_thon",
-      "text": "Tôi đặt lịch khám trên ứng dụng rồi. Không phải xếp hàng từ năm giờ sáng nữa!",
+      "text": "Năm giờ sáng tui đã ra cổng bệnh viện, ai dè lịch khám có thể đặt trước trên ứng dụng.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
       "reactions": {
-        "tam_coi": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop",
-        "bay_lanh": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop",
-        "sao_may_40": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop"
-      },
-      "angle": "side_left"
-    },
-    {
-      "character_id": "tam_coi",
-      "text": "Bác nhớ mang giấy tờ cần thiết và kiểm tra giờ hẹn.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "responds naturally in the scene",
-      "beat": null,
-      "reactions": {
-        "bay_lanh": "reacts in character to tam_coi's line, tracking the speaker and central prop",
-        "bac_truong_thon": "reacts in character to tam_coi's line, tracking the speaker and central prop",
-        "sao_may_40": "reacts in character to tam_coi's line, tracking the speaker and central prop"
+        "tam_coi": "reacts visibly and in character to bac_truong_thon's line",
+        "bay_lanh": "reacts visibly and in character to bac_truong_thon's line",
+        "sao_may_40": "reacts visibly and in character to bac_truong_thon's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "sao_may_40",
-      "text": "Lịch khám đã được ghi nhận. Vui lòng xác nhận thông tin tại cơ sở y tế.",
+      "text": "Hệ thống hỗ trợ đặt lịch, nhưng người dùng cần xác thực thông tin và chọn đúng cơ sở.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
       "reactions": {
-        "tam_coi": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
-        "bay_lanh": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
-        "bac_truong_thon": "reacts in character to sao_may_40's line, tracking the speaker and central prop"
+        "tam_coi": "reacts visibly and in character to sao_may_40's line",
+        "bay_lanh": "reacts visibly and in character to sao_may_40's line",
+        "bac_truong_thon": "reacts visibly and in character to sao_may_40's line"
+      },
+      "angle": "side_right"
+    },
+    {
+      "character_id": "tam_coi",
+      "text": "Bác nhớ giữ mã hẹn. Đừng chụp màn hình rồi gửi vào nhóm có cả trăm người.",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
+      "beat": null,
+      "reactions": {
+        "bay_lanh": "reacts visibly and in character to tam_coi's line",
+        "bac_truong_thon": "reacts visibly and in character to tam_coi's line",
+        "sao_may_40": "reacts visibly and in character to tam_coi's line"
       },
       "angle": "side_left"
     },
     {
       "character_id": "bay_lanh",
-      "text": "Công nghệ tốt là giúp người dân bớt đi lại, không tạo thêm một cửa khó.",
+      "text": "Ai không dùng điện thoại được thì vẫn cần quầy hỗ trợ. Công nghệ phải mở thêm cửa, không đóng cửa cũ.",
       "pause_after_sec": 0.25,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
       "reactions": {
-        "tam_coi": "reacts in character to bay_lanh's line, tracking the speaker and central prop",
-        "bac_truong_thon": "reacts in character to bay_lanh's line, tracking the speaker and central prop",
-        "sao_may_40": "reacts in character to bay_lanh's line, tracking the speaker and central prop"
+        "tam_coi": "reacts visibly and in character to bay_lanh's line",
+        "bac_truong_thon": "reacts visibly and in character to bay_lanh's line",
+        "sao_may_40": "reacts visibly and in character to bay_lanh's line"
       },
-      "angle": "side_left"
+      "angle": "side_right"
     }
   ],
   "banter": [
     {
       "character_id": "bac_truong_thon",
-      "text": "Tôi còn nhận được nhắc lịch và hướng dẫn chuẩn bị hồ sơ.",
-      "pause_after_sec": 0.3,
+      "text": "Tui đặt được lịch rồi, tới đúng giờ, khỏi ngồi chờ từ lúc trời còn tối.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
       "reactions": {
-        "tam_coi": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop",
-        "bay_lanh": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop",
-        "sao_may_40": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop"
+        "tam_coi": "reacts visibly and in character to bac_truong_thon's line",
+        "bay_lanh": "reacts visibly and in character to bac_truong_thon's line",
+        "sao_may_40": "reacts visibly and in character to bac_truong_thon's line"
       }
     },
     {
       "character_id": "sao_may_40",
-      "text": "Thông tin sức khỏe là dữ liệu nhạy cảm. Không chia sẻ mã truy cập hoặc hồ sơ cho người không có thẩm quyền.",
-      "pause_after_sec": 0.3,
+      "text": "Lưu ý: lịch hẹn không thay thế quy trình cấp cứu. Trường hợp khẩn cấp cần đến cơ sở y tế ngay.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
       "reactions": {
-        "tam_coi": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
-        "bay_lanh": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
-        "bac_truong_thon": "reacts in character to sao_may_40's line, tracking the speaker and central prop"
+        "tam_coi": "reacts visibly and in character to sao_may_40's line",
+        "bay_lanh": "reacts visibly and in character to sao_may_40's line",
+        "bac_truong_thon": "reacts visibly and in character to sao_may_40's line"
       }
     },
     {
       "character_id": "tam_coi",
-      "text": "Bác nhớ đi đúng giờ. Đừng tới sớm quá rồi lại ngồi chờ.",
-      "pause_after_sec": 0.3,
+      "text": "Tui thích công nghệ kiểu ni. Đỡ tốn một buổi, không bắt người già học mười cái mật khẩu.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
       "reactions": {
-        "bay_lanh": "reacts in character to tam_coi's line, tracking the speaker and central prop",
-        "bac_truong_thon": "reacts in character to tam_coi's line, tracking the speaker and central prop",
-        "sao_may_40": "reacts in character to tam_coi's line, tracking the speaker and central prop"
+        "bay_lanh": "reacts visibly and in character to tam_coi's line",
+        "bac_truong_thon": "reacts visibly and in character to tam_coi's line",
+        "sao_may_40": "reacts visibly and in character to tam_coi's line"
       }
     },
     {
       "character_id": "bay_lanh",
-      "text": "Ai không dùng được app vẫn cần có cách đặt lịch trực tiếp.",
-      "pause_after_sec": 0.3,
+      "text": "Đúng. Làm dịch vụ công tốt là bớt phiền cho dân, không phải thêm một cái app để dân tự xoay.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
       "reactions": {
-        "tam_coi": "reacts in character to bay_lanh's line, tracking the speaker and central prop",
-        "bac_truong_thon": "reacts in character to bay_lanh's line, tracking the speaker and central prop",
-        "sao_may_40": "reacts in character to bay_lanh's line, tracking the speaker and central prop"
+        "tam_coi": "reacts visibly and in character to bay_lanh's line",
+        "bac_truong_thon": "reacts visibly and in character to bay_lanh's line",
+        "sao_may_40": "reacts visibly and in character to bay_lanh's line"
       }
     }
   ],
   "twist": [
     {
       "character_id": "bac_truong_thon",
-      "text": "Tôi sẽ hướng dẫn các cụ khác đặt lịch, nhưng ai cần hỗ trợ trực tiếp vẫn có quầy.",
-      "pause_after_sec": 0.3,
+      "text": "Tôi sẽ hướng dẫn thêm cho các cụ trong xóm, ai cần thì tới nhà văn hóa để được hỗ trợ.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
       "reactions": {
-        "tam_coi": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop",
-        "bay_lanh": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop",
-        "sao_may_40": "reacts in character to bac_truong_thon's line, tracking the speaker and central prop"
+        "tam_coi": "reacts visibly and in character to bac_truong_thon's line",
+        "bay_lanh": "reacts visibly and in character to bac_truong_thon's line",
+        "sao_may_40": "reacts visibly and in character to bac_truong_thon's line"
       }
     },
     {
       "character_id": "sao_may_40",
-      "text": "Đã lưu phản hồi về khả năng tiếp cận đa kênh.",
-      "pause_after_sec": 0.3,
+      "text": "Ghi nhận phản hồi: trải nghiệm tốt hơn khi có lựa chọn trực tuyến và trực tiếp.",
+      "pause_after_sec": 0.35,
       "emotion": "expressive",
       "vocal_fx": null,
-      "action": "responds naturally in the scene",
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
       "reactions": {
-        "tam_coi": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
-        "bay_lanh": "reacts in character to sao_may_40's line, tracking the speaker and central prop",
-        "bac_truong_thon": "reacts in character to sao_may_40's line, tracking the speaker and central prop"
+        "tam_coi": "reacts visibly and in character to sao_may_40's line",
+        "bay_lanh": "reacts visibly and in character to sao_may_40's line",
+        "bac_truong_thon": "reacts visibly and in character to sao_may_40's line"
       }
     }
   ],
   "post_credit": [
     {
       "character_id": "tam_coi",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Bác Trưởng Thôn dùng Sáo Máy đặt lịch khám trước, giảm cảnh chờ lâu; cả quán mừng vì công nghệ được dùng đúng cách.",
-      "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "text": "Đặt lịch trước khỏi chờ lâu,\nBác Thôn cười tít chẳng sầu xếp hàng.\nCông nghệ dùng đúng gọn gàng,\nSức khỏe giữ trọn, xóm làng bình yên!",
+      "pause_after_sec": 0.6,
+      "emotion": "warm_wry",
       "vocal_fx": null,
-      "action": "returns the story to the village tea stall for the closing beat",
-      "beat": null,
+      "action": "recites the closing verse at the tea stall as the others react",
+      "beat": "closing_poem",
       "reactions": {
-        "bay_lanh": "reacts to the closing beat of Chuyện Đi Khám Bảo Hiểm & Xếp Hàng Từ 5 Giờ",
-        "bac_truong_thon": "reacts to the closing beat of Chuyện Đi Khám Bảo Hiểm & Xếp Hàng Từ 5 Giờ",
-        "sao_may_40": "reacts to the closing beat of Chuyện Đi Khám Bảo Hiểm & Xếp Hàng Từ 5 Giờ"
+        "bay_lanh": "listens and reacts naturally to the closing verse",
+        "bac_truong_thon": "listens and reacts naturally to the closing verse",
+        "sao_may_40": "listens and reacts naturally to the closing verse"
       }
     }
   ],
   "easter_eggs": [
     "Tập 296: Chuyện Đi Khám Bảo Hiểm & Xếp Hàng Từ 5 Giờ",
-    "Móc nối: Bác Trưởng Thôn dùng Sáo Máy đặt lịch khám trước, giảm cảnh chờ lâu; cả quán mừng vì công nghệ được dùng đúng cách.",
-    "Điểm tụ Modular: Quán Trà Đá đầu ngõ"
+    "Hệ quả nối tập: Bác Trưởng Thôn dùng hệ thống đặt lịch khám hợp lệ, tránh xếp hàng từ sáng sớm; Sáo Máy hướng dẫn cách dùng nhưng nhắc vẫn cần hỗ trợ trực tiếp.",
+    "Điểm tụ: Quán Trà Đá đầu ngõ"
   ],
   "pays_off_setup_id": "independent",
-  "new_setup": "Móc nối: Bác Trưởng Thôn dùng Sáo Máy đặt lịch khám trước, giảm cảnh chờ lâu; cả quán mừng vì công nghệ được dùng đúng cách.",
+  "new_setup": "Hệ quả nối tập: Bác Trưởng Thôn dùng hệ thống đặt lịch khám hợp lệ, tránh xếp hàng từ sáng sớm; Sáo Máy hướng dẫn cách dùng nhưng nhắc vẫn cần hỗ trợ trực tiếp.",
   "new_setup_characters": [
     "tam_coi",
     "bay_lanh",
@@ -190,14 +190,14 @@
   ],
   "debt_changes": [],
   "status_updates": {
-    "tam_coi": "Cập nhật theo tập 296: Chuyện Đi Khám Bảo Hiểm & Xếp Hàng Từ 5 Giờ.",
-    "bay_lanh": "Cập nhật theo tập 296: Chuyện Đi Khám Bảo Hiểm & Xếp Hàng Từ 5 Giờ.",
-    "bac_truong_thon": "Cập nhật theo tập 296: Chuyện Đi Khám Bảo Hiểm & Xếp Hàng Từ 5 Giờ.",
-    "sao_may_40": "Cập nhật theo tập 296: Chuyện Đi Khám Bảo Hiểm & Xếp Hàng Từ 5 Giờ."
+    "tam_coi": "Sau tập 296: Bác Trưởng Thôn dùng hệ thống đặt lịch khám hợp lệ, tránh xếp hàng từ sáng sớm; Sáo Máy hướng dẫn cách dùng nhưng nhắc vẫn cần hỗ trợ trực tiếp.",
+    "bay_lanh": "Sau tập 296: Bác Trưởng Thôn dùng hệ thống đặt lịch khám hợp lệ, tránh xếp hàng từ sáng sớm; Sáo Máy hướng dẫn cách dùng nhưng nhắc vẫn cần hỗ trợ trực tiếp.",
+    "bac_truong_thon": "Sau tập 296: Bác Trưởng Thôn dùng hệ thống đặt lịch khám hợp lệ, tránh xếp hàng từ sáng sớm; Sáo Máy hướng dẫn cách dùng nhưng nhắc vẫn cần hỗ trợ trực tiếp.",
+    "sao_may_40": "Sau tập 296: Bác Trưởng Thôn dùng hệ thống đặt lịch khám hợp lệ, tránh xếp hàng từ sáng sớm; Sáo Máy hướng dẫn cách dùng nhưng nhắc vẫn cần hỗ trợ trực tiếp."
   },
   "canon_events": [
-    "Bác Trưởng Thôn dùng Sáo Máy đặt lịch khám trước, giảm cảnh chờ lâu; cả quán mừng vì công nghệ được dùng đúng cách.",
-    "Móc nối: Bác Trưởng Thôn dùng Sáo Máy đặt lịch khám trước, giảm cảnh chờ lâu; cả quán mừng vì công nghệ được dùng đúng cách."
+    "Bác Trưởng Thôn dùng hệ thống đặt lịch khám hợp lệ, tránh xếp hàng từ sáng sớm; Sáo Máy hướng dẫn cách dùng nhưng nhắc vẫn cần hỗ trợ trực tiếp.",
+    "Hệ quả nối tập: Bác Trưởng Thôn dùng hệ thống đặt lịch khám hợp lệ, tránh xếp hàng từ sáng sớm; Sáo Máy hướng dẫn cách dùng nhưng nhắc vẫn cần hỗ trợ trực tiếp."
   ],
   "hashtags": [
     "#anhemvuoncua",
@@ -207,7 +207,7 @@
     "#season26",
     "#ep296"
   ],
-  "caption": "Chuyện Đi Khám Bảo Hiểm & Xếp Hàng Từ 5 Giờ — Bác Trưởng Thôn dùng Sáo Máy đặt lịch khám trước, giảm cảnh chờ lâu; cả quán mừng vì công nghệ được dùng đúng cách. #anhemvuoncua #vuoncua",
+  "caption": "Chuyện Đi Khám Bảo Hiểm & Xếp Hàng Từ 5 Giờ — Bác Trưởng Thôn dùng hệ thống đặt lịch khám hợp lệ, tránh xếp hàng từ sáng sớm; Sáo Máy hướng dẫn cách dùng nhưng nhắc vẫn cần hỗ trợ trực tiếp. #anhemvuoncua #vuoncua",
   "sources": [],
-  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; nội dung sức khỏe chỉ khuyến khích xác minh thông tin và tìm tư vấn y tế phù hợp."
+  "fact_basis": "Kịch bản hư cấu châm biếm hiện tượng xã hội; nội dung y tế không thay thế tư vấn hoặc chẩn đoán của nhân viên y tế."
 }
