@@ -1,4 +1,4 @@
-# SEASON 22 (PHASE 2): GÓC KHUẤT PHÒNG HỌP — QUAN CHỨC & ĐOÀN THANH TRA (Tập 252–Tập 263)
+# SEASON 22 (PHASE 2): GÓC KHUẤT PHÒNG HỌP — QUAN CHỨC & ĐOÀN THANH TRA (Tập 247–Tập 258)
 
 > **Phase 2 — Kỷ Nguyên Đào Sâu Nhân Vật (`Protagonists`: `ong_cao_quy_hoach` & `cau_am_poodle`)**  
 > **Nối trực tiếp từ Domino Finale Season 21 (`ep_246`):** Đoàn thanh tra đặc biệt do **Bà Thanh Tra Chó Săn** (`ba_thanh_tra_cho_san`) dẫn đầu rà soát các dự án dọc trục siêu đô thị. Ông Cáo và nhóm COCC rơi vào thế ngàn cân treo sợi tóc, giở đủ trò "lỗi đánh máy" đổ tội cho **Anh Chuyên Viên Lừa** (`chuyen_vien_lua`).  

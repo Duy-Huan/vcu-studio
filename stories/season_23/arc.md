@@ -1,4 +1,4 @@
-# SEASON 23 (PHASE 2): NHẬT KÝ XÓM TRỌ — LAO ĐỘNG MỚI & TÍN DỤNG ĐEN (Tập 264–Tập 275)
+# SEASON 23 (PHASE 2): NHẬT KÝ XÓM TRỌ — LAO ĐỘNG MỚI & TÍN DỤNG ĐEN (Tập 259–Tập 270)
 
 > **Phase 2 — Kỷ Nguyên Đào Sâu Nhân Vật (`Protagonists`: `bay_lanh` & `tam_coi`)**  
 > **Nối trực tiếp từ Domino Finale Season 22 (`ep_258`):** Chị Bảy Lanh mở Quán Cơm Bình Dân (`quan_com_chi_bay`) phục vụ công nhân khu công nghiệp sát vách, trở thành "trung tâm hòa giải" trước nạn nợ lương, tăng ca, kỳ thị ngầm dân ngụ cư và bẫy lãi cắt cổ của **Gã Bò Cạp Tín Dụng** (`bo_cap_tin_dung`).  

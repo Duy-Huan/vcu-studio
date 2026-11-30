@@ -1,4 +1,4 @@
-# SEASON 21 (PHASE 2): HỒ SƠ CẬU VŨ — TIỀN TRUYỆN & MẶT TỐI THƯƠNG TRƯỜNG (Tập 240–Tập 251)
+# SEASON 21 (PHASE 2): HỒ SƠ CẬU VŨ — TIỀN TRUYỆN & MẶT TỐI THƯƠNG TRƯỜNG (Tập 235–Tập 246)
 
 > **Phase 2 — Kỷ Nguyên Đào Sâu Nhân Vật (`Protagonist`: `cau_vu` — Vũ Mèo Rừng)**  
 > **Nối trực tiếp từ Finale Season 20 (`ep_234`):** Điện thoại mật của Vũ rung lên báo tin **Lão Hạc Đen** (sư phụ thương trường cũ) quay lại Phố Biển. Cả mùa 12 tập lật mở quá khứ từ thuở Vũ còn là chú mèo rừng gầy gò bỏ xóm tre lên phố, cú bán đứng năm xưa và lý do thật sự khiến Vũ luôn ám ảnh việc phải giữ lấy mảnh đất Vườn Cừa.  

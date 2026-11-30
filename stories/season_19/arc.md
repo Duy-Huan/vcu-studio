@@ -1,4 +1,4 @@
-# SEASON 19: CHUYỂN ĐỔI XANH & THUẾ KHÍ THẢI CHUỒNG TRẠI (Tập 216–Tập 227)
+# SEASON 19: CHUYỂN ĐỔI XANH & THUẾ KHÍ THẢI CHUỒNG TRẠI (Tập 211–Tập 222)
 
 > **Giai đoạn 5 — Kỷ Nguyên Siêu Đô Thị & Chuyển Đổi Số**  
 > **Nối trực tiếp từ Finale Season 18 (`ep_210`):** Làn sóng Net Zero và kinh tế tuần hoàn chạm ngõ. **Chuyên Viên Ếch Xanh** (`ech_xanh_carbon`) về đo **tín chỉ carbon** từng bếp củi, mảnh vườn; Cậu Vũ nhanh tay thu gom "tín chỉ xanh" của cả xóm bán tẩy xanh (greenwashing) cho khu công nghiệp, biến cả bóng mát gốc tre thành hàng hóa.  
