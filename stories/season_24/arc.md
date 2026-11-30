@@ -1,4 +1,4 @@
-# SEASON 24 (PHASE 2): LĂNG KÍNH THẾ HỆ MỚI — GÓC NHÌN GEN ALPHA (Tập 276–Tập 287)
+# SEASON 24 (PHASE 2): LĂNG KÍNH THẾ HỆ MỚI — GÓC NHÌN GEN ALPHA (Tập 271–Tập 282)
 
 > **Phase 2 — Kỷ Nguyên Đào Sâu Nhân Vật (`Protagonist`: `be_bi` — thiếu niên Gen Alpha)**  
 > **Nối trực tiếp từ Domino Finale Season 23 (`ep_270`):** Thế hệ trẻ lớn lên trong một Vườn Cừa nửa quê nửa siêu đô thị. Bé Bi cùng **Cô Bé Mèo Munchkin** (`meo_munchkin`) dùng gimbal 4K vạch trần quảng cáo láo, thực phẩm bẩn, phân hóa giàu nghèo ở sảnh chung cư cao cấp và thói lươn lẹo của người lớn.  

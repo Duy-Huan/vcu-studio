@@ -1,4 +1,4 @@
-# SEASON 27 (PHASE 3): BÓNG TỐI LÀNG TRÊN — TẬP ĐOÀN QUÂN THỊ (Tập 312–Tập 323)
+# SEASON 27 (PHASE 3): BÓNG TỐI LÀNG TRÊN — TẬP ĐOÀN QUÂN THỊ (Tập 307–Tập 318)
 
 > **Phase 3 — Vương Triều Hồng Lư (Tạm chuyển ống kính lên Khối phố Hồng Lư)**  
 > **Nối trực tiếp từ Finale Season 26 (`ep_306`):** Khán giả lần đầu bước vào **Biệt phủ Hồng Lư** (`biet_phu_hong_lu`) dự lễ kỷ niệm Tập đoàn Quân Thị. **Ông Quân** (`ong_quan`) tuyên bố "rửa tay gác kiếm, làm ăn thượng tôn pháp luật", nhưng mọi cuộc họp cổ đông đều diễn ra kiểu "phán xử" gia tộc. Châm biếm văn hóa tẩy trắng lý lịch — biến đàn em bến bãi thành "Giám đốc khối", biến luật rừng thành "Văn hóa doanh nghiệp".  

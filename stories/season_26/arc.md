@@ -1,4 +1,4 @@
-# SEASON 26 (MODULAR CẦU NỐI): PHÒNG KHÁM VẼ BỆNH & THẦN DƯỢC BÁCH BỆNH (Tập 300–Tập 311)
+# SEASON 26 (MODULAR CẦU NỐI): PHÒNG KHÁM VẼ BỆNH & THẦN DƯỢC BÁCH BỆNH (Tập 295–Tập 306)
 
 > **Mùa Thời Sự Chuyên Sâu (Modular Bridge S25 → Phase 3 S27)**  
 > **Nối trực tiếp từ Finale Season 25 (`ep_294`):** Anh Ba Shiper ném tờ báo cảnh báo cơn sốt phòng khám vẽ bệnh và thực phẩm chức năng "thần dược chữa bách bệnh" lan tới vùng ven. Cả mùa tận dụng kho asset sẵn có kết hợp điểm tụ `quan_tra_da_dau_ngo`, và cuối mùa hé lộ thiệp mời kỷ niệm **Tập đoàn Quân Thị** trên Khối phố Hồng Lư mở màn **Phase 3**!

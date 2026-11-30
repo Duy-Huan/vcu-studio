@@ -1,4 +1,4 @@
-# SEASON 28 (PHASE 3): PHÁN XỬ CHUYỆN XÓM GIỀNG (Tập 324–Tập 335)
+# SEASON 28 (PHASE 3): PHÁN XỬ CHUYỆN XÓM GIỀNG (Tập 319–Tập 330)
 
 > **Phase 3 — Vương Triều Hồng Lư**  
 > **Nối trực tiếp từ Finale Season 27 (`ep_318`):** Ông Quân mở "Phòng Tiếp Dân Nội Bộ" tại Biệt phủ Hồng Lư giải quyết mọi tranh chấp nợ nần, ranh giới đất đai thay cơ quan chức năng — nhanh gọn nhưng đi kèm các khoản **"phí tình nghĩa"** cắt cổ núp bóng *"Quỹ hỗ trợ tương thân tương ái"*.

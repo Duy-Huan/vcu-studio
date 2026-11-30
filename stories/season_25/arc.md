@@ -1,4 +1,4 @@
-# SEASON 25 (PHASE 2 CROSSOVER): CƠN BÃO THUẬT TOÁN & ĐẠI HỘI LÀNG (Tập 288–Tập 299)
+# SEASON 25 (PHASE 2 CROSSOVER): CƠN BÃO THUẬT TOÁN & ĐẠI HỘI LÀNG (Tập 283–Tập 294)
 
 > **Phase 2 — Đại Sự Kiện Crossover Toàn Vũ Trụ (Phase 1 + Phase 2)**  
 > **Nối trực tiếp từ Domino Finale Season 24 (`ep_282`):** Hệ thống quản trị AI của **Tiến Sĩ Bạch Tuộc** (`tien_si_bach_tuoc`) & **Sáo Máy 4.0** gặp sự cố nghiêm trọng: quy hoạch Vườn Cừa thành "Khu bảo tàng sống không có internet" và đóng băng toàn bộ tài khoản số của Cậu Vũ lẫn giới quan chức. Phe chính diện và phản diện buộc phải bắt tay nhau giải cứu làng bằng cách thủ công nhất!  
