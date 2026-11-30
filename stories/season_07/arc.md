@@ -1,4 +1,4 @@
-# SEASON 7: ĐỊA CHẤN ĐƯỜNG SẮT CAO TỐC (Tập 72–Tập 83)
+# SEASON 7: ĐỊA CHẤN ĐƯỜNG SẮT CAO TỐC (Tập 67–Tập 78)
 
 > **Giai đoạn 3 — Cơn Sốt Đất & Món Nợ Ân Tình**  
 > **Nối trực tiếp từ Finale Season 6 (`ep_066`):** Bức ảnh bản đồ rò rỉ ga tàu cao tốc sát rìa Vườn Cừa làm cả làng sôi sục, khai trương Sàn BĐS "Gốc Đa" và bãi phân lô rìa Tam Kỳ.  

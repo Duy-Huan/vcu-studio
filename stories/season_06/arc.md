@@ -1,4 +1,4 @@
-# SEASON 6: QUẢ BÓNG THÔNG TIN & CUỘC TUYỂN QUÂN (Tập 60–Tập 71)
+# SEASON 6: QUẢ BÓNG THÔNG TIN & CUỘC TUYỂN QUÂN (Tập 55–Tập 66)
 
 > **Giai đoạn 2 — Người Cũ Trở Về & Mạng Lưới Ngầm**  
 > **Nối trực tiếp từ Finale Season 5 (`ep_054`):** Đài Loa Phường bắt đầu tung tin úp mở siêu dự án hạ tầng; Cậu Vũ lập đội cò đất thanh niên làng; Cậu Ấm Poodle xuất hiện.  
