@@ -23,7 +23,7 @@ from vcu_studio.core.lore_manager import LoreError, LoreManager
 from vcu_studio.core.runner import CommandError, Runner, SubprocessRunner
 from vcu_studio.core.script_models import EpisodeScript
 from vcu_studio.core.vram_guard import VramError
-from vcu_studio.engines import asset_qc, image_gen, news_scraper, video_editor, wardrobe
+from vcu_studio.engines import asset_qc, clip_qc, image_gen, news_scraper, video_editor, wardrobe
 from vcu_studio.engines.image_gen import ImageGenError, build_requests, generate_assets, write_prompt_pack
 from vcu_studio.engines.lipsync_engine import LipsyncError
 from vcu_studio.engines.pipeline import Pipeline, PipelineError, RenderResult, prepare_render
@@ -462,6 +462,20 @@ def storyboard(
     except RENDER_ERRORS as exc:
         raise fail(str(exc)) from exc
     say(f"storyboard: {len(board.frames)} segments, {len(set(board.frames))} pictures -> {board.sheet}")
+
+
+@app.command()
+def qc(out_dir: Path = typer.Option(..., "--out-dir", help="episode output folder; works during a render too")) -> None:
+    """Check rendered clips without spending tokens; prints only what is worth opening."""
+    try:
+        report = clip_qc.check_episode(out_dir, SubprocessRunner())
+    except (clip_qc.ClipQcError, CommandError) as exc:
+        raise fail(str(exc)) from exc
+    for line in report.flagged():
+        say(line)
+    say(f"qc: {len(report.clips)} clips checked, {len(report.flagged())} flagged -> {out_dir / 'qc'}")
+    if not report.ok:
+        raise typer.Exit(1)
 
 
 @app.command()

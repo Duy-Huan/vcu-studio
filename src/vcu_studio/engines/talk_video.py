@@ -10,10 +10,13 @@ A failed clip is retried with a new seed; after `ATTEMPTS` the render stops. A s
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import re
+import sys
 import time
 from collections.abc import Callable
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -24,6 +27,7 @@ from vcu_studio.core.duration_policy import DurationPolicy
 from vcu_studio.core.models import WorldBible
 from vcu_studio.core.runner import Runner
 from vcu_studio.core.script_models import CameraShot, EpisodeScript
+from vcu_studio.engines import clip_qc
 from vcu_studio.engines import scene_angles as sa
 from vcu_studio.engines import storyboard as sb
 from vcu_studio.engines import wardrobe as wb_engine
@@ -595,6 +599,14 @@ def verify_segment_clip(clip: Path, frame: Path, min_bytes: int = MIN_CLIP_BYTES
     return None
 
 
+def _report_failure(clip: Path, attempt: int, problem: str) -> None:
+    """Say so the moment a take is thrown away: a silent retry costs another 20 GPU minutes unnoticed."""
+    event = {"at": datetime.now().isoformat(timespec="seconds"), "clip": clip.stem, "attempt": attempt}
+    with (clip.parent / "render_status.jsonl").open("a", encoding="utf-8") as log:
+        log.write(json.dumps({**event, "problem": problem}, ensure_ascii=False) + "\n")
+    print(f"RENDER rejected {clip.stem} attempt {attempt}: {problem}", file=sys.stderr, flush=True)
+
+
 # ------------------------------------------------------------------ ComfyUI client
 class VideoHttp(Protocol):
     def post_json(self, url: str, payload: dict[str, Any]) -> dict[str, Any]: ...
@@ -893,7 +905,11 @@ class TalkVideoEngine:
 
     def _check_clip(self, clip: Path, probe: Path) -> str | None:
         self.runner.run(["ffmpeg", "-y", "-sseof", "-0.2", "-i", str(clip), "-update", "1", str(probe)])
-        return verify_segment_clip(clip, probe)
+        problem = verify_segment_clip(clip, probe)
+        if problem:
+            return problem
+        samples = clip_qc.sample_frames(clip, probe.parent / "qc_frames" / probe.stem, self.runner)
+        return clip_qc.first_blank(samples)
 
     def _segment_clip(
         self,
@@ -957,11 +973,14 @@ class TalkVideoEngine:
         check: Callable[[Path], str | None] | None = None,
     ) -> None:
         errors: list[str] = []
+        rejected: str | None = None  # kind of the previous quality failure
         for attempt in range(ATTEMPTS):
             try:
                 data = self.client.run(build(seed + attempt * SEED_STEP))
             except ComfyError as exc:
                 errors.append(str(exc))
+                _report_failure(clip, attempt + 1, str(exc))
+                rejected = None
                 continue
             partial = clip.with_suffix(".part")
             partial.write_bytes(data)
@@ -970,6 +989,11 @@ class TalkVideoEngine:
                 if problem is not None:
                     partial.unlink(missing_ok=True)
                     errors.append(problem)
+                    _report_failure(clip, attempt + 1, problem)
+                    kind = clip_qc.failure_kind(problem)
+                    if kind == rejected:  # a new seed did not help: the graph or its inputs are wrong
+                        raise TalkVideoError(f"{clip.stem}: same failure twice, stopping early: {problem}")
+                    rejected = kind
                     continue
             partial.replace(clip)
             return

@@ -413,3 +413,20 @@ def test_storyboard_command(ready: Path, monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.setattr(Pipeline, "stage_storyboard", lambda self, script, out: board)
     r = runner.invoke(app, ["storyboard", "--script", str(SAMPLE)])
     assert r.exit_code == 0 and "3 segments, 2 pictures" in r.output and "sheet.png" in r.output
+
+
+def test_qc_command_reports_only_what_needs_a_look(ready: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from vcu_studio.engines import clip_qc
+
+    r = runner.invoke(app, ["qc", "--out-dir", str(ready / "nothing")])
+    assert r.exit_code == 1 and "no clips" in r.output
+    clean = clip_qc.ClipReport(clip="seg_000.mp4", frames=6)
+    flagged = clip_qc.ClipReport(clip="seg_001.mp4", frames=6, warnings=["hard jump (change 40 at 1.0s)"])
+    report = clip_qc.EpisodeQc(clips=[clean, flagged])
+    monkeypatch.setattr(clip_qc, "check_episode", lambda out, run: report)
+    r = runner.invoke(app, ["qc", "--out-dir", str(ready)])
+    assert r.exit_code == 0 and "seg_001.mp4: hard jump" in r.output and "seg_000.mp4:" not in r.output
+    assert "2 clips checked, 1 flagged" in r.output
+    report.clips[1].problems = ["blank frame (mean=0.0, std=0.0, at 0.0s)"]
+    r = runner.invoke(app, ["qc", "--out-dir", str(ready)])
+    assert r.exit_code == 1 and "blank frame" in r.output

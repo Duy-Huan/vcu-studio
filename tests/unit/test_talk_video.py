@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from typing import Any
 
@@ -443,3 +444,44 @@ def test_talk_workflow_solo_speaker_uses_single_mode_without_masks() -> None:
     assert not any(key.startswith("mode.") for t in talks for key in t)
     assert [n["class_type"] for n in wf.values()].count("AudioEncoderEncode") == 1
     assert not [n for n in wf.values() if n["class_type"] == "LoadImageMask"]
+
+
+def test_same_qc_failure_twice_stops_early_and_is_logged_at_once(setup, tmp_path: Path, capsys) -> None:  # type: ignore[no-untyped-def]
+    bible, script, tts = setup
+    _art(tmp_path, bible, script)
+    client = FakeClient(payload=b"tiny")
+    with pytest.raises(tv.TalkVideoError, match="same failure twice"):
+        tv.TalkVideoEngine(tmp_path, client, FakeRunner()).render(script, tts, bible, P, tmp_path / "w")
+    video = [g for g in client.graphs if any(n["class_type"] == "WanInfiniteTalkToVideo" for n in g.values())]
+    assert len(video) == 2  # a deterministic failure must not burn a third GPU run
+    log = [json.loads(line) for line in next(tmp_path.rglob("render_status.jsonl")).read_text().splitlines()]
+    assert [e["attempt"] for e in log] == [1, 2] and all("clip too small" in e["problem"] for e in log)
+    assert "rejected" in capsys.readouterr().err
+
+
+def test_comfy_errors_are_logged_and_still_get_every_attempt(setup, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    bible, script, tts = setup
+    _art(tmp_path, bible, script)
+    broken = FakeClient(fail=99)
+    with pytest.raises(tv.TalkVideoError, match="failed 3 times"):
+        tv.TalkVideoEngine(tmp_path, broken, FakeRunner()).render(script, tts, bible, P, tmp_path / "w")
+    log = next(tmp_path.rglob("render_status.jsonl")).read_text().splitlines()
+    assert len(log) == tv.ATTEMPTS == len(broken.graphs)
+
+
+class MidBlackRunner(FakeRunner):
+    """The last frame looks fine but a frame in the middle of the clip is black."""
+
+    def run(self, cmd: list[str]) -> str:
+        if cmd[-1].endswith("%03d.png"):
+            self.cmds.append(cmd)
+            Image.new("RGB", (16, 16)).save(cmd[-1] % 1)
+            return ""
+        return super().run(cmd)
+
+
+def test_engine_rejects_a_clip_that_is_black_in_the_middle(setup, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    bible, script, tts = setup
+    _art(tmp_path, bible, script)
+    with pytest.raises(tv.TalkVideoError, match="blank frame"):
+        tv.TalkVideoEngine(tmp_path, FakeClient(), MidBlackRunner()).render(script, tts, bible, P, tmp_path / "w")
