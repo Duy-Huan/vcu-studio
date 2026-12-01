@@ -1,6 +1,6 @@
 # VCU Studio
 
-Xưởng dựng video cho kênh TikTok **Anh em Vườn Cừa**: sitcom châm biếm thời sự, mọi video dài **61–90 giây**, chạy hoàn
+Xưởng dựng video cho kênh TikTok **Anh em Vườn Cừa**: phim cốt truyện 3D châm biếm thời sự, mọi video dài **61–90 giây**, chạy hoàn
 toàn trong container `vcu-studio` (Podman + GPU NVIDIA).
 
 ## 1. Cài đặt nhanh & Quy tắc Container
@@ -61,7 +61,7 @@ chỉ cần chạy đúng trình tự 10 bước sau để làm tập mới:
 5. **Viết kịch bản JSON (`EpisodeScript`):**
    - Thời lượng bắt buộc **61–90s** (mục tiêu 68–78s, ~190–220 từ thoại).
    - Phong cách: **hài hước + trào phúng trực diện kiểu *Số Đỏ / Chí Phèo*** (tự vả, ăn ngay trong 2 giây, không ẩn ý vòng vo cho video ngắn), bám trend thời sự & đời sống làng Vườn Cừa.
-   - Đủ `sources`, `fact_basis`, `reactions` (tiếng Anh cho người nghe), `beat` (2–6s) **tận dụng 5 góc máy bối cảnh có sẵn để chuyển cảnh 1–2 lần/tập** (`low_angle`, `reverse`, `side_left`, `side_right`, `medium`), bố cục nhân vật có chiều sâu tự nhiên không xếp hàng ngang máy móc; trả `open_setup` cũ và cài `new_setup` ở Post-Credit.
+   - Đủ `sources`, `fact_basis`, `reactions` (tiếng Anh cho người nghe), `beat` (2–6s); **mỗi câu thoại và `beat` có `shot`** (nhân vật trong khung, `staging`, `framing`, `location`/`angle` tùy chọn) — chuyển cảnh theo nội dung tập, không ép số lần; chạy `vcu storyboard` để duyệt ảnh mở đầu từng shot trước khi render, `vcu qc --out-dir ...` để soát clip lỗi; trả `open_setup` cũ và cài `new_setup` ở Post-Credit.
 6. **Chấm điểm nghệ thuật (cổng ≥ 70):**
    `review_script_craft(script_json)` — sửa theo `hint` nếu chưa đạt.
 7. **Kiểm tra luật > 60s & lưu kịch bản:**

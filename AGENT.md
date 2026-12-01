@@ -47,8 +47,8 @@ Adapter phần cứng/ngoài (CUDA, FFmpeg, Playwright, RSS, ComfyUI) đi qua Pr
 ## 4b. Flow MCP Hands-On cho Agent sản xuất tập mới (Season 2–3)
 1. Đọc resources: `vcu://bible/characters`, `vcu://bible/locations`, `vcu://state/lore`, `vcu://config/current`.
 2. `fetch_vn_trending_news` → `analyze_news_for_satire` → `plan_episode_story` → `get_dialogue_guide`.
-3. Viết `EpisodeScript` (61–90s, ~190–220 từ, tối đa 4 nhân vật/cảnh; phong cách **hài hước + trào phúng trực diện kiểu *Số Đỏ / Chí Phèo***, ăn ngay không ẩn ý vòng vo; đủ `sources`, `fact_basis`, `reactions`, `beat` có **chuyển cảnh 1–2 lần** tận dụng 5 góc máy bối cảnh có sẵn và bố cục có chiều sâu không xếp hàng ngang, trả setup cũ & cài `new_setup`).
-4. `review_script_craft` (≥ 70) → `save_and_validate_script` → `produce_episode_video` + `get_job_status` (không chạy 2 job GPU cùng lúc).
+3. Viết `EpisodeScript` (61–90s, ~190–220 từ, tối đa 4 nhân vật/cảnh; phong cách **hài hước + trào phúng trực diện kiểu *Số Đỏ / Chí Phèo***, ăn ngay không ẩn ý vòng vo; đủ `sources`, `fact_basis`, `reactions`, **mỗi câu thoại và `beat` có `shot`**: phim cốt truyện 3D, hành động khớp hoàn cảnh, chuyển cảnh theo nội dung (cùng hoặc khác địa điểm), không ép số lần; trả setup cũ & cài `new_setup`).
+4. `review_script_craft` (≥ 70) → `save_and_validate_script` → `vcu storyboard` (**xem và duyệt contact sheet trước khi tốn GPU**; shot sai thì sửa `staging`, tăng `take`) → `produce_episode_video` + `get_job_status` (không chạy 2 job GPU cùng lúc). Trong lúc render và sau khi xong chạy `vcu qc --out-dir <thư mục tập>`; chỉ mở dải khung của clip bị gắn cờ, rồi xem lướt cả video trước khi phát hành.
 5. `commit_episode_lore` (từ chối ≤ 60s) → `upload_to_tiktok` (mặc định `private`, luôn có `--dry-run`, bật nhãn AI) → commit tiến độ lên nhánh `stories`.
 
 ## 5. Vũ trụ Vườn Cừa
@@ -110,9 +110,10 @@ Master đã khóa không bao giờ bị sinh lại (kể cả `--overwrite`); �
 master bị sửa sau khi khóa → lỗi. Agent **không tự lock/unlock** — chỉ khi người dùng duyệt. Video chỉ dựng từ bộ ảnh đã khóa.
 Mỗi tập cần keyframe nhân vật đúng bối cảnh (cũng sinh từ master): `vcu assets generate --only keyframes --location <loc> --id <char>`.
 Mỗi bối cảnh có bộ góc máy (`--only angles`, `engines/scene_angles.py`) dẫn xuất từ ảnh bối cảnh gốc,
-lưu ở `assets/scenes/<id>/<angle>.png`. Trong luồng dựng phim chính thức (`engines/talk_video.py`), mỗi nhóm nhân vật
-chỉ dựng **1 master stage 3D duy nhất** (Phantom-Wan hoặc ảnh đã duyệt); các góc máy chuyển cảnh (`low_angle`,
-`reverse`, `side_left`, `side_right`, `medium`) được chiếu lại không gian 3D bằng `Qwen-Image-Edit 2511` +
-`multiple-angles LoRA` (`stage_angle_workflow`) ghép đồng thời master stage (`image1`) và ảnh góc bối cảnh tương ứng
-(`image2`) để đồng nhất hoàn toàn nhân vật và vị trí 3D qua từng stage (cache tại `assets/stages/<loc>/stage_*@<angle>.png`).
+lưu ở `assets/scenes/<id>/<angle>.png`.
+**Luồng dựng phim chính thức (phim cốt truyện 3D, `engines/storyboard.py` + `engines/talk_video.py`):** mỗi shot có ảnh
+mở đầu riêng, `Qwen-Image-Edit 2511` ghép từ master đã khóa + ảnh bối cảnh/góc máy (tối đa 3 ảnh tham chiếu mỗi lượt,
+nhân vật thứ ba ghép ở lượt hai). Không nối khung cuối sang shot khác (nguyên nhân làm nhân vật trôi hình). Cảnh một
+người nói dùng InfiniteTalk `single_speaker`; shot không có người nói trong khung dùng Wan I2V. Kịch bản không có `shot`
+vẫn chạy luồng khung nhóm cũ (Phantom-Wan), không dùng cho tập mới.
 Mùa (`config.season`, mặc định `auto` theo tháng) đổi cả prompt lẫn grade hậu kỳ `huong_tra_<season>`.
