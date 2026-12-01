@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# google-colab-cli with its login and session state kept in the private cache volume (survives container rebuilds).
+# The container has no OS keyring, so the Google token is stored as a PLAIN TEXT file readable only by its owner.
+# It grants the scopes the CLI asks for (including cloud-platform). `vcu-colab logout` removes it.
+set -euo pipefail
+umask 077
+STATE="${VCU_COLAB_HOME:-/root/.cache/vcu-colab}"
+mkdir -p "$STATE"
+chmod 700 "$STATE"
+export HOME="$STATE"
+export PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring
+exec colab "$@"

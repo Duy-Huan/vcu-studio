@@ -310,3 +310,24 @@ def test_talk_video_prefers_character_specific_outfit_over_shared(tmp_path: Path
     refs = talk_video.cast_references(script, bible, root=tmp_path, episode=4)
     assert refs[0] == "assets/wardrobe/cache/cau_vang__char_cau_vang_formal.png"
     assert (tmp_path / refs[0]).exists()
+
+
+def test_rendered_outfits_beat_the_flat_overlays_and_add_new_occasions(tmp_path: Path) -> None:
+    for cid in ("cau_vang", "ba_tam"):
+        master = tmp_path / f"assets/characters/{cid}/model/master.png"
+        master.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (256, 384), (180, 160, 140)).save(master)
+    for rel in ("cau_vang/formal.png", "ba_tam/casual.png"):
+        path = tmp_path / "assets/wardrobe/outfits" / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (256, 384), (10, 20, 30)).save(path)
+    bible = _bible(location_id="phong_vip_huong_bien")
+    script = _script(location_id="phong_vip_huong_bien")  # a formal event: picked automatically
+    refs = talk_video.cast_references(script, bible, root=tmp_path, episode=3)
+    assert refs[0] == "assets/wardrobe/outfits/cau_vang/formal.png"  # no overlay library needed at all
+    assert refs[1] == "assets/characters/ba_tam/model/master.png"  # that outfit is not rendered: keep the master
+    chosen = script.model_copy(update={"wardrobe_overrides": {"ba_tam": "char_ba_tam_casual", "cau_vang": "none"}})
+    refs = talk_video.cast_references(chosen, bible, root=tmp_path, episode=3)
+    assert refs[:2] == ["assets/characters/cau_vang/model/master.png", "assets/wardrobe/outfits/ba_tam/casual.png"]
+    before = talk_video.cast_references(chosen, bible, root=tmp_path, episode=2)
+    assert before[1] == "assets/characters/ba_tam/model/master.png"

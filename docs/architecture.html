@@ -198,6 +198,13 @@ figure.diagram svg{display:block;max-width:100%;height:auto;margin:0 auto;color:
 <p>đã khóa và bối cảnh; có contact sheet để duyệt; cache theo prompt + <code>take</code> + ảnh tham chiếu. Luồng khung nhóm Phantom-Wan chỉ còn cho kịch bản cũ không có <code>shot</code>.</p>
 <ul><li><strong><code>engines/clip_qc.py</code>:</strong> lấy mẫu 2 khung/giây. Trong lúc render, khung đen ở bất kỳ vị trí nào làm clip bị loại; mỗi</li></ul>
 <p>lần loại ghi <code>render_status.jsonl</code>, hai lần liền cùng loại lỗi thì dừng. <code>vcu qc</code> thêm kiểm tra độ dài, tiếng của video cuối (lỗi) và đứng hình, giật khung, lệch màu (cảnh báo). Ngưỡng đo trên clip thật; không đánh giá được danh tính nhân vật hay khẩu hình.</p>
+<h3>Render farm: GPU local + Google Colab</h3>
+<ul><li><code>engines/render_farm.py</code>: hàng đợi tập dùng chung, worker nào rảnh nhận tập kế; loại worker mất GPU, thử lại tập lỗi.</li><li><code>engines/farm_setup.py</code>: kiểm tra mọi tập (giả lập setup cốt truyện trong bộ nhớ), tái dùng giọng khi lời thoại không</li></ul>
+<p>đổi (giữ cache clip), pipeline Colab không chạm card local.</p>
+<ul><li><code>engines/colab_client.py</code>: <code>ColabVideoClient</code> cùng giao diện <code>VideoClient</code> với ComfyUI local, gọi <code>vcu-colab</code></li></ul>
+<p>(new/upload/exec/download/stop); job chạy nền trên VM và được thăm dò, không giữ một lệnh <code>exec</code> 20 phút.</p>
+<ul><li><code>engines/colab_worker.py</code>: file duy nhất tải lên VM (chỉ thư viện chuẩn): cài ComfyUI đúng commit, tải đúng model</li></ul>
+<p>workflow cần, chạy trên server chỉ nghe localhost.</p>
 <h2 id="7-tiktok-publisher-bao-mat-phien-dang-nhap">7. TikTok Publisher &amp; bảo mật phiên đăng nhập</h2>
 <ul><li><code>engines/tiktok_uploader.py</code> bọc thư viện <code>tiktok-uploader</code> (Playwright Chromium headless), nạp cookie Netscape</li></ul>
 <p><code>data/tiktok_cookies.txt</code> (gitignore). <code>vcu tiktok auth-check</code> kiểm định dạng 7 cột, có <code>sessionid</code>/<code>sid_tt</code>, chưa hết hạn.</p>

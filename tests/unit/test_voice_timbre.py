@@ -2,7 +2,8 @@ from itertools import combinations
 
 from vcu_studio.core.voice_profiles import DEFAULT_PROFILES, NAM, timbre_filter
 
-MEN = [p for p in DEFAULT_PROFILES.values() if p.edge_voice == NAM]
+FIRST_CAST = list(DEFAULT_PROFILES.values())[:10]  # their voices were approved in season 1 and must not move
+MEN = [p for p in FIRST_CAST if p.edge_voice == NAM]
 
 
 def test_every_man_has_his_own_fixed_voice() -> None:

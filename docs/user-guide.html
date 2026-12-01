@@ -172,6 +172,28 @@ scripts/vcu-container.sh exec vcu qc --out-dir output/ep_002   # chạy được
 <p>liền thì dừng sớm.</p>
 <ul><li><code>vcu qc</code> không tốn token: loại clip đen, thiếu độ dài, video mất tiếng; gắn cờ clip đứng hình, giật, lệch màu; mỗi</li></ul>
 <p>clip có một dải khung ở <code>qc/&lt;clip&gt;.png</code>. Công cụ <strong>không phát hiện chắc việc nhân vật bị sai hình</strong>, vẫn phải xem lại.</p>
+<h3>Google Colab (render thêm bằng GPU đám mây)</h3>
+<p>Image đã có <code>google-colab-cli</code> 0.8.0, chạy qua <code>vcu-colab</code>. Đăng nhập một lần, trong terminal của bạn:</p>
+<pre><code>scripts/vcu-container.sh exec vcu-colab usage   # in ra đường link; đăng nhập Google rồi dán mã vào</code></pre>
+<ul><li>Token được cấp các quyền CLI yêu cầu, gồm <code>cloud-platform</code> (toàn bộ tài nguyên Google Cloud của tài khoản). Container</li></ul>
+<p>không có keyring nên token là <strong>file văn bản thường</strong>, chỉ chủ sở hữu đọc được, trong <code>/root/.cache/vcu-colab</code> (volume cache, không nằm trong repo). Gỡ bằng <code>vcu-colab logout</code>.</p>
+<ul><li>Cần gói có đơn vị tính toán còn dương (Google AI Pro hoặc Colab Pro) để dùng điều khiển từ xa; xem</li></ul>
+<p><a href="https://research.google.com/colaboratory/faq.html">FAQ của Colab</a>. Không dùng nhiều tài khoản để lách giới hạn.</p>
+<h3>Render nhiều tập song song (<code>vcu farm</code>)</h3>
+<pre><code># mỗi thư mục tên ep_NNN, có script.json và storyboard đã duyệt
+scripts/vcu-container.sh exec vcu farm output/ep_003 output/ep_004 output/ep_005 --mode parallel --plan  # chỉ kiểm tra
+scripts/vcu-container.sh exec vcu farm output/ep_003 output/ep_004 output/ep_005 --mode parallel</code></pre>
+<table><thead><tr><th><code>--mode</code></th><th>Chạy trên</th></tr></thead><tbody><tr><td><code>gpu</code> (mặc định)</td><td>chỉ GPU máy bạn (cần ComfyUI đang chạy)</td></tr><tr><td><code>colab</code></td><td>chỉ Colab; <code>--colab-workers N</code> phiên cùng lúc, <code>--colab-gpu T4|L4|G4|A100|H100</code></td></tr><tr><td><code>parallel</code></td><td>GPU máy bạn <strong>và</strong> các phiên Colab</td></tr></tbody></table>
+<ul><li>Một hàng đợi chung theo thứ tự tập: lượt đầu chia xen kẽ (tập đầu cho GPU máy, tập kế cho Colab), sau đó máy nào rảnh</li></ul>
+<p>nhận tập tiếp theo. Mọi file (giọng, clip, video cuối, báo cáo QC) nằm trong thư mục <code>ep_NNN</code> ở máy bạn.</p>
+<ul><li>Chỉ lệnh dựng ảnh/video chạy trên Colab; TTS, Whisper (CPU) và ghép video (x264, CPU) chạy ở máy bạn.</li><li>Mọi tập được kiểm tra <strong>trước</strong> khi thuê GPU; tập sau được kiểm tra như thể tập trước đã vào cốt truyện (file trạng</li></ul>
+<p>thái không đổi). Sau khi duyệt video vẫn phải chạy <code>vcu lore commit</code> theo thứ tự.</p>
+<ul><li>Colab mất phiên hoặc GPU máy thiếu VRAM: worker đó bị loại, tập quay lại đầu hàng đợi và dùng lại clip đã xong. Tập</li></ul>
+<p>lỗi vì lý do khác được thử lại một lần. Tiến độ: <code>output/farm_report.json</code>. Tập đã render được bỏ qua (<code>--force</code>).</p>
+<ul><li>Phiên Colab được tắt khi farm kết thúc hoặc bị Ctrl-C. Nếu thấy cảnh báo không tắt được, chạy</li></ul>
+<p><code>vcu-colab sessions</code> rồi <code>vcu-colab stop -s &lt;tên&gt;</code> để khỏi tốn đơn vị tính toán. Nếu tiến trình bị kill cứng hoặc máy tắt đột ngột, cũng phải kiểm tra bằng hai lệnh này.</p>
+<ul><li>Mỗi phiên mới cài ComfyUI và tải model mà việc đó cần (hàng chục GB) ở đoạn đầu tiên.</li><li><strong>Trạng thái:</strong> phần chạy với Colab thật chưa được nghiệm thu (cần đăng nhập). Hãy thử một tập với <code>--mode colab</code> và</li></ul>
+<p>theo dõi <code>vcu-colab usage</code> trước khi chạy cả loạt.</p>
 <h2 id="cong-doan-5-san-xuat-video-bang-agy-cli-google-antigravity">Công đoạn 5: Sản xuất video bằng agy-cli (Google Antigravity)</h2>
 <ol><li>Studio đã có sẵn skill <code>vcu-director</code> cho agy-cli; bật skill trong phiên (hoặc nhắc "dùng skill vcu-director").</li><li>Kiểm tra MCP <code>vcu-studio</code> đã kết nối.</li><li>Prompt chuẩn để agy-cli gọi tuần tự các tool:</li></ol>
 <pre><code>Dùng skill vcu-director. Sản xuất 1 tập Anh em Vườn Cừa:

@@ -249,6 +249,49 @@ scripts/vcu-container.sh exec vcu qc --out-dir output/ep_002   # chạy được
 - `vcu qc` không tốn token: loại clip đen, thiếu độ dài, video mất tiếng; gắn cờ clip đứng hình, giật, lệch màu; mỗi
   clip có một dải khung ở `qc/<clip>.png`. Công cụ **không phát hiện chắc việc nhân vật bị sai hình**, vẫn phải xem lại.
 
+### Google Colab (render thêm bằng GPU đám mây)
+
+Image đã có `google-colab-cli` 0.8.0, chạy qua `vcu-colab`. Đăng nhập một lần, trong terminal của bạn:
+
+```bash
+scripts/vcu-container.sh exec vcu-colab usage   # in ra đường link; đăng nhập Google rồi dán mã vào
+```
+
+- Token được cấp các quyền CLI yêu cầu, gồm `cloud-platform` (toàn bộ tài nguyên Google Cloud của tài khoản). Container
+  không có keyring nên token là **file văn bản thường**, chỉ chủ sở hữu đọc được, trong `/root/.cache/vcu-colab` (volume
+  cache, không nằm trong repo). Gỡ bằng `vcu-colab logout`.
+- Cần gói có đơn vị tính toán còn dương (Google AI Pro hoặc Colab Pro) để dùng điều khiển từ xa; xem
+  [FAQ của Colab](https://research.google.com/colaboratory/faq.html). Không dùng nhiều tài khoản để lách giới hạn.
+
+### Render nhiều tập song song (`vcu farm`)
+
+```bash
+# mỗi thư mục tên ep_NNN, có script.json và storyboard đã duyệt
+scripts/vcu-container.sh exec vcu farm output/ep_003 output/ep_004 output/ep_005 --mode parallel --plan  # chỉ kiểm tra
+scripts/vcu-container.sh exec vcu farm output/ep_003 output/ep_004 output/ep_005 --mode parallel
+```
+
+| `--mode` | Chạy trên |
+|---|---|
+| `gpu` (mặc định) | chỉ GPU máy bạn (cần ComfyUI đang chạy) |
+| `colab` | chỉ Colab; `--colab-workers N` phiên cùng lúc, `--colab-gpu T4\|L4\|G4\|A100\|H100` |
+| `parallel` | GPU máy bạn **và** các phiên Colab |
+
+- Một hàng đợi chung theo thứ tự tập: lượt đầu chia xen kẽ (tập đầu cho GPU máy, tập kế cho Colab), sau đó máy nào rảnh
+  nhận tập tiếp theo. Mọi file (giọng, clip, video cuối, báo cáo QC) nằm trong thư mục `ep_NNN` ở máy bạn.
+- Chỉ lệnh dựng ảnh/video chạy trên Colab; TTS, Whisper (CPU) và ghép video (x264, CPU) chạy ở máy bạn.
+- Mọi tập được kiểm tra **trước** khi thuê GPU; tập sau được kiểm tra như thể tập trước đã vào cốt truyện (file trạng
+  thái không đổi). Sau khi duyệt video vẫn phải chạy `vcu lore commit` theo thứ tự.
+- Colab mất phiên hoặc GPU máy thiếu VRAM: worker đó bị loại, tập quay lại đầu hàng đợi và dùng lại clip đã xong. Tập
+  lỗi vì lý do khác được thử lại một lần. Tiến độ: `output/farm_report.json`. Tập đã render được bỏ qua (`--force`).
+- Phiên Colab được tắt khi farm kết thúc hoặc bị Ctrl-C. Nếu thấy cảnh báo không tắt được, chạy
+  `vcu-colab sessions` rồi `vcu-colab stop -s <tên>` để khỏi tốn đơn vị tính toán. Nếu tiến trình bị kill cứng hoặc
+  máy tắt đột ngột, cũng phải kiểm tra bằng hai lệnh này.
+- Mỗi phiên mới cài ComfyUI và tải model mà việc đó cần (hàng chục GB) ở đoạn đầu tiên.
+- **Trạng thái:** phần chạy với Colab thật chưa được nghiệm thu (cần đăng nhập). Hãy thử một tập với `--mode colab` và
+  theo dõi `vcu-colab usage` trước khi chạy cả loạt.
+
+
 ## Công đoạn 5: Sản xuất video bằng agy-cli (Google Antigravity)
 
 1. Studio đã có sẵn skill `vcu-director` cho agy-cli; bật skill trong phiên (hoặc nhắc "dùng skill

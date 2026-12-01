@@ -15,8 +15,8 @@ from vcu_studio.core.voice_profiles import (
 )
 
 
-def test_ten_profiles_match_casting_table() -> None:
-    assert len(DEFAULT_PROFILES) == 10
+def test_first_cast_profiles_match_casting_table() -> None:
+    assert len(DEFAULT_PROFILES) == 40  # the whole universe (see test_voice_cast)
     cv = DEFAULT_PROFILES["cau_vang"]
     assert (cv.edge_voice, cv.edge_rate, cv.edge_pitch) == ("vi-VN-NamMinhNeural", "-5%", "-6Hz")
     assert cv.emotions == ["normal", "arrogant", "panicked"] and cv.speed_multiplier == pytest.approx(0.95)

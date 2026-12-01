@@ -6,7 +6,7 @@ import asyncio
 import json
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import typer
 import yaml
@@ -23,7 +23,16 @@ from vcu_studio.core.lore_manager import LoreError, LoreManager
 from vcu_studio.core.runner import CommandError, Runner, SubprocessRunner
 from vcu_studio.core.script_models import EpisodeScript
 from vcu_studio.core.vram_guard import VramError
-from vcu_studio.engines import asset_qc, clip_qc, image_gen, news_scraper, video_editor, wardrobe
+from vcu_studio.engines import (
+    asset_qc,
+    clip_qc,
+    farm_setup,
+    image_gen,
+    news_scraper,
+    render_farm,
+    video_editor,
+    wardrobe,
+)
 from vcu_studio.engines.image_gen import ImageGenError, build_requests, generate_assets, write_prompt_pack
 from vcu_studio.engines.lipsync_engine import LipsyncError
 from vcu_studio.engines.pipeline import Pipeline, PipelineError, RenderResult, prepare_render
@@ -407,6 +416,7 @@ def script_validate(file: Path) -> None:
 
 
 RENDER_ERRORS = (
+    farm_setup.FarmError,
     LoreError,
     ConfigError,
     PipelineError,
@@ -474,6 +484,46 @@ def qc(out_dir: Path = typer.Option(..., "--out-dir", help="episode output folde
     for line in report.flagged():
         say(line)
     say(f"qc: {len(report.clips)} clips checked, {len(report.flagged())} flagged -> {out_dir / 'qc'}")
+    if not report.ok:
+        raise typer.Exit(1)
+
+
+@app.command()
+def farm(
+    episodes: list[Path] = typer.Argument(..., help="episode folders (output/ep_NNN), each with script.json"),
+    mode: str = typer.Option("gpu", "--mode", help="gpu (this machine) | colab | parallel (both)"),
+    colab_workers: int = typer.Option(1, "--colab-workers", help="Colab sessions running side by side"),
+    colab_gpu: str = typer.Option("T4", "--colab-gpu", help="T4 | L4 | G4 | A100 | H100"),
+    force: bool = typer.Option(False, "--force", help="render finished episodes again"),
+    require_storyboard: bool = typer.Option(True, "--require-storyboard/--no-require-storyboard"),
+    plan: bool = typer.Option(False, "--plan", help="check the episodes and show the workers, render nothing"),
+) -> None:
+    """Render several episodes; each goes to whichever GPU is free. All output stays in the local episode folders."""
+    root = project_root()
+    try:
+        if mode not in ("gpu", "colab", "parallel"):
+            raise farm_setup.FarmError("--mode must be gpu, colab or parallel")
+        planned = farm_setup.load_episodes(root, episodes, require_storyboard)
+        workers = farm_setup.build_workers(
+            root, planned, make_runner(), cast(farm_setup.Mode, mode),
+            colab_workers=colab_workers, colab_gpu=colab_gpu, force=force,
+        )  # fmt: skip
+    except RENDER_ERRORS as exc:
+        raise fail(str(exc)) from exc
+    names = ", ".join(w.name for w in workers)
+    say(f"farm: {', '.join(f'ep {p.job.episode:03d}' for p in planned)} on {names}")
+    if plan:
+        say("plan only: nothing rendered")
+        return
+    report_path = root / "output" / "farm_report.json"
+    report = render_farm.run_farm([p.job for p in planned], workers, report_path, say=say)
+    for state in report.episodes:
+        for note in state.result.notes if state.result else []:
+            say(f"ep {state.episode:03d} check: {note}")
+        if state.status != "done":
+            say(f"ep {state.episode:03d} {state.status}: {state.error or 'no worker left'}")
+    done = sum(e.status == "done" for e in report.episodes)
+    say(f"farm: {done}/{len(report.episodes)} episodes done -> {report_path}")
     if not report.ok:
         raise typer.Exit(1)
 

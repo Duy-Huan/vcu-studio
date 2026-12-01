@@ -9,6 +9,8 @@ description: Kỹ năng local-gpu-pipeline của dự án VCU Studio (Anh em Vư
 - Test trước, 100% coverage, thực thi trong container `vcu-studio` (`scripts/vcu-container.sh`).
 
 ## Evolution Log & Pitfalls
+- 2026-12-01 Render song song theo tập: pipeline Colab phải dùng `NullProbe`, x264 và Whisper CPU, nếu không sẽ tranh card với tập đang render ở máy. Dựng tiếp tập dở phải giữ audio cũ (`farm_setup.render_episode`).
+- 2026-12-01 Góc máy Qwen: chế độ 32 bước (`accurate=True`) tốn ~10 phút/góc, ảnh trôi khỏi master (nhà kiểu Âu, góc bên mất cầu, mờ). Lightning 4 bước ~52 giây và giữ bố cục tốt hơn → mặc định. Đo trên một góc trước khi chạy cả đợt.
 - 2026-12-01 Đừng chỉ kiểm khung cuối và đừng retry âm thầm. Chạy `vcu qc --out-dir <tập>` trong lúc render (CPU, vài giây); cờ "hard jump" quanh 28–30 thường là cử động mạnh, mở dải khung để xem. Đo màu không bắt được lỗi sai nhân vật.
 - 2026-12-01 InfiniteTalk, cảnh chỉ có một nhân vật: chạy `two_speakers` với mask "người còn lại" đen hoàn toàn cho ra clip đen (đã gặp: 2 lần liền, mỗi lần ~21 phút). Cảnh một người phải dùng `single_speaker`, không gửi mask. Trước khi render dài với kiểu workflow mới, chạy thử 17 khung trên GPU. Khi dựng tiếp bản dở, dùng `vcu stage lipsync` + `vcu stage edit` (giữ audio cũ nên dùng lại được clip đã xong; `vcu render` chạy TTS lại).
 - (khởi tạo Phase 0)

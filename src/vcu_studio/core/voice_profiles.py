@@ -1,4 +1,4 @@
-"""Voice casting: 10 characters with dialect, vocal tics, emotions and edge-tts fallback settings."""
+"""Voice casting: 40 characters with dialect, vocal tics, emotions and edge-tts fallback settings."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from vcu_studio.core import voice_cast
 from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.models import Voice, WorldBible
 
@@ -161,6 +162,8 @@ _ROWS: list[tuple[str, str, str, list[str], str, str, str, float]] = [
         1.0,
     ),
 ]
+_BASE = {"nam": NAM, "nu": HOAI}
+_ROWS += [(*row[:4], _BASE[row[4]], *row[5:]) for row in voice_cast.ROWS]
 DEFAULT_PROFILES = {row[0]: make_profile(*row) for row in _ROWS}
 
 

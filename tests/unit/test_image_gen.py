@@ -393,7 +393,7 @@ def test_scene_prompts_are_anchored_in_huong_tra(bible) -> None:  # type: ignore
 
 # ------------------------------------------------- keyframes & seasons (Hương Trà)
 def test_character_appearance_has_no_setting(bible) -> None:  # type: ignore[no-untyped-def]
-    assert set(image_gen.CHARACTER_APPEARANCE) == {c.id for c in bible.characters}
+    assert {c.id for c in bible.characters} <= set(image_gen.CHARACTER_APPEARANCE)
     for cid, look in image_gen.CHARACTER_APPEARANCE.items():
         for setting in ("tea stall", "grocery store", "workshop", "garden", "alley", "gate", "road", "9:16"):
             assert setting not in look, (cid, setting)
@@ -614,14 +614,14 @@ def test_httpx_client_post_empty_accepts_an_empty_reply() -> None:
 
 def test_angle_requests_use_the_qwen_camera_workflow(bible, root: Path) -> None:  # type: ignore[no-untyped-def]
     r = build_requests(bible, only="angles", ids=["ben_song_tam_ky"])[1]
-    fast = image_gen.camera_workflow(r, "vcu/master.png", image_gen.CameraModels(accurate=False))
+    fast = image_gen.camera_workflow(r, "vcu/master.png", image_gen.CameraModels())  # the default
     fast_nodes = list(fast.values())
     fast_loras = [n["inputs"]["lora_name"] for n in fast_nodes if n["class_type"] == "LoraLoaderModelOnly"]
     assert any("multiple-angles" in x for x in fast_loras) and any("Lightning" in x for x in fast_loras)
     fast_sampler = next(n for n in fast_nodes if n["class_type"] == "KSampler")["inputs"]
     assert (fast_sampler["steps"], fast_sampler["cfg"]) == (4, 1.0)
-    # the official flow is the high-accuracy mode: no distillation, full sampling, real CFG + negative prompt
-    wf = image_gen.camera_workflow(r, "vcu/master.png", image_gen.CameraModels())
+    # full sampling stays available, but it measured slower and further from the master than the 4-step setting
+    wf = image_gen.camera_workflow(r, "vcu/master.png", image_gen.CameraModels(accurate=True))
     nodes = list(wf.values())
     kinds = [n["class_type"] for n in nodes]
     loras = [n["inputs"]["lora_name"] for n in nodes if n["class_type"] == "LoraLoaderModelOnly"]

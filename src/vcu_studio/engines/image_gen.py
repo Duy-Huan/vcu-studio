@@ -17,10 +17,12 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 from pydantic import BaseModel
 
 from vcu_studio.config import StudioConfig
+from vcu_studio.core import character_looks
 from vcu_studio.core.atomic import atomic_write_text
-from vcu_studio.core.models import Character, WorldBible
+from vcu_studio.core.models import Character, Location, WorldBible
 from vcu_studio.engines import character_model as cm
 from vcu_studio.engines import scene_angles as sa
+from vcu_studio.engines import tam_ky_map
 from vcu_studio.engines.asset_qc import angle_problem
 from vcu_studio.engines.character_model import CharacterLockError
 from vcu_studio.engines.sign_painter import paint_sign
@@ -219,6 +221,8 @@ CHARACTER_APPEARANCE: dict[str, str] = {
     "partially zipped sun jacket, with a crossbody canvas bag of documents",
 }
 
+CHARACTER_APPEARANCE.update(character_looks.LOOKS)
+
 # The ancient sưa trees define Hương Trà: bare silver in winter, golden blossom late March-April, green in summer.
 Season = Literal["spring_bloom", "summer", "winter"]
 SEASON_LOOK: dict[str, str] = {
@@ -342,6 +346,22 @@ def _derived(c: Character, shot: str, prompt: str, out: str, square: bool = Fals
     )
 
 
+def _master_style(character_id: str) -> str:
+    return character_looks.CAST_STYLE if character_id in character_looks.LOOKS else CHARACTER_STYLE
+
+
+def _scene_prompt(loc: Location, season_look: str) -> tuple[str, str]:
+    """Master picture of a location: later places follow their map zone, the original village keeps its prompt."""
+    head = f"{SCENE_STYLE}, empty establishing scene with no characters, wide shot with open space in the lower half"
+    place = tam_ky_map.PLACES.get(loc.id)
+    if place is None:
+        desc = SCENE_PROMPTS.get(loc.id, f"{loc.name}. {loc.description}")
+        return f"{head} for characters, {desc} {HUONG_TRA_LOOK}. {season_look} {VIETNAMESE_SIGNS}.", SCENE_NEGATIVE
+    zone = tam_ky_map.ZONES[place.zone]
+    season = f" {season_look}" if zone.village_season else ""
+    return f"{head} for characters, {place.prompt} {zone.look}.{season} {tam_ky_map.NO_TEXT}.", zone.negative
+
+
 def build_requests(
     bible: WorldBible,
     only: str | None = None,
@@ -374,7 +394,7 @@ def build_requests(
                     prompt="Official character model sheet master reference: exactly one character, full-body front "
                     "view standing straight in a relaxed neutral A-pose, arms slightly away from the body, facing the "
                     "camera, the whole body visible from the top of the head to the feet with margin, no props, "
-                    f"{STUDIO_BACKDROP}. The character: {appearance_of(c)}. Style: {CHARACTER_STYLE}.",
+                    f"{STUDIO_BACKDROP}. The character: {appearance_of(c)}. Style: {_master_style(c.id)}.",
                     negative=NEGATIVE,
                     seed=_seed(c.id, "master"),
                     out_path=cm.master_path(c.id),
@@ -434,16 +454,15 @@ def build_requests(
             )
     if only in (None, "scenes"):
         for loc in bible.locations:
-            desc = SCENE_PROMPTS.get(loc.id, f"{loc.name}. {loc.description}")
+            prompt, negative = _scene_prompt(loc, season_look)
             reqs.append(
                 ImageRequest(
                     id=loc.id,
                     kind="scene",
                     shot="master",
                     title=loc.name,
-                    prompt=f"{SCENE_STYLE}, empty establishing scene with no characters, wide shot with open space "
-                    f"in the lower half for characters, {desc} {HUONG_TRA_LOOK}. {season_look} {VIETNAMESE_SIGNS}.",
-                    negative=SCENE_NEGATIVE,
+                    prompt=prompt,
+                    negative=negative,
                     seed=_seed(loc.id, "master"),
                     out_path=loc.scene_image,
                     sign_text=SCENE_SIGNS.get(loc.id),
@@ -699,8 +718,9 @@ class CameraModels(BaseModel):
     vae: str = "qwen_image_vae.safetensors"
     speed_lora: str = "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
     angle_lora: str = "qwen-image-edit-2511-multiple-angles-lora.safetensors"
-    # Official flow = high accuracy: no Lightning distillation, full sampling with real CFG and a negative prompt.
-    accurate: bool = True
+    # Default = 4-step Lightning. Measured on the RTX 3060: full sampling took ~10 min an angle (4 steps: ~52 s) and
+    # drifted further from the master (European buildings, a lost bridge in the side view).
+    accurate: bool = False
     accurate_steps: int = 32
     accurate_cfg: float = 4.0
 

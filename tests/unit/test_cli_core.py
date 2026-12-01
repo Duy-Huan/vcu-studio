@@ -430,3 +430,33 @@ def test_qc_command_reports_only_what_needs_a_look(ready: Path, monkeypatch: pyt
     report.clips[1].problems = ["blank frame (mean=0.0, std=0.0, at 0.0s)"]
     r = runner.invoke(app, ["qc", "--out-dir", str(ready)])
     assert r.exit_code == 1 and "blank frame" in r.output
+
+
+def test_farm_command(ready: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from vcu_studio.engines import farm_setup, render_farm
+
+    out = ready / "output" / "ep_001"
+    out.mkdir(parents=True)
+    shutil.copyfile(SAMPLE, out / "script.json")
+    r = runner.invoke(app, ["farm", str(out)])
+    assert r.exit_code == 1 and "no storyboard yet" in r.output
+    r = runner.invoke(app, ["farm", str(out), "--mode", "turbo"])
+    assert r.exit_code == 1 and "gpu, colab or parallel" in r.output
+    r = runner.invoke(app, ["farm", str(out), "--mode", "parallel", "--plan", "--no-require-storyboard"])
+    assert r.exit_code == 0 and "ep 001" in r.output and "gpu, colab-1" in r.output and "nothing rendered" in r.output
+
+    def worker(results: bool):  # type: ignore[no-untyped-def]
+        def render(job: render_farm.EpisodeJob) -> render_farm.EpisodeResult:
+            if not results:
+                raise render_farm.WorkerLost("no quota")
+            return render_farm.EpisodeResult(video=job.out_dir / "v.mp4", duration_sec=64.0, notes=["seg: hard jump"])
+
+        return render_farm.Worker("gpu", render)
+
+    monkeypatch.setattr(farm_setup, "build_workers", lambda *a, **k: [worker(True)])
+    r = runner.invoke(app, ["farm", str(out), "--no-require-storyboard"])
+    assert r.exit_code == 0 and "64.0s" in r.output and "hard jump" in r.output and "1/1 episodes done" in r.output
+    assert (ready / "output" / "farm_report.json").exists()
+    monkeypatch.setattr(farm_setup, "build_workers", lambda *a, **k: [worker(False)])
+    r = runner.invoke(app, ["farm", str(out), "--no-require-storyboard"])
+    assert r.exit_code == 1 and "0/1 episodes done" in r.output and "no quota" in r.output
