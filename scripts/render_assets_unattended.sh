@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs INSIDE the dev container, unattended: waits for a running asset batch, then renders every missing camera angle
-# and the actor pack of every locked character. A failed pass is retried (restarting ComfyUI if it died); existing
+# and the full-body turnaround of every locked character. A failed pass is retried (restarting ComfyUI if it died); existing
 # pictures are skipped, so it is safe to run again.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -26,7 +26,8 @@ for pass in $(seq 1 "$PASSES"); do
   ok=1
   say "pass $pass: camera angles"; run --only angles --season winter || { say "angles FAILED"; ok=0; }
   comfy_up
-  say "pass $pass: character actor packs"; run --only model || { say "model FAILED"; ok=0; }
+  say "pass $pass: character turnarounds"
+  python scripts/render_character_angles.py 2>&1 | grep --line-buffered -vi -E "pynvml|FutureWarning|_gcd_import" >>"$LOG" || { say "turnarounds FAILED"; ok=0; }
   say "coverage: $(coverage)"
   [[ $ok == 1 ]] && break
   sleep 300
