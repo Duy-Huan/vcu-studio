@@ -430,3 +430,16 @@ def test_stage_angle_workflow_and_prompt_project_master_into_3d_angle(setup) -> 
     assert len(encodes) == 2 and all("image1" in e["inputs"] and "image2" in e["inputs"] for e in encodes)
     assert next(n for n in nodes if n["class_type"] == "KSampler")["inputs"]["seed"] == 42
     assert any(n["class_type"] == "SaveImage" for n in nodes)
+
+
+def test_talk_workflow_solo_speaker_uses_single_mode_without_masks() -> None:
+    # one character in the shot: an all-black "others" mask renders a fully black clip
+    wf = tv.talk_workflow(
+        tv.TalkInputs(start_image="s.png", audio="a.wav", prompt="talk", frames=150, seed=7),
+        tv.TalkModels(),
+    )
+    talks = [n["inputs"] for n in wf.values() if n["class_type"] == "WanInfiniteTalkToVideo"]
+    assert [t["mode"] for t in talks] == ["single_speaker"] * 2
+    assert not any(key.startswith("mode.") for t in talks for key in t)
+    assert [n["class_type"] for n in wf.values()].count("AudioEncoderEncode") == 1
+    assert not [n for n in wf.values() if n["class_type"] == "LoadImageMask"]

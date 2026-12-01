@@ -357,9 +357,9 @@ class TalkModels(BaseModel):
 class TalkInputs(BaseModel):
     start_image: str
     audio: str
-    silence: str
-    mask: str
-    other_mask: str
+    silence: str | None = None  # silence + both masks: only when someone else shares the frame
+    mask: str | None = None
+    other_mask: str | None = None
     prompt: str
     frames: int
     seed: int
@@ -468,22 +468,23 @@ def talk_workflow(inputs: TalkInputs, models: TalkModels) -> dict[str, Any]:
         crop="center",
     )
     encoder = g.add("AudioEncoderLoader", audio_encoder_name=models.audio_encoder)
-    voice, quiet = (
-        g.add("AudioEncoderEncode", audio_encoder=encoder, audio=g.add("LoadAudio", audio=name))
-        for name in (inputs.audio, inputs.silence)
-    )
-    mask, others = (g.add("LoadImageMask", image=name, channel="red") for name in (inputs.mask, inputs.other_mask))
+
+    def encode(name: str) -> list[Any]:
+        return g.add("AudioEncoderEncode", audio_encoder=encoder, audio=g.add("LoadAudio", audio=name))
+
+    voice = encode(inputs.audio)
+    speakers: dict[str, Any] = {"mode": "single_speaker"}
+    if inputs.other_mask is not None:  # an all-black "others" mask renders a black clip, so solo shots send none
+        quiet = encode(str(inputs.silence))
+        mask, others = (g.add("LoadImageMask", image=name, channel="red") for name in (inputs.mask, inputs.other_mask))
+        speakers = {"mode": "two_speakers", "mode.audio_encoder_output_2": quiet, "mode.mask_1": mask}
+        speakers["mode.mask_2"] = others
     video: list[Any] | None = None
     for n, length in enumerate(chunk_lengths(inputs.frames)):
         extra = {} if video is None else {"previous_frames": video}
         talk = g.add(
             "WanInfiniteTalkToVideo",
-            **{
-                "mode": "two_speakers",
-                "mode.audio_encoder_output_2": quiet,
-                "mode.mask_1": mask,
-                "mode.mask_2": others,
-            },
+            **speakers,
             model=model,
             model_patch=patch,
             positive=positive,
@@ -935,14 +936,14 @@ class TalkVideoEngine:
         clip = work / f"seg_{segment.index:03d}_{key}.mp4"
         if clip.exists() and self._check_clip(clip, probe) is None:
             return clip
-        mask, others = write_masks(work, script.characters, segment.speaker)
-        names = [self.client.upload(p, f"{key}_{p.name}") for p in (start, audio, silence, mask, others)]
+        files = {"start_image": start, "audio": audio}
+        if len(script.characters) > 1:
+            mask, others = write_masks(work, script.characters, segment.speaker)
+            files |= {"silence": silence, "mask": mask, "other_mask": others}
+        names = {field: self.client.upload(path, f"{key}_{path.name}") for field, path in files.items()}
 
         def build(seed: int) -> dict[str, Any]:
-            inputs = TalkInputs(
-                start_image=names[0], audio=names[1], silence=names[2], mask=names[3], other_mask=names[4],
-                prompt=prompt, frames=frames, seed=seed,
-            )  # fmt: skip
+            inputs = TalkInputs.model_validate({**names, "prompt": prompt, "frames": frames, "seed": seed})
             return talk_workflow(inputs, self.talk_models)
 
         self._generate(clip, int(key[:8], 16), build, check=lambda p: self._check_clip(p, probe))

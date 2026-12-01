@@ -185,6 +185,13 @@ def test_storyboarded_render_starts_every_shot_from_its_own_picture(setup) -> No
     ]
     assert len(silent) >= len([s for s in segments if s.speaker is None]) + len(off_screen) > 0
     assert len(talk) + len(silent) == len(segments)
+    modes = {
+        (any(n["class_type"] == "LoadImageMask" for n in g), n["inputs"]["mode"])
+        for g in talk
+        for n in g
+        if n["class_type"] == "WanInfiniteTalkToVideo"
+    }
+    assert modes == {(False, "single_speaker"), (True, "two_speakers")}  # a solo shot never gets an empty mask
     prompts = [n["inputs"]["text"] for g in talk + silent for n in g if n["class_type"] == "CLIPTextEncode"]
     assert not any("sitcom" in p.lower() for p in prompts)
 
