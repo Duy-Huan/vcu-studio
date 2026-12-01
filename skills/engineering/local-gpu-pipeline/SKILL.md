@@ -9,6 +9,7 @@ description: Kỹ năng local-gpu-pipeline của dự án VCU Studio (Anh em Vư
 - Test trước, 100% coverage, thực thi trong container `vcu-studio` (`scripts/vcu-container.sh`).
 
 ## Evolution Log & Pitfalls
+- 2026-12-01 Luật âm thanh (người dùng): không tiếng môi trường lặp (tiếng chim tập 2 gây nhức đầu), không lớp ồn nền. Chỉ lồng tiếng khi có hành động cần thiết, lấy từ `action`/`beat`, không lấy từ lời thoại.
 - 2026-12-01 Render song song theo tập: pipeline Colab phải dùng `NullProbe`, x264 và Whisper CPU, nếu không sẽ tranh card với tập đang render ở máy. Dựng tiếp tập dở phải giữ audio cũ (`farm_setup.render_episode`).
 - 2026-12-01 Góc máy Qwen: chế độ 32 bước (`accurate=True`) tốn ~10 phút/góc, ảnh trôi khỏi master (nhà kiểu Âu, góc bên mất cầu, mờ). Lightning 4 bước ~52 giây và giữ bố cục tốt hơn → mặc định. Đo trên một góc trước khi chạy cả đợt.
 - 2026-12-01 Đừng chỉ kiểm khung cuối và đừng retry âm thầm. Chạy `vcu qc --out-dir <tập>` trong lúc render (CPU, vài giây); cờ "hard jump" quanh 28–30 thường là cử động mạnh, mở dải khung để xem. Đo màu không bắt được lỗi sai nhân vật.
@@ -17,7 +18,7 @@ description: Kỹ năng local-gpu-pipeline của dự án VCU Studio (Anh em Vư
 - Stage order is fixed: tts -> lipsync -> whisper -> encode; every stage runs inside `VramGuard.stage()` which always releases VRAM on exit (RTX 3060 12GB).
 - Dry-run = ToneTtsBackend (tone length = words/2.9) + static zoom + libx264 ultrafast @12fps; still 1080x1920 and still gated to >61s.
 - 61s guarantee: `plan_shots` extends the hold/end-card tail to >= min+0.5s; final `ffprobe` gate (`DurationGateError`) deletes the file if it is still short.
-- Look: preset `vuon_cua_warm_film` (eq+vignette+noise+unsharp) applied in the final pass only; audio = voice 0dB / foley -8 / music -22 / ambient -26, then loudnorm -14 LUFS.
+- Look: preset `vuon_cua_warm_film` (eq+vignette+noise+unsharp) applied in the final pass only; audio: see the 2026-12-01 sound rule below (no ambient loops), then loudnorm -14 LUFS.
 - zoompan on a single input frame (`-i img`, `d=frames`) is cheap; never use `-loop 1` + zoompan (re-decodes every frame).
 - UNVERIFIED on real hardware: F5-TTS CLI flags, LivePortrait/EchoMimic invocations, NVENC encode. Confirm in the `vcu-studio` container with `scripts/vcu-container.sh exec vcu stage tts|lipsync`.
 - Voice: text -> `normalize_for_tts` (numbers/money/units/loan-words/emoji) -> emotion sample (`assets/voices/<id>/<emotion>.wav` -> normal.wav -> edge-tts) -> trim silence -> `build_vocal_filter_chain` (mastering + megaphone/phone_call) per line. Subtitles keep the original text; the validator counts *spoken* words.

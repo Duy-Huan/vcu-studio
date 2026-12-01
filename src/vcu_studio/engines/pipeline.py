@@ -211,20 +211,10 @@ class Pipeline:
         sfx_dir = self.root / "assets" / "sfx"
         if not sfx_dir.exists():
             sfx_synth.ensure_sfx_pack(sfx_dir)
-        names = video_editor.ambient_for(script.location_id)
-        ambient = [
-            sfx_dir / f"{n}.wav" for n in names if not n.startswith("foley_") and (sfx_dir / f"{n}.wav").exists()
-        ]
-        foley_files = [
-            sfx_dir / f"{n}.wav" for n in names if n.startswith("foley_") and (sfx_dir / f"{n}.wav").exists()
-        ]
         foley = sfx_synth.detect_context_foley(script, tts.timeline, sfx_dir)
-        seen_foley = {p for p, _ in foley}
-        extra = [p for p in foley_files if p not in seen_foley]
-        foley.extend((p, plan.total_sec * (i + 1) / (len(extra) + 1)) for i, p in enumerate(extra))
         bgm = next(iter(sorted(sfx_dir.glob("bgm.*"))), None)
         mix = work / "mix.wav"
-        deps.runner.run(video_editor.build_audio_mix_cmd(tts.dialogue_wav, plan.total_sec, bgm, ambient, foley, mix))
+        deps.runner.run(video_editor.build_audio_mix_cmd(tts.dialogue_wav, plan.total_sec, bgm, foley, mix))
 
         final = out_dir / f"ep_{episode:03d}_final.mp4"
         deps.runner.run(

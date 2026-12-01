@@ -60,12 +60,6 @@ def test_huong_tra_season_grades() -> None:
         ve.grade_for_season("monsoon")
 
 
-def test_ambient_defaults_by_location() -> None:
-    assert "ambient_bamboo_wind" in ve.AMBIENT_BY_LOCATION["quan_tra_da_dau_ngo"]
-    assert "foley_tea_pour" in ve.AMBIENT_BY_LOCATION["quan_tra_da_dau_ngo"]
-    assert ve.ambient_for("mars") == ve.DEFAULT_AMBIENT
-
-
 def test_ass_helpers() -> None:
     assert ve.ass_time(3725.5) == "1:02:05.50"
     assert ve.chunk_text("a b c d e f g", 3) == ["a b c", "d e f", "g"]
@@ -115,24 +109,18 @@ def test_shot_cmd_zoompan_and_lip(tmp_path: Path) -> None:
     assert late[late.index("-t") + 1] == "3.000"
 
 
-def test_audio_mix_four_layers(tmp_path: Path) -> None:
+def test_audio_mix_is_voice_music_and_action_sounds_only(tmp_path: Path) -> None:
     cmd = ve.build_audio_mix_cmd(
-        tmp_path / "d.wav",
-        72.0,
-        tmp_path / "bgm.wav",
-        [tmp_path / "amb.wav"],
-        [(tmp_path / "pour.wav", 10.5)],
-        tmp_path / "mix.wav",
+        tmp_path / "d.wav", 72.0, tmp_path / "bgm.wav", [(tmp_path / "pour.wav", 10.5)], tmp_path / "mix.wav"
     )
     j = " ".join(cmd)
-    assert "loudnorm=I=-14" in j and "volume=-22dB" in j and "volume=-26dB" in j and "volume=-8dB" in j
-    assert "adelay=10500|10500" in j and "amix=inputs=4" in j
+    assert "loudnorm=I=-14" in j and "volume=-22dB" in j and "volume=-12dB" in j
+    assert "adelay=10500|10500" in j and "amix=inputs=3" in j and "-26dB" not in j
 
 
-def test_audio_mix_minimal_uses_synthetic_bed(tmp_path: Path) -> None:
-    cmd = ve.build_audio_mix_cmd(tmp_path / "d.wav", 70.0, None, [], [], tmp_path / "mix.wav")
-    j = " ".join(cmd)
-    assert "anoisesrc" in j and "amix=inputs=2" in j and "loudnorm=I=-14" in j
+def test_audio_mix_without_music_adds_no_noise_bed(tmp_path: Path) -> None:
+    j = " ".join(ve.build_audio_mix_cmd(tmp_path / "d.wav", 70.0, None, [], tmp_path / "mix.wav"))
+    assert "anoisesrc" not in j and "amix=inputs=1" in j and "loudnorm=I=-14" in j
 
 
 def test_select_encoder() -> None:
