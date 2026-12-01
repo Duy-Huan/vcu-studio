@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 from pydantic import BaseModel
 
 from vcu_studio.config import StudioConfig
+from vcu_studio.core import character_looks
 from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.models import Character, Location, WorldBible
 from vcu_studio.engines import character_model as cm
@@ -220,6 +221,8 @@ CHARACTER_APPEARANCE: dict[str, str] = {
     "partially zipped sun jacket, with a crossbody canvas bag of documents",
 }
 
+CHARACTER_APPEARANCE.update(character_looks.LOOKS)
+
 # The ancient sưa trees define Hương Trà: bare silver in winter, golden blossom late March-April, green in summer.
 Season = Literal["spring_bloom", "summer", "winter"]
 SEASON_LOOK: dict[str, str] = {
@@ -343,6 +346,10 @@ def _derived(c: Character, shot: str, prompt: str, out: str, square: bool = Fals
     )
 
 
+def _master_style(character_id: str) -> str:
+    return character_looks.CAST_STYLE if character_id in character_looks.LOOKS else CHARACTER_STYLE
+
+
 def _scene_prompt(loc: Location, season_look: str) -> tuple[str, str]:
     """Master picture of a location: later places follow their map zone, the original village keeps its prompt."""
     head = f"{SCENE_STYLE}, empty establishing scene with no characters, wide shot with open space in the lower half"
@@ -387,7 +394,7 @@ def build_requests(
                     prompt="Official character model sheet master reference: exactly one character, full-body front "
                     "view standing straight in a relaxed neutral A-pose, arms slightly away from the body, facing the "
                     "camera, the whole body visible from the top of the head to the feet with margin, no props, "
-                    f"{STUDIO_BACKDROP}. The character: {appearance_of(c)}. Style: {CHARACTER_STYLE}.",
+                    f"{STUDIO_BACKDROP}. The character: {appearance_of(c)}. Style: {_master_style(c.id)}.",
                     negative=NEGATIVE,
                     seed=_seed(c.id, "master"),
                     out_path=cm.master_path(c.id),

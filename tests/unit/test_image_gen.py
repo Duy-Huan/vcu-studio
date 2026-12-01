@@ -393,7 +393,7 @@ def test_scene_prompts_are_anchored_in_huong_tra(bible) -> None:  # type: ignore
 
 # ------------------------------------------------- keyframes & seasons (Hương Trà)
 def test_character_appearance_has_no_setting(bible) -> None:  # type: ignore[no-untyped-def]
-    assert set(image_gen.CHARACTER_APPEARANCE) == {c.id for c in bible.characters}
+    assert {c.id for c in bible.characters} <= set(image_gen.CHARACTER_APPEARANCE)
     for cid, look in image_gen.CHARACTER_APPEARANCE.items():
         for setting in ("tea stall", "grocery store", "workshop", "garden", "alley", "gate", "road", "9:16"):
             assert setting not in look, (cid, setting)
