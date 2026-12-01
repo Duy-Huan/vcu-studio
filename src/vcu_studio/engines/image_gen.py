@@ -18,9 +18,10 @@ from pydantic import BaseModel
 
 from vcu_studio.config import StudioConfig
 from vcu_studio.core.atomic import atomic_write_text
-from vcu_studio.core.models import Character, WorldBible
+from vcu_studio.core.models import Character, Location, WorldBible
 from vcu_studio.engines import character_model as cm
 from vcu_studio.engines import scene_angles as sa
+from vcu_studio.engines import tam_ky_map
 from vcu_studio.engines.asset_qc import angle_problem
 from vcu_studio.engines.character_model import CharacterLockError
 from vcu_studio.engines.sign_painter import paint_sign
@@ -342,6 +343,18 @@ def _derived(c: Character, shot: str, prompt: str, out: str, square: bool = Fals
     )
 
 
+def _scene_prompt(loc: Location, season_look: str) -> tuple[str, str]:
+    """Master picture of a location: later places follow their map zone, the original village keeps its prompt."""
+    head = f"{SCENE_STYLE}, empty establishing scene with no characters, wide shot with open space in the lower half"
+    place = tam_ky_map.PLACES.get(loc.id)
+    if place is None:
+        desc = SCENE_PROMPTS.get(loc.id, f"{loc.name}. {loc.description}")
+        return f"{head} for characters, {desc} {HUONG_TRA_LOOK}. {season_look} {VIETNAMESE_SIGNS}.", SCENE_NEGATIVE
+    zone = tam_ky_map.ZONES[place.zone]
+    season = f" {season_look}" if zone.village_season else ""
+    return f"{head} for characters, {place.prompt} {zone.look}.{season} {tam_ky_map.NO_TEXT}.", zone.negative
+
+
 def build_requests(
     bible: WorldBible,
     only: str | None = None,
@@ -434,16 +447,15 @@ def build_requests(
             )
     if only in (None, "scenes"):
         for loc in bible.locations:
-            desc = SCENE_PROMPTS.get(loc.id, f"{loc.name}. {loc.description}")
+            prompt, negative = _scene_prompt(loc, season_look)
             reqs.append(
                 ImageRequest(
                     id=loc.id,
                     kind="scene",
                     shot="master",
                     title=loc.name,
-                    prompt=f"{SCENE_STYLE}, empty establishing scene with no characters, wide shot with open space "
-                    f"in the lower half for characters, {desc} {HUONG_TRA_LOOK}. {season_look} {VIETNAMESE_SIGNS}.",
-                    negative=SCENE_NEGATIVE,
+                    prompt=prompt,
+                    negative=negative,
                     seed=_seed(loc.id, "master"),
                     out_path=loc.scene_image,
                     sign_text=SCENE_SIGNS.get(loc.id),
