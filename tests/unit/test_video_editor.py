@@ -219,3 +219,9 @@ def test_whisper_aligner() -> None:
 
     assert ve.WhisperAligner(missing).align(Path("d.wav"), tl) == tl
     assert ve.PassthroughAligner().align(Path("d.wav"), tl) == tl
+
+
+def test_concat_list_survives_a_relative_output_folder() -> None:
+    # ffmpeg resolves relative entries against the list file's folder, which doubled the path
+    entry = ve.build_concat_list([Path("output/ep_002/tmp/shot_000.mp4")])
+    assert entry == f"file '{Path.cwd() / 'output/ep_002/tmp/shot_000.mp4'}'\n"

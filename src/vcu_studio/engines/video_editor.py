@@ -180,7 +180,7 @@ def build_shot_cmd(shot: Shot, image: Path, out: Path, fps: int, encoder: Encode
 
 
 def build_concat_list(paths: list[Path]) -> str:
-    return "".join(f"file '{p}'\n" for p in paths)
+    return "".join(f"file '{p.absolute()}'\n" for p in paths)  # relative entries resolve against the list
 
 
 def escape_filter_path(path: Path) -> str:

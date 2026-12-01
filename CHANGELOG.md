@@ -1,4 +1,7 @@
 # Changelog
+## [Chưa phát hành]
+- Sửa lỗi bước ghép video cuối thất bại khi `--out-dir` là đường dẫn tương đối (`shots.txt` bị lặp đường dẫn).
+
 ## [1.6.0] - 2026-12-01
 - **Storyboard điện ảnh (`vcu storyboard`):** mỗi shot có ảnh mở đầu riêng ghép từ master đã khóa + bối cảnh, duyệt
   bằng contact sheet trước khi render; chuyển cảnh theo nội dung tập (bỏ kiểu sitcom và giới hạn 1–2 lần).
