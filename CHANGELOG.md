@@ -1,5 +1,6 @@
 # Changelog
 ## [Chưa phát hành]
+- 6 bộ trang phục thật cho mỗi nhân vật (Qwen-Image-Edit), video ưu tiên dùng thay cho lớp phủ phẳng cũ.
 - `vcu farm`: render nhiều tập với `--mode gpu|colab|parallel`, chia theo tập qua hàng đợi chung, đầu ra nằm ở máy
   local. `google-colab-cli` có trong image (`vcu-colab`). Đường chạy Colab thật chưa nghiệm thu.
 - Góc máy bối cảnh mặc định dùng lại Lightning 4 bước (nhanh hơn ~11 lần và giữ bố cục tốt hơn chế độ 32 bước).
