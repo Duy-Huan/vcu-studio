@@ -21,7 +21,7 @@ publish() {
   GIT_INDEX_FILE=$index git read-tree "$parent" || return 1
   # .gitignore applies (third-party reference photos stay out); pictures still being written and the rejected
   # bo_cap_tin_dung master are skipped
-  GIT_INDEX_FILE=$index git ls-files -o -m --exclude-standard -- assets/characters assets/scenes assets/review |
+  GIT_INDEX_FILE=$index git ls-files -o -m --exclude-standard -- assets/characters assets/scenes assets/review assets/wardrobe/outfits |
     grep -v "^assets/characters/bo_cap_tin_dung/" |
     while read -r f; do [[ -f $f && $(($(date +%s) - $(stat -c %Y "$f"))) -gt 120 ]] && echo "$f"; done >"$list"
   [[ -s $list ]] && GIT_INDEX_FILE=$index git add --pathspec-from-file="$list"

@@ -12,13 +12,17 @@ from vcu_studio.core.lore_manager import LoreManager
 from vcu_studio.engines import character_model as cm
 from vcu_studio.engines.image_gen import build_requests, generate_assets, make_backend
 
+# the set the first cast already has; the three newer body poses are not wanted
+TURNAROUND = ("back", "profile_left", "profile_right", "three_quarter_left", "three_quarter_right")
+
 
 def main(argv: list[str]) -> None:
     root = Path(".").resolve()
     cfg = load_config(root)
     bible = LoreManager(root, cfg.duration).load_bible()
     locked = cm.load_locks(root)
-    requests = [r for r in build_requests(bible, only="model") if r.shot.startswith("angle_") and r.id in locked]
+    wanted = {f"angle_{name}" for name in TURNAROUND}
+    requests = [r for r in build_requests(bible, only="model") if r.shot in wanted and r.id in locked]
     missing = [r for r in requests if not (root / r.out_path).exists()]
     print(
         f"turnarounds: {len(requests)} pictures of {len(locked)} locked characters, {len(missing)} missing", flush=True

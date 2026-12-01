@@ -26,6 +26,9 @@ for pass in $(seq 1 "$PASSES"); do
   ok=1
   say "pass $pass: camera angles"; run --only angles --season winter || { say "angles FAILED"; ok=0; }
   comfy_up
+  say "pass $pass: character outfits"
+  python scripts/render_outfits.py 2>&1 | grep --line-buffered -vi -E "pynvml|FutureWarning|_gcd_import" >>"$LOG" || { say "outfits FAILED"; ok=0; }
+  comfy_up
   say "pass $pass: character turnarounds"
   python scripts/render_character_angles.py 2>&1 | grep --line-buffered -vi -E "pynvml|FutureWarning|_gcd_import" >>"$LOG" || { say "turnarounds FAILED"; ok=0; }
   say "coverage: $(coverage)"

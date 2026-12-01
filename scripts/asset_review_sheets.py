@@ -7,11 +7,8 @@ from PIL import Image, ImageDraw
 W, H, ROWS = 240, 446, 7
 
 
-def main(root: Path = Path(".")) -> None:
-    masters = sorted((root / "assets" / "scenes").glob("*.png"))
-    rows = [[m, *sorted((m.with_suffix("")).glob("*.png"))] for m in masters]
+def sheets(rows: list[list[Path]], out: Path, prefix: str) -> None:
     cols = max(len(r) for r in rows)
-    out = root / "assets" / "review"
     out.mkdir(parents=True, exist_ok=True)
     for number in range(0, len(rows), ROWS):
         page = rows[number : number + ROWS]
@@ -23,10 +20,20 @@ def main(root: Path = Path(".")) -> None:
                     thumb = picture.convert("RGB")
                     thumb.thumbnail((W, H - 18))
                 sheet.paste(thumb, (x * W, y * H))
-                label = f"{path.parent.name}/{path.stem}" if x else f"{path.stem} [master]"
+                label = f"{path.parent.name}/{path.stem}"
                 draw.text((x * W + 3, y * H + H - 14), label, fill="yellow")
-        sheet.save(out / f"goc_may_{number // ROWS + 1:02d}.jpg", quality=85)
-    print(f"{len(rows)} locations -> {out}")
+        sheet.save(out / f"{prefix}_{number // ROWS + 1:02d}.jpg", quality=85)
+    print(f"{prefix}: {len(rows)} rows -> {out}")
+
+
+def main(root: Path = Path(".")) -> None:
+    out = root / "assets" / "review"
+    places = sorted((root / "assets" / "scenes").glob("*.png"))
+    sheets([[m, *sorted(m.with_suffix("").glob("*.png"))] for m in places], out, "goc_may")
+    outfits = sorted(p for p in (root / "assets" / "wardrobe" / "outfits").glob("*") if p.is_dir())
+    rows = [[root / "assets/characters" / d.name / "model/master.png", *sorted(d.glob("*.png"))] for d in outfits]
+    if rows:
+        sheets(rows, out, "trang_phuc")
 
 
 if __name__ == "__main__":

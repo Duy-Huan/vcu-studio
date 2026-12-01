@@ -210,13 +210,18 @@ def cast_references(
     if len(cast) > MAX_REFERENCES:
         raise CastTooLarge(f"{len(cast)} characters, the video model takes at most {MAX_REFERENCES} references")
     manifest = wb_engine.load_manifest(root) if root is not None else None
+    outfits = wb_engine.rendered_outfits(root, cast) if root is not None else {}
     plan = (
-        wb_engine.resolve_wardrobe_plan(script, episode, manifest) if root is not None and episode is not None else None
+        wb_engine.resolve_wardrobe_plan(script, episode, manifest, set(outfits))
+        if root is not None and episode is not None
+        else None
     )
     refs: list[str] = []
     for cid in cast:
         oid = plan.assignments.get(cid) if plan is not None else None
-        if root is not None and oid is not None and wb_engine.resolve_overlay_file(root, oid, manifest).exists():
+        if oid in outfits:
+            refs.append(outfits[oid])
+        elif root is not None and oid is not None and wb_engine.resolve_overlay_file(root, oid, manifest).exists():
             cached = wb_engine.compose_character_overlay(root, cid, oid)
             refs.append(str(cached.relative_to(root)))
         else:

@@ -398,13 +398,22 @@ def resolve_overlay_file(root: Path, overlay_id: str, manifest: WardrobeManifest
     return root / overlay_path(overlay_id)
 
 
+def rendered_outfits(root: Path, cast: list[str]) -> dict[str, str]:
+    """Real outfit pictures (`scripts/render_outfits.py`: the locked master re-dressed): overlay id -> path."""
+    found: dict[str, str] = {}
+    for cid in cast:
+        for picture in sorted((root / "assets" / "wardrobe" / "outfits" / cid).glob("*.png")):
+            found[f"char_{cid}_{picture.stem}"] = picture.relative_to(root).as_posix()
+    return found
+
+
 def resolve_wardrobe_plan(
-    script: EpisodeScript, episode: int, manifest: WardrobeManifest | None = None
+    script: EpisodeScript, episode: int, manifest: WardrobeManifest | None = None, rendered: set[str] | None = None
 ) -> WardrobePlan:
     """Resolve per-character overlay assignments with 0 LLM tokens; inactive before Episode 3."""
     if episode < MIN_EPISODE:
         return WardrobePlan(episode=episode, active=False)
-    manifest_ids = set(manifest.overlays) if manifest else set()
+    manifest_ids = (set(manifest.overlays) if manifest else set()) | (rendered or set())
     known = set(DEFAULT_OVERLAYS) | manifest_ids
     rule = _detect_event(script)
     assignments: dict[str, str] = {}
