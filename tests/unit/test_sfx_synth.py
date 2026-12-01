@@ -13,31 +13,46 @@ def test_ensure_sfx_pack_creates_all_wavs_and_is_idempotent(tmp_path: Path) -> N
     assert sfx_synth.ensure_sfx_pack(tmp_path) == []
 
 
-def test_detect_context_foley_places_cues_by_dialogue_and_beats(tmp_path: Path, sample_script: dict[str, Any]) -> None:
-    sfx_synth.ensure_sfx_pack(tmp_path)
-    sample_script["hook"][0]["action"] = "slams the table loudly"
-    sample_script["banter"][0]["text"] = "Anh Ba Shiper chạy xe máy tới quán rồi!"
-    sample_script["banter"][1]["text"] = "Ting ting sổ nợ Bà Tám gọi tên kìa!"
-    sample_script["banter"][2]["text"] = "Cái ghế nhựa gãy rắc rồi!"
-    sample_script["banter"][3]["text"] = "Cu Tí cầm mỏ hàn sửa ghế!"
-    sample_script["twist"][0]["text"] = "Điện thoại rung bần bật kìa!"
-    sample_script["twist"][1]["text"] = "Rót ly trà đá uống hạ hỏa đi!"
-    script = EpisodeScript.model_validate(sample_script)
-    timeline = [
+def _timeline(script: EpisodeScript) -> list[TimelineEntry]:
+    return [
         TimelineEntry(
-            index=i,
-            layer=layer,
-            character_id=line.character_id,
-            text=line.text,
-            start=i * 4.0,
-            end=i * 4.0 + 3.0,
+            index=i, layer=layer, character_id=line.character_id, text=line.text, start=i * 4.0, end=i * 4.0 + 3.0,
             wav=Path("x.wav"),
         )
         for i, (layer, line) in enumerate(script.ordered_lines())
-    ]
-    cues = sfx_synth.detect_context_foley(script, timeline, tmp_path, max_events=5)
-    names = [p.stem for p, _ in cues]
-    assert len(cues) == 5
-    assert "foley_table_slap" in names and "foley_motorbike_far" in names and "foley_ting_ting" in names
-    # missing sfx files are skipped safely
-    assert sfx_synth.detect_context_foley(script, timeline, tmp_path / "empty") == []
+    ]  # fmt: skip
+
+
+def test_talking_about_a_thing_makes_no_sound(tmp_path: Path, sample_script: dict[str, Any]) -> None:
+    sfx_synth.ensure_sfx_pack(tmp_path)
+    sample_script["banter"][0]["text"] = "Xe máy chạy ngang, ghế gãy rắc, ting ting, điện thoại rung, rót trà đá!"
+    sample_script["banter"][1]["action"] = (
+        "snaps her debt ledger shut and sparkles with joy while the team sits on stools"
+    )
+    for layer in ("hook", "banter", "twist", "post_credit"):
+        for line in sample_script[layer]:
+            line.pop("beat", None)
+    script = EpisodeScript.model_validate(sample_script)
+    assert sfx_synth.detect_context_foley(script, _timeline(script), tmp_path) == []
+
+
+def test_only_real_actions_get_a_sound_at_their_moment(tmp_path: Path, sample_script: dict[str, Any]) -> None:
+    sfx_synth.ensure_sfx_pack(tmp_path)
+    for layer in ("hook", "banter", "twist", "post_credit"):
+        for line in sample_script[layer]:
+            line.pop("beat", None)
+            line.pop("action", None)
+    sample_script["hook"][0]["action"] = "slams the table loudly"
+    sample_script["banter"][0]["beat"] = {"description": "the phone buzzes and its screen turns red", "seconds": 2.0}
+    sample_script["banter"][1]["action"] = "a motorbike rushes past the stall"
+    sample_script["banter"][2]["action"] = "the red stool breaks under him"
+    sample_script["twist"][0]["action"] = "pours iced tea into the glasses"
+    script = EpisodeScript.model_validate(sample_script)
+    cues = sfx_synth.detect_context_foley(script, _timeline(script), tmp_path)
+    assert [p.stem for p, _ in cues] == ["foley_table_slap", "foley_phone_buzz", "foley_motorbike_far"]  # at most 3
+    index = next(i for i, (_, line) in enumerate(script.ordered_lines()) if line.beat)
+    assert cues[1][1] == index * 4.0 + 3.0  # a beat sounds when the line ends, an action when it starts
+    assert cues[0][1] == 0.2
+    everything = sfx_synth.detect_context_foley(script, _timeline(script), tmp_path, max_events=9)
+    assert [p.stem for p, _ in everything][3:] == ["foley_chair_crack", "foley_tea_pour"]
+    assert sfx_synth.detect_context_foley(script, _timeline(script), tmp_path / "empty") == []

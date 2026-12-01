@@ -1,5 +1,6 @@
 # Changelog
 ## [Chưa phát hành]
+- Âm thanh: bỏ tiếng môi trường lặp và lớp ồn nền; tiếng đạo cụ chỉ phát theo `action`/`beat`, tối đa 3 mỗi tập.
 - 6 bộ trang phục thật cho mỗi nhân vật (Qwen-Image-Edit), video ưu tiên dùng thay cho lớp phủ phẳng cũ.
 - `vcu farm`: render nhiều tập với `--mode gpu|colab|parallel`, chia theo tập qua hàng đợi chung, đầu ra nằm ở máy
   local. `google-colab-cli` có trong image (`vcu-colab`). Đường chạy Colab thật chưa nghiệm thu.

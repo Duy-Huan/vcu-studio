@@ -121,17 +121,18 @@ def test_nvenc_fallback(assets: Path, bible, script, tmp_path: Path) -> None:  #
     assert res.encoder == "h264_nvenc"
 
 
-def test_sfx_layers_are_discovered(assets: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+def test_no_ambient_loops_even_when_the_sound_files_exist(assets: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
     sfx = assets / "assets" / "sfx"
     sfx.mkdir(parents=True)
-    for n in ("ambient_bamboo_wind", "foley_tea_pour", "bgm"):
+    for n in ("ambient_bamboo_wind", "ambient_garden_birds", "foley_tea_pour", "bgm"):
         (sfx / f"{n}.wav").write_bytes(b"w")
     runner = FakeRunner()
     pipe(assets, bible, runner).render(script, tmp_path / "ep_001", 1)
     mix = next(" ".join(c) for c in runner.cmds if any("amix" in a for a in c))
     assert (
-        "bgm.wav" in mix and "ambient_bamboo_wind.wav" in mix and "foley_tea_pour.wav" in mix and "amix=inputs=4" in mix
+        "bgm.wav" in mix and "bamboo_wind.wav" not in mix and "garden_birds.wav" not in mix and "anoisesrc" not in mix
     )
+    assert "foley_tea_pour" not in mix  # nobody pours tea in this script
 
 
 def test_lip_clips_are_used(assets: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]

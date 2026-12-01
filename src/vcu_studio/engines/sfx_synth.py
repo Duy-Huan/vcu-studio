@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import random
+import re
 import struct
 import wave
 from pathlib import Path
@@ -13,15 +14,18 @@ from vcu_studio.engines.tts_engine import TimelineEntry
 
 SAMPLE_RATE = 24000
 
-CONTEXT_FOLEY_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("foley_ting_ting", ("ting ting", "ting-ting", "chuyển khoản", "sổ nợ", "trừ nợ", "ledger")),
-    ("foley_chair_crack", ("ghế", "gãy", "rắc", "chair", "stool", "snaps")),
-    ("foley_table_slap", ("đập bàn", "đập sầm", "slams", "slaps", "thumps")),
-    ("foley_motorbike_far", ("xe máy", "shiper", "chạy đơn", "còi", "đường lớn", "motorbike", "scooter")),
-    ("foley_welding_spark", ("mỏ hàn", "xưởng hàn", "hàn thép", "welding", "spark")),
-    ("foley_phone_buzz", ("điện thoại", "khóa máy", "rung", "tin nhắn", "phone", "buzzes")),
-    ("foley_tea_pour", ("trà đá", "rót trà", "ấm trà", "teacup", "tea")),
+# A sound belongs to something that visibly happens, so only actions and beats are searched (never the dialogue), and
+# the phrases name the event itself: "snaps her ledger shut" must not sound like a breaking chair.
+CONTEXT_FOLEY_RULES: tuple[tuple[str, str], ...] = (
+    ("foley_ting_ting", r"money arrives|payment (notification|arrives)|ting[ -]ting"),
+    ("foley_chair_crack", r"(chair|stool) (breaks|snaps|cracks|collapses)|gãy ghế|ghế gãy"),
+    ("foley_table_slap", r"(slams|slaps|thumps|bangs)( on)? the table|đập bàn"),
+    ("foley_motorbike_far", r"motorbike|scooter|xe máy"),
+    ("foley_welding_spark", r"welding|welds"),
+    ("foley_phone_buzz", r"phone (buzzes|vibrates|rings)|điện thoại rung"),
+    ("foley_tea_pour", r"pours (the |some |iced )*tea|rót trà"),
 )
+MAX_FOLEY_EVENTS = 3
 
 
 def _save_wav(path: Path, samples: list[float]) -> None:
@@ -219,26 +223,22 @@ def ensure_sfx_pack(sfx_dir: Path) -> list[Path]:
 
 
 def detect_context_foley(
-    script: EpisodeScript, timeline: list[TimelineEntry], sfx_dir: Path, max_events: int = 6
+    script: EpisodeScript, timeline: list[TimelineEntry], sfx_dir: Path, max_events: int = MAX_FOLEY_EVENTS
 ) -> list[tuple[Path, float]]:
-    """Place prop/motorbike/interaction foley cues at the exact seconds matching dialogue & beats."""
+    """A few prop sounds, each at the moment an action or a silent beat makes it. No action, no sound."""
     lines = script.ordered_lines()
     cues: list[tuple[Path, float]] = []
     used: set[str] = set()
     for entry in timeline:
-        if len(cues) >= max_events:
-            break
         line = lines[entry.index][1]
-        haystack = " ".join(
-            part for part in (line.text, line.action or "", line.beat.description if line.beat else "") if part
-        ).lower()
-        when = entry.end if line.beat else entry.start + 0.2
-        for name, keywords in CONTEXT_FOLEY_RULES:
-            if name in used or not any(k in haystack for k in keywords):
-                continue
-            path = sfx_dir / f"{name}.wav"
-            if path.exists():
-                cues.append((path, max(0.2, when)))
-                used.add(name)
-                break
+        moments = [(line.action or "", entry.start + 0.2), (line.beat.description if line.beat else "", entry.end)]
+        for text, when in moments:
+            for name, pattern in CONTEXT_FOLEY_RULES:
+                path = sfx_dir / f"{name}.wav"
+                if len(cues) >= max_events or name in used or not path.exists():
+                    continue
+                if re.search(rf"\b(?:{pattern})\b", text.lower()):
+                    cues.append((path, max(0.2, when)))
+                    used.add(name)
+                    break
     return cues

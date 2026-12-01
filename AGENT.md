@@ -48,6 +48,7 @@ Adapter phần cứng/ngoài (CUDA, FFmpeg, Playwright, RSS, ComfyUI) đi qua Pr
 1. Đọc resources: `vcu://bible/characters`, `vcu://bible/locations`, `vcu://state/lore`, `vcu://config/current`.
 2. `fetch_vn_trending_news` → `analyze_news_for_satire` → `plan_episode_story` → `get_dialogue_guide`.
 3. Viết `EpisodeScript` (61–90s, ~190–220 từ, tối đa 4 nhân vật/cảnh; phong cách **hài hước + trào phúng trực diện kiểu *Số Đỏ / Chí Phèo***, ăn ngay không ẩn ý vòng vo; đủ `sources`, `fact_basis`, `reactions`, **mỗi câu thoại và `beat` có `shot`**: phim cốt truyện 3D, hành động khớp hoàn cảnh, chuyển cảnh theo nội dung (cùng hoặc khác địa điểm), không ép số lần; trả setup cũ & cài `new_setup`).
+   **Âm thanh:** không tiếng môi trường (chim, gió, sông). Chỉ viết tiếng động vào `action`/`beat` khi hành động đó thật sự cần nghe (đập bàn, ghế gãy, điện thoại rung, xe máy, rót trà, hàn, báo tiền về); tối đa 3 tiếng một tập.
 4. `review_script_craft` (≥ 70) → `save_and_validate_script` → `vcu storyboard` (**xem và duyệt contact sheet trước khi tốn GPU**; shot sai thì sửa `staging`, tăng `take`) → `produce_episode_video` + `get_job_status` (không chạy 2 job GPU cùng lúc). Trong lúc render và sau khi xong chạy `vcu qc --out-dir <thư mục tập>`; chỉ mở dải khung của clip bị gắn cờ, rồi xem lướt cả video trước khi phát hành.
 5. `commit_episode_lore` (từ chối ≤ 60s) → `upload_to_tiktok` (mặc định `private`, luôn có `--dry-run`, bật nhãn AI) → commit tiến độ lên nhánh `stories`.
 

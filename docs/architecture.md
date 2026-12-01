@@ -203,8 +203,10 @@ sequenceDiagram
   tua đúng tới chỗ đó (`clip_offset` → `ffmpeg -ss`); câu ngắn hơn 3.5s không bị cắt. Đoạn giữ cuối chia thành các
   shot ≤ 4s, mỗi shot một góc máy với chuyển động riêng; các góc xoay vòng, không lặp liền nhau.
 - **Phụ đề `.ass`:** chia cụm chữ theo timeline Whisper, font Montserrat ExtraBold (`assets/fonts`), viền đen, end-card "NHẸN TẬP SAU" ở cuối video.
-- **Âm thanh:** `filter_complex` trộn 4 lớp — thoại 0 dB, foley −8 dB, nhạc nền −22 dB, ambient −26 dB — rồi
-  `loudnorm I=-14:TP=-1.5:LRA=11` (chuẩn **-14 LUFS** của TikTok). Ambient/foley chọn theo địa điểm.
+- **Âm thanh:** giọng thoại 0 dB, nhạc nền −22 dB (chỉ khi có `assets/sfx/bgm.*`), tiếng hành động −12 dB, rồi
+  `loudnorm I=-14:TP=-1.5:LRA=11` (**-14 LUFS**). **Không có tiếng môi trường lặp** (chim, gió, sông) và không có lớp ồn
+  nền. Tiếng đạo cụ chỉ phát khi `action` hoặc `beat` tả đúng hành động gây ra tiếng (lời thoại nhắc tới không tính),
+  tối đa 3 tiếng một tập.
 - **Hình ảnh cuối:** grade `huong_tra_<season>` + burn phụ đề, encode `h264_nvenc` (lùi `libx264` nếu không có GPU),
   `ffprobe` kiểm thời lượng; dưới 61s → xóa file và báo `DURATION_TOO_SHORT`.
 

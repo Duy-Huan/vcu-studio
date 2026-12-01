@@ -42,25 +42,6 @@ def grade_for_season(season: str) -> str:
     return COLOR_PRESETS[f"huong_tra_{season}"]
 
 
-DEFAULT_AMBIENT = ["ambient_bamboo_wind", "ambient_garden_birds"]
-AMBIENT_BY_LOCATION = {
-    "quan_tra_da_dau_ngo": [*DEFAULT_AMBIENT, "foley_tea_pour", "foley_seed_crack"],
-    "tap_hoa_ba_tam": [*DEFAULT_AMBIENT, "foley_ting_ting"],
-    "cong_lang_bang_tin": [*DEFAULT_AMBIENT, "foley_motorbike_far"],
-    "kho_livestream_be_na": ["ambient_garden_birds", "foley_ting_ting"],
-    "xuong_han_cu_ti": ["ambient_garden_birds", "foley_motorbike_far"],
-    "vuon_rau_thay_hung": DEFAULT_AMBIENT,
-    "bai_dat_quy_hoach_bo_de": ["ambient_bamboo_wind", "ambient_garden_birds"],
-    "quan_nhau_ven_song": ["ambient_bamboo_wind", "ambient_river_water", "foley_motorbike_far"],
-    "quan_karaoke_xom": ["foley_ting_ting"],
-    "ben_song_tam_ky": ["ambient_bamboo_wind", "ambient_river_water"],
-    "cho_sang_huong_tra": [*DEFAULT_AMBIENT, "foley_motorbike_far"],
-    "quan_cafe_vong": [*DEFAULT_AMBIENT, "foley_tea_pour"],
-    "quan_mi_quang_com_ga": [*DEFAULT_AMBIENT, "foley_motorbike_far"],
-    "san_dinh_lang": DEFAULT_AMBIENT,
-}
-
-
 BASE_VOCAL = (
     "highpass=f=90,equalizer=f=250:t=q:w=1.5:g=-3,equalizer=f=3200:t=q:w=1.2:g=3.5,"
     "acompressor=threshold=-18dB:ratio=3:attack=5:release=50"
@@ -88,10 +69,6 @@ class EncoderChoice:
 
 class Aligner(Protocol):
     def align(self, audio: Path, timeline: list[TimelineEntry]) -> list[TimelineEntry]: ...
-
-
-def ambient_for(location_id: str) -> list[str]:
-    return AMBIENT_BY_LOCATION.get(location_id, DEFAULT_AMBIENT)
 
 
 # ------------------------------------------------------------------- vocal chain
@@ -223,27 +200,23 @@ def build_final_cmd(
 
 # ----------------------------------------------------------------------- audio
 def build_audio_mix_cmd(
-    dialogue: Path, total: float, bgm: Path | None, ambient: list[Path], foley: list[tuple[Path, float]], out: Path
+    dialogue: Path, total: float, bgm: Path | None, foley: list[tuple[Path, float]], out: Path
 ) -> list[str]:
-    """4 layers: voice 0dB, foley -8dB, music bed -22dB, ambient -26dB, then loudnorm to -14 LUFS."""
+    """Voice 0dB, optional music -22dB, action sounds -12dB, then loudnorm to -14 LUFS.
+
+    No ambient loops (birds, wind, river) and no noise bed: the director found them tiring in episode 2.
+    """
     cmd = ["ffmpeg", "-y", "-i", str(dialogue)]
     filters = [f"[0:a]apad=whole_dur={total}[a0]"]
     n = 1
     if bgm is not None:
         cmd += ["-stream_loop", "-1", "-i", str(bgm)]
         filters.append(f"[{n}:a]atrim=0:{total},volume=-22dB[a{n}]")
-    else:
-        cmd += ["-f", "lavfi", "-t", str(total), "-i", "anoisesrc=color=brown:amplitude=0.02:sample_rate=24000"]
-        filters.append(f"[{n}:a]volume=-22dB[a{n}]")
-    n += 1
-    for path in ambient:
-        cmd += ["-stream_loop", "-1", "-i", str(path)]
-        filters.append(f"[{n}:a]atrim=0:{total},volume=-26dB[a{n}]")
         n += 1
     for path, at in foley:
         ms = round(at * 1000)
         cmd += ["-i", str(path)]
-        filters.append(f"[{n}:a]adelay={ms}|{ms},volume=-8dB[a{n}]")
+        filters.append(f"[{n}:a]adelay={ms}|{ms},volume=-12dB[a{n}]")
         n += 1
     labels = "".join(f"[a{i}]" for i in range(n))
     filters.append(
