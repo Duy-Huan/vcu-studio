@@ -1,7 +1,7 @@
 {
   "universe_name": "Vũ Trụ Điện Ảnh Vườn Cừa (VCU)",
   "current_phase": 1,
-  "episode_count": 0,
+  "episode_count": 1,
   "locations": [
     "quan_tra_da_dau_ngo",
     "tap_hoa_ba_tam",
@@ -21,13 +21,13 @@
   "characters": {
     "cau_vang": {
       "faction": "tra_da",
-      "debt_to_ba_tam": 15000,
-      "status": "Đang thất nghiệp, hay chém gió kinh tế"
+      "debt_to_ba_tam": 10000,
+      "status": "Vừa gãy ghế nhựa đỏ lộ ví chỉ còn 5k, đang rủ Mèo Mướp đi hội thảo vàng ảo của Đen Đất Đai"
     },
     "meo_muop": {
       "faction": "tra_da",
       "debt_to_ba_tam": 5000,
-      "status": "Chờ đơn hàng săn sale 0đ"
+      "status": "Háo hức chốt đơn đi nghe hội thảo vàng ảo ngoài bờ đê"
     },
     "ba_tam": {
       "faction": "ky_cuong",
@@ -74,9 +74,60 @@
     "Đen Đất Đai dùng tiền đền bù mua quà tặng Bé Na khiến Cu Tí ghen tuông.",
     "Cậu Vàng đang tìm cách xù 15k tiền trà đá của Bà Tám."
   ],
-  "episode_history_summary": [],
-  "canon_events": [],
-  "debt_ledger": [],
-  "open_setups": [],
-  "character_appearances": {}
+  "episode_history_summary": [
+    {
+      "episode": 1,
+      "title": "Vàng lên đỉnh, Cậu Vàng lên tăng xông",
+      "summary": "Nghe tin giá vàng thế giới lấy lại mốc 3.600 USD/ounce, Cậu Vàng ngồi trên chiếc ghế nhựa mỏng mà bàn chuyện núi vàng vĩ mô. Qua ẩn dụ 'nước sông chưa lên mà sóng ly trà đá đã bão' và chiếc ghế bốn chân gãy rụp, tập phim châm biếm thói phông bạt, chạy theo cơn sốt đám đông khi nền móng thực tế đang rỗng.",
+      "characters": [
+        "cau_vang",
+        "meo_muop",
+        "ba_tam"
+      ],
+      "location_id": "quan_tra_da_dau_ngo",
+      "easter_eggs": [
+        "Sổ nợ Bà Tám: Cậu Vàng nợ 15.000đ tiền trà đá 3 tuần (vừa trừ 5.000đ rơi từ túi)",
+        "Sổ nợ Bà Tám: Mèo Mướp cũng đang nợ 5.000đ",
+        "Ghế nhựa đỏ của Cậu Vàng gãy rụp đúng lúc khoe 'vững như núi'"
+      ],
+      "duration_sec": 61.586
+    }
+  ],
+  "canon_events": [
+    {
+      "episode": 1,
+      "text": "Ghế nhựa đỏ của Cậu Vàng ở quán trà đá bị gãy khi chém gió về giá vàng"
+    },
+    {
+      "episode": 1,
+      "text": "Bà Tám thu được 5.000đ tiền nợ trà đá rơi từ túi Cậu Vàng (còn nợ 10.000đ)"
+    }
+  ],
+  "debt_ledger": [
+    {
+      "episode": 1,
+      "character_id": "cau_vang",
+      "delta": -5000,
+      "balance": 10000,
+      "note": "Bà Tám thu tờ 5.000đ rơi ra lúc Cậu Vàng gãy ghế nhựa đỏ"
+    }
+  ],
+  "open_setups": [
+    {
+      "id": "setup-001",
+      "created_ep": 1,
+      "text": "Cuối tuần Đen Đất Đai mở hội thảo đầu tư vàng ảo ngoài bờ đê, Cậu Vàng rủ Mèo Mướp đi nghe để đổi đời",
+      "characters": [
+        "den_dat_dai",
+        "cau_vang",
+        "meo_muop"
+      ],
+      "resolved_ep": null
+    }
+  ],
+  "character_appearances": {
+    "cau_vang": 1,
+    "meo_muop": 1,
+    "ba_tam": 1
+  }
 }

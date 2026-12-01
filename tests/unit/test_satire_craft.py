@@ -145,4 +145,4 @@ def test_dialogue_guide_prioritizes_humor_trend_and_village_context() -> None:
         "hài hước" in r and "ẩn dụ" in r and "dễ hiểu" in r and "trend thời sự" in r and "trong làng" in r
         for r in guide.rules
     )
-    assert any("chuyển cảnh 1–2 lần" in r and "không xếp hàng ngang" in r for r in guide.rules)
+    assert any("`shot`" in r and "không ép số lần" in r and "không xếp hàng ngang" in r for r in guide.rules)

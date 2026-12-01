@@ -143,7 +143,7 @@ def test_lock_characters_then_derive_model_sheet(svc: StudioService, root: Path)
     assert lock["ok"] and lock["lock"]["master"] == "assets/characters/cau_vang/model/master.png"
     assert svc.character_locks()["locks"]["cau_vang"]["sha256"] == lock["lock"]["sha256"]
     made = svc.generate_assets(only="model", ids="cau_vang", backend="placeholder")
-    assert made["ok"] and made["generated"] == 24 and made["blocked"] == []
+    assert made["ok"] and made["generated"] == 27 and made["blocked"] == []  # 24 + low, high, walking poses
     assert (root / "assets/characters/cau_vang_sheet.png").exists()
     assert svc.unlock_character("cau_vang") == {"ok": True, "id": "cau_vang", "unlocked": True}
     assert svc.character_locks()["locks"] == {}

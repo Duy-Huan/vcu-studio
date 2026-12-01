@@ -13,6 +13,7 @@ from vcu_studio.core.vram_guard import NullProbe, VramGuard
 from vcu_studio.engines import lipsync_engine, video_editor
 from vcu_studio.engines.pipeline import Pipeline, PipelineDeps, PipelineError, make_deps
 from vcu_studio.engines.shot_director import Shot, ShotPlan
+from vcu_studio.engines.storyboard import Storyboard
 from vcu_studio.engines.talk_video import TalkVideoEngine
 from vcu_studio.engines.tts_engine import ToneTtsBackend
 
@@ -209,3 +210,23 @@ def test_online_tts_needs_no_gpu_memory(root: Path) -> None:
     assert online.guard.requirements["tts"] == 0 and online.guard.requirements["whisper"] > 0
     local = make_deps(StudioConfig(tts_engine="f5_tts"), root, FakeRunner(), dry_run=False)
     assert local.guard.requirements["tts"] >= 4000
+
+
+def test_storyboard_stage_reuses_the_voice_over(root: Path, bible, script, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    p = pipe(root, bible, FakeRunner())
+    with pytest.raises(PipelineError, match="video engine"):
+        p.stage_storyboard(script, tmp_path / "ep_002")  # dry runs have no picture model
+    seen: list[Path] = []
+
+    class Board(FakeVideo):
+        def storyboard(self, script, tts, bible, policy, work):  # type: ignore[no-untyped-def]
+            seen.append(work)
+            return Storyboard(frames=[], sheet=work / "storyboard.png")
+
+    p.deps.video = Board()
+    out = tmp_path / "ep_002"
+    first = p.stage_storyboard(script, out)
+    stamp = (out / "tmp/tts.json").stat().st_mtime_ns
+    p.stage_storyboard(script, out)
+    assert first.sheet == out / "storyboard.png" and seen == [out, out]
+    assert (out / "tmp/tts.json").stat().st_mtime_ns == stamp  # same voices as the render will use

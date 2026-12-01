@@ -29,6 +29,12 @@ ANGLES: dict[str, str] = {
     "from there",
     "medium": "a much closer view of the main spot of this place: its main objects fill the middle of the picture, the "
     "background softly out of focus",
+    "high_angle": "a high view from above the main spot of this place, looking down at the ground, the layout of the "
+    "paths, tables and buildings clearly readable from above",
+    "close_detail": "a close-up of the most characteristic prop or corner of this place, filling the picture, the "
+    "surroundings softly out of focus behind it",
+    "wide_dolly": "a wide view pulled far back from the main spot of this place, the whole place and its surroundings "
+    "visible with open space in the foreground",
 }
 # Camera positions in the exact prompt format of the multiple-angles LoRA: <sks> azimuth elevation distance.
 POSES: dict[str, str] = {
@@ -37,6 +43,9 @@ POSES: dict[str, str] = {
     "side_left": "<sks> left side view eye-level shot wide shot",
     "side_right": "<sks> right side view eye-level shot wide shot",
     "medium": "<sks> front-left quarter view eye-level shot medium shot",
+    "high_angle": "<sks> front view high-angle shot wide shot",
+    "close_detail": "<sks> front-left quarter view eye-level shot close-up",
+    "wide_dolly": "<sks> front view eye-level shot wide shot",
 }
 
 
@@ -52,6 +61,9 @@ CAMERA_MOVES: dict[str, CameraMove] = {
     "side_left": CameraMove(zoom_from=1.0, zoom_to=1.08, focus=(0.35, 0.5)),
     "side_right": CameraMove(zoom_from=1.0, zoom_to=1.08, focus=(0.65, 0.5)),
     "medium": CameraMove(zoom_from=1.0, zoom_to=1.1, focus=(0.5, 0.55)),
+    "high_angle": CameraMove(zoom_from=1.0, zoom_to=1.1, focus=(0.5, 0.6)),  # slow crane-down feel
+    "close_detail": CameraMove(zoom_from=1.0, zoom_to=1.16, focus=(0.5, 0.5)),
+    "wide_dolly": CameraMove(zoom_from=1.12, zoom_to=1.0, focus=(0.5, 0.5)),  # dolly out
 }
 
 
@@ -72,7 +84,7 @@ def available_angles(location_id: str, exists: Callable[[str], bool]) -> list[st
 
 
 def compose_angle_sheet(root: Path, location_id: str, master: str) -> Path | None:
-    """3x2 contact sheet (master + 5 angles) once every angle exists."""
+    """3x3 contact sheet (master + 8 angles) once every angle exists."""
     paths = [root / master] + [root / angle_path(location_id, a) for a in ANGLES]
     if not all(p.exists() for p in paths):
         return None

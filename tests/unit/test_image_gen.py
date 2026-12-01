@@ -140,6 +140,9 @@ def test_character_prompts_are_3d_characters_in_real_world(bible) -> None:  # ty
             assert r.reference == cm.master_path(r.id)
     side = next(r for r in chars if r.id == "bac_truong_thon" and r.shot == "angle_profile_left")
     assert cm.ANGLES["profile_left"] in side.prompt and image_gen.HERO_BACKDROP not in side.prompt
+    assert "same relaxed neutral pose" in side.prompt
+    walk = next(r for r in chars if r.id == "bac_truong_thon" and r.shot == "angle_walk_cycle_side")
+    assert cm.ANGLE_POSES["walk_cycle_side"] in walk.prompt and "neutral pose" not in walk.prompt
     face = next(r for r in chars if r.id == "bac_truong_thon" and r.shot == "face_profile_right")
     assert cm.FACE_ANGLES["profile_right"] in face.prompt and "close-up" in face.prompt.lower()
     assert (face.width, face.height) == (1080, 1080)
@@ -353,7 +356,11 @@ class FakeBackend:
         self.calls.append(request.out_path)
         p = self.root / request.out_path
         p.parent.mkdir(parents=True, exist_ok=True)
-        Image.new("RGB", (64, 64), "green").save(p, format="PNG")
+        img = Image.new("RGB", (64, 64), "green")  # two tones: a real picture passes the blank/palette QC
+        for x in range(32, 64):
+            for y in range(64):
+                img.putpixel((x, y), (200, 40, 40))
+        img.save(p, format="PNG")
         return p
 
 
@@ -607,15 +614,25 @@ def test_httpx_client_post_empty_accepts_an_empty_reply() -> None:
 
 def test_angle_requests_use_the_qwen_camera_workflow(bible, root: Path) -> None:  # type: ignore[no-untyped-def]
     r = build_requests(bible, only="angles", ids=["ben_song_tam_ky"])[1]
+    fast = image_gen.camera_workflow(r, "vcu/master.png", image_gen.CameraModels(accurate=False))
+    fast_nodes = list(fast.values())
+    fast_loras = [n["inputs"]["lora_name"] for n in fast_nodes if n["class_type"] == "LoraLoaderModelOnly"]
+    assert any("multiple-angles" in x for x in fast_loras) and any("Lightning" in x for x in fast_loras)
+    fast_sampler = next(n for n in fast_nodes if n["class_type"] == "KSampler")["inputs"]
+    assert (fast_sampler["steps"], fast_sampler["cfg"]) == (4, 1.0)
+    # the official flow is the high-accuracy mode: no distillation, full sampling, real CFG + negative prompt
     wf = image_gen.camera_workflow(r, "vcu/master.png", image_gen.CameraModels())
     nodes = list(wf.values())
     kinds = [n["class_type"] for n in nodes]
     loras = [n["inputs"]["lora_name"] for n in nodes if n["class_type"] == "LoraLoaderModelOnly"]
-    assert any("multiple-angles" in x for x in loras) and any("Lightning" in x for x in loras)
+    assert any("multiple-angles" in x for x in loras) and not any("Lightning" in x for x in loras)
+    assert next(n for n in nodes if n["class_type"] == "LoraLoaderModelOnly")["inputs"]["strength_model"] == 1.0
+    texts = [n["inputs"]["prompt"] for n in nodes if n["class_type"] == "TextEncodeQwenImageEditPlus"]
+    assert texts[0] == r.prompt and "changed layout" in texts[1] and r.negative in texts[1]
     assert kinds.count("TextEncodeQwenImageEditPlus") == 2 and kinds.count("FluxKontextMultiReferenceLatentMethod") == 2
     assert next(n for n in nodes if n["class_type"] == "CLIPLoader")["inputs"]["type"] == "qwen_image"
     sampler = next(n for n in nodes if n["class_type"] == "KSampler")["inputs"]
-    assert (sampler["steps"], sampler["cfg"], sampler["seed"]) == (4, 1.0, r.seed)
+    assert (sampler["steps"], sampler["cfg"], sampler["seed"]) == (32, 4.0, r.seed)
     assert next(n for n in nodes if n["class_type"] == "LoadImage")["inputs"]["image"] == "vcu/master.png"
     assert "SaveImage" in kinds
     ref = root / str(r.reference)

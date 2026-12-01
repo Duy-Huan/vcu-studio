@@ -230,7 +230,24 @@ scripts/vcu-container.sh exec vcu lore commit --script output/ep_001/script.json
 scripts/vcu-container.sh exec vcu tiktok upload --video output/ep_001/ep_001_final.mp4 --caption "..." --dry-run
 ```
 
-Render thật mất ~15–25 phút/video trên RTX 3060 (JoyVASA chiếm phần lớn); tắt ComfyUI trước khi render.
+### Phim cốt truyện: storyboard trước, render sau, soát lỗi
+
+Mỗi câu thoại và `beat` khai báo một `shot`: `characters` (1–3, theo thứ tự trái → phải), `staging` (tiếng Anh, tả hành
+động), `framing` (`wide|two_shot|medium|close_up|over_shoulder`), `location`/`angle` tùy chọn, `take`.
+
+```bash
+scripts/vcu-container.sh exec vcu storyboard --script output/ep_002/script.json --out-dir output/ep_002
+# xem output/ep_002/storyboard/storyboard.png; shot sai: sửa staging, tăng take, chạy lại
+scripts/vcu-container.sh exec vcu render --script output/ep_002/script.json --out-dir output/ep_002
+scripts/vcu-container.sh exec vcu qc --out-dir output/ep_002   # chạy được cả khi đang render
+```
+
+- Video thật dựng bằng ComfyUI trên RTX 3060 mất khoảng 17–22 phút cho mỗi đoạn thoại, cả tập vài giờ.
+- Dựng tiếp bản dở: `vcu stage lipsync` rồi `vcu stage edit` (giữ audio cũ nên dùng lại clip đã xong).
+- Clip bị loại được in ngay (`RENDER rejected ...`) và ghi vào `render_status.jsonl`; cùng một lỗi chất lượng hai lần
+  liền thì dừng sớm.
+- `vcu qc` không tốn token: loại clip đen, thiếu độ dài, video mất tiếng; gắn cờ clip đứng hình, giật, lệch màu; mỗi
+  clip có một dải khung ở `qc/<clip>.png`. Công cụ **không phát hiện chắc việc nhân vật bị sai hình**, vẫn phải xem lại.
 
 ## Công đoạn 5: Sản xuất video bằng agy-cli (Google Antigravity)
 

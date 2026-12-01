@@ -23,7 +23,7 @@ from vcu_studio.core.lore_manager import LoreError, LoreManager
 from vcu_studio.core.runner import CommandError, Runner, SubprocessRunner
 from vcu_studio.core.script_models import EpisodeScript
 from vcu_studio.core.vram_guard import VramError
-from vcu_studio.engines import image_gen, news_scraper, video_editor, wardrobe
+from vcu_studio.engines import asset_qc, clip_qc, image_gen, news_scraper, video_editor, wardrobe
 from vcu_studio.engines.image_gen import ImageGenError, build_requests, generate_assets, write_prompt_pack
 from vcu_studio.engines.lipsync_engine import LipsyncError
 from vcu_studio.engines.pipeline import Pipeline, PipelineError, RenderResult, prepare_render
@@ -34,6 +34,8 @@ from vcu_studio.engines.script_builder import (
     script_to_commit,
     validate_and_save_script,
 )
+from vcu_studio.engines.storyboard import StoryboardError
+from vcu_studio.engines.talk_video import TalkVideoError
 from vcu_studio.engines.tiktok_uploader import auth_check
 from vcu_studio.engines.tts_engine import TtsError
 from vcu_studio.engines.video_editor import EditorError
@@ -266,6 +268,9 @@ def assets_generate(
         f"{len(results)} assets via {engine.name} ({resolved}): generated {made}, skipped {skipped}, "
         f"blocked {len(blocked)}"
     )
+    for r in results:
+        if r.warning:
+            say(f"QC warning {r.request.id}/{r.request.shot}: {r.warning}")
     waiting_scenes = sorted({r.request.id for r in blocked if r.request.kind == "angle"})
     if waiting_scenes:
         say(f"angles wait for their scene master (run --only scenes first): {' '.join(waiting_scenes)}")
@@ -299,6 +304,25 @@ def assets_locks() -> None:
         say("no locked characters yet")
     for cid, lock in locks.items():
         say(f"{cid}: {lock['master']} sha256 {lock['sha256'][:12]} locked {lock['locked_at']}")
+
+
+@assets_app.command("coverage")
+def assets_coverage() -> None:
+    """Every character pack and every location angle set: what exists, what is missing, what is blank."""
+    root = project_root()
+    try:
+        bible = LoreManager(root).load_bible()
+    except LoreError as exc:
+        raise fail(str(exc)) from exc
+    report = asset_qc.coverage_report(root, bible)
+    say(f"characters: {report.character_images}/{report.character_expected} images")
+    say(f"locations: {report.scene_images}/{report.scene_expected} images")
+    for path in report.missing:
+        say(f"MISSING {path}")
+    for path in report.blank:
+        say(f"BLANK {path}")
+    if not report.complete:
+        raise typer.Exit(1)
 
 
 @assets_app.command("check")
@@ -392,6 +416,8 @@ RENDER_ERRORS = (
     EditorError,
     CommandError,
     VramError,
+    StoryboardError,
+    TalkVideoError,
     OSError,
     ValueError,
 )
@@ -421,6 +447,35 @@ def render(
         _say_result(pipeline.render(parsed, target, episode))
     except RENDER_ERRORS as exc:
         raise fail(str(exc)) from exc
+
+
+@app.command()
+def storyboard(
+    script: Path = typer.Option(..., "--script", help="validated script JSON with a shot on every line"),
+    dry_run: bool = typer.Option(False, "--dry-run"),
+    out_dir: Path | None = typer.Option(None, "--out-dir"),
+) -> None:
+    """Compose the opening picture of every shot for the director to review (no video yet)."""
+    try:
+        pipeline, parsed, target, _ = _prepare(script, dry_run, out_dir)
+        board = pipeline.stage_storyboard(parsed, target)
+    except RENDER_ERRORS as exc:
+        raise fail(str(exc)) from exc
+    say(f"storyboard: {len(board.frames)} segments, {len(set(board.frames))} pictures -> {board.sheet}")
+
+
+@app.command()
+def qc(out_dir: Path = typer.Option(..., "--out-dir", help="episode output folder; works during a render too")) -> None:
+    """Check rendered clips without spending tokens; prints only what is worth opening."""
+    try:
+        report = clip_qc.check_episode(out_dir, SubprocessRunner())
+    except (clip_qc.ClipQcError, CommandError) as exc:
+        raise fail(str(exc)) from exc
+    for line in report.flagged():
+        say(line)
+    say(f"qc: {len(report.clips)} clips checked, {len(report.flagged())} flagged -> {out_dir / 'qc'}")
+    if not report.ok:
+        raise typer.Exit(1)
 
 
 @app.command()

@@ -47,7 +47,7 @@ def test_brief_basics(lore: LoreManager) -> None:
         "hài hước" in r and "ẩn dụ" in r and "dễ hiểu" in r and "trend thời sự" in r and "trong làng" in r
         for r in b.rules
     )
-    assert any("chuyển cảnh 1–2 lần" in r and "không xếp hàng ngang" in r for r in b.rules)
+    assert any("`shot`" in r and "không ép số lần" in r and "không xếp hàng ngang" in r for r in b.rules)
 
 
 def test_brief_structure_is_contiguous_and_fills_target(lore: LoreManager) -> None:

@@ -193,6 +193,11 @@ figure.diagram svg{display:block;max-width:100%;height:auto;margin:0 auto;color:
 <p><code>loudnorm I=-14:TP=-1.5:LRA=11</code> (chuẩn <strong>-14 LUFS</strong> của TikTok). Ambient/foley chọn theo địa điểm.</p>
 <ul><li><strong>Hình ảnh cuối:</strong> grade <code>huong_tra_&lt;season&gt;</code> + burn phụ đề, encode <code>h264_nvenc</code> (lùi <code>libx264</code> nếu không có GPU),</li></ul>
 <p><code>ffprobe</code> kiểm thời lượng; dưới 61s → xóa file và báo <code>DURATION_TOO_SHORT</code>.</p>
+<h3>Storyboard điện ảnh &amp; kiểm tra chất lượng clip</h3>
+<ul><li><strong><code>engines/storyboard.py</code>:</strong> kịch bản có <code>shot</code> thì mỗi đoạn mở đầu bằng ảnh riêng do Qwen-Image-Edit ghép từ master</li></ul>
+<p>đã khóa và bối cảnh; có contact sheet để duyệt; cache theo prompt + <code>take</code> + ảnh tham chiếu. Luồng khung nhóm Phantom-Wan chỉ còn cho kịch bản cũ không có <code>shot</code>.</p>
+<ul><li><strong><code>engines/clip_qc.py</code>:</strong> lấy mẫu 2 khung/giây. Trong lúc render, khung đen ở bất kỳ vị trí nào làm clip bị loại; mỗi</li></ul>
+<p>lần loại ghi <code>render_status.jsonl</code>, hai lần liền cùng loại lỗi thì dừng. <code>vcu qc</code> thêm kiểm tra độ dài, tiếng của video cuối (lỗi) và đứng hình, giật khung, lệch màu (cảnh báo). Ngưỡng đo trên clip thật; không đánh giá được danh tính nhân vật hay khẩu hình.</p>
 <h2 id="7-tiktok-publisher-bao-mat-phien-dang-nhap">7. TikTok Publisher &amp; bảo mật phiên đăng nhập</h2>
 <ul><li><code>engines/tiktok_uploader.py</code> bọc thư viện <code>tiktok-uploader</code> (Playwright Chromium headless), nạp cookie Netscape</li></ul>
 <p><code>data/tiktok_cookies.txt</code> (gitignore). <code>vcu tiktok auth-check</code> kiểm định dạng 7 cột, có <code>sessionid</code>/<code>sid_tt</code>, chưa hết hạn.</p>

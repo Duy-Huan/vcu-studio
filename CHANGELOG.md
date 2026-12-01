@@ -1,4 +1,12 @@
 # Changelog
+## [1.6.0] - 2026-12-01
+- **Storyboard điện ảnh (`vcu storyboard`):** mỗi shot có ảnh mở đầu riêng ghép từ master đã khóa + bối cảnh, duyệt
+  bằng contact sheet trước khi render; chuyển cảnh theo nội dung tập (bỏ kiểu sitcom và giới hạn 1–2 lần).
+- **Kiểm tra render không tốn token (`vcu qc`, `engines/clip_qc.py`):** loại clip đen ở bất kỳ khung nào, báo ngay và
+  ghi `render_status.jsonl` khi loại clip, dừng sớm khi cùng lỗi lặp lại, gắn cờ clip đứng hình/giật/lệch màu.
+- **Sửa lỗi video đen:** cảnh chỉ có một nhân vật nói dùng InfiniteTalk `single_speaker` thay vì mask rỗng.
+- **Asset:** cổng chất lượng ảnh, `vcu assets coverage`, thêm 3 pose nhân vật và 3 góc máy bối cảnh, chế độ góc máy
+  chính xác (32 bước).
 ## [1.5.0] - 2026-11-29
 - **Thư viện Trang phục dùng chung (`assets/wardrobe/`) & Cơ chế Event Overlays (`engines/wardrobe.py`, 0 token LLM, 0 GPU re-render, kích hoạt từ Tập 3+):**
   - Sinh sẵn bằng CPU **172 trang phục & phụ kiện nền trong suốt RGBA** gồm **12 overlay dùng chung toàn vũ trụ** (`assets/wardrobe/overlays/`) + **4 bộ đồ riêng phối màu theo phe/nhân vật cho toàn bộ 40 nhân vật (`40 × 4 = 160` bộ đồ `formal` / `rain` / `work` / `festival` trong `assets/wardrobe/characters/`)** kèm `assets/wardrobe/manifest.json`.

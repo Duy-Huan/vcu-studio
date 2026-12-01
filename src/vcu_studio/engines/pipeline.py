@@ -25,6 +25,7 @@ from vcu_studio.engines.image_gen import HttpxClient, resolve_season
 from vcu_studio.engines.lipsync_engine import LipsyncBackend
 from vcu_studio.engines.script_builder import validate_script
 from vcu_studio.engines.shot_director import ShotPlan, plan_shots
+from vcu_studio.engines.storyboard import Storyboard
 from vcu_studio.engines.talk_video import ComfyVideoClient, TalkVideoEngine
 from vcu_studio.engines.text_normalizer import load_pronunciations
 from vcu_studio.engines.tts_engine import TtsBackend, TtsResult
@@ -40,6 +41,7 @@ class PipelineError(Exception):
 class VideoTier(Protocol):
     # fmt: off
     def render(self, script: EpisodeScript, tts: TtsResult, bible: WorldBible, policy: DurationPolicy, work: Path) -> ShotPlan: ...
+    def storyboard(self, script: EpisodeScript, tts: TtsResult, bible: WorldBible, policy: DurationPolicy, work: Path) -> Storyboard: ...
     # fmt: on
 
 
@@ -130,6 +132,15 @@ class Pipeline:
         if not path.exists():
             raise PipelineError("tts stage has not run (missing tmp/tts.json)")
         return TtsResult.model_validate_json(path.read_text(encoding="utf-8"))
+
+    def stage_storyboard(self, script: EpisodeScript, out_dir: Path) -> Storyboard:
+        """Opening picture of every shot plus a contact sheet: reviewed and approved before any video is rendered."""
+        if self.deps.video is None:
+            raise PipelineError("a storyboard needs the real video engine (not a dry run)")
+        if not (out_dir / "tmp" / "tts.json").exists():
+            self.stage_tts(script, out_dir)
+        with self.deps.guard.stage("storyboard"):
+            return self.deps.video.storyboard(script, self._load_tts(out_dir), self.bible, self.cfg.duration, out_dir)
 
     def stage_lipsync(self, script: EpisodeScript, out_dir: Path) -> dict[int, Path]:
         tts = self._load_tts(out_dir)

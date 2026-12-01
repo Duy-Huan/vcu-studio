@@ -21,6 +21,7 @@ from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.models import Character, WorldBible
 from vcu_studio.engines import character_model as cm
 from vcu_studio.engines import scene_angles as sa
+from vcu_studio.engines.asset_qc import angle_problem
 from vcu_studio.engines.character_model import CharacterLockError
 from vcu_studio.engines.sign_painter import paint_sign
 
@@ -237,6 +238,10 @@ DEFAULT_FONTS = [
 ]
 
 
+ANGLE_ATTEMPTS = 3
+SEED_STEP = 1000
+
+
 class ImageGenError(Exception):
     pass
 
@@ -265,6 +270,7 @@ class GeneratedAsset(BaseModel):
     path: Path
     generated: bool
     blocked: bool = False  # derived from a master that is not locked yet
+    warning: str | None = None  # quality gate still failing after every re-roll
 
 
 class ImageBackend(Protocol):
@@ -381,8 +387,8 @@ def build_requests(
                     _derived(
                         c,
                         f"angle_{angle}",
-                        f"Turn the character to a {view}. Full body from the top of the head to the feet, same "
-                        f"relaxed neutral pose, {STUDIO_BACKDROP}.",
+                        f"Turn the character to a {view}. Full body from the top of the head to the feet, "
+                        f"{cm.ANGLE_POSES.get(angle, 'same relaxed neutral pose')}, {STUDIO_BACKDROP}.",
                         cm.part_path(c.id, "angle", angle),
                     )
                 )
@@ -693,10 +699,17 @@ class CameraModels(BaseModel):
     vae: str = "qwen_image_vae.safetensors"
     speed_lora: str = "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
     angle_lora: str = "qwen-image-edit-2511-multiple-angles-lora.safetensors"
+    # Official flow = high accuracy: no Lightning distillation, full sampling with real CFG and a negative prompt.
+    accurate: bool = True
+    accurate_steps: int = 32
+    accurate_cfg: float = 4.0
+
+
+CAMERA_NEGATIVE_EXTRA = "different building, changed layout, extra objects, missing objects, warped perspective"
 
 
 def camera_workflow(request: ImageRequest, image_name: str, models: CameraModels) -> dict[str, Any]:
-    """Move the virtual camera around the place in the uploaded picture."""
+    """Move the virtual camera around the place in the uploaded picture (Qwen-Image-Edit + multiple-angles LoRA)."""
 
     def node(class_type: str, **inputs: Any) -> dict[str, Any]:
         return {"class_type": class_type, "inputs": inputs}
@@ -711,37 +724,50 @@ def camera_workflow(request: ImageRequest, image_name: str, models: CameraModels
             reference_latents_method="index_timestep_zero",
         )
 
-    return {
-        "10": node("UNETLoader", unet_name=models.unet, weight_dtype="default"),
-        "13": node("LoraLoaderModelOnly", model=["10", 0], lora_name=models.speed_lora, strength_model=1.0),
-        "14": node("LoraLoaderModelOnly", model=["13", 0], lora_name=models.angle_lora, strength_model=0.9),
-        "15": node("ModelSamplingAuraFlow", model=["14", 0], shift=3.1),
-        "16": node("CFGNorm", model=["15", 0], strength=1.0),
-        "11": node("CLIPLoader", clip_name=models.clip, type="qwen_image"),
-        "12": node("VAELoader", vae_name=models.vae),
-        "20": node("LoadImage", image=image_name),
-        "21": node("FluxKontextImageScale", image=["20", 0]),
-        "6": text(request.prompt),
-        "7": text(""),
-        "23": method("6"),
-        "24": method("7"),
-        "5": node("EmptySD3LatentImage", width=request.gen_width, height=request.gen_height, batch_size=1),
-        "3": node(
-            "KSampler",
-            model=["16", 0],
-            positive=["23", 0],
-            negative=["24", 0],
-            latent_image=["5", 0],
-            seed=request.seed,
-            steps=4,
-            cfg=1.0,
-            sampler_name="euler",
-            scheduler="simple",
-            denoise=1.0,
-        ),
-        "8": node("VAEDecode", samples=["3", 0], vae=["12", 0]),
-        "9": node("SaveImage", filename_prefix="vcu", images=["8", 0]),
-    }
+    # fast mode distils the model into 4 steps; accurate mode samples fully, so the layout of the master is kept
+    angle_in = "10"
+    graph: dict[str, Any] = {"10": node("UNETLoader", unet_name=models.unet, weight_dtype="default")}
+    if not models.accurate:
+        graph["13"] = node("LoraLoaderModelOnly", model=[angle_in, 0], lora_name=models.speed_lora, strength_model=1.0)
+        angle_in = "13"
+    graph["14"] = node(
+        "LoraLoaderModelOnly",
+        model=[angle_in, 0],
+        lora_name=models.angle_lora,
+        strength_model=1.0 if models.accurate else 0.9,
+    )
+    negative = f"{request.negative}, {CAMERA_NEGATIVE_EXTRA}" if models.accurate else ""
+    graph.update(
+        {
+            "15": node("ModelSamplingAuraFlow", model=["14", 0], shift=3.1),
+            "16": node("CFGNorm", model=["15", 0], strength=1.0),
+            "11": node("CLIPLoader", clip_name=models.clip, type="qwen_image"),
+            "12": node("VAELoader", vae_name=models.vae),
+            "20": node("LoadImage", image=image_name),
+            "21": node("FluxKontextImageScale", image=["20", 0]),
+            "6": text(request.prompt),
+            "7": text(negative),
+            "23": method("6"),
+            "24": method("7"),
+            "5": node("EmptySD3LatentImage", width=request.gen_width, height=request.gen_height, batch_size=1),
+            "3": node(
+                "KSampler",
+                model=["16", 0],
+                positive=["23", 0],
+                negative=["24", 0],
+                latent_image=["5", 0],
+                seed=request.seed,
+                steps=models.accurate_steps if models.accurate else 4,
+                cfg=models.accurate_cfg if models.accurate else 1.0,
+                sampler_name="euler",
+                scheduler="simple",
+                denoise=1.0,
+            ),
+            "8": node("VAEDecode", samples=["3", 0], vae=["12", 0]),
+            "9": node("SaveImage", filename_prefix="vcu", images=["8", 0]),
+        }
+    )
+    return graph
 
 
 class ComfyUIBackend:
@@ -856,9 +882,18 @@ def generate_assets(
             results.append(GeneratedAsset(request=req, path=target, generated=False))
             continue
         path = backend.generate(req)
+        warning = None
+        if req.kind == "angle" and reference is not None:
+            # a camera angle must be a real picture of the same place: re-roll the seed when it drifted
+            warning = angle_problem(path, reference)
+            for attempt in range(1, ANGLE_ATTEMPTS):
+                if warning is None:
+                    break
+                path = backend.generate(req.model_copy(update={"seed": req.seed + attempt * SEED_STEP}))
+                warning = angle_problem(path, reference)
         if req.sign_text is not None:
             paint_sign(path, req.sign_text, DEFAULT_FONTS)
-        results.append(GeneratedAsset(request=req, path=path, generated=True))
+        results.append(GeneratedAsset(request=req, path=path, generated=True, warning=warning))
         if req.kind == "model":
             composed.add(req.id)
         if req.kind == "angle":

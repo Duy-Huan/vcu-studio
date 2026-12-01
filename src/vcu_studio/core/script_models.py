@@ -4,13 +4,33 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from vcu_studio.core.models import DebtChange
 
 Layer = Literal["hook", "banter", "twist", "post_credit"]
 LAYERS: tuple[Layer, ...] = ("hook", "banter", "twist", "post_credit")
-CameraAngle = Literal["low_angle", "reverse", "side_left", "side_right", "medium"]
+CameraAngle = Literal[
+    "low_angle", "reverse", "side_left", "side_right", "medium", "high_angle", "close_detail", "wide_dolly"
+]
+
+
+class CameraShot(BaseModel):
+    """One film shot of the storyboard: who is in frame (left to right), where, how it is framed and staged."""
+
+    characters: list[str] = Field(min_length=1, max_length=3)
+    staging: str = Field(min_length=1)  # blocking, props and acting in English
+    framing: Literal["wide", "two_shot", "medium", "close_up", "over_shoulder"] = "medium"
+    location: str | None = None  # None = the episode's main location
+    angle: CameraAngle | None = None  # which angle asset of that location is behind them
+    take: int = Field(default=0, ge=0)  # bump to ask for another version of this picture
+
+    @field_validator("characters")
+    @classmethod
+    def _each_once(cls, value: list[str]) -> list[str]:
+        if len(set(value)) != len(value):
+            raise ValueError("a character appears twice in the same shot")
+        return value
 
 
 class ActionBeat(BaseModel):
@@ -19,6 +39,7 @@ class ActionBeat(BaseModel):
     description: str = Field(min_length=1)  # what happens, in English: the video model follows it best
     seconds: float = Field(default=3.0, ge=2.0, le=6.0)
     angle: CameraAngle | None = None  # None = main camera
+    shot: CameraShot | None = None
 
 
 class DialogueLine(BaseModel):
@@ -30,6 +51,7 @@ class DialogueLine(BaseModel):
     action: str | None = None  # body action for image-to-video ("đập bàn đứng dậy"); default from emotion
     angle: CameraAngle | None = None  # optional camera angle switch for this spoken turn
     beat: ActionBeat | None = None
+    shot: CameraShot | None = None  # storyboard shot of this line (film style)
     # What each listener does during this line (character id -> English), written for the story, not rotated.
     reactions: dict[str, str] = Field(default_factory=dict)
 

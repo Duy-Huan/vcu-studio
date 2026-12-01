@@ -28,7 +28,7 @@ def _flow_files() -> str:
 def test_every_model_of_the_official_flow_is_downloadable() -> None:
     wanted: set[str] = set()
     for models in (KontextModels(), CameraModels(), CastModels(), TalkModels()):
-        wanted |= {v for v in models.model_dump().values() if v.endswith(".safetensors")}
+        wanted |= {v for v in models.model_dump().values() if str(v).endswith(".safetensors")}
     files = _flow_files()
     assert sorted(w for w in wanted if f"/{w}" not in files) == []
     assert StudioConfig().comfyui_checkpoint == "flux1-dev-fp8.safetensors" and "flux1-$variant-fp8" in SCRIPT

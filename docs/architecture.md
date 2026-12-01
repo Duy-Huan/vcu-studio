@@ -208,6 +208,16 @@ sequenceDiagram
 - **Hình ảnh cuối:** grade `huong_tra_<season>` + burn phụ đề, encode `h264_nvenc` (lùi `libx264` nếu không có GPU),
   `ffprobe` kiểm thời lượng; dưới 61s → xóa file và báo `DURATION_TOO_SHORT`.
 
+### Storyboard điện ảnh & kiểm tra chất lượng clip
+
+- **`engines/storyboard.py`:** kịch bản có `shot` thì mỗi đoạn mở đầu bằng ảnh riêng do Qwen-Image-Edit ghép từ master
+  đã khóa và bối cảnh; có contact sheet để duyệt; cache theo prompt + `take` + ảnh tham chiếu. Luồng khung nhóm
+  Phantom-Wan chỉ còn cho kịch bản cũ không có `shot`.
+- **`engines/clip_qc.py`:** lấy mẫu 2 khung/giây. Trong lúc render, khung đen ở bất kỳ vị trí nào làm clip bị loại; mỗi
+  lần loại ghi `render_status.jsonl`, hai lần liền cùng loại lỗi thì dừng. `vcu qc` thêm kiểm tra độ dài, tiếng của
+  video cuối (lỗi) và đứng hình, giật khung, lệch màu (cảnh báo). Ngưỡng đo trên clip thật; không đánh giá được danh
+  tính nhân vật hay khẩu hình.
+
 ## 7. TikTok Publisher & bảo mật phiên đăng nhập
 
 - `engines/tiktok_uploader.py` bọc thư viện `tiktok-uploader` (Playwright Chromium headless), nạp cookie Netscape
