@@ -9,11 +9,17 @@ from __future__ import annotations
 
 from typing import NamedTuple
 
-# Landmarks that carry the viewer from one zone to the next.
-GROVE = "the dense grove of giant leafless grey sua trees of Huong Tra village"
+# Landmarks that carry the viewer from one zone to the next. Only things a text-to-image model draws the same way every
+# time: a one-off building (a signature tower was tried) comes out different in every picture and breaks the illusion.
+GROVE = (
+    "the grove of old sua trees of Huong Tra village, with very thick gnarled dark grey trunks and wide spreading bare "
+    "limbs"
+)
 RIVER = "the wide calm dark-green Tam Ky river"
-TOWER = "one single slender blue-glass tower with a stepped crown, the only high-rise on the horizon"
-BRIDGE = "a weathered low concrete river bridge with plain square railings and old street lamps"
+BRIDGE = (
+    "a modern flat concrete beam road bridge: one straight horizontal deck resting on a few plain square concrete "
+    "columns, with a thin painted metal pipe railing"
+)
 
 NO_TEXT = "Any signs, banners and screens are blank or show plain coloured shapes, with no readable lettering"
 _COMMON_NEGATIVE = (
@@ -63,9 +69,9 @@ ZONES: dict[str, Zone] = {
     ),
     "new_city": Zone(
         "Khu đô thị mới Tam Kỳ",
-        "set in the new urban quarter of a small coastal Vietnamese provincial city, Tam Ky: mid-rise buildings, pale "
+        "set in the new urban quarter of a small coastal Vietnamese provincial city, Tam Ky: mostly three to five storey buildings, pale "
         "stone and glass, young street trees, motorbikes, humid tropical haze",
-        _COMMON_NEGATIVE + ", New York skyline, dense megacity, western street, snow",
+        _COMMON_NEGATIVE + ", skyscrapers, high-rise skyline, dense megacity, tv tower, western street, snow",
         outdoor=True,
         village_season=False,
     ),
@@ -115,7 +121,7 @@ PLACES: dict[str, Place] = {
         (
             "A showy garden villa just outside the village: a high wall with an open iron gate, a koi pond with stone "
             "edging, a carved dark-wood gazebo with a tea table, a polished black sedan on the paved drive, clipped "
-            f"ornamental trees, and beyond the wall {GROVE} with {TOWER} far away."
+            f"ornamental trees, and rising just beyond the wall {GROVE}."
         ),
     ),
     "nha_tro_tam_bay": Place(
@@ -139,7 +145,7 @@ PLACES: dict[str, Place] = {
         (
             "A deep narrow alley between two long rows of workers' rented rooms: identical painted doors, laundry strung "
             "overhead, old motorbikes leaning on the walls, buckets and small gas stoves outside the doors, and at the far "
-            f"end of the alley {TOWER} above a single bare sua tree."
+            "end of the alley a single old bare sua tree with a very thick gnarled trunk."
         ),
     ),
     "bai_dat_phan_lo_tam_ky": Place(
@@ -147,14 +153,15 @@ PLACES: dict[str, Place] = {
         (
             "An overgrown subdivided lot at the edge of town: rows of short concrete marker posts in tall wild grass, "
             "unfinished gravel roads, a torn faded billboard frame flapping in the evening wind, grazing ground puddles, "
-            f"{GROVE} on one side and {TOWER} on the other."
+            f"{GROVE} along one side and the river bank on the other."
         ),
     ),
     "cau_noi_huong_tra_hong_lu": Place(
         _B,
         (
-            f"{BRIDGE} crossing a branch of the river at sunset between two neighbourhoods, flickering lamps, thin evening "
-            f"mist on the water, on the near bank {GROVE}, on the far bank low new roofs and {TOWER}."
+            f"Seen from the grassy earthen river bank at a side angle at sunset: {BRIDGE}, stretching across a wide "
+            "natural river branch between two neighbourhoods, a few flickering street lamps on the deck, thin evening "
+            f"mist on the water, on the near bank {GROVE}, on the far bank banana clumps and low new roofs."
         ),
     ),
     "ben_cat_ven_song": Place(
@@ -194,7 +201,7 @@ PLACES: dict[str, Place] = {
         (
             "The long open colonnade of a government administration building: polished pale stone floor, heavy brown wooden "
             "office doors with blank name plates, tall stacks of paper files on benches, cold fluorescent tubes, arches "
-            f"opening onto a courtyard with young trees, {TOWER} and a faint far line of bare sua crowns."
+            "opening onto a courtyard with young trees and one old bare sua tree with a very thick gnarled trunk."
         ),
     ),
     "cong_truong_chuyen": Place(
@@ -202,15 +209,15 @@ PLACES: dict[str, Place] = {
         (
             "The grand modern gate of an elite high school on a new city street: a blank electronic banner board glowing in "
             "colour, shiny sedans parked beside old bicycles, a guard booth, young flame trees, "
-            f"{TOWER} behind the school and a few bare sua crowns left standing between the new buildings."
+            "old bare sua trees with very thick gnarled trunks left standing between the low new school buildings."
         ),
     ),
     "ca_phe_san_thuong": Place(
         _C,
         (
             "A rooftop cafe terrace at golden hour: rattan chairs, small round tables with iced coffee glasses, potted "
-            f"palms, a glass parapet, a wide view over the new quarter with {TOWER}, {RIVER} with its old bridge, and the "
-            f"small green island of {GROVE} far below."
+            f"palms, a glass parapet, a wide view over a quiet small town of two-storey red-tiled roofs, {RIVER} crossed by "
+            f"{BRIDGE}, and the bare grey crowns of the old sua grove beside the water."
         ),
     ),
     "tiem_cam_do_vay_nhanh": Place(
@@ -218,13 +225,13 @@ PLACES: dict[str, Place] = {
         (
             "The street front of a pawn and instant-loan shop at dusk: blinking neon tubes around a blank sign, walls "
             "plastered with plain coloured flyers, heavy steel bars in front of the cashier window, parked motorbikes on "
-            f"the pavement, and at the end of the street {TOWER} beside a lone bare sua tree."
+            "the pavement, and at the end of the street a lone old bare sua tree with a very thick gnarled trunk."
         ),
     ),
     "trung_tam_tai_chinh": Place(
         _I,
         (
-            f"The soaring futuristic lobby inside {TOWER}: polished white stone, tall glass walls looking out to the sea "
+            "The soaring futuristic lobby of a financial centre: polished white stone, tall glass walls looking out to the sea "
             "and the river mouth, long ticker panels showing only glowing green and red lines, sparse designer seating, "
             "extreme minimalism."
         ),
@@ -279,8 +286,8 @@ PLACES: dict[str, Place] = {
         _I,
         (
             "An underground data centre: two long rows of server racks with blue status lights, a cold raised floor, cable "
-            "trays, and in the middle a floating three-dimensional hologram map of the town showing a winding river, one "
-            "slender tower and a green grove of trees."
+            "trays, and in the middle a floating three-dimensional hologram map of the town showing a winding river, "
+            "a bridge and a green grove of trees."
         ),
     ),
 }
@@ -341,9 +348,9 @@ def map_markdown(names: dict[str, str]) -> str:
         "",
         "> Sinh từ `engines/tam_ky_map.py`, không sửa tay. Đây là địa lý hư cấu của phim, lấy cảm hứng từ Tam Kỳ.",
         "",
-        "Điểm mốc nối các vùng: lùm sưa cổ thụ của làng Hương Trà, sông Tam Kỳ, cây cầu bê tông cũ và **một** tòa "
-        "tháp kính xanh ở chân trời. Khi chuyển cảnh, ưu tiên đi theo các cặp liền kề bên dưới hoặc mở cảnh mới bằng "
-        "một góc rộng có điểm mốc.",
+        "Điểm mốc nối các vùng: lùm sưa cổ thụ gốc to của làng Hương Trà, sông Tam Kỳ và cầu bê tông phẳng; đô thị "
+        "là thị xã tỉnh lẻ nhà thấp tầng. Khi chuyển cảnh, ưu tiên đi theo các cặp liền kề bên dưới hoặc mở cảnh mới "
+        "bằng một góc rộng có điểm mốc.",
     ]
     for key, zone in ZONES.items():
         lines += ["", f"## {zone.title}", "", "| Bối cảnh | Mã | Đi liền với |", "|---|---|---|"]

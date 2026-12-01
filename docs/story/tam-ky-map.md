@@ -2,7 +2,7 @@
 
 > Sinh từ `engines/tam_ky_map.py`, không sửa tay. Đây là địa lý hư cấu của phim, lấy cảm hứng từ Tam Kỳ.
 
-Điểm mốc nối các vùng: lùm sưa cổ thụ của làng Hương Trà, sông Tam Kỳ, cây cầu bê tông cũ và **một** tòa tháp kính xanh ở chân trời. Khi chuyển cảnh, ưu tiên đi theo các cặp liền kề bên dưới hoặc mở cảnh mới bằng một góc rộng có điểm mốc.
+Điểm mốc nối các vùng: lùm sưa cổ thụ gốc to của làng Hương Trà, sông Tam Kỳ và cầu bê tông phẳng; đô thị là thị xã tỉnh lẻ nhà thấp tầng. Khi chuyển cảnh, ưu tiên đi theo các cặp liền kề bên dưới hoặc mở cảnh mới bằng một góc rộng có điểm mốc.
 
 ## Lõi làng Hương Trà
 

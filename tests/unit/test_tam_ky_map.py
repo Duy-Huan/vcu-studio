@@ -41,8 +41,11 @@ def test_each_zone_has_its_own_look_and_a_landmark_shared_across_zones() -> None
         assert image_gen.HUONG_TRA_LOOK not in request.prompt, loc_id
         assert ("sua" in request.prompt.lower()) or not zone.outdoor, loc_id  # the village grove is always in sight
         assert (image_gen.SEASON_LOOK["winter"] in request.prompt) == zone.village_season, loc_id
-    towers = [i for i in tk.PLACES if tk.TOWER in scenes[i].prompt]
-    assert {tk.zone_of(i) for i in towers} >= {"village_edge", "boundary_river", "new_city"}
+    for landmark in (tk.RIVER, tk.BRIDGE):
+        assert len({tk.zone_of(i) for i in tk.PLACES if landmark in scenes[i].prompt}) >= 1, landmark
+    shared = {tk.zone_of(i) for i in tk.PLACES if any(m in scenes[i].prompt for m in (tk.GROVE, tk.RIVER, tk.BRIDGE))}
+    assert shared >= {"village_edge", "boundary_river", "new_city", "city_interior"}
+    assert not any("tower" in scenes[i].prompt.split(tk.NO_TEXT)[0] for i in tk.PLACES)  # never drawn the same twice
 
 
 def test_neighbours_are_real_places_and_the_map_is_connected() -> None:
