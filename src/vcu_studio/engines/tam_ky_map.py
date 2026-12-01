@@ -53,7 +53,8 @@ ZONES: dict[str, Zone] = {
     "village_edge": Zone(
         "Rìa làng đang đô thị hóa",
         "set on the urbanising edge of Huong Tra village in Tam Ky, Quang Nam, Vietnam: narrow concrete lanes, low "
-        "brick and lime-washed houses next to newer two-storey houses with corrugated roofs, utility poles with tangled "
+        "brick and lime-washed houses next to newer two-storey houses with corrugated roofs, utility poles "
+        "with tangled "
         "wires, banana clumps and areca palms",
         _COMMON_NEGATIVE + ", dense skyscraper skyline, wide western highway, western suburb",
         outdoor=True,
@@ -69,7 +70,8 @@ ZONES: dict[str, Zone] = {
     ),
     "new_city": Zone(
         "Khu đô thị mới Tam Kỳ",
-        "set in the new urban quarter of a small coastal Vietnamese provincial city, Tam Ky: mostly three to five storey buildings, pale "
+        "set in the new urban quarter of a small coastal Vietnamese provincial city, Tam Ky: mostly three to "
+        "five storey buildings, pale "
         "stone and glass, young street trees, motorbikes, humid tropical haze",
         _COMMON_NEGATIVE + ", skyscrapers, high-rise skyline, dense megacity, tv tower, western street, snow",
         outdoor=True,
@@ -111,9 +113,7 @@ PLACES: dict[str, Place] = {
     "tram_carbon_vuon_cau": Place(
         _V,
         (
-            "A quiet village areca palm garden with tall slender trunks in rows, metal air sensors on thin poles, small "
-            "solar panels and thin cables strapped to the palms, a plain green sign board, a lime-washed house and the "
-            "crowns of giant ancient sua trees beyond the garden wall."
+            f"Inside a dense areca palm garden: many straight rows of tall thin ringed areca palm trunks with feathery green crowns fill the whole frame, small grey metal air sensor boxes strapped to several palm trunks with thin cables, two small solar panels on short posts between the rows, soft sandy soil, and far behind the palms {GROVE}."
         ),
     ),
     "biet_phu_cau_vu": Place(
@@ -151,9 +151,7 @@ PLACES: dict[str, Place] = {
     "bai_dat_phan_lo_tam_ky": Place(
         _E,
         (
-            "An overgrown subdivided lot at the edge of town: rows of short concrete marker posts in tall wild grass, "
-            "unfinished gravel roads, a torn faded billboard frame flapping in the evening wind, grazing ground puddles, "
-            f"{GROVE} along one side and the river bank on the other."
+            f"An empty subdivided land lot at the edge of town: dozens of short square white concrete boundary posts with red painted tops standing in neat grid rows across wild knee-high grass in the foreground, raw gravel tracks between the plots, a large rusty empty billboard frame with torn strips of faded cloth flapping in the evening wind, {GROVE} along one side and the river bank on the other."
         ),
     ),
     "cau_noi_huong_tra_hong_lu": Place(
@@ -175,9 +173,11 @@ PLACES: dict[str, Place] = {
     "tiem_cam_do_quan_thi": Place(
         _B,
         (
-            "A night-time pawn and quick-loan shop on the road at the foot of the old river bridge: a bright neon-framed "
-            "shopfront with a blank light box, a thick glass counter with steel bars, rows of pawned motorbikes, wet "
-            f"asphalt reflecting pink and green light, {BRIDGE} behind and the dark outline of {GROVE} across the river."
+            "Night at the foot of an old river bridge: a small ground-floor shop seen from outside, its open "
+            "front washed in pink and green neon tube light, plain bare painted walls above the doorway, a thick "
+            "glass counter with steel bars, a long row of parked motorbikes with paper tickets tied to the "
+            f"handlebars, wet asphalt reflecting the colours, and clearly visible right behind the shop {BRIDGE} "
+            f"with {GROVE} across the river."
         ),
     ),
     "san_khau_tu_thien_lang_tren": Place(
@@ -191,9 +191,7 @@ PLACES: dict[str, Place] = {
     "biet_phu_hong_lu": Place(
         _I,
         (
-            "The stately reception hall of a riverside mansion mixing old ironwood and modern design: a long carved wooden "
-            "tea table with a ceramic tea set, high-backed chairs, wooden lattice screens, a floor-to-ceiling window over "
-            f"a koi pond and {RIVER}, with {GROVE} small on the opposite bank, solemn low light."
+            f"The reception hall of a modern Vietnamese riverside villa: a long solid dark hardwood tea table with a plain ceramic tea set, simple high-backed wooden chairs, smooth bare teak wall panels, rattan lamps, tall potted areca palms, a wide floor-to-ceiling glass window over a koi pond and {RIVER}, with {GROVE} on the opposite bank, solemn low light."
         ),
     ),
     "khu_hanh_chinh_do_thi": Place(
@@ -207,9 +205,7 @@ PLACES: dict[str, Place] = {
     "cong_truong_chuyen": Place(
         _C,
         (
-            "The grand modern gate of an elite high school on a new city street: a blank electronic banner board glowing in "
-            "colour, shiny sedans parked beside old bicycles, a guard booth, young flame trees, "
-            "old bare sua trees with very thick gnarled trunks left standing between the low new school buildings."
+            "The front of an elite high school seen from the pavement: a wide four-storey cream-coloured school building with long open corridors and many classroom doors behind a tall closed wrought-iron school gate between two stone pillars, a flagpole in the paved schoolyard, shiny sedans parked beside old bicycles outside the gate, a small guard booth, and old bare sua trees with very thick gnarled trunks in front of the school."
         ),
     ),
     "ca_phe_san_thuong": Place(
@@ -223,17 +219,17 @@ PLACES: dict[str, Place] = {
     "tiem_cam_do_vay_nhanh": Place(
         _C,
         (
-            "The street front of a pawn and instant-loan shop at dusk: blinking neon tubes around a blank sign, walls "
-            "plastered with plain coloured flyers, heavy steel bars in front of the cashier window, parked motorbikes on "
-            "the pavement, and at the end of the street a lone old bare sua tree with a very thick gnarled trunk."
+            "A narrow ground-floor shop on a quiet provincial Vietnamese street at dusk: a half-raised steel "
+            "roller shutter, heavy steel bars in front of a small teller window, a glass case of old phones and "
+            "wristwatches, one plain red neon tube running along the edge of a bare striped awning, bare painted "
+            "wall above, parked motorbikes, and at the end of the street a lone old bare sua tree with a very "
+            "thick gnarled trunk."
         ),
     ),
     "trung_tam_tai_chinh": Place(
         _I,
         (
-            "The soaring futuristic lobby of a financial centre: polished white stone, tall glass walls looking out to the sea "
-            "and the river mouth, long ticker panels showing only glowing green and red lines, sparse designer seating, "
-            "extreme minimalism."
+            "A completely deserted soaring lobby of a new financial centre before opening hours: polished white stone floor and bare white stone walls, tall glass walls looking out to the sea and the river mouth, two long thin light strips glowing green and red, a few empty designer benches, extreme empty minimalism."
         ),
     ),
     "sanh_chung_cu_cao_cap": Place(
