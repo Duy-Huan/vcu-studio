@@ -65,6 +65,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3.10-venv
     && rm -rf build \
     && ln -s /root/.cache/vcu-models/joyvasa /opt/third_party/JoyVASA/pretrained_weights
 
+# google-colab-cli (render offload to Colab GPUs). It needs Python >= 3.12, so uv gives it a separate interpreter and
+# environment; keyrings.alt provides a keyring backend (the image has no OS keyring). Run it as `vcu-colab`.
+RUN python3.11 -m venv /opt/uv-venv && /opt/uv-venv/bin/pip install --no-cache-dir uv==0.5.31 \
+    && UV_TOOL_DIR=/opt/colab-tool UV_TOOL_BIN_DIR=/usr/local/bin UV_PYTHON_INSTALL_DIR=/opt/colab-python \
+       /opt/uv-venv/bin/uv tool install --no-cache --python 3.12 --with keyrings.alt==5.0.2 google-colab-cli==0.8.0
+COPY scripts/vcu-colab /usr/local/bin/vcu-colab
+
 WORKDIR /workspace/vcu-studio
 EXPOSE 8765 8766 8188
 CMD ["sleep", "infinity"]

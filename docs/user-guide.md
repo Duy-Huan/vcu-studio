@@ -249,6 +249,21 @@ scripts/vcu-container.sh exec vcu qc --out-dir output/ep_002   # chạy được
 - `vcu qc` không tốn token: loại clip đen, thiếu độ dài, video mất tiếng; gắn cờ clip đứng hình, giật, lệch màu; mỗi
   clip có một dải khung ở `qc/<clip>.png`. Công cụ **không phát hiện chắc việc nhân vật bị sai hình**, vẫn phải xem lại.
 
+### Google Colab (render thêm bằng GPU đám mây)
+
+Image đã có `google-colab-cli` 0.8.0, chạy qua `vcu-colab`. Đăng nhập một lần, trong terminal của bạn:
+
+```bash
+scripts/vcu-container.sh exec vcu-colab usage   # in ra đường link; đăng nhập Google rồi dán mã vào
+```
+
+- Token được cấp các quyền CLI yêu cầu, gồm `cloud-platform` (toàn bộ tài nguyên Google Cloud của tài khoản). Container
+  không có keyring nên token là **file văn bản thường**, chỉ chủ sở hữu đọc được, trong `/root/.cache/vcu-colab` (volume
+  cache, không nằm trong repo). Gỡ bằng `vcu-colab logout`.
+- Cần gói có đơn vị tính toán còn dương (Google AI Pro hoặc Colab Pro) để dùng điều khiển từ xa; xem
+  [FAQ của Colab](https://research.google.com/colaboratory/faq.html). Không dùng nhiều tài khoản để lách giới hạn.
+- Việc chia đoạn render sang Colab **chưa được tích hợp** vào pipeline.
+
 ## Công đoạn 5: Sản xuất video bằng agy-cli (Google Antigravity)
 
 1. Studio đã có sẵn skill `vcu-director` cho agy-cli; bật skill trong phiên (hoặc nhắc "dùng skill

@@ -172,6 +172,14 @@ scripts/vcu-container.sh exec vcu qc --out-dir output/ep_002   # chạy được
 <p>liền thì dừng sớm.</p>
 <ul><li><code>vcu qc</code> không tốn token: loại clip đen, thiếu độ dài, video mất tiếng; gắn cờ clip đứng hình, giật, lệch màu; mỗi</li></ul>
 <p>clip có một dải khung ở <code>qc/&lt;clip&gt;.png</code>. Công cụ <strong>không phát hiện chắc việc nhân vật bị sai hình</strong>, vẫn phải xem lại.</p>
+<h3>Google Colab (render thêm bằng GPU đám mây)</h3>
+<p>Image đã có <code>google-colab-cli</code> 0.8.0, chạy qua <code>vcu-colab</code>. Đăng nhập một lần, trong terminal của bạn:</p>
+<pre><code>scripts/vcu-container.sh exec vcu-colab usage   # in ra đường link; đăng nhập Google rồi dán mã vào</code></pre>
+<ul><li>Token được cấp các quyền CLI yêu cầu, gồm <code>cloud-platform</code> (toàn bộ tài nguyên Google Cloud của tài khoản). Container</li></ul>
+<p>không có keyring nên token là <strong>file văn bản thường</strong>, chỉ chủ sở hữu đọc được, trong <code>/root/.cache/vcu-colab</code> (volume cache, không nằm trong repo). Gỡ bằng <code>vcu-colab logout</code>.</p>
+<ul><li>Cần gói có đơn vị tính toán còn dương (Google AI Pro hoặc Colab Pro) để dùng điều khiển từ xa; xem</li></ul>
+<p><a href="https://research.google.com/colaboratory/faq.html">FAQ của Colab</a>. Không dùng nhiều tài khoản để lách giới hạn.</p>
+<ul><li>Việc chia đoạn render sang Colab <strong>chưa được tích hợp</strong> vào pipeline.</li></ul>
 <h2 id="cong-doan-5-san-xuat-video-bang-agy-cli-google-antigravity">Công đoạn 5: Sản xuất video bằng agy-cli (Google Antigravity)</h2>
 <ol><li>Studio đã có sẵn skill <code>vcu-director</code> cho agy-cli; bật skill trong phiên (hoặc nhắc "dùng skill vcu-director").</li><li>Kiểm tra MCP <code>vcu-studio</code> đã kết nối.</li><li>Prompt chuẩn để agy-cli gọi tuần tự các tool:</li></ol>
 <pre><code>Dùng skill vcu-director. Sản xuất 1 tập Anh em Vườn Cừa:
