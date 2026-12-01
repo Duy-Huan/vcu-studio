@@ -1,11 +1,14 @@
 # Changelog
 ## [Chưa phát hành]
+
+## [1.7.0] - 2026-12-02
 - Âm thanh: bỏ tiếng môi trường lặp và lớp ồn nền; tiếng đạo cụ chỉ phát theo `action`/`beat`, tối đa 3 mỗi tập.
 - 6 bộ trang phục thật cho mỗi nhân vật (Qwen-Image-Edit), video ưu tiên dùng thay cho lớp phủ phẳng cũ.
 - `vcu farm`: render nhiều tập với `--mode gpu|colab|parallel`, chia theo tập qua hàng đợi chung, đầu ra nằm ở máy
   local. `google-colab-cli` có trong image (`vcu-colab`). Đường chạy Colab thật chưa nghiệm thu.
 - Góc máy bối cảnh mặc định dùng lại Lightning 4 bước (nhanh hơn ~11 lần và giữ bố cục tốt hơn chế độ 32 bước).
-- 25 bối cảnh mới trên bản đồ Tam Kỳ, 29 nhân vật mới đã khóa, giọng cố định cho 30 nhân vật mới.
+- 25 bối cảnh mới trên bản đồ Tam Kỳ, 30 nhân vật mới đã khóa (đủ 40/40; master Bọ Cạp Tín Dụng được duyệt giữ nguyên, đầu còn giống thú tai tròn), giọng cố định cho 30 nhân vật mới.
+- Asset dựng trọn một lượt (chưa duyệt): 312 góc máy bối cảnh, 234 trang phục, 195 góc xoay nhân vật; bảng xem nhanh ở `assets/review/`.
 - Sửa lỗi bước ghép video cuối thất bại khi `--out-dir` là đường dẫn tương đối (`shots.txt` bị lặp đường dẫn).
 
 ## [1.6.0] - 2026-12-01
