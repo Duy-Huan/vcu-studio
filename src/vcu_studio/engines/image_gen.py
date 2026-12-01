@@ -718,8 +718,9 @@ class CameraModels(BaseModel):
     vae: str = "qwen_image_vae.safetensors"
     speed_lora: str = "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors"
     angle_lora: str = "qwen-image-edit-2511-multiple-angles-lora.safetensors"
-    # Official flow = high accuracy: no Lightning distillation, full sampling with real CFG and a negative prompt.
-    accurate: bool = True
+    # Default = 4-step Lightning. Measured on the RTX 3060: full sampling took ~10 min an angle (4 steps: ~52 s) and
+    # drifted further from the master (European buildings, a lost bridge in the side view).
+    accurate: bool = False
     accurate_steps: int = 32
     accurate_cfg: float = 4.0
 
