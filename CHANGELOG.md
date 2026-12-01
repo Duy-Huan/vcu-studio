@@ -1,5 +1,7 @@
 # Changelog
 ## [Chưa phát hành]
+- `vcu farm`: render nhiều tập với `--mode gpu|colab|parallel`, chia theo tập qua hàng đợi chung, đầu ra nằm ở máy
+  local. `google-colab-cli` có trong image (`vcu-colab`). Đường chạy Colab thật chưa nghiệm thu.
 - Góc máy bối cảnh mặc định dùng lại Lightning 4 bước (nhanh hơn ~11 lần và giữ bố cục tốt hơn chế độ 32 bước).
 - 25 bối cảnh mới trên bản đồ Tam Kỳ, 29 nhân vật mới đã khóa, giọng cố định cho 30 nhân vật mới.
 - Sửa lỗi bước ghép video cuối thất bại khi `--out-dir` là đường dẫn tương đối (`shots.txt` bị lặp đường dẫn).

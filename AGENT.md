@@ -65,6 +65,7 @@ Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry
   ruff check → ruff format --check → mypy → pytest unit/integration/regression.
 - Một test: `scripts/vcu-container.sh test tests/unit/test_duration_policy.py::test_x --no-cov` — `addopts` trong
   `pyproject.toml` ép `--cov-fail-under=100`, nên chạy lẻ mà không có `--no-cov` sẽ fail vì coverage.
+- Render nhiều tập: `vcu farm <ep_NNN...> --mode gpu|colab|parallel` (`--plan` để kiểm tra trước). Colab tốn đơn vị tính toán thật: không tự chạy `--mode colab|parallel` khi người dùng chưa yêu cầu.
 - CLI `vcu` (`src/vcu_studio/cli.py`): `vcu doctor`, `vcu script brief|validate`, `vcu render --script <file> [--dry-run]`,
   `vcu stage tts|lipsync|edit --script <file>`, `vcu lore commit`, `vcu tiktok upload`.
 - Studio (sản xuất): `scripts/vcu-container.sh studio build --output <dir>`, rồi `studio claude|agy|codex`. MCP và agent

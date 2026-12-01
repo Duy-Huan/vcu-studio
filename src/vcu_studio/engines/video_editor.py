@@ -307,15 +307,18 @@ class PassthroughAligner:
 class WhisperAligner:
     """faster-whisper (fp16) refines line timings; falls back to the TTS timeline if it cannot."""
 
-    def __init__(self, loader: Callable[[str], Any] = importlib.import_module, model_size: str = "small") -> None:
-        self.loader, self.model_size = loader, model_size
+    def __init__(
+        self, loader: Callable[[str], Any] = importlib.import_module, model_size: str = "small", device: str = "cuda"
+    ) -> None:
+        self.loader, self.model_size, self.device = loader, model_size, device
 
     def align(self, audio: Path, timeline: list[TimelineEntry]) -> list[TimelineEntry]:
         try:
             module = self.loader("faster_whisper")
         except ImportError:
             return timeline
-        model = module.WhisperModel(self.model_size, device="cuda", compute_type="float16")
+        compute = "float16" if self.device == "cuda" else "int8"
+        model = module.WhisperModel(self.model_size, device=self.device, compute_type=compute)
         segments, _ = model.transcribe(str(audio), language="vi")
         segs = list(segments)
         if len(segs) != len(timeline):

@@ -225,3 +225,19 @@ def test_concat_list_survives_a_relative_output_folder() -> None:
     # ffmpeg resolves relative entries against the list file's folder, which doubled the path
     entry = ve.build_concat_list([Path("output/ep_002/tmp/shot_000.mp4")])
     assert entry == f"file '{Path.cwd() / 'output/ep_002/tmp/shot_000.mp4'}'\n"
+
+
+@pytest.mark.parametrize(("device", "compute"), [("cuda", "float16"), ("cpu", "int8")])
+def test_whisper_can_run_on_the_cpu_while_the_card_renders(device: str, compute: str) -> None:
+    seen: dict[str, str] = {}
+
+    class Model:
+        def __init__(self, size: str, device: str, compute_type: str) -> None:
+            seen.update(device=device, compute=compute_type)
+
+        def transcribe(self, audio: str, language: str) -> tuple[list[object], None]:
+            return [], None
+
+    loader = lambda _name: type("M", (), {"WhisperModel": Model})  # noqa: E731
+    ve.WhisperAligner(loader, device=device).align(Path("a.wav"), [])
+    assert seen == {"device": device, "compute": compute}

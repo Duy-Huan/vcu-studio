@@ -218,6 +218,16 @@ sequenceDiagram
   video cuối (lỗi) và đứng hình, giật khung, lệch màu (cảnh báo). Ngưỡng đo trên clip thật; không đánh giá được danh
   tính nhân vật hay khẩu hình.
 
+### Render farm: GPU local + Google Colab
+
+- `engines/render_farm.py`: hàng đợi tập dùng chung, worker nào rảnh nhận tập kế; loại worker mất GPU, thử lại tập lỗi.
+- `engines/farm_setup.py`: kiểm tra mọi tập (giả lập setup cốt truyện trong bộ nhớ), tái dùng giọng khi lời thoại không
+  đổi (giữ cache clip), pipeline Colab không chạm card local.
+- `engines/colab_client.py`: `ColabVideoClient` cùng giao diện `VideoClient` với ComfyUI local, gọi `vcu-colab`
+  (new/upload/exec/download/stop); job chạy nền trên VM và được thăm dò, không giữ một lệnh `exec` 20 phút.
+- `engines/colab_worker.py`: file duy nhất tải lên VM (chỉ thư viện chuẩn): cài ComfyUI đúng commit, tải đúng model
+  workflow cần, chạy trên server chỉ nghe localhost.
+
 ## 7. TikTok Publisher & bảo mật phiên đăng nhập
 
 - `engines/tiktok_uploader.py` bọc thư viện `tiktok-uploader` (Playwright Chromium headless), nạp cookie Netscape
