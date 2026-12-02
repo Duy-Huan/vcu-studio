@@ -30,12 +30,14 @@ from vcu_studio.engines import (
     image_gen,
     news_scraper,
     render_farm,
+    season_poster,
     video_editor,
     wardrobe,
 )
 from vcu_studio.engines.image_gen import ImageGenError, build_requests, generate_assets, write_prompt_pack
 from vcu_studio.engines.lipsync_engine import LipsyncError
-from vcu_studio.engines.pipeline import Pipeline, PipelineError, RenderResult, prepare_render
+from vcu_studio.engines.pipeline import Pipeline, PipelineError, RenderResult, comfy_client, prepare_render
+from vcu_studio.engines.season_poster import PosterError
 from vcu_studio.engines.script_builder import (
     BriefError,
     build_director_brief,
@@ -472,6 +474,26 @@ def storyboard(
     except RENDER_ERRORS as exc:
         raise fail(str(exc)) from exc
     say(f"storyboard: {len(board.frames)} segments, {len(set(board.frames))} pictures -> {board.sheet}")
+
+
+@app.command()
+def poster(
+    season: str = typer.Option(..., "--season", help="season_NN: reads data/posters/season_NN.json"),
+    copy_to: Path | None = typer.Option(None, "--copy-to", help="also copy the pictures here (the Drive folder)"),
+) -> None:
+    """Make the 3-4 intro posters of a season (GTA loading-screen style) into output/posters/<season>/."""
+    root = project_root()
+    try:
+        bible = LoreManager(root, load_config(root).duration).load_bible()
+        client = comfy_client(load_config(root).comfyui_url)
+        try:
+            made = season_poster.generate(root, season, season_poster.load_specs(root, season), bible, client, copy_to)
+        finally:
+            client.free()
+    except (PosterError, StoryboardError, TalkVideoError) as exc:
+        raise fail(str(exc)) from exc
+    for file in made:
+        say(f"poster: {file}")
 
 
 @app.command()

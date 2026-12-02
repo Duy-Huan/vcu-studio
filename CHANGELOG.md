@@ -1,6 +1,12 @@
 # Changelog
 ## [Chưa phát hành]
 
+## [1.10.0] - 2026-12-02
+- **Poster mùa trong luồng chính thức:** `vcu poster --season season_NN [--copy-to DIR]` (`engines/season_poster.py`) dựng 3-4
+  poster intro kiểu màn hình tải GTA từ master đã khóa (hoặc bộ đồ `outfit`) và ảnh bối cảnh thật, danh sách ở
+  `data/posters/season_NN.json` (mùa 2 có sẵn). Ra `output/posters/season_NN/`, tùy chọn chép sang Drive; poster đã có
+  không vẽ lại. Không có chữ trên ảnh.
+
 ## [1.9.0] - 2026-12-02
 - **Trang phục trong storyboard:** nhân vật mặc bộ từ `assets/wardrobe/outfits/` (tự chọn theo sự kiện hoặc `wardrobe_overrides`)
   nay được mô tả trong prompt keyframe là "mặc đúng bộ trong ảnh" thay vì quần áo của master, nên không còn mâu thuẫn

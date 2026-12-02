@@ -88,11 +88,11 @@ def make_deps(cfg: StudioConfig, root: Path, runner: Runner, dry_run: bool) -> P
         fps=12 if dry_run else 30,
         video=None
         if dry_run or cfg.video_engine == "kenburns"
-        else TalkVideoEngine(root, _comfy_client(cfg.comfyui_url), runner),
+        else TalkVideoEngine(root, comfy_client(cfg.comfyui_url), runner),
     )
 
 
-def _comfy_client(url: str) -> ComfyVideoClient:
+def comfy_client(url: str) -> ComfyVideoClient:
     """Local ComfyUI gets a memory guard: it is restarted between two graphs when it holds too much host RAM."""
     guard = comfy_memory.guard_for(url)
     return ComfyVideoClient(url, HttpxClient(), before_run=guard.relieve if guard else None)

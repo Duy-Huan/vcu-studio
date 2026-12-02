@@ -460,3 +460,25 @@ def test_farm_command(ready: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(farm_setup, "build_workers", lambda *a, **k: [worker(False)])
     r = runner.invoke(app, ["farm", str(out), "--no-require-storyboard"])
     assert r.exit_code == 1 and "0/1 episodes done" in r.output and "no quota" in r.output
+
+
+def test_poster_command(ready: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    from tests.unit.test_talk_video import FakeClient
+
+    from vcu_studio.engines import season_poster
+
+    r = runner.invoke(app, ["poster", "--season", "season_77"])
+    assert r.exit_code == 1 and "no poster list" in r.output
+    client = FakeClient()
+    monkeypatch.setattr(cli, "comfy_client", lambda url: client)
+    monkeypatch.setattr(season_poster, "load_specs", lambda root, season: [])
+    seen: list[Path | None] = []
+
+    def fake(root: Path, season: str, specs: list[Any], bible: Any, c: Any, copy_to: Path | None = None) -> list[Path]:
+        seen.append(copy_to)
+        return [root / "output/posters/season_02/season_02_a.png"]
+
+    monkeypatch.setattr(season_poster, "generate", fake)
+    r = runner.invoke(app, ["poster", "--season", "season_02", "--copy-to", str(tmp_path / "drive")])
+    assert r.exit_code == 0 and "season_02_a.png" in r.output
+    assert seen == [tmp_path / "drive"] and client.freed == 1

@@ -179,6 +179,12 @@ scripts/vcu-container.sh exec vcu qc --out-dir output/ep_002   # chạy được
 <p>không có keyring nên token là <strong>file văn bản thường</strong>, chỉ chủ sở hữu đọc được, trong <code>/root/.cache/vcu-colab</code> (volume cache, không nằm trong repo). Gỡ bằng <code>vcu-colab logout</code>.</p>
 <ul><li>Cần gói có đơn vị tính toán còn dương (Google AI Pro hoặc Colab Pro) để dùng điều khiển từ xa; xem</li></ul>
 <p><a href="https://research.google.com/colaboratory/faq.html">FAQ của Colab</a>. Không dùng nhiều tài khoản để lách giới hạn.</p>
+<h3>Poster mùa cho intro (<code>vcu poster</code>)</h3>
+<pre><code>scripts/vcu-container.sh exec vcu poster --season season_02 --copy-to /mnt/gdrive/10_tiktok/anhemvuoncua/season_02/poster</code></pre>
+<ul><li>Danh sách poster của mùa nằm ở <code>data/posters/season_NN.json</code> (3-4 poster; mỗi poster: bối cảnh, 2-4 nhân vật, bộ đồ</li></ul>
+<p><code>outfit</code> tùy chọn, hành động). Ảnh vẽ kiểu màn hình tải GTA từ master đã khóa và ảnh bối cảnh thật, không có chữ (tiêu đề mùa ghép sau).</p>
+<ul><li>Kết quả: <code>output/posters/season_NN/season_NN_&lt;tên&gt;.png</code>; <code>--copy-to</code> chép thêm sang thư mục khác (Drive). Poster đã có</li></ul>
+<p>không bao giờ bị vẽ lại; muốn vẽ lại thì xóa file đó. Chạy khi GPU rảnh, không chạy cùng lúc với render.</p>
 <h3>Render nhiều tập song song (<code>vcu farm</code>)</h3>
 <pre><code># mỗi thư mục tên ep_NNN, có script.json và storyboard đã duyệt
 scripts/vcu-container.sh exec vcu farm output/ep_003 output/ep_004 output/ep_005 --mode parallel --plan  # chỉ kiểm tra

@@ -263,6 +263,18 @@ scripts/vcu-container.sh exec vcu-colab usage   # in ra đường link; đăng n
 - Cần gói có đơn vị tính toán còn dương (Google AI Pro hoặc Colab Pro) để dùng điều khiển từ xa; xem
   [FAQ của Colab](https://research.google.com/colaboratory/faq.html). Không dùng nhiều tài khoản để lách giới hạn.
 
+### Poster mùa cho intro (`vcu poster`)
+
+```bash
+scripts/vcu-container.sh exec vcu poster --season season_02 --copy-to /mnt/gdrive/10_tiktok/anhemvuoncua/season_02/poster
+```
+
+- Danh sách poster của mùa nằm ở `data/posters/season_NN.json` (3-4 poster; mỗi poster: bối cảnh, 2-4 nhân vật, bộ đồ
+  `outfit` tùy chọn, hành động). Ảnh vẽ kiểu màn hình tải GTA từ master đã khóa và ảnh bối cảnh thật, không có chữ (tiêu
+  đề mùa ghép sau).
+- Kết quả: `output/posters/season_NN/season_NN_<tên>.png`; `--copy-to` chép thêm sang thư mục khác (Drive). Poster đã có
+  không bao giờ bị vẽ lại; muốn vẽ lại thì xóa file đó. Chạy khi GPU rảnh, không chạy cùng lúc với render.
+
 ### Render nhiều tập song song (`vcu farm`)
 
 ```bash
