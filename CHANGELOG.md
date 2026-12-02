@@ -1,6 +1,10 @@
 # Changelog
 ## [Chưa phát hành]
 
+## [1.8.1] - 2026-12-02
+- RAM ComfyUI: đo thực tế `/free` đưa tiến trình từ 14,9 GB về 3 GB, nên cơ chế mới nhả model bằng `/free` trước, chỉ khởi động
+  lại khi `/free` không đủ.
+
 ## [1.8.0] - 2026-12-02
 - **Giải phóng RAM ComfyUI (`engines/comfy_memory.py`):** server ComfyUI giữ model trong RAM và phình dần (17,9 GB sau 3 ngày,
   hệ điều hành đã dừng một lượt render). Trước mỗi đồ thị GPU, nếu ComfyUI cục bộ giữ > 12 GB hoặc máy còn < 4 GB trống, nó
