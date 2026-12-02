@@ -19,13 +19,73 @@
         "cau_vu": "Stops turning pages and looks toward Quân's map",
         "ong_quan": "Keeps one finger on the transport estimate",
         "khi_kinh_can": "Pulls both documents closer"
+      },
+      "shot": {
+        "location_id": "phong_hop_tinh_gon",
+        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
+        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
+        "angle_asset": "assets/scenes/phong_hop_tinh_gon/medium.png",
+        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
+        "framing": "medium-wide, nhận diện không gian và vị trí các nhân vật",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "lao_luong",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "Giữ tư thế tự nhiên, hướng về nhân vật đang được đối thoại."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Stops turning pages and looks toward Quân's map"
+          },
+          {
+            "character_id": "ong_quan",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Keeps one finger on the transport estimate"
+          },
+          {
+            "character_id": "khi_kinh_can",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Pulls both documents closer"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giữ tương tác tự nhiên. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
       "character_id": "cau_vu",
       "text": "Đó là hai phương án đầu tư khác nhau, chưa phải quyết toán. Đừng thấy con số giống nhau đã vội kết luận.",
       "pause_after_sec": 0.4,
-      "emotion": "defensive"
+      "emotion": "defensive",
+      "shot": {
+        "location_id": "phong_hop_tinh_gon",
+        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
+        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
+        "angle_asset": "assets/scenes/phong_hop_tinh_gon/medium.png",
+        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
+        "framing": "medium-wide, nhận diện không gian và vị trí các nhân vật",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cau_vu",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "Giữ tư thế tự nhiên, hướng về nhân vật đang được đối thoại."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giữ tương tác tự nhiên. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "banter": [
@@ -38,6 +98,45 @@
         "cau_vu": "Taps the service-development section of his proposal",
         "lao_luong": "Checks whether the same road appears in both appendices",
         "khi_kinh_can": "Looks at the maintenance column"
+      },
+      "shot": {
+        "location_id": "phong_hop_tinh_gon",
+        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
+        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
+        "angle_asset": "assets/scenes/phong_hop_tinh_gon/medium.png",
+        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ong_quan",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "Giữ tư thế tự nhiên, hướng về nhân vật đang được đối thoại."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Taps the service-development section of his proposal"
+          },
+          {
+            "character_id": "lao_luong",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Checks whether the same road appears in both appendices"
+          },
+          {
+            "character_id": "khi_kinh_can",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Looks at the maintenance column"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giữ tương tác tự nhiên. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -50,6 +149,45 @@
         "ong_quan": "Does not look up, but circles the logistics route",
         "lao_luong": "Places a marker beside the duplicated estimate",
         "khi_kinh_can": "Turns the map toward the residential blocks"
+      },
+      "shot": {
+        "location_id": "phong_hop_tinh_gon",
+        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
+        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
+        "angle_asset": "assets/scenes/phong_hop_tinh_gon/side_left.png",
+        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "side_left",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cau_vu",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "Giữ tư thế tự nhiên, hướng về nhân vật đang được đối thoại."
+          },
+          {
+            "character_id": "ong_quan",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Does not look up, but circles the logistics route"
+          },
+          {
+            "character_id": "lao_luong",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Places a marker beside the duplicated estimate"
+          },
+          {
+            "character_id": "khi_kinh_can",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Turns the map toward the residential blocks"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giữ tương tác tự nhiên. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -61,6 +199,45 @@
         "cau_vu": "Searches the budget appendix and finds no matching line",
         "ong_quan": "Leans back, recognizing the omission",
         "khi_kinh_can": "Looks at the blank maintenance column"
+      },
+      "shot": {
+        "location_id": "phong_hop_tinh_gon",
+        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
+        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
+        "angle_asset": "assets/scenes/phong_hop_tinh_gon/medium.png",
+        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "lao_luong",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "Giữ tư thế tự nhiên, hướng về nhân vật đang được đối thoại."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Searches the budget appendix and finds no matching line"
+          },
+          {
+            "character_id": "ong_quan",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Leans back, recognizing the omission"
+          },
+          {
+            "character_id": "khi_kinh_can",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Looks at the blank maintenance column"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giữ tương tác tự nhiên. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -73,6 +250,45 @@
         "cau_vu": "Closes his proposal without defending it",
         "ong_quan": "Moves the logistics sheet aside",
         "lao_luong": "Underlines the missing maintenance budget"
+      },
+      "shot": {
+        "location_id": "phong_hop_tinh_gon",
+        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
+        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
+        "angle_asset": "assets/scenes/phong_hop_tinh_gon/reverse.png",
+        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "reverse",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "khi_kinh_can",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "Giữ tư thế tự nhiên, hướng về nhân vật đang được đối thoại."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Closes his proposal without defending it"
+          },
+          {
+            "character_id": "ong_quan",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Moves the logistics sheet aside"
+          },
+          {
+            "character_id": "lao_luong",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Underlines the missing maintenance budget"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giữ tương tác tự nhiên. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     }
   ],
@@ -86,6 +302,45 @@
         "ong_quan": "Nods once, still guarding his own allocation",
         "khi_kinh_can": "Writes down the need for public criteria",
         "lao_luong": "Points to the missing inventory"
+      },
+      "shot": {
+        "location_id": "phong_hop_tinh_gon",
+        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
+        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
+        "angle_asset": "assets/scenes/phong_hop_tinh_gon/medium.png",
+        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
+        "framing": "medium-wide, giữ rõ hành động kết và phản ứng của nhóm",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cau_vu",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "Giữ tư thế tự nhiên, hướng về nhân vật đang được đối thoại."
+          },
+          {
+            "character_id": "ong_quan",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Nods once, still guarding his own allocation"
+          },
+          {
+            "character_id": "khi_kinh_can",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Writes down the need for public criteria"
+          },
+          {
+            "character_id": "lao_luong",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Points to the missing inventory"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giữ tương tác tự nhiên. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -102,6 +357,45 @@
         "cau_vu": "Reads the list more carefully than the glossy proposal",
         "ong_quan": "Recognizes several sites near his transport route",
         "khi_kinh_can": "Places the list at the center of the map"
+      },
+      "shot": {
+        "location_id": "phong_hop_tinh_gon",
+        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
+        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
+        "angle_asset": "assets/scenes/phong_hop_tinh_gon/medium.png",
+        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
+        "framing": "medium-wide, giữ rõ hành động kết và phản ứng của nhóm",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "lao_luong",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "Giữ tư thế tự nhiên, hướng về nhân vật đang được đối thoại."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Reads the list more carefully than the glossy proposal"
+          },
+          {
+            "character_id": "ong_quan",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Recognizes several sites near his transport route"
+          },
+          {
+            "character_id": "khi_kinh_can",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "Places the list at the center of the map"
+          }
+        ],
+        "focus": "Lão Lương slides a small handwritten maintenance list across the polished meeting table; the list is longer than either proposal appendix",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     }
   ],
@@ -110,13 +404,55 @@
       "character_id": "khi_kinh_can",
       "text": "Tôi yêu cầu bổ sung danh mục duy tu và rà soát các khoản có nguy cơ tính trùng trước cuộc họp tới.",
       "pause_after_sec": 0.5,
-      "emotion": "decisive"
+      "emotion": "decisive",
+      "shot": {
+        "location_id": "phong_hop_tinh_gon",
+        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
+        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
+        "angle_asset": "assets/scenes/phong_hop_tinh_gon/medium.png",
+        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
+        "framing": "medium-wide, thiết lập tình huống nối sang tập tiếp theo",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "khi_kinh_can",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "Giữ tư thế tự nhiên, hướng về nhân vật đang được đối thoại."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giữ tương tác tự nhiên. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     },
     {
       "character_id": "lao_luong",
       "text": "Hai ông cứ chọn dự án lớn. Nhưng nhớ, cái cống nhỏ mà tắc thì cả khu phố cũng đứng hình.",
       "pause_after_sec": 0.5,
-      "emotion": "dry"
+      "emotion": "dry",
+      "shot": {
+        "location_id": "phong_hop_tinh_gon",
+        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
+        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
+        "angle_asset": "assets/scenes/phong_hop_tinh_gon/medium.png",
+        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
+        "framing": "medium-wide, thiết lập tình huống nối sang tập tiếp theo",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "lao_luong",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "Giữ tư thế tự nhiên, hướng về nhân vật đang được đối thoại."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giữ tương tác tự nhiên. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "easter_eggs": [
