@@ -1,0 +1,2438 @@
+{
+  "schema_version": "1.0",
+  "title": "Vườn Cừa — Location & Scene Bible",
+  "purpose": "Canonical scene/location descriptions for episode scripts. Episode JSON files join to this file through location_id.",
+  "asset_source": {
+    "branch": "main",
+    "commit": "4a3a14f4900b3fd4449d1f2556edc87f7b5b7a88",
+    "world_bible": "data/world_bible.json"
+  },
+  "rendering_rules": [
+    "Use the exact location_id from the episode JSON; do not substitute a visually similar location.",
+    "Use only the listed scene master and angle assets. All 39 locations below have a verified master, manifest, and eight angle images on the asset-source commit.",
+    "The scene master is an empty establishing background; characters are composited from their approved character model assets.",
+    "Do not invent scene objects or alter the architecture, layout, weather, time of day, or signage beyond what the approved scene image visibly contains.",
+    "Props mentioned in dialogue may appear only when they are already part of the approved scene or are separately confirmed assets; otherwise stage them as character-held props only if their existing character/prop asset supports them.",
+    "Keep screen direction and character positions consistent across angle changes; use close_detail only for details that are visibly present in the location asset."
+  ],
+  "locations": [
+    {
+      "id": "quan_tra_da_dau_ngo",
+      "name": "Quán Trà Đá Đầu Ngõ",
+      "description": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
+      "asset_master": "assets/scenes/quan_tra_da_dau_ngo.png",
+      "manifest": "assets/scenes/quan_tra_da_dau_ngo/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/quan_tra_da_dau_ngo/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/quan_tra_da_dau_ngo/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/quan_tra_da_dau_ngo/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/quan_tra_da_dau_ngo/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/quan_tra_da_dau_ngo/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/quan_tra_da_dau_ngo/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/quan_tra_da_dau_ngo/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/quan_tra_da_dau_ngo/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "tap_hoa_ba_tam",
+      "name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
+      "description": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
+      "asset_master": "assets/scenes/tap_hoa_ba_tam.png",
+      "manifest": "assets/scenes/tap_hoa_ba_tam/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/tap_hoa_ba_tam/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/tap_hoa_ba_tam/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/tap_hoa_ba_tam/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/tap_hoa_ba_tam/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/tap_hoa_ba_tam/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/tap_hoa_ba_tam/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/tap_hoa_ba_tam/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/tap_hoa_ba_tam/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "cong_lang_bang_tin",
+      "name": "Cổng Làng & Bảng Tin Văn Hóa",
+      "description": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
+      "asset_master": "assets/scenes/cong_lang_bang_tin.png",
+      "manifest": "assets/scenes/cong_lang_bang_tin/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/cong_lang_bang_tin/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/cong_lang_bang_tin/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/cong_lang_bang_tin/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/cong_lang_bang_tin/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/cong_lang_bang_tin/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/cong_lang_bang_tin/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/cong_lang_bang_tin/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/cong_lang_bang_tin/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "kho_livestream_be_na",
+      "name": "Kho Hàng Livestream Nhà Bé Na",
+      "description": "Căn phòng cải tạo từ nhà kho cũ, chất đầy thùng carton đóng hàng, đèn livestream sáng trưng và phông nền rèm hồng. Nơi Bé Na chốt đơn và tạo drama mạng xã hội.",
+      "asset_master": "assets/scenes/kho_livestream_be_na.png",
+      "manifest": "assets/scenes/kho_livestream_be_na/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/kho_livestream_be_na/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/kho_livestream_be_na/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/kho_livestream_be_na/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/kho_livestream_be_na/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/kho_livestream_be_na/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/kho_livestream_be_na/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/kho_livestream_be_na/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/kho_livestream_be_na/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "xuong_han_cu_ti",
+      "name": "Xưởng Cơ Khí Cu Tí",
+      "description": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
+      "asset_master": "assets/scenes/xuong_han_cu_ti.png",
+      "manifest": "assets/scenes/xuong_han_cu_ti/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/xuong_han_cu_ti/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/xuong_han_cu_ti/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/xuong_han_cu_ti/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/xuong_han_cu_ti/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/xuong_han_cu_ti/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/xuong_han_cu_ti/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/xuong_han_cu_ti/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/xuong_han_cu_ti/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "vuon_rau_thay_hung",
+      "name": "Vườn Thầy Hùng",
+      "description": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
+      "asset_master": "assets/scenes/vuon_rau_thay_hung.png",
+      "manifest": "assets/scenes/vuon_rau_thay_hung/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/vuon_rau_thay_hung/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/vuon_rau_thay_hung/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/vuon_rau_thay_hung/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/vuon_rau_thay_hung/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/vuon_rau_thay_hung/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/vuon_rau_thay_hung/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/vuon_rau_thay_hung/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/vuon_rau_thay_hung/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "bai_dat_quy_hoach_bo_de",
+      "name": "Bờ Đê / Khu Đất Quy Hoạch Cuối Làng",
+      "description": "Bãi đất trống cắm cọc bê tông phân lô nhìn ra cánh đồng hoàng hôn. Nơi Đen \"Đất Đai\" dắt khách đi xem đất ảo hoặc nơi cả xóm ra hóng gió \"chữa lành\" cuối tuần.",
+      "asset_master": "assets/scenes/bai_dat_quy_hoach_bo_de.png",
+      "manifest": "assets/scenes/bai_dat_quy_hoach_bo_de/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/bai_dat_quy_hoach_bo_de/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/bai_dat_quy_hoach_bo_de/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/bai_dat_quy_hoach_bo_de/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/bai_dat_quy_hoach_bo_de/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/bai_dat_quy_hoach_bo_de/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/bai_dat_quy_hoach_bo_de/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/bai_dat_quy_hoach_bo_de/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/bai_dat_quy_hoach_bo_de/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "quan_nhau_ven_song",
+      "name": "Quán Nhậu Ven Sông",
+      "description": "Quán nhậu bình dân sát bờ sông: bàn nhựa, két bia, nồi lẩu cá đồng, ốc hút, dây đèn bóng tròn treo trên cây bàng. Nơi \"dô dô\" mừng đơn hàng, giải sầu thất tình và nổ chuyện đất đai lúc chiều tối.",
+      "asset_master": "assets/scenes/quan_nhau_ven_song.png",
+      "manifest": "assets/scenes/quan_nhau_ven_song/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/quan_nhau_ven_song/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/quan_nhau_ven_song/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/quan_nhau_ven_song/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/quan_nhau_ven_song/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/quan_nhau_ven_song/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/quan_nhau_ven_song/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/quan_nhau_ven_song/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/quan_nhau_ven_song/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "quan_karaoke_xom",
+      "name": "Quán Karaoke Xóm",
+      "description": "Phòng karaoke gia đình cải tạo từ nhà cấp 4: đèn LED đổi màu, loa thùng to, TV màn hình lớn, ghế sofa da cũ và đĩa trái cây. Nơi cả xóm hát \"bolero\" tranh mic và cãi nhau vì điểm số.",
+      "asset_master": "assets/scenes/quan_karaoke_xom.png",
+      "manifest": "assets/scenes/quan_karaoke_xom/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/quan_karaoke_xom/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/quan_karaoke_xom/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/quan_karaoke_xom/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/quan_karaoke_xom/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/quan_karaoke_xom/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/quan_karaoke_xom/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/quan_karaoke_xom/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/quan_karaoke_xom/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "ben_song_tam_ky",
+      "name": "Bến Sông Tam Kỳ",
+      "description": "Bờ kè sông Tam Kỳ đầu làng: bến đò nhỏ, thuyền gỗ, lưới đánh cá phơi trên cọc tre, hàng cây đa rủ rễ xuống mặt nước. Nơi đi câu, hóng mát và tâm sự lúc hoàng hôn.",
+      "asset_master": "assets/scenes/ben_song_tam_ky.png",
+      "manifest": "assets/scenes/ben_song_tam_ky/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/ben_song_tam_ky/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/ben_song_tam_ky/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/ben_song_tam_ky/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/ben_song_tam_ky/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/ben_song_tam_ky/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/ben_song_tam_ky/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/ben_song_tam_ky/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/ben_song_tam_ky/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "cho_sang_huong_tra",
+      "name": "Chợ Sáng Hương Trà",
+      "description": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
+      "asset_master": "assets/scenes/cho_sang_huong_tra.png",
+      "manifest": "assets/scenes/cho_sang_huong_tra/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/cho_sang_huong_tra/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/cho_sang_huong_tra/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/cho_sang_huong_tra/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/cho_sang_huong_tra/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/cho_sang_huong_tra/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/cho_sang_huong_tra/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/cho_sang_huong_tra/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/cho_sang_huong_tra/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "quan_cafe_vong",
+      "name": "Quán Cà Phê Võng",
+      "description": "Quán cà phê võng dưới vườn cau: hàng võng xếp dưới mái lá, ly cà phê phin, TV chiếu bóng đá. Nơi trai làng nằm võng bàn chuyện thế sự và \"cày\" điện thoại.",
+      "asset_master": "assets/scenes/quan_cafe_vong.png",
+      "manifest": "assets/scenes/quan_cafe_vong/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/quan_cafe_vong/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/quan_cafe_vong/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/quan_cafe_vong/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/quan_cafe_vong/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/quan_cafe_vong/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/quan_cafe_vong/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/quan_cafe_vong/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/quan_cafe_vong/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "quan_mi_quang_com_ga",
+      "name": "Quán Mì Quảng & Cơm Gà",
+      "description": "Quán ăn sáng đặc sản Tam Kỳ: tô mì Quảng vàng ươm, đĩa cơm gà xé phay, bánh tráng nướng, rổ rau sống trên bàn gỗ. Nơi gặp nhau đầu ngày và bắt đầu mọi phi vụ.",
+      "asset_master": "assets/scenes/quan_mi_quang_com_ga.png",
+      "manifest": "assets/scenes/quan_mi_quang_com_ga/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/quan_mi_quang_com_ga/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/quan_mi_quang_com_ga/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/quan_mi_quang_com_ga/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/quan_mi_quang_com_ga/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/quan_mi_quang_com_ga/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/quan_mi_quang_com_ga/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/quan_mi_quang_com_ga/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/quan_mi_quang_com_ga/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "san_dinh_lang",
+      "name": "Sân Đình Làng",
+      "description": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
+      "asset_master": "assets/scenes/san_dinh_lang.png",
+      "manifest": "assets/scenes/san_dinh_lang/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/san_dinh_lang/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/san_dinh_lang/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/san_dinh_lang/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/san_dinh_lang/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/san_dinh_lang/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/san_dinh_lang/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/san_dinh_lang/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/san_dinh_lang/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "biet_phu_cau_vu",
+      "name": "Biệt Phủ Vườn Cậu Vũ",
+      "description": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+      "asset_master": "assets/scenes/biet_phu_cau_vu.png",
+      "manifest": "assets/scenes/biet_phu_cau_vu/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/biet_phu_cau_vu/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/biet_phu_cau_vu/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/biet_phu_cau_vu/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/biet_phu_cau_vu/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/biet_phu_cau_vu/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/biet_phu_cau_vu/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/biet_phu_cau_vu/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/biet_phu_cau_vu/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "nha_tro_tam_bay",
+      "name": "Nhà Trọ Gia Đình Nhập Cư",
+      "description": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
+      "asset_master": "assets/scenes/nha_tro_tam_bay.png",
+      "manifest": "assets/scenes/nha_tro_tam_bay/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/nha_tro_tam_bay/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/nha_tro_tam_bay/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/nha_tro_tam_bay/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/nha_tro_tam_bay/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/nha_tro_tam_bay/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/nha_tro_tam_bay/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/nha_tro_tam_bay/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/nha_tro_tam_bay/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "phong_vip_huong_bien",
+      "name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
+      "description": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
+      "asset_master": "assets/scenes/phong_vip_huong_bien.png",
+      "manifest": "assets/scenes/phong_vip_huong_bien/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/phong_vip_huong_bien/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/phong_vip_huong_bien/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/phong_vip_huong_bien/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/phong_vip_huong_bien/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/phong_vip_huong_bien/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/phong_vip_huong_bien/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/phong_vip_huong_bien/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/phong_vip_huong_bien/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "khu_hanh_chinh_do_thi",
+      "name": "Khu Hành Chính Đô Thị",
+      "description": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
+      "asset_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
+      "manifest": "assets/scenes/khu_hanh_chinh_do_thi/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/khu_hanh_chinh_do_thi/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/khu_hanh_chinh_do_thi/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/khu_hanh_chinh_do_thi/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/khu_hanh_chinh_do_thi/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/khu_hanh_chinh_do_thi/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/khu_hanh_chinh_do_thi/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/khu_hanh_chinh_do_thi/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/khu_hanh_chinh_do_thi/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "dai_loa_phuong",
+      "name": "Trường Quay \"Đài Loa Phường\"",
+      "description": "Trường quay truyền hình rực rỡ, phông nền LED sáng rực dòng chữ 'Tin Nóng Hạ Tầng', bàn phát thanh viên bóng loáng và dàn máy quay.",
+      "asset_master": "assets/scenes/dai_loa_phuong.png",
+      "manifest": "assets/scenes/dai_loa_phuong/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/dai_loa_phuong/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/dai_loa_phuong/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/dai_loa_phuong/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/dai_loa_phuong/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/dai_loa_phuong/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/dai_loa_phuong/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/dai_loa_phuong/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/dai_loa_phuong/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "san_bds_goc_da",
+      "name": "Sàn BĐS \"Gốc Đa\"",
+      "description": "Quán trà đá gốc đa làng phủ kín băng-rôn đỏ bán đất nền, bản đồ quy hoạch trải đầy bàn nhựa, thanh niên mặc vest đi dép tổ ong gọi nhau Chủ tịch.",
+      "asset_master": "assets/scenes/san_bds_goc_da.png",
+      "manifest": "assets/scenes/san_bds_goc_da/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/san_bds_goc_da/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/san_bds_goc_da/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/san_bds_goc_da/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/san_bds_goc_da/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/san_bds_goc_da/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/san_bds_goc_da/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/san_bds_goc_da/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/san_bds_goc_da/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "bai_dat_phan_lo_tam_ky",
+      "name": "Bãi Đất Phân Lô Rìa Tam Kỳ",
+      "description": "Bãi đất cỏ mọc um tùm cắm cọc bê tông chia lô, tấm biển quảng cáo ga tàu cao tốc rách phấp phới trong gió chiều.",
+      "asset_master": "assets/scenes/bai_dat_phan_lo_tam_ky.png",
+      "manifest": "assets/scenes/bai_dat_phan_lo_tam_ky/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/bai_dat_phan_lo_tam_ky/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/bai_dat_phan_lo_tam_ky/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/bai_dat_phan_lo_tam_ky/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/bai_dat_phan_lo_tam_ky/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/bai_dat_phan_lo_tam_ky/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/bai_dat_phan_lo_tam_ky/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/bai_dat_phan_lo_tam_ky/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/bai_dat_phan_lo_tam_ky/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "hoi_truong_toa_dam",
+      "name": "Hội Trường Tọa Đàm Doanh Nhân",
+      "description": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
+      "asset_master": "assets/scenes/hoi_truong_toa_dam.png",
+      "manifest": "assets/scenes/hoi_truong_toa_dam/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/hoi_truong_toa_dam/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/hoi_truong_toa_dam/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/hoi_truong_toa_dam/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/hoi_truong_toa_dam/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/hoi_truong_toa_dam/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/hoi_truong_toa_dam/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/hoi_truong_toa_dam/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/hoi_truong_toa_dam/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "phong_hop_tinh_gon",
+      "name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
+      "description": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
+      "asset_master": "assets/scenes/phong_hop_tinh_gon.png",
+      "manifest": "assets/scenes/phong_hop_tinh_gon/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/phong_hop_tinh_gon/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/phong_hop_tinh_gon/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/phong_hop_tinh_gon/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/phong_hop_tinh_gon/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/phong_hop_tinh_gon/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/phong_hop_tinh_gon/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/phong_hop_tinh_gon/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/phong_hop_tinh_gon/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "tram_hanh_chinh_so",
+      "name": "Trạm Hành Chính Số 1 Cửa",
+      "description": "Ki-ốt kính hiện đại đặt ngay sân làng với màn hình cảm ứng phát sáng, áp-phích mã QR và hàng dài các cụ chó mèo ngơ ngác xếp hàng quét mặt.",
+      "asset_master": "assets/scenes/tram_hanh_chinh_so.png",
+      "manifest": "assets/scenes/tram_hanh_chinh_so/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/tram_hanh_chinh_so/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/tram_hanh_chinh_so/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/tram_hanh_chinh_so/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/tram_hanh_chinh_so/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/tram_hanh_chinh_so/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/tram_hanh_chinh_so/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/tram_hanh_chinh_so/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/tram_hanh_chinh_so/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "trung_tam_tai_chinh",
+      "name": "Sảnh Trung Tâm Tài Chính Quốc Tế",
+      "description": "Sảnh tòa tháp kính tương lai nhìn ra biển, bảng điện tử chứng khoán chạy liên tục, nội thất tối giản đối lập cực đại với làng quê Vườn Cừa.",
+      "asset_master": "assets/scenes/trung_tam_tai_chinh.png",
+      "manifest": "assets/scenes/trung_tam_tai_chinh/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/trung_tam_tai_chinh/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/trung_tam_tai_chinh/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/trung_tam_tai_chinh/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/trung_tam_tai_chinh/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/trung_tam_tai_chinh/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/trung_tam_tai_chinh/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/trung_tam_tai_chinh/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/trung_tam_tai_chinh/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "tram_carbon_vuon_cau",
+      "name": "Trạm Đo Tín Chỉ Carbon Vườn Cau",
+      "description": "Vườn cau thôn quê mộc mạc bị gắn đầy cảm biến không khí kim loại, tấm pin mặt trời và biển hiệu 'Net Zero' châm biếm trò thương mại hóa bóng mát.",
+      "asset_master": "assets/scenes/tram_carbon_vuon_cau.png",
+      "manifest": "assets/scenes/tram_carbon_vuon_cau/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/tram_carbon_vuon_cau/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/tram_carbon_vuon_cau/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/tram_carbon_vuon_cau/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/tram_carbon_vuon_cau/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/tram_carbon_vuon_cau/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/tram_carbon_vuon_cau/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/tram_carbon_vuon_cau/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/tram_carbon_vuon_cau/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "quan_com_chi_bay",
+      "name": "Quán Cơm Bình Dân Chị Bảy",
+      "description": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
+      "asset_master": "assets/scenes/quan_com_chi_bay.png",
+      "manifest": "assets/scenes/quan_com_chi_bay/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/quan_com_chi_bay/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/quan_com_chi_bay/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/quan_com_chi_bay/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/quan_com_chi_bay/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/quan_com_chi_bay/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/quan_com_chi_bay/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/quan_com_chi_bay/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/quan_com_chi_bay/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "day_tro_cong_nhan",
+      "name": "Dãy Trọ Công Nhân Ngõ Sâu",
+      "description": "Con hẻm nhỏ hai bên dãy phòng trọ san sát, dây phơi quần áo giăng ngang đầu, xe máy cũ dựng sát tường, phản ánh đời sống cơm áo gạo tiền chân thực.",
+      "asset_master": "assets/scenes/day_tro_cong_nhan.png",
+      "manifest": "assets/scenes/day_tro_cong_nhan/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/day_tro_cong_nhan/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/day_tro_cong_nhan/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/day_tro_cong_nhan/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/day_tro_cong_nhan/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/day_tro_cong_nhan/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/day_tro_cong_nhan/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/day_tro_cong_nhan/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/day_tro_cong_nhan/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "phong_thanh_tra_kin",
+      "name": "Phòng Hỏi Cung / Thanh Tra Kín",
+      "description": "Phòng họp thanh tra tối giản lạnh lẽo: một bóng đèn trần rọi thẳng xuống bàn kim loại, cặp hồ sơ niêm phong đỏ dày cộp, bóng đổ căng thẳng.",
+      "asset_master": "assets/scenes/phong_thanh_tra_kin.png",
+      "manifest": "assets/scenes/phong_thanh_tra_kin/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/phong_thanh_tra_kin/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/phong_thanh_tra_kin/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/phong_thanh_tra_kin/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/phong_thanh_tra_kin/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/phong_thanh_tra_kin/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/phong_thanh_tra_kin/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/phong_thanh_tra_kin/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/phong_thanh_tra_kin/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "sanh_chung_cu_cao_cap",
+      "name": "Sảnh Chung Cư Cao Cấp Sát Vách Làng",
+      "description": "Sảnh chung cư lát đá cẩm thạch sáng bóng, cổng từ an ninh, cây cảnh cắt tỉa — qua cửa kính lớn nhìn thẳng xuống rặng tre xanh Làng Vườn Cừa.",
+      "asset_master": "assets/scenes/sanh_chung_cu_cao_cap.png",
+      "manifest": "assets/scenes/sanh_chung_cu_cao_cap/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/sanh_chung_cu_cao_cap/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/sanh_chung_cu_cao_cap/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/sanh_chung_cu_cao_cap/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/sanh_chung_cu_cao_cap/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/sanh_chung_cu_cao_cap/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/sanh_chung_cu_cao_cap/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/sanh_chung_cu_cao_cap/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/sanh_chung_cu_cao_cap/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "cong_truong_chuyen",
+      "name": "Cổng Trường Chuyên Siêu Đô Thị",
+      "description": "Cổng trường hiện đại giăng băng-rôn điện tử rực rỡ, xe sang đưa đón học sinh đỗ san sát cạnh những chiếc xe đạp cà tàng.",
+      "asset_master": "assets/scenes/cong_truong_chuyen.png",
+      "manifest": "assets/scenes/cong_truong_chuyen/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/cong_truong_chuyen/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/cong_truong_chuyen/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/cong_truong_chuyen/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/cong_truong_chuyen/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/cong_truong_chuyen/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/cong_truong_chuyen/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/cong_truong_chuyen/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/cong_truong_chuyen/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "trung_tam_du_lieu_ngam",
+      "name": "Trung Tâm Dữ Liệu Ngầm (Server Room)",
+      "description": "Phòng máy chủ tương lai sáng ánh đèn xanh lam, siêu máy tính chạy rì rầm và bản đồ hologram 3D toàn bộ siêu đô thị.",
+      "asset_master": "assets/scenes/trung_tam_du_lieu_ngam.png",
+      "manifest": "assets/scenes/trung_tam_du_lieu_ngam/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/trung_tam_du_lieu_ngam/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/trung_tam_du_lieu_ngam/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/trung_tam_du_lieu_ngam/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/trung_tam_du_lieu_ngam/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/trung_tam_du_lieu_ngam/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/trung_tam_du_lieu_ngam/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/trung_tam_du_lieu_ngam/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/trung_tam_du_lieu_ngam/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "tiem_cam_do_vay_nhanh",
+      "name": "Tiệm Cầm Đồ & Tài Chính Nhanh",
+      "description": "Mặt tiền tiệm cầm đồ nhấp nháy đèn neon, dán kín tờ rơi 'Vay siêu tốc', song sắt kiên cố sau quầy thu ngân.",
+      "asset_master": "assets/scenes/tiem_cam_do_vay_nhanh.png",
+      "manifest": "assets/scenes/tiem_cam_do_vay_nhanh/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/tiem_cam_do_vay_nhanh/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/tiem_cam_do_vay_nhanh/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/tiem_cam_do_vay_nhanh/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/tiem_cam_do_vay_nhanh/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/tiem_cam_do_vay_nhanh/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/tiem_cam_do_vay_nhanh/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/tiem_cam_do_vay_nhanh/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/tiem_cam_do_vay_nhanh/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "ca_phe_san_thuong",
+      "name": "Quán Cà Phê Sân Thượng View Toàn Cảnh",
+      "description": "Quán cà phê tầng thượng tòa nhà cao tầng nhìn bao quát cả siêu đô thị lấp lánh lẫn ốc đảo xanh Làng Vườn Cừa nhỏ bé bên dưới.",
+      "asset_master": "assets/scenes/ca_phe_san_thuong.png",
+      "manifest": "assets/scenes/ca_phe_san_thuong/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/ca_phe_san_thuong/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/ca_phe_san_thuong/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/ca_phe_san_thuong/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/ca_phe_san_thuong/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/ca_phe_san_thuong/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/ca_phe_san_thuong/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/ca_phe_san_thuong/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/ca_phe_san_thuong/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "biet_phu_hong_lu",
+      "name": "Biệt Phủ Hồng Lư (Phòng Phán Xử)",
+      "description": "Nội thất biệt phủ Hồng Lư kết hợp gỗ lim cổ điển và kiến trúc hiện đại: bàn trà gỗ dài chạm khắc uy nghi, cửa kính nhìn ra hồ cá koi, không khí trang nghiêm. Nơi Ông Quân họp gia tộc và phân xử.",
+      "asset_master": "assets/scenes/biet_phu_hong_lu.png",
+      "manifest": "assets/scenes/biet_phu_hong_lu/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/biet_phu_hong_lu/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/biet_phu_hong_lu/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/biet_phu_hong_lu/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/biet_phu_hong_lu/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/biet_phu_hong_lu/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/biet_phu_hong_lu/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/biet_phu_hong_lu/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/biet_phu_hong_lu/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "ben_cat_ven_song",
+      "name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
+      "description": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
+      "asset_master": "assets/scenes/ben_cat_ven_song.png",
+      "manifest": "assets/scenes/ben_cat_ven_song/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/ben_cat_ven_song/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/ben_cat_ven_song/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/ben_cat_ven_song/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/ben_cat_ven_song/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/ben_cat_ven_song/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/ben_cat_ven_song/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/ben_cat_ven_song/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/ben_cat_ven_song/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "tiem_cam_do_quan_thi",
+      "name": "Tiệm Cầm Đồ \"Quân Thị 24/7\"",
+      "description": "Mặt tiền tiệm cầm đồ tài chính nhanh ngay tuyến đường ranh giới rực đèn LED neon, quầy kính kiên cố. Nơi châm biếm bẫy nợ chéo giữa hai làng.",
+      "asset_master": "assets/scenes/tiem_cam_do_quan_thi.png",
+      "manifest": "assets/scenes/tiem_cam_do_quan_thi/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/tiem_cam_do_quan_thi/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/tiem_cam_do_quan_thi/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/tiem_cam_do_quan_thi/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/tiem_cam_do_quan_thi/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/tiem_cam_do_quan_thi/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/tiem_cam_do_quan_thi/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/tiem_cam_do_quan_thi/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/tiem_cam_do_quan_thi/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "cau_noi_huong_tra_hong_lu",
+      "name": "Cây Cầu Nối Hương Trà – Hồng Lư",
+      "description": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
+      "asset_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
+      "manifest": "assets/scenes/cau_noi_huong_tra_hong_lu/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/cau_noi_huong_tra_hong_lu/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/cau_noi_huong_tra_hong_lu/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/cau_noi_huong_tra_hong_lu/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/cau_noi_huong_tra_hong_lu/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/cau_noi_huong_tra_hong_lu/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/cau_noi_huong_tra_hong_lu/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/cau_noi_huong_tra_hong_lu/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/cau_noi_huong_tra_hong_lu/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    },
+    {
+      "id": "san_khau_tu_thien_lang_tren",
+      "name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
+      "description": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
+      "asset_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
+      "manifest": "assets/scenes/san_khau_tu_thien_lang_tren/manifest.json",
+      "available_angles": [
+        {
+          "id": "wide_dolly",
+          "path": "assets/scenes/san_khau_tu_thien_lang_tren/wide_dolly.png"
+        },
+        {
+          "id": "medium",
+          "path": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png"
+        },
+        {
+          "id": "close_detail",
+          "path": "assets/scenes/san_khau_tu_thien_lang_tren/close_detail.png"
+        },
+        {
+          "id": "low_angle",
+          "path": "assets/scenes/san_khau_tu_thien_lang_tren/low_angle.png"
+        },
+        {
+          "id": "high_angle",
+          "path": "assets/scenes/san_khau_tu_thien_lang_tren/high_angle.png"
+        },
+        {
+          "id": "reverse",
+          "path": "assets/scenes/san_khau_tu_thien_lang_tren/reverse.png"
+        },
+        {
+          "id": "side_left",
+          "path": "assets/scenes/san_khau_tu_thien_lang_tren/side_left.png"
+        },
+        {
+          "id": "side_right",
+          "path": "assets/scenes/san_khau_tu_thien_lang_tren/side_right.png"
+        }
+      ],
+      "character_crop_regions": {
+        "left": [
+          40,
+          760,
+          520,
+          1560
+        ],
+        "center": [
+          300,
+          700,
+          780,
+          1560
+        ],
+        "right": [
+          560,
+          760,
+          1040,
+          1560
+        ]
+      },
+      "continuity_note": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them."
+    }
+  ]
+}
