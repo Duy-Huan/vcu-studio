@@ -8,6 +8,7 @@ the contact sheet before any video is rendered; `take` asks for another version 
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -73,10 +74,31 @@ def validate_shot(shot: CameraShot, script: EpisodeScript, bible: WorldBible) ->
     return location
 
 
-def keyframe_prompt(shot: CameraShot, characters: list[str], bible: WorldBible, picture_of_scene: int) -> str:
+def without_clothes(appearance: str) -> str:
+    """The species and props of a description, minus its clothes (an outfit picture shows those instead)."""
+    return re.sub(r",? wearing .*?(?=, holding |$)", "", appearance)
+
+
+def keyframe_prompt(
+    shot: CameraShot,
+    characters: list[str],
+    bible: WorldBible,
+    picture_of_scene: int,
+    dressed: set[str] | frozenset[str] = frozenset(),
+) -> str:
+    """`dressed`: characters whose picture is a wardrobe outfit, so the words must not describe other clothes."""
     by_id = {c.id: c for c in bible.characters}
+
+    def who_is(n: int, cid: str, side: str) -> str:
+        if cid in dressed:
+            return (
+                f"The character of Picture {n} ({without_clothes(appearance_of(by_id[cid]))}) is {side}, wearing "
+                f"exactly the clothes shown in Picture {n}."
+            )
+        return f"The character of Picture {n} ({appearance_of(by_id[cid])}) is {side}."
+
     who = " ".join(
-        f"The character of Picture {n} ({appearance_of(by_id[cid])}) is {side}."
+        who_is(n, cid, side)
         for n, (cid, side) in enumerate(zip(characters, _sides(len(characters)), strict=True), start=1)
     )
     return (
@@ -86,8 +108,10 @@ def keyframe_prompt(shot: CameraShot, characters: list[str], bible: WorldBible, 
     )
 
 
-def add_character_prompt(shot: CameraShot, character_id: str, bible: WorldBible) -> str:
+def add_character_prompt(shot: CameraShot, character_id: str, bible: WorldBible, dressed: bool = False) -> str:
     newcomer = appearance_of(next(c for c in bible.characters if c.id == character_id))
+    if dressed:
+        newcomer = f"{without_clothes(newcomer)}, wearing exactly the clothes shown in Picture 2"
     return (
         f"Add the character of Picture 2 ({newcomer}) on the right side of Picture 1, naturally taking part in the "
         f"action: {shot.staging}. Keep the characters, place, framing and light of Picture 1 unchanged. {KEEP} Each "

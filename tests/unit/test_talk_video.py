@@ -192,6 +192,22 @@ def test_cast_references(setup) -> None:  # type: ignore[no-untyped-def]
     assert ei.value.code == "CAST_TOO_LARGE"
 
 
+def test_one_outfit_for_the_whole_episode_whatever_the_shot_place(setup, tmp_path) -> None:  # type: ignore[no-untyped-def]
+    bible, script, _ = setup
+    for cid in script.characters:
+        picture = tmp_path / "assets" / "wardrobe" / "outfits" / cid / "work.png"
+        picture.parent.mkdir(parents=True)
+        picture.write_bytes(b"x")
+    whole = script.model_copy(
+        update={"location_id": "phong_thanh_tra_kin"}
+    )  # an inspection place: everyone in work clothes
+    shot = script.model_copy(update={"characters": script.characters[:1]})  # one shot, framed in another place
+    alone = tv.cast_references(shot, bible, root=tmp_path, episode=5)
+    assert alone[0] == tv.master_path(script.characters[0])  # decided per shot, the same person would change clothes
+    same = tv.cast_references(shot, bible, root=tmp_path, episode=5, wardrobe_script=whole)
+    assert same[0] == f"assets/wardrobe/outfits/{script.characters[0]}/work.png"
+
+
 def test_prompts_describe_gestures_for_the_whole_group(setup) -> None:  # type: ignore[no-untyped-def]
     bible, script, tts = setup
     segs = tv.plan_segments(script, tts.timeline, P).segments
