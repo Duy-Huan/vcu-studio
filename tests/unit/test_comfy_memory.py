@@ -28,7 +28,14 @@ def fake_proc(root: Path, rss_kb: int, avail_kb: int, pid: int = 7) -> Path:
     return proc
 
 
-def guard(proc: Path, calls: list[Any], alive: bool = True, dies: bool = True, **kw: Any) -> cm.MemoryGuard:
+def guard(
+    proc: Path, calls: list[Any], alive: bool = True, dies: bool = True, free_to_kb: int | None = None, **kw: Any
+) -> cm.MemoryGuard:
+    def free(url: str) -> None:
+        calls.append(("free", url))
+        if free_to_kb is not None:
+            (proc / "7" / "status").write_text(f"VmRSS: {free_to_kb} kB\n")
+
     def kill(pid: int, sig: int) -> None:
         calls.append(("kill", pid, sig))
         if sig == signal.SIGTERM and dies:
@@ -43,6 +50,7 @@ def guard(proc: Path, calls: list[Any], alive: bool = True, dies: bool = True, *
         kill=kill,
         spawn=lambda argv, cwd: calls.append(("spawn", argv, cwd.name)),
         alive=lambda url: alive,
+        free=free,
         sleep=lambda _s: None,
         say=lambda line: calls.append(("say", line)),
         **kw,
@@ -66,8 +74,15 @@ def test_bloated_server_is_restarted(tmp_path: Path) -> None:
     g = guard(fake_proc(tmp_path, 18_000_000, 20_000_000), calls)
     assert g.relieve() is True
     kinds = [c[0] for c in calls]
-    assert kinds == ["say", "kill", "spawn"]
-    assert calls[2][1] == ["python", "main.py", "--port", "8188"] and calls[2][2] == "comfy"
+    assert kinds == ["say", "free", "say", "kill", "spawn"]  # /free did not help, so the server was restarted
+    assert calls[4][1] == ["python", "main.py", "--port", "8188"] and calls[4][2] == "comfy"
+
+
+def test_free_is_enough_when_it_gives_the_memory_back(tmp_path: Path) -> None:
+    calls: list[Any] = []
+    g = guard(fake_proc(tmp_path, 15_000_000, 20_000_000), calls, free_to_kb=3_000_000)
+    assert g.relieve() is True
+    assert [c[0] for c in calls] == ["say", "free"]  # no kill, no spawn
 
 
 def test_squeezed_machine_restarts_a_big_server_only(tmp_path: Path) -> None:
@@ -108,6 +123,19 @@ def test_default_helpers(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
         subprocess.run(["sleep", "0.1"], check=True)
     assert (tmp_path / "log" / "c.log").read_text().strip() == "hi"
     cm._say("note")
+    sent: list[Any] = []
+
+    class Reply:
+        def read(self) -> bytes:
+            return b""
+
+    def record(req: Any, timeout: float) -> Reply:
+        sent.append(req)
+        return Reply()
+
+    monkeypatch.setattr(urllib.request, "urlopen", record)
+    cm._free("http://x")
+    assert sent[0].full_url == "http://x/free" and b"unload_models" in sent[0].data
 
     class Ok:
         def __enter__(self) -> "Ok":
