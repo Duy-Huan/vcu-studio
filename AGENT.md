@@ -47,7 +47,8 @@ Adapter phần cứng/ngoài (CUDA, FFmpeg, Playwright, RSS, ComfyUI) đi qua Pr
 ## 4b. Flow MCP Hands-On cho Agent sản xuất tập mới (Season 2–3)
 1. Đọc resources: `vcu://bible/characters`, `vcu://bible/locations`, `vcu://state/lore`, `vcu://config/current`.
 2. `fetch_vn_trending_news` → `analyze_news_for_satire` → `plan_episode_story` → `get_dialogue_guide`.
-3. Viết `EpisodeScript` (61–90s, ~190–220 từ, tối đa 4 nhân vật/cảnh; phong cách **hài hước + trào phúng trực diện kiểu *Số Đỏ / Chí Phèo***, ăn ngay không ẩn ý vòng vo; đủ `sources`, `fact_basis`, `reactions`, **mỗi câu thoại và `beat` có `shot`**: phim cốt truyện 3D, hành động khớp hoàn cảnh, chuyển cảnh theo nội dung (cùng hoặc khác địa điểm), không ép số lần; trả setup cũ & cài `new_setup`).
+3. **Nguồn kịch bản chuẩn là nhánh `stories`** (`stories/season_XX/ep_NNN.json`); `output/ep_NNN/script.json` chỉ là sản phẩm dựng. Trước mỗi tập: `git fetch`, lấy JSON từ `origin/stories`, ghi commit, đồng bộ thoại/nhân vật/địa điểm/hành động, chỉ thêm `shot` và `wardrobe_overrides`; dùng lại ảnh storyboard/clip của shot không đổi.
+   Viết `EpisodeScript` (61–90s, ~190–220 từ, tối đa 4 nhân vật/cảnh; phong cách **hài hước + trào phúng trực diện kiểu *Số Đỏ / Chí Phèo***, ăn ngay không ẩn ý vòng vo; đủ `sources`, `fact_basis`, `reactions`, **mỗi câu thoại và `beat` có `shot`**: phim cốt truyện 3D, hành động khớp hoàn cảnh, chuyển cảnh theo nội dung (cùng hoặc khác địa điểm), không ép số lần; trả setup cũ & cài `new_setup`).
    **Âm thanh:** không tiếng môi trường (chim, gió, sông). Chỉ viết tiếng động vào `action`/`beat` khi hành động đó thật sự cần nghe (đập bàn, ghế gãy, điện thoại rung, xe máy, rót trà, hàn, báo tiền về); tối đa 3 tiếng một tập.
 4. `review_script_craft` (≥ 70) → `save_and_validate_script` → `vcu storyboard` (**xem và duyệt contact sheet trước khi tốn GPU**; shot sai thì sửa `staging`, tăng `take`) → `produce_episode_video` + `get_job_status` (không chạy 2 job GPU cùng lúc). Trong lúc render và sau khi xong chạy `vcu qc --out-dir <thư mục tập>`; chỉ mở dải khung của clip bị gắn cờ, rồi xem lướt cả video trước khi phát hành.
 5. `commit_episode_lore` (từ chối ≤ 60s) → `upload_to_tiktok` (mặc định `private`, luôn có `--dry-run`, bật nhãn AI) → commit tiến độ lên nhánh `stories`.
@@ -66,6 +67,7 @@ Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry
   ruff check → ruff format --check → mypy → pytest unit/integration/regression.
 - Một test: `scripts/vcu-container.sh test tests/unit/test_duration_policy.py::test_x --no-cov` — `addopts` trong
   `pyproject.toml` ép `--cov-fail-under=100`, nên chạy lẻ mà không có `--no-cov` sẽ fail vì coverage.
+- RAM: `engines/comfy_memory.py` tự khởi động lại ComfyUI cục bộ giữa hai đồ thị khi nó giữ > 12 GB (hoặc máy < 4 GB trống); đừng tự giữ một server ComfyUI chạy nhiều ngày.
 - Render nhiều tập: `vcu farm <ep_NNN...> --mode gpu|colab|parallel` (`--plan` để kiểm tra trước). Colab tốn đơn vị tính toán thật: không tự chạy `--mode colab|parallel` khi người dùng chưa yêu cầu.
 - CLI `vcu` (`src/vcu_studio/cli.py`): `vcu doctor`, `vcu script brief|validate`, `vcu render --script <file> [--dry-run]`,
   `vcu stage tts|lipsync|edit --script <file>`, `vcu lore commit`, `vcu tiktok upload`.

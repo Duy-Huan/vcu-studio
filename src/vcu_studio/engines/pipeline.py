@@ -20,7 +20,7 @@ from vcu_studio.core.runner import Runner
 from vcu_studio.core.script_models import DialogueLine, EpisodeScript
 from vcu_studio.core.voice_profiles import load_profiles, timbre_filter
 from vcu_studio.core.vram_guard import STAGE_MB, NullProbe, NvmlProbe, VramGuard, default_release
-from vcu_studio.engines import lipsync_engine, sfx_synth, tts_engine, video_editor
+from vcu_studio.engines import comfy_memory, lipsync_engine, sfx_synth, tts_engine, video_editor
 from vcu_studio.engines.image_gen import HttpxClient, resolve_season
 from vcu_studio.engines.lipsync_engine import LipsyncBackend
 from vcu_studio.engines.script_builder import validate_script
@@ -88,8 +88,14 @@ def make_deps(cfg: StudioConfig, root: Path, runner: Runner, dry_run: bool) -> P
         fps=12 if dry_run else 30,
         video=None
         if dry_run or cfg.video_engine == "kenburns"
-        else TalkVideoEngine(root, ComfyVideoClient(cfg.comfyui_url, HttpxClient()), runner),
+        else TalkVideoEngine(root, _comfy_client(cfg.comfyui_url), runner),
     )
+
+
+def _comfy_client(url: str) -> ComfyVideoClient:
+    """Local ComfyUI gets a memory guard: it is restarted between two graphs when it holds too much host RAM."""
+    guard = comfy_memory.guard_for(url)
+    return ComfyVideoClient(url, HttpxClient(), before_run=guard.relieve if guard else None)
 
 
 class Pipeline:

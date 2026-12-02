@@ -1,6 +1,12 @@
 # Changelog
 ## [Chưa phát hành]
 
+## [1.8.0] - 2026-12-02
+- **Giải phóng RAM ComfyUI (`engines/comfy_memory.py`):** server ComfyUI giữ model trong RAM và phình dần (17,9 GB sau 3 ngày,
+  hệ điều hành đã dừng một lượt render). Trước mỗi đồ thị GPU, nếu ComfyUI cục bộ giữ > 12 GB hoặc máy còn < 4 GB trống, nó
+  được khởi động lại giữa hai đồ thị (an toàn vì đầu vào nằm trên đĩa). Chỉ áp dụng cho ComfyUI chạy trên máy này.
+- Quy tắc: `stories` là nguồn kịch bản chuẩn; `output/` chỉ là sản phẩm dựng (ghi trong AGENT.md).
+
 ## [1.7.0] - 2026-12-02
 - Âm thanh: bỏ tiếng môi trường lặp và lớp ồn nền; tiếng đạo cụ chỉ phát theo `action`/`beat`, tối đa 3 mỗi tập.
 - 6 bộ trang phục thật cho mỗi nhân vật (Qwen-Image-Edit), video ưu tiên dùng thay cho lớp phủ phẳng cũ.
