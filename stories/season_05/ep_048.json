@@ -23,7 +23,46 @@
         "be_na": "khẽ nhíu mày, vẻ băn khoăn không giấu. Mọi chú ý chuyển về micro và phản ứng của người đứng trước máy quay.",
         "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Khoảnh khắc ngập ngừng khiến không khí trường quay mất tự nhiên."
       },
-      "angle": "medium"
+      "angle": "medium",
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium-wide, nhận diện không gian và vị trí các nhân vật",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "giơ micro sát mặt Bé Na, phía sau là đèn trường quay"
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "khẽ gõ ngón tay, chờ đối phương nói hết. Mọi chú ý chuyển về micro và phản ứng của người đứng trước máy quay."
+          },
+          {
+            "character_id": "be_na",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "khẽ nhíu mày, vẻ băn khoăn không giấu. Mọi chú ý chuyển về micro và phản ứng của người đứng trước máy quay."
+          },
+          {
+            "character_id": "cu_ti",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ngừng tay, nhìn sang với vẻ châm biếm. Khoảnh khắc ngập ngừng khiến không khí trường quay mất tự nhiên."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giơ micro sát mặt Bé Na, phía sau là đèn trường quay. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "banter": [
@@ -39,6 +78,45 @@
         "ba_cong_do": "mím môi, cố giữ nụ cười trước tình huống ngoài kịch bản. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng.",
         "cau_vu": "đưa mắt sang người đang bị nhắc tên, khóe miệng vẫn cười. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao.",
         "cu_ti": "lắc đầu cười khô trước màn diễn. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "be_na",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "nhìn tờ kịch bản rồi ngước lên hỏi thật"
+          },
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "mím môi, cố giữ nụ cười trước tình huống ngoài kịch bản. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "đưa mắt sang người đang bị nhắc tên, khóe miệng vẫn cười. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+          },
+          {
+            "character_id": "cu_ti",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "lắc đầu cười khô trước màn diễn. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: nhìn tờ kịch bản rồi ngước lên hỏi thật. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -53,6 +131,45 @@
         "cau_vu": "nheo mắt thoáng chốc rồi lập tức lấy lại vẻ điềm nhiên. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng.",
         "be_na": "ngước nhìn người lớn, vẻ tò mò chân thật. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng.",
         "cu_ti": "nhếch mép, khoanh tay trước ngực. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "chỉnh lại cổ áo Bé Na"
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nheo mắt thoáng chốc rồi lập tức lấy lại vẻ điềm nhiên. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng."
+          },
+          {
+            "character_id": "be_na",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ngước nhìn người lớn, vẻ tò mò chân thật. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng."
+          },
+          {
+            "character_id": "cu_ti",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nhếch mép, khoanh tay trước ngực. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: chỉnh lại cổ áo Bé Na. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -67,6 +184,45 @@
         "ba_cong_do": "nhìn sang Cậu Vũ để dò ý. Khoảnh khắc ngập ngừng khiến không khí trường quay mất tự nhiên.",
         "cau_vu": "nheo mắt thoáng chốc rồi lập tức lấy lại vẻ điềm nhiên. Mọi chú ý chuyển về micro và phản ứng của người đứng trước máy quay.",
         "be_na": "ngước nhìn người lớn, vẻ tò mò chân thật. Mọi chú ý chuyển về micro và phản ứng của người đứng trước máy quay."
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cu_ti",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đứng cạnh chân máy, cầm chiếc kìm hàn"
+          },
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nhìn sang Cậu Vũ để dò ý. Khoảnh khắc ngập ngừng khiến không khí trường quay mất tự nhiên."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nheo mắt thoáng chốc rồi lập tức lấy lại vẻ điềm nhiên. Mọi chú ý chuyển về micro và phản ứng của người đứng trước máy quay."
+          },
+          {
+            "character_id": "be_na",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ngước nhìn người lớn, vẻ tò mò chân thật. Mọi chú ý chuyển về micro và phản ứng của người đứng trước máy quay."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đứng cạnh chân máy, cầm chiếc kìm hàn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -81,6 +237,45 @@
         "ba_cong_do": "siết micro, vẻ sốt ruột tăng lên. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng.",
         "be_na": "chớp mắt ngạc nhiên, chờ lời giải thích. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng.",
         "cu_ti": "đưa mắt nhìn người nói rồi nhìn sang Bé Na. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cau_vu",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "mỉm cười, ra hiệu hạ micro"
+          },
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "siết micro, vẻ sốt ruột tăng lên. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng."
+          },
+          {
+            "character_id": "be_na",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chớp mắt ngạc nhiên, chờ lời giải thích. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng."
+          },
+          {
+            "character_id": "cu_ti",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "đưa mắt nhìn người nói rồi nhìn sang Bé Na. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: mỉm cười, ra hiệu hạ micro. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -95,6 +290,45 @@
         "ba_cong_do": "hạ micro một chút, liếc nhanh về phía máy quay. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
         "cau_vu": "ngả lưng nửa nhịp, quan sát phản ứng từng người. Ánh mắt thoáng chuyển về khoản chi đang được bàn tới.",
         "cu_ti": "nghiêng đầu quan sát, sẵn sàng buông câu đùa. Ánh mắt thoáng chuyển về khoản chi đang được bàn tới."
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "be_na",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đặt tờ kịch bản xuống bàn"
+          },
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "hạ micro một chút, liếc nhanh về phía máy quay. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ngả lưng nửa nhịp, quan sát phản ứng từng người. Ánh mắt thoáng chuyển về khoản chi đang được bàn tới."
+          },
+          {
+            "character_id": "cu_ti",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nghiêng đầu quan sát, sẵn sàng buông câu đùa. Ánh mắt thoáng chuyển về khoản chi đang được bàn tới."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đặt tờ kịch bản xuống bàn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -109,6 +343,45 @@
         "cau_vu": "đưa mắt sang người đang bị nhắc tên, khóe miệng vẫn cười. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng.",
         "be_na": "chớp mắt ngạc nhiên, chờ lời giải thích. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng.",
         "cu_ti": "đưa mắt nhìn người nói rồi nhìn sang Bé Na. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "hạ micro, quay sang nhìn ê-kíp"
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "đưa mắt sang người đang bị nhắc tên, khóe miệng vẫn cười. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng."
+          },
+          {
+            "character_id": "be_na",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chớp mắt ngạc nhiên, chờ lời giải thích. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng."
+          },
+          {
+            "character_id": "cu_ti",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "đưa mắt nhìn người nói rồi nhìn sang Bé Na. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: hạ micro, quay sang nhìn ê-kíp. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     }
   ],
@@ -125,6 +398,45 @@
         "ba_cong_do": "siết micro, vẻ sốt ruột tăng lên. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng.",
         "be_na": "chớp mắt ngạc nhiên, chờ lời giải thích. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng.",
         "cu_ti": "đưa mắt nhìn người nói rồi nhìn sang Bé Na. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium-wide, giữ rõ hành động kết và phản ứng của nhóm",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cau_vu",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "nhặt tờ kịch bản lên, gấp làm tư"
+          },
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "siết micro, vẻ sốt ruột tăng lên. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng."
+          },
+          {
+            "character_id": "be_na",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chớp mắt ngạc nhiên, chờ lời giải thích. Ánh mắt vẫn bám theo người nói, không để cuộc trao đổi trôi qua dễ dàng."
+          },
+          {
+            "character_id": "cu_ti",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "đưa mắt nhìn người nói rồi nhìn sang Bé Na. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: nhặt tờ kịch bản lên, gấp làm tư. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -139,6 +451,45 @@
         "ba_cong_do": "hạ micro một chút, liếc nhanh về phía máy quay. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
         "cau_vu": "ngả lưng nửa nhịp, quan sát phản ứng từng người. Ánh mắt thoáng chuyển về khoản chi đang được bàn tới.",
         "be_na": "mím môi suy nghĩ rồi nhìn thẳng người vừa nói. Ánh mắt thoáng chuyển về khoản chi đang được bàn tới."
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium-wide, giữ rõ hành động kết và phản ứng của nhóm",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cu_ti",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "giơ chiếc kìm như cây micro"
+          },
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "hạ micro một chút, liếc nhanh về phía máy quay. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ngả lưng nửa nhịp, quan sát phản ứng từng người. Ánh mắt thoáng chuyển về khoản chi đang được bàn tới."
+          },
+          {
+            "character_id": "be_na",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "mím môi suy nghĩ rồi nhìn thẳng người vừa nói. Ánh mắt thoáng chuyển về khoản chi đang được bàn tới."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giơ chiếc kìm như cây micro. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     }
   ],
@@ -155,6 +506,45 @@
         "cau_vu": "ngả lưng nửa nhịp, quan sát phản ứng từng người. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
         "be_na": "mím môi suy nghĩ rồi nhìn thẳng người vừa nói. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
         "cu_ti": "hạ dụng cụ xuống, chăm chú nghe. Ánh mắt giữ ở người vừa phát biểu, chờ một câu trả lời có trách nhiệm."
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium-wide, thiết lập tình huống nối sang tập tiếp theo",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "tháo micro, gọi trợ lý chuẩn bị xe"
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ngả lưng nửa nhịp, quan sát phản ứng từng người. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
+          },
+          {
+            "character_id": "be_na",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "mím môi suy nghĩ rồi nhìn thẳng người vừa nói. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
+          },
+          {
+            "character_id": "cu_ti",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "hạ dụng cụ xuống, chăm chú nghe. Ánh mắt giữ ở người vừa phát biểu, chờ một câu trả lời có trách nhiệm."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: tháo micro, gọi trợ lý chuẩn bị xe. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     }
   ],

@@ -23,7 +23,46 @@
         "ong_tac_ke": "khựng tay trên tập hồ sơ rồi mới ngẩng lên. Không khí chùng xuống khi chuyện thủ tục được nhắc thẳng.",
         "be_bi": "chớp mắt ngạc nhiên trước lời giải thích vòng vo. Không khí chùng xuống khi chuyện thủ tục được nhắc thẳng."
       },
-      "angle": "side_left"
+      "angle": "side_left",
+      "shot": {
+        "location_id": "khu_hanh_chinh_do_thi",
+        "location_name": "Khu Hành Chính Đô Thị",
+        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
+        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/side_left.png",
+        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
+        "framing": "medium-wide, nhận diện không gian và vị trí các nhân vật",
+        "camera_angle": "side_left",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "tam_coi",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đặt tờ đơn nhàu lên quầy, tay kia cầm số thứ tự"
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chống nạnh, chờ xem cán bộ trả lời ra sao. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+          },
+          {
+            "character_id": "ong_tac_ke",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "khựng tay trên tập hồ sơ rồi mới ngẩng lên. Không khí chùng xuống khi chuyện thủ tục được nhắc thẳng."
+          },
+          {
+            "character_id": "be_bi",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chớp mắt ngạc nhiên trước lời giải thích vòng vo. Không khí chùng xuống khi chuyện thủ tục được nhắc thẳng."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đặt tờ đơn nhàu lên quầy, tay kia cầm số thứ tự. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "banter": [
@@ -39,6 +78,45 @@
         "tam_coi": "nhìn quanh quầy, không tin mình lại phải chờ. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao.",
         "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao.",
         "be_bi": "chớp mắt ngạc nhiên trước lời giải thích vòng vo. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+      },
+      "shot": {
+        "location_id": "khu_hanh_chinh_do_thi",
+        "location_name": "Khu Hành Chính Đô Thị",
+        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
+        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/medium.png",
+        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ong_tac_ke",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "chỉ từng ô trên sơ đồ quy trình"
+          },
+          {
+            "character_id": "tam_coi",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nhìn quanh quầy, không tin mình lại phải chờ. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+          },
+          {
+            "character_id": "be_bi",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chớp mắt ngạc nhiên trước lời giải thích vòng vo. Người đó im lặng một nhịp, quan sát xem những người còn lại phản ứng ra sao."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ từng ô trên sơ đồ quy trình. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -53,6 +131,45 @@
         "tam_coi": "nhíu mày, nhìn thẳng cán bộ tiếp nhận. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
         "ong_tac_ke": "cúi xuống rà một dòng trong hướng dẫn, cố giữ bình tĩnh. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
         "be_bi": "khẽ gật đầu như vừa tự rút ra kết luận. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+      },
+      "shot": {
+        "location_id": "khu_hanh_chinh_do_thi",
+        "location_name": "Khu Hành Chính Đô Thị",
+        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
+        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/medium.png",
+        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "quạt tờ giấy hẹn trước mặt"
+          },
+          {
+            "character_id": "tam_coi",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nhíu mày, nhìn thẳng cán bộ tiếp nhận. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+          },
+          {
+            "character_id": "ong_tac_ke",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "cúi xuống rà một dòng trong hướng dẫn, cố giữ bình tĩnh. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+          },
+          {
+            "character_id": "be_bi",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "khẽ gật đầu như vừa tự rút ra kết luận. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: quạt tờ giấy hẹn trước mặt. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -67,6 +184,45 @@
         "bay_lanh": "nhếch môi cười, đưa mắt nhìn người đang bị hỏi. Không khí chùng xuống khi chuyện thủ tục được nhắc thẳng.",
         "ong_tac_ke": "xếp lại giấy tờ thành chồng ngay ngắn để tránh ánh nhìn. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
         "be_bi": "nắm tay mẹ, quan sát phản ứng của cán bộ. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+      },
+      "shot": {
+        "location_id": "khu_hanh_chinh_do_thi",
+        "location_name": "Khu Hành Chính Đô Thị",
+        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
+        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/medium.png",
+        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "tam_coi",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đếm số thứ tự trên tay"
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nhếch môi cười, đưa mắt nhìn người đang bị hỏi. Không khí chùng xuống khi chuyện thủ tục được nhắc thẳng."
+          },
+          {
+            "character_id": "ong_tac_ke",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "xếp lại giấy tờ thành chồng ngay ngắn để tránh ánh nhìn. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+          },
+          {
+            "character_id": "be_bi",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nắm tay mẹ, quan sát phản ứng của cán bộ. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đếm số thứ tự trên tay. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -81,6 +237,45 @@
         "tam_coi": "nhìn quanh quầy, không tin mình lại phải chờ. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới.",
         "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới.",
         "be_bi": "chớp mắt ngạc nhiên trước lời giải thích vòng vo. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới."
+      },
+      "shot": {
+        "location_id": "khu_hanh_chinh_do_thi",
+        "location_name": "Khu Hành Chính Đô Thị",
+        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
+        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/medium.png",
+        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ong_tac_ke",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đẩy quyển hướng dẫn ra trước"
+          },
+          {
+            "character_id": "tam_coi",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nhìn quanh quầy, không tin mình lại phải chờ. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới."
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới."
+          },
+          {
+            "character_id": "be_bi",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chớp mắt ngạc nhiên trước lời giải thích vòng vo. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy quyển hướng dẫn ra trước. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -95,6 +290,45 @@
         "tam_coi": "siết tờ đơn trong tay, vẻ sốt ruột tăng lên. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
         "bay_lanh": "chống nạnh, chờ xem cán bộ trả lời ra sao. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
         "ong_tac_ke": "khựng tay trên tập hồ sơ rồi mới ngẩng lên. Không khí chùng xuống khi chuyện thủ tục được nhắc thẳng."
+      },
+      "shot": {
+        "location_id": "khu_hanh_chinh_do_thi",
+        "location_name": "Khu Hành Chính Đô Thị",
+        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
+        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/medium.png",
+        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "be_bi",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "ngẩng đầu chỉ tấm bảng lớn"
+          },
+          {
+            "character_id": "tam_coi",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "siết tờ đơn trong tay, vẻ sốt ruột tăng lên. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chống nạnh, chờ xem cán bộ trả lời ra sao. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+          },
+          {
+            "character_id": "ong_tac_ke",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "khựng tay trên tập hồ sơ rồi mới ngẩng lên. Không khí chùng xuống khi chuyện thủ tục được nhắc thẳng."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: ngẩng đầu chỉ tấm bảng lớn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -109,6 +343,45 @@
         "tam_coi": "nhìn quanh quầy, không tin mình lại phải chờ. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới.",
         "ong_tac_ke": "khựng tay trên tập hồ sơ rồi mới ngẩng lên. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới.",
         "be_bi": "chớp mắt ngạc nhiên trước lời giải thích vòng vo. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới."
+      },
+      "shot": {
+        "location_id": "khu_hanh_chinh_do_thi",
+        "location_name": "Khu Hành Chính Đô Thị",
+        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
+        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/medium.png",
+        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
+        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "chống nạnh nhìn quầy"
+          },
+          {
+            "character_id": "tam_coi",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nhìn quanh quầy, không tin mình lại phải chờ. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới."
+          },
+          {
+            "character_id": "ong_tac_ke",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "khựng tay trên tập hồ sơ rồi mới ngẩng lên. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới."
+          },
+          {
+            "character_id": "be_bi",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chớp mắt ngạc nhiên trước lời giải thích vòng vo. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: chống nạnh nhìn quầy. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     }
   ],
@@ -125,6 +398,45 @@
         "tam_coi": "nhìn quanh quầy, không tin mình lại phải chờ. Mọi chú ý chuyển về micro và phản ứng của người đứng trước máy quay.",
         "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Mọi chú ý chuyển về micro và phản ứng của người đứng trước máy quay.",
         "be_bi": "chớp mắt ngạc nhiên trước lời giải thích vòng vo. Mọi chú ý chuyển về micro và phản ứng của người đứng trước máy quay."
+      },
+      "shot": {
+        "location_id": "khu_hanh_chinh_do_thi",
+        "location_name": "Khu Hành Chính Đô Thị",
+        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
+        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/medium.png",
+        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
+        "framing": "medium-wide, giữ rõ hành động kết và phản ứng của nhóm",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ong_tac_ke",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đưa thêm một tờ hướng dẫn khác"
+          },
+          {
+            "character_id": "tam_coi",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nhìn quanh quầy, không tin mình lại phải chờ. Mọi chú ý chuyển về micro và phản ứng của người đứng trước máy quay."
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Mọi chú ý chuyển về micro và phản ứng của người đứng trước máy quay."
+          },
+          {
+            "character_id": "be_bi",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chớp mắt ngạc nhiên trước lời giải thích vòng vo. Mọi chú ý chuyển về micro và phản ứng của người đứng trước máy quay."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đưa thêm một tờ hướng dẫn khác. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
@@ -139,6 +451,45 @@
         "tam_coi": "siết tờ đơn trong tay, vẻ sốt ruột tăng lên. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới.",
         "bay_lanh": "chống nạnh, chờ xem cán bộ trả lời ra sao. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới.",
         "ong_tac_ke": "khựng tay trên tập hồ sơ rồi mới ngẩng lên. Không ai vội lên tiếng; phản ứng tập trung vào chuyện quyền lợi người dân."
+      },
+      "shot": {
+        "location_id": "khu_hanh_chinh_do_thi",
+        "location_name": "Khu Hành Chính Đô Thị",
+        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
+        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/medium.png",
+        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
+        "framing": "medium-wide, giữ rõ hành động kết và phản ứng của nhóm",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "be_bi",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "nắm tay mẹ kéo ra khỏi quầy"
+          },
+          {
+            "character_id": "tam_coi",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "siết tờ đơn trong tay, vẻ sốt ruột tăng lên. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới."
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chống nạnh, chờ xem cán bộ trả lời ra sao. Ánh mắt dừng ở phần bản đồ vừa được nhắc tới."
+          },
+          {
+            "character_id": "ong_tac_ke",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "khựng tay trên tập hồ sơ rồi mới ngẩng lên. Không ai vội lên tiếng; phản ứng tập trung vào chuyện quyền lợi người dân."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: nắm tay mẹ kéo ra khỏi quầy. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     }
   ],
@@ -155,6 +506,45 @@
         "tam_coi": "đưa số thứ tự lên ngang ngực như nhắc lại lượt chờ. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
         "ong_tac_ke": "đẩy gọng kính lên, lập tức trở về vẻ công vụ. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
         "be_bi": "nghiêng đầu, vẻ ngây thơ nhưng câu hỏi rất thẳng. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+      },
+      "shot": {
+        "location_id": "khu_hanh_chinh_do_thi",
+        "location_name": "Khu Hành Chính Đô Thị",
+        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
+        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/medium.png",
+        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
+        "framing": "medium-wide, thiết lập tình huống nối sang tập tiếp theo",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "giơ điện thoại chụp tấm bảng phía sau quầy"
+          },
+          {
+            "character_id": "tam_coi",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "đưa số thứ tự lên ngang ngực như nhắc lại lượt chờ. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+          },
+          {
+            "character_id": "ong_tac_ke",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "đẩy gọng kính lên, lập tức trở về vẻ công vụ. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+          },
+          {
+            "character_id": "be_bi",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nghiêng đầu, vẻ ngây thơ nhưng câu hỏi rất thẳng. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giơ điện thoại chụp tấm bảng phía sau quầy. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     }
   ],
