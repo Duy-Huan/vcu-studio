@@ -1,6 +1,13 @@
 # Changelog
 ## [Chưa phát hành]
 
+## [1.9.0] - 2026-12-02
+- **Trang phục trong storyboard:** nhân vật mặc bộ từ `assets/wardrobe/outfits/` (tự chọn theo sự kiện hoặc `wardrobe_overrides`)
+  nay được mô tả trong prompt keyframe là "mặc đúng bộ trong ảnh" thay vì quần áo của master, nên không còn mâu thuẫn
+  giữa ảnh tham chiếu và lời. Phần giống loài và đạo cụ giữ nguyên. Áp dụng từ tập 5.
+- **Một bộ đồ cho cả tập:** kế hoạch trang phục tính một lần trên cả kịch bản, không tính lại theo từng shot (shot đổi địa điểm
+  trước đây có thể rơi vào sự kiện khác nên cùng một nhân vật mặc hai bộ trong một tập).
+
 ## [1.8.1] - 2026-12-02
 - RAM ComfyUI: đo thực tế `/free` đưa tiến trình từ 14,9 GB về 3 GB, nên cơ chế mới nhả model bằng `/free` trước, chỉ khởi động
   lại khi `/free` không đủ.

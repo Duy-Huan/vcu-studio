@@ -205,14 +205,16 @@ def cast_references(
     *,
     root: Path | None = None,
     episode: int | None = None,
+    wardrobe_script: EpisodeScript | None = None,
 ) -> list[str]:
+    """`wardrobe_script`: the whole episode, so a character wears one outfit in every shot, whatever the shot's place."""
     cast = script.characters
     if len(cast) > MAX_REFERENCES:
         raise CastTooLarge(f"{len(cast)} characters, the video model takes at most {MAX_REFERENCES} references")
     manifest = wb_engine.load_manifest(root) if root is not None else None
     outfits = wb_engine.rendered_outfits(root, cast) if root is not None else {}
     plan = (
-        wb_engine.resolve_wardrobe_plan(script, episode, manifest, set(outfits))
+        wb_engine.resolve_wardrobe_plan(wardrobe_script or script, episode, manifest, set(outfits))
         if root is not None and episode is not None
         else None
     )
@@ -794,7 +796,10 @@ class TalkVideoEngine:
         location = sb.validate_shot(shot, script, bible)
         framed = script.model_copy(update={"characters": shot.characters, "location_id": location})
         episode = _episode_from_path(work)
-        refs = [self.root / r for r in cast_references(framed, bible, shot.angle, root=self.root, episode=episode)]
+        refs = [
+            self.root / r
+            for r in cast_references(framed, bible, shot.angle, root=self.root, episode=episode, wardrobe_script=script)
+        ]
         for ref in refs:
             if not ref.exists():
                 raise TalkVideoError(f"missing asset: {ref.relative_to(self.root)}")
@@ -810,9 +815,11 @@ class TalkVideoEngine:
         *characters, scene = refs
         first = shot.characters[:2]
         pictures = [*characters[:2], scene]
-        picture = self._picture(folder, pictures, sb.keyframe_prompt(shot, first, bible, len(pictures)), shot.take)
+        dressed = {cid for cid, ref in zip(shot.characters, characters, strict=True) if "outfits" in ref.parts}
+        prompt = sb.keyframe_prompt(shot, first, bible, len(pictures), dressed)
+        picture = self._picture(folder, pictures, prompt, shot.take)
         for cid, ref in zip(shot.characters[2:], characters[2:], strict=True):
-            prompt = sb.add_character_prompt(shot, cid, bible)
+            prompt = sb.add_character_prompt(shot, cid, bible, cid in dressed)
             picture = self._picture(folder, [picture, ref], prompt, shot.take)
         return picture
 

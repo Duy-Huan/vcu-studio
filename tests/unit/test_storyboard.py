@@ -128,6 +128,27 @@ def test_keyframe_prompt_describes_each_picture_and_the_action(setup) -> None:  
     assert appearance_of(by["ba_tam"]) in extend and "Picture 2" in extend and "unchanged" in extend
 
 
+def test_dressed_character_is_described_by_the_outfit_picture(setup) -> None:  # type: ignore[no-untyped-def]
+    bible, script, _, _, _ = setup
+    shot = script.banter[1].shot
+    assert shot
+    by = {c.id: c for c in bible.characters}
+    prompt = sb.keyframe_prompt(shot, shot.characters[:2], bible, picture_of_scene=3, dressed=set(shot.characters))
+    assert "wearing exactly the clothes shown in Picture 1" in prompt
+    assert appearance_of(by["cau_vang"]) not in prompt and "tank top" not in prompt
+    extend = sb.add_character_prompt(shot, "ba_tam", bible, dressed=True)
+    assert "pajama" not in extend and "clothes shown in Picture 2" in extend
+    assert "holding a thick handwritten debt ledger" in extend  # props stay, only the clothes come from the picture
+
+
+def test_species_keeps_props_and_drops_clothes() -> None:
+    assert sb.without_clothes("a Pug dog with glasses, wearing a beige shirt, holding a vintage megaphone") == (
+        "a Pug dog with glasses, holding a vintage megaphone"
+    )
+    assert sb.without_clothes("a Husky, wearing a helmet and a jacket") == "a Husky"
+    assert sb.without_clothes("a plain cat") == "a plain cat"
+
+
 def test_keyframe_workflow_takes_up_to_three_pictures() -> None:
     wf = sb.keyframe_workflow(["a.png", "b.png", "c.png"], "p", 5, CameraModels())
     nodes = list(wf.values())
