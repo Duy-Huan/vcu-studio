@@ -24,7 +24,48 @@
         "meo_muop": "sidesteps stealthily behind the wooden notice board trying to vanish",
         "chi_dau": "strides briskly forward gripping her clipboard and eyeing the shipping tag sharply"
       },
-      "angle": "side_left"
+      "angle": "side_left",
+      "shot": {
+        "location_id": "cong_lang_bang_tin",
+        "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
+        "scene_master": "assets/scenes/cong_lang_bang_tin.png",
+        "angle_asset": "assets/scenes/cong_lang_bang_tin/side_left.png",
+        "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
+        "framing": "medium-wide, giới thiệu nhóm và địa điểm",
+        "camera_angle": "side_left",
+        "composition": "Đặt người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng giữ vị trí trái/phải/hậu cảnh như subjects. Bảo đảm nhận diện được địa điểm bằng scene master, không cắt mất chi tiết định danh.",
+        "subjects": [
+          {
+            "character_id": "anh_ba_shiper",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "skids his delivery motorbike to a dusty stop by the village gate, hopping off while waving a tiny crumpled parcel frantically"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch trái trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "halts mid-rehearsal peering over his glasses at the confusing address label"
+          },
+          {
+            "character_id": "meo_muop",
+            "screen_position": "lệch phải trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "sidesteps stealthily behind the wooden notice board trying to vanish"
+          },
+          {
+            "character_id": "chi_dau",
+            "screen_position": "hậu cảnh ở rìa khung, không che người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "strides briskly forward gripping her clipboard and eyeing the shipping tag sharply"
+          }
+        ],
+        "focus": "Bám đúng action của người phát thoại và reactions của từng nhân vật; không bổ sung diễn biến hoặc đạo cụ không có trong nguồn.",
+        "continuity": "Duy trì trục máy, hướng nhìn và vị trí tương đối của các nhân vật giữa các shot liên tiếp tại cùng địa điểm. Chỉ chuyển góc bằng các angle asset có trong location bible.",
+        "asset_constraints": "Chỉ sử dụng scene master, angle asset và set dressing được location bible xác nhận. Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Đạo cụ được nhắc trong action chỉ dùng nếu có asset/prop đã duyệt.",
+        "validation_status": "needs_review",
+        "production_warning": "Nhân vật phát thoại cũng xuất hiện trong reactions. Shot đã gộp nhân vật thành một subject để tránh nhân bản; đạo diễn cần xác nhận hai mô tả action/reaction có thể đồng thời xảy ra hay cần phân lớp theo thời gian."
+      }
     }
   ],
   "banter": [
@@ -40,6 +81,45 @@
         "anh_ba_shiper": "slumps exhausted over his motorbike mirror wiping sweat under his faded green helmet",
         "meo_muop": "peeks out from behind the notice board grinning smugly thinking he got away with it",
         "chi_dau": "sighs gently tapping the correct transition clause on Bac Truong Thon's draft paper"
+      },
+      "shot": {
+        "location_id": "cong_lang_bang_tin",
+        "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
+        "scene_master": "assets/scenes/cong_lang_bang_tin.png",
+        "angle_asset": "assets/scenes/cong_lang_bang_tin/medium.png",
+        "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
+        "framing": "medium, ưu tiên người nói và phản ứng",
+        "camera_angle": "medium",
+        "composition": "Đặt người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng giữ vị trí trái/phải/hậu cảnh như subjects. Bảo đảm nhận diện được địa điểm bằng scene master, không cắt mất chi tiết định danh.",
+        "subjects": [
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "flips frantically between two draft notice sheets while stumbling over the long merged administrative name"
+          },
+          {
+            "character_id": "anh_ba_shiper",
+            "screen_position": "lệch trái trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "slumps exhausted over his motorbike mirror wiping sweat under his faded green helmet"
+          },
+          {
+            "character_id": "meo_muop",
+            "screen_position": "lệch phải trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "peeks out from behind the notice board grinning smugly thinking he got away with it"
+          },
+          {
+            "character_id": "chi_dau",
+            "screen_position": "hậu cảnh ở rìa khung, không che người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "sighs gently tapping the correct transition clause on Bac Truong Thon's draft paper"
+          }
+        ],
+        "focus": "Bám đúng action của người phát thoại và reactions của từng nhân vật; không bổ sung diễn biến hoặc đạo cụ không có trong nguồn.",
+        "continuity": "Duy trì trục máy, hướng nhìn và vị trí tương đối của các nhân vật giữa các shot liên tiếp tại cùng địa điểm. Chỉ chuyển góc bằng các angle asset có trong location bible.",
+        "asset_constraints": "Chỉ sử dụng scene master, angle asset và set dressing được location bible xác nhận. Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Đạo cụ được nhắc trong action chỉ dùng nếu có asset/prop đã duyệt."
       }
     },
     {
@@ -54,6 +134,45 @@
         "anh_ba_shiper": "glares wide-eyed clutching the tiny parcel tightly against his sweaty vest",
         "bac_truong_thon": "shakes his head muttering about villagers jumping the gun on address changes",
         "chi_dau": "narrows her eyes and deftly snatches the parcel from Anh Ba's hand to inspect the invoice"
+      },
+      "shot": {
+        "location_id": "cong_lang_bang_tin",
+        "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
+        "scene_master": "assets/scenes/cong_lang_bang_tin.png",
+        "angle_asset": "assets/scenes/cong_lang_bang_tin/medium.png",
+        "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
+        "framing": "medium, ưu tiên người nói và phản ứng",
+        "camera_angle": "medium",
+        "composition": "Đặt người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng giữ vị trí trái/phải/hậu cảnh như subjects. Bảo đảm nhận diện được địa điểm bằng scene master, không cắt mất chi tiết định danh.",
+        "subjects": [
+          {
+            "character_id": "meo_muop",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "struts out from behind the notice board with chin tilted high, snapping his fingers to claim the tiny package"
+          },
+          {
+            "character_id": "anh_ba_shiper",
+            "screen_position": "lệch trái trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "glares wide-eyed clutching the tiny parcel tightly against his sweaty vest"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch phải trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "shakes his head muttering about villagers jumping the gun on address changes"
+          },
+          {
+            "character_id": "chi_dau",
+            "screen_position": "hậu cảnh ở rìa khung, không che người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "narrows her eyes and deftly snatches the parcel from Anh Ba's hand to inspect the invoice"
+          }
+        ],
+        "focus": "Bám đúng action của người phát thoại và reactions của từng nhân vật; không bổ sung diễn biến hoặc đạo cụ không có trong nguồn.",
+        "continuity": "Duy trì trục máy, hướng nhìn và vị trí tương đối của các nhân vật giữa các shot liên tiếp tại cùng địa điểm. Chỉ chuyển góc bằng các angle asset có trong location bible.",
+        "asset_constraints": "Chỉ sử dụng scene master, angle asset và set dressing được location bible xác nhận. Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Đạo cụ được nhắc trong action chỉ dùng nếu có asset/prop đã duyệt."
       }
     },
     {
@@ -68,6 +187,45 @@
         "bac_truong_thon": "cranes his neck over Chi Dau's shoulder squinting at the invoice",
         "meo_muop": "waves a breezy paw completely unbothered by Anh Ba's sunstroke",
         "chi_dau": "gasps sharply as her eyes lock onto the bold shipping fee printed on the receipt"
+      },
+      "shot": {
+        "location_id": "cong_lang_bang_tin",
+        "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
+        "scene_master": "assets/scenes/cong_lang_bang_tin.png",
+        "angle_asset": "assets/scenes/cong_lang_bang_tin/medium.png",
+        "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
+        "framing": "medium, ưu tiên người nói và phản ứng",
+        "camera_angle": "medium",
+        "composition": "Đặt người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng giữ vị trí trái/phải/hậu cảnh như subjects. Bảo đảm nhận diện được địa điểm bằng scene master, không cắt mất chi tiết định danh.",
+        "subjects": [
+          {
+            "character_id": "anh_ba_shiper",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "knocks his knuckles hard against his faded green helmet and stabs a thumb back toward the scorching highway"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch trái trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "cranes his neck over Chi Dau's shoulder squinting at the invoice"
+          },
+          {
+            "character_id": "meo_muop",
+            "screen_position": "lệch phải trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "waves a breezy paw completely unbothered by Anh Ba's sunstroke"
+          },
+          {
+            "character_id": "chi_dau",
+            "screen_position": "hậu cảnh ở rìa khung, không che người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "gasps sharply as her eyes lock onto the bold shipping fee printed on the receipt"
+          }
+        ],
+        "focus": "Bám đúng action của người phát thoại và reactions của từng nhân vật; không bổ sung diễn biến hoặc đạo cụ không có trong nguồn.",
+        "continuity": "Duy trì trục máy, hướng nhìn và vị trí tương đối của các nhân vật giữa các shot liên tiếp tại cùng địa điểm. Chỉ chuyển góc bằng các angle asset có trong location bible.",
+        "asset_constraints": "Chỉ sử dụng scene master, angle asset và set dressing được location bible xác nhận. Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Đạo cụ được nhắc trong action chỉ dùng nếu có asset/prop đã duyệt."
       }
     },
     {
@@ -82,6 +240,45 @@
         "anh_ba_shiper": "folds his arms smirking darkly waiting for the fee to sink in",
         "bac_truong_thon": "chuckles softly shaking his head at the absurd shipping surcharge",
         "meo_muop": "tilts his head with one eyebrow raised, watching the group with dry skepticism"
+      },
+      "shot": {
+        "location_id": "cong_lang_bang_tin",
+        "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
+        "scene_master": "assets/scenes/cong_lang_bang_tin.png",
+        "angle_asset": "assets/scenes/cong_lang_bang_tin/medium.png",
+        "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
+        "framing": "medium, ưu tiên người nói và phản ứng",
+        "camera_angle": "medium",
+        "composition": "Đặt người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng giữ vị trí trái/phải/hậu cảnh như subjects. Bảo đảm nhận diện được địa điểm bằng scene master, không cắt mất chi tiết định danh.",
+        "subjects": [
+          {
+            "character_id": "chi_dau",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "lunges eagerly with both paws reaching for the tiny package in Chi Dau's hand"
+          },
+          {
+            "character_id": "anh_ba_shiper",
+            "screen_position": "lệch trái trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "folds his arms smirking darkly waiting for the fee to sink in"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch phải trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chuckles softly shaking his head at the absurd shipping surcharge"
+          },
+          {
+            "character_id": "meo_muop",
+            "screen_position": "hậu cảnh ở rìa khung, không che người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "tilts his head with one eyebrow raised, watching the group with dry skepticism"
+          }
+        ],
+        "focus": "Bám đúng action của người phát thoại và reactions của từng nhân vật; không bổ sung diễn biến hoặc đạo cụ không có trong nguồn.",
+        "continuity": "Duy trì trục máy, hướng nhìn và vị trí tương đối của các nhân vật giữa các shot liên tiếp tại cùng địa điểm. Chỉ chuyển góc bằng các angle asset có trong location bible.",
+        "asset_constraints": "Chỉ sử dụng scene master, angle asset và set dressing được location bible xác nhận. Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Đạo cụ được nhắc trong action chỉ dùng nếu có asset/prop đã duyệt."
       }
     },
     {
@@ -100,6 +297,45 @@
         "anh_ba_shiper": "dangles Meo Muop's brown sandal high like a hostage with a victorious grin",
         "bac_truong_thon": "bursts into hearty laughter slapping his thigh beside the notice board",
         "chi_dau": "plants her feet squarely and addresses the group with a controlled, decisive gesture"
+      },
+      "shot": {
+        "location_id": "cong_lang_bang_tin",
+        "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
+        "scene_master": "assets/scenes/cong_lang_bang_tin.png",
+        "angle_asset": "assets/scenes/cong_lang_bang_tin/low_angle.png",
+        "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
+        "framing": "medium-wide, thấy rõ hành động và phản ứng",
+        "camera_angle": "low_angle",
+        "composition": "Đặt người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng giữ vị trí trái/phải/hậu cảnh như subjects. Bảo đảm nhận diện được địa điểm bằng scene master, không cắt mất chi tiết định danh.",
+        "subjects": [
+          {
+            "character_id": "meo_muop",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "rips the 45k shipping receipt clear off the parcel and slaps it right onto Meo Muop's chest with her pen"
+          },
+          {
+            "character_id": "anh_ba_shiper",
+            "screen_position": "lệch trái trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "dangles Meo Muop's brown sandal high like a hostage with a victorious grin"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch phải trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "bursts into hearty laughter slapping his thigh beside the notice board"
+          },
+          {
+            "character_id": "chi_dau",
+            "screen_position": "hậu cảnh ở rìa khung, không che người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "plants her feet squarely and addresses the group with a controlled, decisive gesture"
+          }
+        ],
+        "focus": "Bám diễn biến beat: Meo Muop's jaw drops as he stares at the 48,000 dong total; he immediately spins on his heel to bolt down the lane, but Anh Ba Shiper lunges forward and deftly hooks one of Meo Muop's brown slide sandals with his boot, trapping him hopping wildly on one foot by the village gate. Không thêm hành động ngoài beat và action/reactions nguồn.",
+        "continuity": "Duy trì trục máy, hướng nhìn và vị trí tương đối của các nhân vật giữa các shot liên tiếp tại cùng địa điểm. Chỉ chuyển góc bằng các angle asset có trong location bible.",
+        "asset_constraints": "Chỉ sử dụng scene master, angle asset và set dressing được location bible xác nhận. Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Đạo cụ được nhắc trong action chỉ dùng nếu có asset/prop đã duyệt."
       }
     }
   ],
@@ -117,7 +353,46 @@
         "meo_muop": "narrows his eyes briefly, then looks from one person to another as the point lands",
         "chi_dau": "shoves the tiny hair-clip parcel into Meo Muop's pocket with a strict smile"
       },
-      "angle": "side_right"
+      "angle": "side_right",
+      "shot": {
+        "location_id": "cong_lang_bang_tin",
+        "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
+        "scene_master": "assets/scenes/cong_lang_bang_tin.png",
+        "angle_asset": "assets/scenes/cong_lang_bang_tin/side_right.png",
+        "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
+        "framing": "medium, ưu tiên người nói và phản ứng",
+        "camera_angle": "side_right",
+        "composition": "Đặt người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng giữ vị trí trái/phải/hậu cảnh như subjects. Bảo đảm nhận diện được địa điểm bằng scene master, không cắt mất chi tiết định danh.",
+        "subjects": [
+          {
+            "character_id": "anh_ba_shiper",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "clasps both paws together hopping desperately on one foot begging Anh Ba Shiper"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch trái trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nods approvingly watching vanity get billed in full"
+          },
+          {
+            "character_id": "meo_muop",
+            "screen_position": "lệch phải trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "narrows his eyes briefly, then looks from one person to another as the point lands"
+          },
+          {
+            "character_id": "chi_dau",
+            "screen_position": "hậu cảnh ở rìa khung, không che người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "shoves the tiny hair-clip parcel into Meo Muop's pocket with a strict smile"
+          }
+        ],
+        "focus": "Bám đúng action của người phát thoại và reactions của từng nhân vật; không bổ sung diễn biến hoặc đạo cụ không có trong nguồn.",
+        "continuity": "Duy trì trục máy, hướng nhìn và vị trí tương đối của các nhân vật giữa các shot liên tiếp tại cùng địa điểm. Chỉ chuyển góc bằng các angle asset có trong location bible.",
+        "asset_constraints": "Chỉ sử dụng scene master, angle asset và set dressing được location bible xác nhận. Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Đạo cụ được nhắc trong action chỉ dùng nếu có asset/prop đã duyệt."
+      }
     },
     {
       "character_id": "chi_dau",
@@ -131,6 +406,45 @@
         "anh_ba_shiper": "scratches his cheek, then gives a small uncertain nod as he finishes",
         "bac_truong_thon": "cups a hand behind his ear turning toward loud bass music booming from Be Na's warehouse",
         "meo_muop": "groans miserably fishing crumpled bills out of his shorts pocket"
+      },
+      "shot": {
+        "location_id": "cong_lang_bang_tin",
+        "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
+        "scene_master": "assets/scenes/cong_lang_bang_tin.png",
+        "angle_asset": "assets/scenes/cong_lang_bang_tin/medium.png",
+        "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
+        "framing": "medium, ưu tiên người nói và phản ứng",
+        "camera_angle": "medium",
+        "composition": "Đặt người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng giữ vị trí trái/phải/hậu cảnh như subjects. Bảo đảm nhận diện được địa điểm bằng scene master, không cắt mất chi tiết định danh.",
+        "subjects": [
+          {
+            "character_id": "chi_dau",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "waves the hostage brown sandal in his left hand while snapping his right fingers for cash"
+          },
+          {
+            "character_id": "anh_ba_shiper",
+            "screen_position": "lệch trái trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "scratches his cheek, then gives a small uncertain nod as he finishes"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch phải trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "cups a hand behind his ear turning toward loud bass music booming from Be Na's warehouse"
+          },
+          {
+            "character_id": "meo_muop",
+            "screen_position": "hậu cảnh ở rìa khung, không che người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "groans miserably fishing crumpled bills out of his shorts pocket"
+          }
+        ],
+        "focus": "Bám đúng action của người phát thoại và reactions của từng nhân vật; không bổ sung diễn biến hoặc đạo cụ không có trong nguồn.",
+        "continuity": "Duy trì trục máy, hướng nhìn và vị trí tương đối của các nhân vật giữa các shot liên tiếp tại cùng địa điểm. Chỉ chuyển góc bằng các angle asset có trong location bible.",
+        "asset_constraints": "Chỉ sử dụng scene master, angle asset và set dressing được location bible xác nhận. Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Đạo cụ được nhắc trong action chỉ dùng nếu có asset/prop đã duyệt."
       }
     }
   ],
@@ -148,7 +462,46 @@
         "bac_truong_thon": "sighs adjusting his glasses dreading Be Na's next livestream stunt",
         "meo_muop": "slips his rescued sandal back on eager to watch Be Na embarrass herself on live"
       },
-      "angle": "reverse"
+      "angle": "reverse",
+      "shot": {
+        "location_id": "cong_lang_bang_tin",
+        "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
+        "scene_master": "assets/scenes/cong_lang_bang_tin.png",
+        "angle_asset": "assets/scenes/cong_lang_bang_tin/reverse.png",
+        "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
+        "framing": "medium-wide, mở hướng diễn biến tiếp theo",
+        "camera_angle": "reverse",
+        "composition": "Đặt người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng giữ vị trí trái/phải/hậu cảnh như subjects. Bảo đảm nhận diện được địa điểm bằng scene master, không cắt mất chi tiết định danh.",
+        "subjects": [
+          {
+            "character_id": "chi_dau",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "taps the official VNeID schedule on the notice board then points down the lane toward Be Na's neon-lit warehouse"
+          },
+          {
+            "character_id": "anh_ba_shiper",
+            "screen_position": "lệch trái trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "shakes his head chuckling as he pockets the shipping fee"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch phải trung cảnh, giữ tương tác với người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "sighs adjusting his glasses dreading Be Na's next livestream stunt"
+          },
+          {
+            "character_id": "meo_muop",
+            "screen_position": "hậu cảnh ở rìa khung, không che người nói",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "slips his rescued sandal back on eager to watch Be Na embarrass herself on live"
+          }
+        ],
+        "focus": "Bám đúng action của người phát thoại và reactions của từng nhân vật; không bổ sung diễn biến hoặc đạo cụ không có trong nguồn.",
+        "continuity": "Duy trì trục máy, hướng nhìn và vị trí tương đối của các nhân vật giữa các shot liên tiếp tại cùng địa điểm. Chỉ chuyển góc bằng các angle asset có trong location bible.",
+        "asset_constraints": "Chỉ sử dụng scene master, angle asset và set dressing được location bible xác nhận. Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Đạo cụ được nhắc trong action chỉ dùng nếu có asset/prop đã duyệt."
+      }
     }
   ],
   "easter_eggs": [
