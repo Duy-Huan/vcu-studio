@@ -635,15 +635,18 @@ class ComfyVideoClient:
         sleep: Callable[[float], None] = time.sleep,
         max_polls: int = 3600,  # 3 h at 3 s: a long turn on a 12 GB card is slow, not stuck
         poll_interval: float = 3.0,
+        before_run: Callable[[], object] | None = None,  # e.g. a memory guard that restarts a bloated server
     ) -> None:
         self.url, self.http, self.sleep = url.rstrip("/"), http, sleep
-        self.max_polls, self.poll_interval = max_polls, poll_interval
+        self.max_polls, self.poll_interval, self.before_run = max_polls, poll_interval, before_run
 
     def upload(self, path: Path, name: str) -> str:
         up = self.http.post_file(f"{self.url}/upload/image", name, path.read_bytes())
         return f"{up['subfolder']}/{up['name']}" if up.get("subfolder") else str(up["name"])
 
     def run(self, workflow: dict[str, Any]) -> bytes:
+        if self.before_run:
+            self.before_run()
         prompt_id = self.http.post_json(f"{self.url}/prompt", {"prompt": workflow}).get("prompt_id")
         if not prompt_id:
             raise ComfyError("ComfyUI returned no prompt_id")
