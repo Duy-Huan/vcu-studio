@@ -68,6 +68,7 @@ Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry
 - Một test: `scripts/vcu-container.sh test tests/unit/test_duration_policy.py::test_x --no-cov` — `addopts` trong
   `pyproject.toml` ép `--cov-fail-under=100`, nên chạy lẻ mà không có `--no-cov` sẽ fail vì coverage.
 - RAM: `engines/comfy_memory.py` nhả model (`/free`) rồi, nếu chưa đủ, khởi động lại ComfyUI cục bộ giữa hai đồ thị khi nó giữ > 12 GB (hoặc máy < 4 GB trống); đừng tự giữ một server ComfyUI chạy nhiều ngày.
+- Poster mùa (intro kiểu GTA): `vcu poster --season season_NN [--copy-to <Drive>]` đọc `data/posters/season_NN.json`, ra `output/posters/season_NN/`; chạy khi GPU rảnh, 3-4 poster mỗi mùa.
 - Render nhiều tập: `vcu farm <ep_NNN...> --mode gpu|colab|parallel` (`--plan` để kiểm tra trước). Colab tốn đơn vị tính toán thật: không tự chạy `--mode colab|parallel` khi người dùng chưa yêu cầu.
 - CLI `vcu` (`src/vcu_studio/cli.py`): `vcu doctor`, `vcu script brief|validate`, `vcu render --script <file> [--dry-run]`,
   `vcu stage tts|lipsync|edit --script <file>`, `vcu lore commit`, `vcu tiktok upload`.
