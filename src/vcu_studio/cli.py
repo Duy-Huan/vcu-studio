@@ -37,7 +37,6 @@ from vcu_studio.engines import (
 from vcu_studio.engines.image_gen import ImageGenError, build_requests, generate_assets, write_prompt_pack
 from vcu_studio.engines.lipsync_engine import LipsyncError
 from vcu_studio.engines.pipeline import Pipeline, PipelineError, RenderResult, comfy_client, prepare_render
-from vcu_studio.engines.season_poster import PosterError
 from vcu_studio.engines.script_builder import (
     BriefError,
     build_director_brief,
@@ -45,6 +44,7 @@ from vcu_studio.engines.script_builder import (
     script_to_commit,
     validate_and_save_script,
 )
+from vcu_studio.engines.season_poster import PosterError
 from vcu_studio.engines.storyboard import StoryboardError
 from vcu_studio.engines.talk_video import TalkVideoError
 from vcu_studio.engines.tiktok_uploader import auth_check
