@@ -22,8 +22,11 @@ from vcu_studio.core.docs_check import DOC_NAMES
 from vcu_studio.core.doctor import run_doctor
 from vcu_studio.core.job_manager import JobManager
 from vcu_studio.core.lore_manager import LoreManager
+from vcu_studio.core.runner import SubprocessRunner
 from vcu_studio.core.vram_guard import NvmlProbe, VramProbe
 from vcu_studio.engines import character_model as cm
+from vcu_studio.factory import control
+from vcu_studio.factory.stories import StoryCatalog, StoryError
 from vcu_studio.service import StudioService
 
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
@@ -71,10 +74,12 @@ def create_app(
     service: StudioService | None = None,
     probe: VramProbe | None = None,
     poll_sec: float = 1.0,
+    catalog: StoryCatalog | None = None,
 ) -> FastAPI:
     svc = service or StudioService(root)
     gpu = probe or NvmlProbe()
     app = FastAPI(title="VCU Studio", docs_url=None, redoc_url=None)
+    stories = catalog or StoryCatalog(SubprocessRunner(), repo=root)
 
     def jobs() -> JobManager:
         return JobManager(root / "data" / "jobs.db")
@@ -176,6 +181,57 @@ def create_app(
     @app.post("/settings", response_class=HTMLResponse)
     def update(request: Request, key: str = Form(...), value: str = Form(...)) -> HTMLResponse:
         return result(request, svc.update_config(key, value), f"Đã lưu {key} = {value}")
+
+    # ------------------------------------------------------------- film factory
+    @app.get("/factory", response_class=HTMLResponse)
+    def factory_page(request: Request) -> HTMLResponse:
+        return page(request, "factory.html")
+
+    @app.get("/api/factory")
+    def factory_status() -> dict[str, Any]:
+        return control.snapshot(root, load_config(root).factory)
+
+    @app.get("/api/factory/story/{episode}")
+    def factory_story(episode: int) -> dict[str, Any]:
+        try:
+            return control.story_preview(root, episode, stories)
+        except StoryError as exc:
+            raise HTTPException(404, str(exc)) from exc
+
+    @app.get("/factory/ep/{episode}/board")
+    def factory_board(episode: int) -> FileResponse:
+        path = _episode_files(root, episode)[0] / "storyboard" / "storyboard.png"
+        if not path.exists():
+            raise HTTPException(404, "no storyboard yet")
+        return FileResponse(path, media_type="image/png")
+
+    @app.get("/api/factory/ep/{episode}/qc")
+    def factory_qc(episode: int) -> dict[str, Any]:
+        return _read_json(_episode_files(root, episode)[0] / "qc" / "qc_report.json")
+
+    @app.post("/api/factory/pause")
+    def factory_pause() -> dict[str, bool]:
+        control.set_paused(root, True)
+        return {"paused": True}
+
+    @app.post("/api/factory/resume")
+    def factory_resume() -> dict[str, bool]:
+        control.set_paused(root, False)
+        return {"paused": False}
+
+    @app.post("/api/factory/ep/{episode}/approve")
+    def factory_approve(episode: int) -> dict[str, bool]:
+        control.approve(root, episode)
+        return {"ok": True}
+
+    @app.post("/api/factory/ep/{episode}/release")
+    def factory_release(episode: int) -> dict[str, bool]:
+        return {"ok": control.release(root, episode)}
+
+    @app.post("/api/factory/ep/{episode}/hold")
+    def factory_hold(episode: int, reason: str = Form("held from the dashboard")) -> dict[str, bool]:
+        control.put_hold(root, episode, reason)
+        return {"ok": True}
 
     @app.get("/docs/{name}", response_class=HTMLResponse)
     def docs(name: str) -> HTMLResponse:

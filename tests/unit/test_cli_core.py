@@ -482,3 +482,32 @@ def test_poster_command(ready: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: 
     r = runner.invoke(app, ["poster", "--season", "season_02", "--copy-to", str(tmp_path / "drive")])
     assert r.exit_code == 0 and "season_02_a.png" in r.output
     assert seen == [tmp_path / "drive"] and client.freed == 1
+
+
+def test_storyboard_can_be_drawn_on_a_colab_gpu(ready: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from vcu_studio import cli
+    from vcu_studio.engines.pipeline import Pipeline
+    from vcu_studio.engines.storyboard import Storyboard
+
+    board = Storyboard(frames=[ready / "a.png"], sheet=ready / "sheet.png")
+    seen: dict[str, object] = {"closed": False}
+
+    class FakeClient:
+        def __init__(self, runner: object, session: str, gpu: str) -> None:
+            seen["gpu"], seen["session"] = gpu, session
+
+        def close(self) -> None:
+            seen["closed"] = True
+
+    def colab_pipeline(root: Path, run: object, client: object) -> Pipeline:
+        seen["client"] = client
+        pipe = cli._prepare(SAMPLE, False, None)[0]
+        monkeypatch.setattr(Pipeline, "stage_storyboard", lambda self, script, out: board)
+        return pipe
+
+    monkeypatch.setattr(cli, "ColabVideoClient", FakeClient)
+    monkeypatch.setattr(cli.farm_setup, "colab_pipeline", colab_pipeline)
+    r = runner.invoke(app, ["storyboard", "--script", str(SAMPLE), "--colab-gpu", "T4"])
+    assert r.exit_code == 0 and "1 segments, 1 pictures" in r.output
+    assert seen["gpu"] == "T4" and str(seen["session"]).startswith("vcu-sb-")
+    assert seen["closed"] is True and seen["client"] is not None

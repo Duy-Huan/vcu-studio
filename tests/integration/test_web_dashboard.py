@@ -61,6 +61,7 @@ def test_every_page_answers(client: TestClient) -> None:
     for path, marker in (
         ("/", "VRAM"),
         ("/episodes", "Tập đã render"),
+        ("/factory", "Nhà máy phim"),
         ("/studio", "Kịch bản"),
         ("/lore", "Cậu Vàng"),
         ("/settings", "lipsync_engine"),
@@ -170,3 +171,44 @@ def test_serve_web_uses_uvicorn(root: Path, lore: LoreManager, monkeypatch: pyte
     serve_web(root, "0.0.0.0", 8765)
     serve_web(root, "127.0.0.1", 9000, run=lambda app, **kw: seen.append((kw["host"], kw["port"])))
     assert seen == [("0.0.0.0", 8765), ("127.0.0.1", 9000)]
+
+
+class Stories:
+    def paths(self) -> dict[int, str]:
+        return {11: "stories/season_02/ep_011.json"}
+
+    def load(self, episode: int) -> dict[str, Any]:
+        from vcu_studio.factory.stories import StoryError
+
+        if episode != 11:
+            raise StoryError("not on the branch")
+        return {"title": "Từ nhánh stories", "hook": [{"character_id": "be_na", "text": "Chào", "action": "vẫy tay"}]}
+
+
+def test_factory_dashboard_status_story_media_and_controls(root: Path, svc: StudioService) -> None:
+    (root / "data").mkdir(exist_ok=True)
+    (root / "data" / "universe_state.json").write_text(json.dumps({"episode_count": 10}))
+    web = TestClient(create_app(root, service=svc, probe=Probe(1), catalog=Stories()))  # type: ignore[arg-type]
+    status = web.get("/api/factory").json()
+    assert status["committed"] == 10 and status["factory_running"] is False and status["queue"][0]["number"] == 11
+    story = web.get("/api/factory/story/11").json()
+    assert story["title"] == "Từ nhánh stories" and story["lines"][0]["speaker"] == "be_na"
+    assert web.get("/api/factory/story/12").status_code == 404
+    assert web.get("/factory/ep/11/board").status_code == 404
+    folder = root / "output" / "ep_011"
+    (folder / "storyboard").mkdir(parents=True)
+    (folder / "storyboard" / "storyboard.png").write_bytes(b"png")
+    assert web.get("/factory/ep/11/board").content == b"png"
+    assert web.get("/api/factory/ep/11/qc").json() == {}
+    (folder / "qc").mkdir()
+    (folder / "qc" / "qc_report.json").write_text('{"clips": []}')
+    assert web.get("/api/factory/ep/11/qc").json() == {"clips": []}
+    assert (
+        web.post("/api/factory/pause").json() == {"paused": True} and web.get("/api/factory").json()["paused"] is True
+    )
+    assert web.post("/api/factory/resume").json() == {"paused": False}
+    assert web.post("/api/factory/ep/11/approve").json() == {"ok": True} and (folder / ".approved").exists()
+    assert web.post("/api/factory/ep/11/hold", data={"reason": "xem shot 3"}).json() == {"ok": True}
+    assert web.get("/api/factory").json()["held"] == [11]
+    assert web.post("/api/factory/ep/11/release").json() == {"ok": True}
+    assert web.post("/api/factory/ep/11/release").json() == {"ok": False}

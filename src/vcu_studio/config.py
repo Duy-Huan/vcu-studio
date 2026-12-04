@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.duration_policy import DurationPolicy
 from vcu_studio.core.voice_profiles import F5Settings
+from vcu_studio.factory.config import FactoryConfig
 
 
 class ConfigError(Exception):
@@ -42,6 +43,7 @@ class StudioConfig(BaseModel):
     comfyui_vae: str = "ae.safetensors"
     tiktok_visibility: Literal["private", "public"] = "private"
     web_port: int = 8765
+    factory: FactoryConfig = FactoryConfig()
 
 
 def project_root() -> Path:

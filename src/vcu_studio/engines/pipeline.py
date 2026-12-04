@@ -21,6 +21,7 @@ from vcu_studio.core.script_models import DialogueLine, EpisodeScript
 from vcu_studio.core.voice_profiles import load_profiles, timbre_filter
 from vcu_studio.core.vram_guard import STAGE_MB, NullProbe, NvmlProbe, VramGuard, default_release
 from vcu_studio.engines import comfy_memory, lipsync_engine, sfx_synth, tts_engine, video_editor
+from vcu_studio.engines.canon_preview import preview_predecessors
 from vcu_studio.engines.image_gen import HttpxClient, resolve_season
 from vcu_studio.engines.lipsync_engine import LipsyncBackend
 from vcu_studio.engines.script_builder import validate_script
@@ -260,6 +261,8 @@ def prepare_render(
     lm = LoreManager(root, cfg.duration)
     bible, state = lm.load_bible(), lm.load_state()
     script = EpisodeScript.model_validate_json(script_file.read_text(encoding="utf-8"))
+    if out_dir:
+        preview_predecessors(state, out_dir)
     report = validate_script(script, bible, state, cfg.duration)
     if not report.ok:
         raise PipelineError("; ".join(f"{i.code}: {i.message}" for i in report.errors))

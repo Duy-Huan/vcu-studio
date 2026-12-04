@@ -1,0 +1,25 @@
+"""Settings of the film factory (`factory:` in config.yaml)."""
+
+from __future__ import annotations
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class FactoryConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    last_episode: int = Field(426, ge=1)  # produce up to this episode
+    local: bool = True  # use the local GPU
+    colab: bool = True  # use one Colab GPU session in parallel
+    colab_gpu: str = "A100"
+    colab_session: str = "vcu-a100"  # one long-lived session shared by all episodes
+    drive_dir: str = ""  # finished episodes are copied to <drive_dir>/season_NN/episode_NNN.mp4 (empty = no copy)
+    review_boards: bool = False  # True: a storyboard waits for `vcu factory approve N` before it is rendered
+    board_ahead: int = Field(2, ge=1)  # storyboards waiting for a render at most
+    tick_sec: float = 15.0
+    settle_sec: float = 120.0  # a video counts as finished once untouched for this long
+    retry_sec: float = 300.0
+    max_tries: int = Field(3, ge=1)  # failed attempts of one task before the episode is held for a person
+    keepalive_sec: float = 240.0
+    qc_max_problem_clips: int = Field(0, ge=0)  # clips QC marks as broken; more than this holds the episode
+    qc_max_warning_clips: int = Field(3, ge=0)  # clips QC wants a person to open; more than this holds the episode

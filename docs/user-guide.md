@@ -230,6 +230,42 @@ scripts/vcu-container.sh exec vcu lore commit --script output/ep_001/script.json
 scripts/vcu-container.sh exec vcu tiktok upload --video output/ep_001/ep_001_final.mp4 --caption "..." --dry-run
 ```
 
+### Nhà máy phim: chạy tự động và theo dõi (`vcu factory`)
+
+Nhà máy (`factory/`) thay cho việc ngồi chat từng bước: nó tự **vẽ storyboard → render → kiểm tra chất lượng → chép Drive → ghi
+lore**, theo đúng thứ tự tập, trên **GPU máy và một phiên Colab chạy song song** (GPU máy vẽ storyboard liên tục, Colab render
+tập đã sẵn sàng và vẽ storyboard khi rảnh). Kịch bản lấy từ nhánh `origin/stories`, mỗi shot được dựng sẵn từ lời và hành động.
+
+```
+scripts/factory-up.sh --web                     # bật nhà máy + dashboard (chạy lại nhiều lần cũng được)
+scripts/vcu-container.sh exec vcu factory status  # xem nhanh trên terminal
+```
+
+Dashboard: **http://127.0.0.1:8765/factory** (tự làm mới mỗi 5 giây): hai làn GPU, đơn vị Colab còn lại, tiến độ từng mùa, hàng đợi
+36 tập kế tiếp, sự kiện gần đây; bấm **Xem** để đọc kịch bản và xem storyboard trước khi dựng, **Giữ lại / Cho chạy tiếp** để
+tạm giữ hay thả một tập, **Tạm dừng** để ngừng nhận việc mới (việc đang chạy vẫn xong).
+
+- **Gán thư mục `output`:** nhà máy đọc tiến độ từ chính các thư mục `output/ep_NNN/` của dự án (`VCU_HOME`, mặc định thư mục hiện
+  tại): có `script.json` → có storyboard → số clip → file `_final.mp4` → `data/universe_state.json`. Trỏ `VCU_HOME` sang một dự án
+  khác (hoặc chép thư mục `output/` có sẵn vào) là nhà máy tiếp tục từ chỗ đó, không dựng lại thứ đã có.
+- **Chất lượng:** sau khi render, `vcu qc` chạy và cổng chất lượng (`factory.qc_max_*`) kiểm tra thời lượng 61-120 giây, clip hỏng
+  (đen, đứng hình) và số clip cần xem. Tập không đạt bị **giữ lại** (`.hold`), chưa chép Drive, chưa ghi lore, và hiện đỏ trên
+  dashboard kèm lý do; các tập sau vẫn tiếp tục dựng. Xem xong thì bấm **Cho chạy tiếp** (hoặc `vcu factory release N`).
+  Muốn tự duyệt storyboard trước khi tốn GPU: đặt `factory.review_boards: true` rồi `vcu factory approve N`.
+- **Tự xử lý lỗi quen:** lệnh Colab treo (giới hạn thời gian thực), 503 khi xin GPU (thử lại), phiên Colab chết (xin lại, tập đang
+  chạy xếp lại hàng, clip đã xong được dùng lại), file video chưa ghi xong (chờ `settle_sec`). Một việc lỗi `max_tries` lần thì
+  tập bị giữ để người xem.
+- **Cấu hình** (`config.yaml`, mục `factory:`): `last_episode`, `local`, `colab`, `colab_gpu` (T4/L4/A100), `colab_session`,
+  `drive_dir` (chép `season_NN/episode_NNN.mp4`), `board_ahead`, `max_tries`, `qc_max_problem_clips`, `qc_max_warning_clips`.
+- **Lệnh:** `vcu factory run|status|pause|resume|approve N|release N|hold N "lý do"`.
+- **Tự khởi động:** `scripts/factory-up.sh --web` an toàn khi gọi lại. Chạy lúc đăng nhập/khởi động bằng systemd user:
+  chép `scripts/vcu-factory.service` vào `~/.config/systemd/user/`, sửa `WorkingDirectory`, rồi
+  `systemctl --user enable --now vcu-factory` (thêm `loginctl enable-linger $USER` để chạy cả khi chưa đăng nhập). Hoặc cron:
+  `@reboot /đường/dẫn/scripts/factory-up.sh --web`.
+- **Giới hạn cần biết:** nhà máy không có người trong vòng lặp, nên lỗi lạ (ví dụ model vẽ nhân vật sai hình mà QC không bắt được)
+  vẫn lọt qua; cần xem lướt các tập trên dashboard. Colab tự cắt phiên sau khoảng 24 giờ và có lúc từ chối cấp GPU (503); khi hết
+  đơn vị chỉ còn GPU máy. Nhà máy không tự đăng TikTok.
+
 ### Phim cốt truyện: storyboard trước, render sau, soát lỗi
 
 Mỗi câu thoại và `beat` khai báo một `shot`: `characters` (1–3, theo thứ tự trái → phải), `staging` (tiếng Anh, tả hành

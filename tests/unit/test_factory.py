@@ -1,0 +1,327 @@
+import json
+import os
+import time
+from pathlib import Path
+
+from vcu_studio.core.duration_policy import DurationPolicy
+from vcu_studio.core.runner import CommandError
+from vcu_studio.factory import episodes as ep
+from vcu_studio.factory import quality
+from vcu_studio.factory.config import FactoryConfig
+from vcu_studio.factory.engine import Factory
+from vcu_studio.factory.scheduler import Task, pick
+
+NOW = 1_000_000.0
+
+
+def _status(n: int, stage: str, claims: list[str] | None = None, approved: bool = False) -> ep.EpisodeStatus:
+    return ep.EpisodeStatus(number=n, season=1, stage=stage, claims=claims or [], approved=approved)  # type: ignore[arg-type]
+
+
+def test_seasons_have_ten_episodes_up_to_30_then_twelve() -> None:
+    assert [ep.season_of(n) for n in (1, 10, 11, 30, 31, 42, 43, 426)] == [1, 1, 2, 3, 4, 4, 5, 36]
+
+
+def _touch(path: Path, text: str = "x", age: float = 1000) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    os.utime(path, (NOW - age, NOW - age))
+
+
+def test_scan_follows_the_files_of_the_folder(root: Path) -> None:
+    folder = ep.episode_dir(root, 12)
+    scan = lambda: ep.scan(root, 12, 11, 120, lambda: NOW)  # noqa: E731
+    assert scan().stage == "queued"
+    _touch(folder / "script.json", json.dumps({"title": "T"}))
+    assert (scan().stage, scan().title) == ("scripted", "T")
+    _touch(folder / "storyboard" / "storyboard.png")
+    assert scan().stage == "boarded"
+    (folder / ".render.claim").write_text("1")
+    (folder / ".approved").write_text("")
+    _touch(folder / "tmp" / "i2v" / "seg_000_ab.mp4")
+    status = scan()
+    assert (status.stage, status.clips, status.approved, status.claims) == ("rendering", 1, True, ["render"])
+    _touch(ep.final_video(root, 12), age=10)
+    assert scan().stage == "rendering"  # still being written
+    _touch(ep.final_video(root, 12), age=500)
+    assert scan().stage == "rendered"
+    (folder / ".hold").write_text(json.dumps(["why"]))
+    assert (scan().stage, scan().hold) == ("held", ["why"])
+    assert ep.scan(root, 12, 12, 120, lambda: NOW).stage == "committed"
+
+
+def test_committed_count_reads_the_lore_state(root: Path) -> None:
+    assert ep.committed_count(root / "nowhere") == 0
+    (root / "data").mkdir(exist_ok=True)
+    (root / "data" / "universe_state.json").write_text(json.dumps({"episode_count": 7}))
+    assert ep.committed_count(root) == 7
+
+
+def _report(path: Path, clips: list[dict[str, object]]) -> Path:
+    path.write_text(json.dumps({"clips": clips}))
+    return path
+
+
+def test_quality_gate(tmp_path: Path) -> None:
+    cfg, policy = FactoryConfig(qc_max_warning_clips=1), DurationPolicy()
+    good = [{"clip": "a", "problems": [], "warnings": []}]
+    assert quality.judge(_report(tmp_path / "r.json", good), 80.0, policy, cfg) == []
+    assert "outside" in quality.judge(_report(tmp_path / "r.json", good), 40.0, policy, cfg)[0]
+    assert "outside" in quality.judge(_report(tmp_path / "r.json", good), None, policy, cfg)[0]
+    assert quality.judge(tmp_path / "none.json", 80.0, policy, cfg) == ["no QC report"]
+    bad = [{"clip": "b", "problems": ["black"], "warnings": []}, {"clip": "c", "problems": [], "warnings": ["jump"]}]
+    assert "1 broken clip(s): b" in quality.judge(_report(tmp_path / "r.json", bad), 80.0, policy, cfg)[0]
+    odd = [{"clip": "x", "problems": [], "warnings": ["w"]}, {"clip": "y", "problems": [], "warnings": ["w"]}]
+    assert "2 clips to look at" in quality.judge(_report(tmp_path / "r.json", odd), 80.0, policy, cfg)[0]
+
+
+def test_scheduler_prefers_by_device() -> None:
+    cfg = FactoryConfig(board_ahead=2)
+    eps = [_status(1, "boarded"), _status(2, "scripted"), _status(3, "queued")]
+    assert pick("colab", eps, cfg, set()) == Task("render", 1)  # the fast card renders first
+    assert pick("gpu", eps, cfg, set()) == Task("board", 2)  # the local card keeps storyboards coming
+    full = [_status(1, "boarded"), _status(2, "boarded"), _status(3, "queued")]
+    assert pick("gpu", full, cfg, set()) == Task("render", 1)  # enough boards wait
+    assert pick("gpu", full, cfg, {1}) == Task("board", 3)  # ep1 is in its retry pause, so a board is missing
+    assert pick("colab", [_status(1, "queued", ["board"])], cfg, set()) is None
+    assert pick("colab", [_status(1, "queued")], cfg, set()) == Task("board", 1)
+    wait = FactoryConfig(review_boards=True)
+    assert pick("colab", [_status(1, "boarded")], wait, set()) is None
+    assert pick("colab", [_status(1, "boarded", approved=True)], wait, set()) == Task("render", 1)
+
+
+# ---------------------------------------------------------------- engine
+class FakeHandle:
+    def __init__(self, code: int | None) -> None:
+        self.code = code
+
+    def poll(self) -> int | None:
+        return self.code
+
+
+class FakeLauncher:
+    def __init__(self) -> None:
+        self.started: list[tuple[list[str], dict[str, str]]] = []
+        self.handles: list[FakeHandle] = []
+
+    def start(self, cmd: list[str], env: dict[str, str], log: Path) -> FakeHandle:
+        self.started.append((cmd, env))
+        log.parent.mkdir(parents=True, exist_ok=True)
+        log.write_text("boom: it broke\n")
+        handle = FakeHandle(None)
+        self.handles.append(handle)
+        return handle
+
+
+class FakeRunner:
+    def __init__(self, root: Path) -> None:
+        self.root, self.calls, self.fail = root, [], set()
+        self.sessions = "[vcu-a100] gpu\n"
+        self.usage = "Current balance: 375.39 compute units\nUsage rate: 9.59/hr\n"
+        self.duration = "80.5\n"
+
+    def run(self, cmd: list[str]) -> str:
+        self.calls.append(cmd)
+        if cmd[0] in self.fail or " ".join(cmd[:2]) in self.fail:
+            raise CommandError("nope")
+        if cmd[0] == "ffprobe":
+            return self.duration
+        if cmd[0] == "vcu-colab" and cmd[1] == "sessions":
+            return self.sessions
+        if cmd[0] == "vcu-colab" and cmd[1] == "usage":
+            return self.usage
+        if cmd[:3] == ["vcu", "lore", "commit"]:
+            state = self.root / "data" / "universe_state.json"
+            state.write_text(json.dumps({"episode_count": json.loads(state.read_text())["episode_count"] + 1}))
+        if cmd[:2] == ["vcu", "qc"]:
+            folder = self.root / cmd[3]
+            (folder / "qc").mkdir(parents=True, exist_ok=True)
+            (folder / "qc" / "qc_report.json").write_text(
+                json.dumps({"clips": [{"clip": "a", "problems": [], "warnings": []}]})
+            )
+        return ""
+
+
+def _factory(root: Path, last: int = 14, **cfg: object) -> tuple[Factory, FakeLauncher, FakeRunner]:
+    (root / "data").mkdir(exist_ok=True)
+    (root / "data" / "universe_state.json").write_text(json.dumps({"episode_count": 11}))
+    launcher, runner = FakeLauncher(), FakeRunner(root)
+    cfg.setdefault("drive_dir", str(root / "drive"))
+    config = FactoryConfig(last_episode=last, retry_sec=100, max_tries=2, **cfg)  # type: ignore[arg-type]
+    clock = {"t": NOW}
+    factory = Factory(
+        root,
+        config,
+        launcher,
+        runner,
+        DurationPolicy(),
+        prepare=lambda n: _make_script(root, n),
+        now=lambda: clock["t"],
+    )
+    factory.clock = clock  # type: ignore[attr-defined]
+    return factory, launcher, runner
+
+
+def _make_script(root: Path, n: int) -> bool:
+    _touch(ep.episode_dir(root, n) / "script.json", json.dumps({"title": f"t{n}"}))
+    return True
+
+
+def test_a_tick_starts_a_storyboard_on_the_local_card_and_a_colab_storyboard(root: Path) -> None:
+    factory, launcher, _ = _factory(root)
+    factory.tick()
+    (gpu_cmd, gpu_env), (colab_cmd, colab_env) = launcher.started
+    assert gpu_cmd[:3] == ["vcu", "storyboard", "--script"] and gpu_env == {}
+    assert colab_cmd[-2:] == ["--colab-gpu", "A100"] and colab_env == {"VCU_COLAB_KEEP": "vcu-a100"}
+    state = json.loads((root / "data" / "factory_state.json").read_text())
+    assert state["lanes"]["gpu"] == {"kind": "board", "episode": 12, "since": NOW}
+    factory.tick()  # both lanes are busy: nothing new starts
+    assert len(launcher.started) == 2
+
+
+def test_boards_and_renders_flow_and_a_good_episode_is_delivered(root: Path) -> None:
+    factory, launcher, runner = _factory(root, local=True, colab=False, board_ahead=1)
+    factory.tick()  # storyboard ep12
+    _touch(ep.episode_dir(root, 12) / "storyboard" / "storyboard.png")
+    launcher.handles[0].code = 0
+    factory.tick()  # board done -> render ep12 on the local card (a board is already waiting)
+    assert launcher.started[1][0][:3] == ["vcu", "farm", "output/ep_012"]
+    _touch(ep.final_video(root, 12), age=500)
+    launcher.handles[1].code = 0
+    factory.tick()
+    assert (root / "drive" / "season_02" / "episode_012.mp4").exists()
+    assert json.loads((root / "data" / "universe_state.json").read_text())["episode_count"] == 12
+    assert any("delivered" in e for e in factory.events)
+    assert ["vcu-colab"] not in [c[:1] for c in runner.calls]
+
+
+def test_a_failing_job_is_retried_then_the_episode_is_held(root: Path) -> None:
+    factory, launcher, _ = _factory(root, last=12, local=True, colab=False)
+    factory.tick()
+    launcher.handles[0].code = 1  # exits without a storyboard
+    factory.tick()
+    assert "failed (1/2)" in factory.events[-1] and "boom: it broke" in factory.events[-1]
+    assert len(launcher.started) == 1  # ep12 is in its retry pause
+    factory.clock["t"] += 200  # type: ignore[attr-defined]
+    factory.tick()
+    assert len(launcher.started) == 2
+    launcher.handles[1].code = 1
+    factory.tick()
+    assert json.loads((ep.episode_dir(root, 12) / ".hold").read_text())[0].startswith("board failed 2 times")
+
+
+def test_an_episode_whose_script_cannot_be_built_is_held_after_the_tries(root: Path) -> None:
+    factory, launcher, _ = _factory(root, last=12, local=True, colab=False)
+    factory.prepare = lambda n: False
+    factory.tick()
+    assert "could not be built" in factory.events[-1]
+    factory.clock["t"] += 200  # type: ignore[attr-defined]
+    factory.tick()
+    assert (ep.episode_dir(root, 12) / ".hold").exists() and launcher.started == []
+
+
+def test_a_bad_episode_is_held_and_not_delivered(root: Path) -> None:
+    factory, _, runner = _factory(root, local=False, colab=False)
+    runner.duration = "30\n"
+    _touch(ep.final_video(root, 12), age=500)
+    factory.tick()
+    assert (ep.episode_dir(root, 12) / ".hold").exists()
+    assert not (root / "drive").exists()
+
+
+def test_delivery_problems_stop_the_pipeline_without_committing(root: Path) -> None:
+    factory, _, runner = _factory(root, local=False, colab=False)
+    _touch(ep.final_video(root, 12), age=500)
+    runner.fail = {"vcu lore"}
+    factory.tick()
+    assert any("lore commit ep12 failed" in e for e in factory.events)
+    runner.fail = {"vcu qc", "ffprobe"}
+    factory.tick()
+    assert (ep.episode_dir(root, 12) / ".hold").exists()  # no duration, no report: a person decides
+
+
+def test_pause_and_colab_keepalive(root: Path) -> None:
+    factory, launcher, runner = _factory(root, local=True, colab=True)
+    (root / "data" / "factory.pause").write_text("")
+    factory.tick()
+    assert launcher.started == [] and any("colab session vcu-a100 is up" in e for e in factory.events)
+    assert ["vcu-colab", "exec", "-s", "vcu-a100", "-f", str(root / "data" / "colab_ping.py")] in runner.calls
+    factory.tick()
+    assert sum(1 for c in runner.calls if c[:2] == ["vcu-colab", "sessions"]) == 1  # not again before keepalive_sec
+    factory.clock["t"] += 300  # type: ignore[attr-defined]
+    runner.sessions = ""
+    factory.tick()
+    assert any("not running" in e for e in factory.events)
+    factory.clock["t"] += 300  # type: ignore[attr-defined]
+    runner.fail = {"vcu-colab"}
+    factory.tick()  # a failing CLI is ignored
+    assert factory.colab_up is False
+    factory.clock["t"] += 300  # type: ignore[attr-defined]
+    runner.fail = set()
+    factory.tick()  # still down: nothing new to say
+    assert factory.colab_up is False
+
+
+def test_a_colab_render_uses_the_kept_session_and_nothing_is_copied_without_a_drive_folder(root: Path) -> None:
+    factory, launcher, runner = _factory(root, last=12, local=False, colab=True, drive_dir="")
+    runner.fail = {"vcu-colab exec"}  # a failing ping is only noted
+    _touch(ep.episode_dir(root, 12) / "storyboard" / "storyboard.png")
+    _touch(ep.episode_dir(root, 12) / "script.json", "{}")
+    factory.tick()
+    cmd, env = launcher.started[0]
+    assert cmd[:5] == ["vcu", "farm", "output/ep_012", "--mode", "colab"] and cmd[-2:] == ["--colab-gpu", "A100"]
+    assert env == {"VCU_COLAB_KEEP": "vcu-a100"}
+    _touch(ep.final_video(root, 12), age=500)
+    launcher.handles[0].code = 0
+    runner.fail = {"vcu-colab exec"}  # a failing ping is only noted
+    factory.tick()
+    assert (
+        not (root / "drive").exists()
+        and json.loads((root / "data" / "universe_state.json").read_text())["episode_count"] == 12
+    )
+    factory.tick()  # nothing left to do
+    assert launcher.started == [(cmd, env)]
+
+
+def test_the_loop_ticks_and_sleeps(root: Path) -> None:
+    factory, _, _ = _factory(root, last=11, local=True, colab=True)
+    naps: list[float] = []
+    factory.run(rounds=2, sleep=naps.append)
+    assert naps == [15.0, 15.0] and (root / "data" / "factory_state.json").exists()
+
+
+def test_the_popen_launcher_runs_a_command_with_its_own_environment(tmp_path: Path) -> None:
+    from vcu_studio.factory.engine import PopenLauncher
+
+    log = tmp_path / "logs" / "j.log"
+    handle = PopenLauncher().start(["sh", "-c", "echo $FACTORY_X"], {"FACTORY_X": "hi"}, log)
+    for _ in range(100):
+        if handle.poll() is not None:
+            break
+        time.sleep(0.05)
+    assert handle.poll() == 0 and log.read_text().strip() == "hi"
+
+
+def test_colab_units_are_read_and_a_released_hold_forgets_its_failures(root: Path) -> None:
+    factory, launcher, _ = _factory(root, last=12, local=True, colab=True)
+    factory.tick()
+    assert factory.colab_units == {"balance": 375.39, "rate": 9.59}
+    assert json.loads((root / "data" / "factory_state.json").read_text())["colab_units"]["rate"] == 9.59
+    factory.tries = {"board:12": 2, "render:12": 1}
+    factory.tick()  # no .hold on ep12: the exhausted counter is cleared, the other one stays
+    assert factory.tries == {"render:12": 1}
+
+
+def test_unreadable_colab_usage_and_a_hold_that_stays(root: Path) -> None:
+    factory, _, runner = _factory(root, last=12, local=False, colab=True)
+    runner.usage = "no numbers here"
+    factory.read_units()
+    assert factory.colab_units == {}
+    runner.fail = {"vcu-colab usage"}
+    factory.read_units()
+    assert factory.colab_units == {}
+    (ep.episode_dir(root, 12)).mkdir(parents=True)
+    (ep.episode_dir(root, 12) / ".hold").write_text('["x"]')
+    factory.tries = {"board:12": 2}
+    factory.forgive()
+    assert factory.tries == {"board:12": 2}

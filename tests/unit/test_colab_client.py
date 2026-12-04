@@ -26,12 +26,17 @@ class FakeColab:
         self.uploads: dict[str, bytes] = {}
         self.states = states if states is not None else [{"state": "running"}, {"state": "done", "file": "x.out.mp4"}]
         self.fail = fail
+        self.listing = ""
 
     def run(self, cmd: list[str]) -> str:
+        assert cmd[:3] == ["timeout", "-k", "10"] and int(cmd[3]) > 0  # every call has a wall-clock limit
+        cmd = cmd[4:]
         self.calls.append(cmd[1:])
         verb = cmd[1]
         if verb == self.fail:
             raise CommandError(f"{verb} failed")
+        if verb == "sessions":
+            return self.listing
         if verb == "upload":
             self.uploads[cmd[-1]] = Path(cmd[-2]).read_bytes()
         if verb == "download":
@@ -179,3 +184,22 @@ def test_retrying_after_a_failed_setup_does_not_rent_a_second_machine() -> None:
     colab.fail = ""
     assert client.run(WORKFLOW) == b"remote-video"
     assert sum(c[0] == "new" for c in colab.calls) == 1
+
+
+def test_a_kept_session_is_reused_when_up_and_is_not_stopped(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("VCU_COLAB_KEEP", "vcu-keep")
+    colab = FakeColab()
+    colab.listing = "[vcu-keep] gpu-a100 | Hardware: A100\n"
+    client = _client(colab)
+    assert client.run(WORKFLOW) == b"remote-video"
+    client.close()
+    verbs = [c[0] for c in colab.calls]
+    assert "new" not in verbs and "stop" not in verbs
+    assert ["exec", "-s", "vcu-keep"] == colab.calls[verbs.index("exec")][:3]
+
+
+def test_a_kept_session_that_died_is_rented_again_under_the_same_name(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("VCU_COLAB_KEEP", "vcu-keep")
+    colab = FakeColab()
+    _client(colab).upload(Path(__file__), "x.png")
+    assert ["new", "-s", "vcu-keep", "--gpu", "T4"] in colab.calls

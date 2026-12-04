@@ -44,8 +44,12 @@ def test_later_episodes_validate_against_the_setups_earlier_ones_will_open(ready
 
 
 def test_every_problem_is_reported_before_any_gpu_is_used(ready: Path, two_episodes) -> None:  # type: ignore[no-untyped-def]
-    with pytest.raises(fs.FarmError, match="setup-001"):
-        fs.load_episodes(ready, two_episodes[1:])  # episode 2 alone: its setup does not exist yet
+    with pytest.raises(fs.FarmError, match="setup-001"):  # no folder for episode 1 next to it: its setup is missing
+        fs.load_episodes(
+            ready, [_write_episode(ready / "other", dict(json.loads((two_episodes[1] / "script.json").read_text())), 2)]
+        )
+    # episode 1 is not in this run but its folder sits beside episode 2: its setup counts as open
+    assert [p.job.episode for p in fs.load_episodes(ready, two_episodes[1:])] == [2]
     (two_episodes[0] / "storyboard" / "storyboard.png").unlink()
     with pytest.raises(fs.FarmError, match="vcu storyboard"):
         fs.load_episodes(ready, two_episodes)

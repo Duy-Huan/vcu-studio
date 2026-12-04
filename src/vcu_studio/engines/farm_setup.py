@@ -17,11 +17,11 @@ from typing import Literal, NamedTuple
 
 from vcu_studio.config import load_config
 from vcu_studio.core.lore_manager import LoreManager
-from vcu_studio.core.models import Setup, UniverseState
 from vcu_studio.core.runner import Runner
 from vcu_studio.core.script_models import EpisodeScript
 from vcu_studio.core.vram_guard import NullProbe, VramError, VramGuard
 from vcu_studio.engines import clip_qc, video_editor
+from vcu_studio.engines.canon_preview import pretend_canon, preview_predecessors
 from vcu_studio.engines.colab_client import ColabError, ColabVideoClient
 from vcu_studio.engines.pipeline import Pipeline, RenderResult, make_deps
 from vcu_studio.engines.render_farm import EpisodeJob, EpisodeResult, Worker, WorkerLost
@@ -43,14 +43,6 @@ class PlannedEpisode(NamedTuple):
     script: EpisodeScript
 
 
-def _pretend_canon(state: UniverseState, episode: int, script: EpisodeScript) -> None:
-    """Apply the setups of an episode in memory, so the next one validates as it will after the real lore commit."""
-    for setup in state.open_setups:
-        if setup.id == script.pays_off_setup_id:
-            setup.resolved_ep = episode
-    state.open_setups.append(Setup(id=f"setup-{episode:03d}", created_ep=episode, text=script.new_setup, characters=[]))
-
-
 def load_episodes(root: Path, out_dirs: list[Path], require_storyboard: bool = True) -> list[PlannedEpisode]:
     """Read and validate all episodes in story order; report every problem before any GPU is rented."""
     cfg = load_config(root)
@@ -68,6 +60,8 @@ def load_episodes(root: Path, out_dirs: list[Path], require_storyboard: bool = T
     if len({n for n, _ in numbered}) != len(numbered):
         problems.append("the same episode number is listed twice")
     planned: list[PlannedEpisode] = []
+    if numbered:  # earlier episodes outside this run, still waiting for their lore commit
+        preview_predecessors(state, min(numbered)[1])
     for number, folder in sorted(numbered):
         file = folder / "script.json"
         if not file.exists():
@@ -78,7 +72,7 @@ def load_episodes(root: Path, out_dirs: list[Path], require_storyboard: bool = T
         if number <= committed:
             errors = [e for e in errors if e.code not in _CANON_ONLY]
         else:
-            _pretend_canon(state, number, script)
+            pretend_canon(state, number, script)
         problems += [f"ep {number:03d} {e.code}: {e.message}" for e in errors]
         if require_storyboard and not (folder / "storyboard" / "storyboard.png").exists():
             problems.append(f"ep {number:03d}: no storyboard yet (run `vcu storyboard` and review the sheet first)")

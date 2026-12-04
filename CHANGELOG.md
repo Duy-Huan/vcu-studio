@@ -1,5 +1,16 @@
 # Changelog
 ## [Chưa phát hành]
+- **Nhà máy phim (`vcu factory`):** tự động hóa trọn chuỗi storyboard → render → QC → chép Drive → ghi lore theo thứ tự tập, trên GPU máy
+  và một phiên Colab song song (`factory/engine.py`, bộ lập lịch `scheduler.py`, cổng chất lượng `quality.py`, dựng shot từ
+  nhánh `stories` `shots.py`/`stories.py`). Dashboard `/factory` (hai làn GPU, đơn vị Colab, tiến độ mùa, hàng đợi, xem kịch bản và
+  storyboard, giữ/thả/tạm dừng), lệnh `factory run|status|pause|resume|approve|release|hold`, `scripts/factory-up.sh` và
+  `scripts/vcu-factory.service` để tự khởi động.
+- **Colab:** mọi lệnh `colab` có giới hạn thời gian thực (một lệnh `exec` từng treo 2 giờ 15 phút); biến `COLAB_CLI_*` mặc định
+  cho cấp phát chậm; phiên giữ lâu `VCU_COLAB_KEEP` dùng chung cho nhiều tập; `vcu storyboard --colab-gpu`;
+  `scripts/colab-adopt.sh` nhận phiên mở từ web, `scripts/colab-tail.sh` theo dõi log VM.
+- **Canon preview:** storyboard/farm của tập sau chạy được khi tập trước chưa commit lore (`engines/canon_preview.py`), kể cả
+  số tập để tính "tập cuối giai đoạn".
+- Thời lượng tối đa nâng từ 90 lên 120 giây (`config.yaml`).
 
 ## [1.10.0] - 2026-12-02
 - **Poster mùa trong luồng chính thức:** `vcu poster --season season_NN [--copy-to DIR]` (`engines/season_poster.py`) dựng 3-4
