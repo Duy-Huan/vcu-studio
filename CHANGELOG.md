@@ -2,8 +2,8 @@
 ## [Chưa phát hành]
 
 ## [1.11.1] - 2026-12-05
-- **Sửa CI:** `fastapi` ghim `<0.165.1` (bản 0.165.1 gọi `opentelemetry._logs.get_logger` bằng chữ ký mà `opentelemetry-api` 1.46 từ chối,
-  mọi request của dashboard và cổng MCP đều lỗi trên máy cài mới); test `poster` không còn cần ComfyUI thật. Không đổi chức năng.
+- **Sửa CI:** `opentelemetry-api` ghim `<1.46` (bản 1.46.0 đổi chữ ký `_logs.get_logger`, `fastapi.telemetry` gọi bằng chữ ký cũ nên
+  mọi request của dashboard và cổng MCP đều lỗi trên máy cài mới; FastAPI chỉ đòi `>=1.44`); test `poster` không còn cần ComfyUI thật. Không đổi chức năng.
   (Bản v1.11.0 có tag nhưng CI đỏ vì hai lỗi này, nên không có Release.)
 
 ## [1.11.0] - 2026-12-05
