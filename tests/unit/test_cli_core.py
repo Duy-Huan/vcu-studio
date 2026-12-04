@@ -467,10 +467,11 @@ def test_poster_command(ready: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: 
 
     from vcu_studio.engines import season_poster
 
+    client = FakeClient()
+    monkeypatch.setattr(cli, "comfy_client", lambda url: client)  # CI has no ComfyUI: never reach for a real one
     r = runner.invoke(app, ["poster", "--season", "season_77"])
     assert r.exit_code == 1 and "no poster list" in r.output
-    client = FakeClient()
-    monkeypatch.setattr(cli, "comfy_client", lambda url: client)
+    freed_before = client.freed
     monkeypatch.setattr(season_poster, "load_specs", lambda root, season: [])
     seen: list[Path | None] = []
 
@@ -481,7 +482,7 @@ def test_poster_command(ready: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: 
     monkeypatch.setattr(season_poster, "generate", fake)
     r = runner.invoke(app, ["poster", "--season", "season_02", "--copy-to", str(tmp_path / "drive")])
     assert r.exit_code == 0 and "season_02_a.png" in r.output
-    assert seen == [tmp_path / "drive"] and client.freed == 1
+    assert seen == [tmp_path / "drive"] and client.freed == freed_before + 1
 
 
 def test_storyboard_can_be_drawn_on_a_colab_gpu(ready: Path, monkeypatch: pytest.MonkeyPatch) -> None:
