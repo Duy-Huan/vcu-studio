@@ -407,6 +407,9 @@ def test_a_dead_comfyui_is_started_again_and_holds_the_gpu_lane(root: Path) -> N
     factory.comfy_alive = lambda url: up["yes"]
     factory.comfy_spawn = lambda argv, cwd: spawned.append((argv, cwd))
     factory.tick()
+    factory.tick()
+    assert launcher.started == [] and spawned == []  # a busy server can miss an answer: wait for the third miss
+    factory.tick()
     assert launcher.started == [] and len(spawned) == 1  # nothing is started while ComfyUI is down
     assert spawned[0][0][:5] == ["python", "main.py", "--listen", "0.0.0.0", "--port"] and "8188" in spawned[0][0]
     assert any("started it again" in e for e in factory.events)

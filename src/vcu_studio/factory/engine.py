@@ -95,6 +95,7 @@ class Factory:
     comfy_alive: Callable[[str], bool] = comfy_memory._alive
     comfy_spawn: Callable[[list[str], Path], None] = comfy_memory._spawn
     comfy_started: float = -1e9
+    comfy_misses: int = 0
     colab_paused: bool = False
     last_keepalive: float = 0.0
 
@@ -306,9 +307,11 @@ class Factory:
         hold the GPU lane's next job until it answers."""
         url = self.cfg.comfyui_url
         if self.comfy_alive(url):
+            self.comfy_misses = 0
             return True
+        self.comfy_misses += 1  # a busy server can miss one answer: restart only after three in a row
         host, _, port = url.split("://", 1)[-1].partition(":")
-        if host in comfy_memory.LOCAL_HOSTS and self.now() - self.comfy_started > 300:
+        if self.comfy_misses >= 3 and host in comfy_memory.LOCAL_HOSTS and self.now() - self.comfy_started > 300:
             home = Path("/opt/third_party/ComfyUI")
             argv = ["python", "main.py", "--listen", "0.0.0.0", "--port", port.split("/")[0] or "8188"]
             for extra in (home / "extra_model_paths.yaml", self.root / "scripts" / "comfy_video_paths.yaml"):
