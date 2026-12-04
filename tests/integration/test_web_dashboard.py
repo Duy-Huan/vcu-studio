@@ -174,6 +174,9 @@ def test_serve_web_uses_uvicorn(root: Path, lore: LoreManager, monkeypatch: pyte
 
 
 class Stories:
+    def episodes(self) -> list[int]:
+        return list(range(1, 31))
+
     def paths(self) -> dict[int, str]:
         return {11: "stories/season_02/ep_011.json"}
 
@@ -185,12 +188,29 @@ class Stories:
         return {"title": "Từ nhánh stories", "hook": [{"character_id": "be_na", "text": "Chào", "action": "vẫy tay"}]}
 
 
+class Colab:
+    def __init__(self) -> None:
+        self.calls: list[list[str]] = []
+
+    def run(self, cmd: list[str]) -> str:
+        self.calls.append(cmd)
+        return ""
+
+
 def test_factory_dashboard_status_story_media_and_controls(root: Path, svc: StudioService) -> None:
+    from vcu_studio.factory.service import FactoryService
+
     (root / "data").mkdir(exist_ok=True)
     (root / "data" / "universe_state.json").write_text(json.dumps({"episode_count": 10}))
-    web = TestClient(create_app(root, service=svc, probe=Probe(1), catalog=Stories()))  # type: ignore[arg-type]
+    colab = Colab()
+    from vcu_studio.factory.colab import ColabConnector
+
+    connector = ColabConnector(colab, root, lambda: "vcu-a100", now=lambda: 50.0, spawn=lambda work: work())  # type: ignore[arg-type]
+    factory = FactoryService(root, Stories(), colab, now=lambda: 50.0, connector=connector)  # type: ignore[arg-type]
+    web = TestClient(create_app(root, service=svc, probe=Probe(1), factory=factory))
     status = web.get("/api/factory").json()
     assert status["committed"] == 10 and status["factory_running"] is False and status["queue"][0]["number"] == 11
+    assert status["settings"]["colab_gpu"] == "A100"
     story = web.get("/api/factory/story/11").json()
     assert story["title"] == "Từ nhánh stories" and story["lines"][0]["speaker"] == "be_na"
     assert web.get("/api/factory/story/12").status_code == 404
@@ -202,7 +222,12 @@ def test_factory_dashboard_status_story_media_and_controls(root: Path, svc: Stud
     assert web.get("/api/factory/ep/11/qc").json() == {}
     (folder / "qc").mkdir()
     (folder / "qc" / "qc_report.json").write_text('{"clips": []}')
+    (folder / "qc" / "seg_000_ab_f1.png").write_bytes(b"frame")
     assert web.get("/api/factory/ep/11/qc").json() == {"clips": []}
+    assert web.get("/factory/ep/11/frames").json() == ["seg_000_ab_f1.png"]
+    assert web.get("/factory/ep/11/frame/seg_000_ab_f1.png").content == b"frame"
+    assert web.get("/factory/ep/11/frame/nope.png").status_code == 404
+    assert web.get("/api/factory/ep/11").json()["stage"] == "boarded"
     assert (
         web.post("/api/factory/pause").json() == {"paused": True} and web.get("/api/factory").json()["paused"] is True
     )
@@ -212,3 +237,24 @@ def test_factory_dashboard_status_story_media_and_controls(root: Path, svc: Stud
     assert web.get("/api/factory").json()["held"] == [11]
     assert web.post("/api/factory/ep/11/release").json() == {"ok": True}
     assert web.post("/api/factory/ep/11/release").json() == {"ok": False}
+    order = web.post("/api/factory/produce", json={"season": 2}).json()
+    assert order["episodes"] == list(range(11, 21)) and order["by"] == "web"
+    assert web.post("/api/factory/produce", json={"episodes": [99]}).status_code == 400
+    assert web.post("/api/factory/ep/15/cancel").json() == {"ok": True}
+    assert web.post("/api/factory/ep/11/retake", data={"line": 0}).status_code == 400  # no script built yet
+    assert web.post("/api/factory/settings", data={"key": "colab_min_balance", "value": "55.5"}).json() == {
+        "colab_min_balance": 55.5
+    }
+    assert web.post("/api/factory/settings", data={"key": "local", "value": "false"}).json() == {"local": False}
+    assert web.post("/api/factory/settings", data={"key": "colab_gpu", "value": "L4"}).json() == {"colab_gpu": "L4"}
+    assert web.post("/api/factory/settings", data={"key": "drive_dir", "value": "/x"}).status_code == 400
+    assert web.get("/api/factory/colab").json()["state"] == "idle"
+    assert web.post("/api/factory/colab/connect", data={"gpu": "L4"}).json()["state"] == "ready"
+    assert web.post("/api/factory/colab/connect", data={"gpu": "RTX"}).status_code == 400
+    assert web.post("/api/factory/colab/cancel").json() == {"ok": True}
+    assert (
+        web.post("/api/factory/colab/stop").json() == {"ok": True}
+        and ["vcu-colab", "stop", "-s", "vcu-a100"] in colab.calls
+    )
+    actions = [row["action"] for row in web.get("/api/factory/audit?limit=100").json()]
+    assert actions[:2] == ["pause", "resume"] and "produce" in actions and actions[-1] == "colab_stop"

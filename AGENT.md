@@ -95,8 +95,10 @@ Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry
   `data/world_bible.json` sinh từ `proposal-vu-tru-xom-lang.html` (nguồn canon gốc, qua `core/html_parser`);
   `data/universe_state.json` là state tiến triển theo tập (open setups, sổ nợ, phase); `universe_state.seed.json` để reset.
   Ghi file dùng `core/atomic`. Test dùng fixture `root` để trỏ `VCU_HOME` vào `tmp_path`.
-- **Một đường MCP**: `vcu mcp` (stdio) do agent trong studio khởi chạy (`Containerfile.studio`, `installer.py`). Không SSE,
-  không cấu hình agent trên host hay trong sandbox dev.
+- **MCP**: `vcu mcp` (stdio) do agent trong studio khởi chạy (`Containerfile.studio`, `installer.py`). Ngoại lệ có kiểm soát: nhà máy
+  phim mở `http://127.0.0.1:8765/mcp` (streamable HTTP) trên dashboard, bắt buộc Bearer token (`data/mcp_token`, 0600), chỉ có công cụ
+  sản xuất (`factory/mcp_tools.py`), không đăng TikTok/khóa nhân vật/sửa stories, mọi thao tác ghi audit. Không cấu hình agent trên host
+  hay trong sandbox dev.
 - Spec gốc: `docs/spec_v3_3.md` (ghi 45–60s đã lỗi thời — luật >60s ở mục 0 thắng; container `devapp` trong spec
   nay là `vcu-studio`, `setup_devapp.sh`/`devapp-exec.sh` đã thay bằng `scripts/vcu-container.sh`).
 - `.claude/skills` là symlink tới `skills/`; skill `vcu-director` dùng khi viết kịch bản.

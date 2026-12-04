@@ -20,6 +20,9 @@ class FactoryConfig(BaseModel):
     settle_sec: float = 120.0  # a video counts as finished once untouched for this long
     retry_sec: float = 300.0
     max_tries: int = Field(3, ge=1)  # failed attempts of one task before the episode is held for a person
+    colab_min_balance: float = Field(
+        40.0, ge=0
+    )  # below this many compute units the Colab lane stops and the session is closed
     keepalive_sec: float = 240.0
     qc_max_problem_clips: int = Field(0, ge=0)  # clips QC marks as broken; more than this holds the episode
     qc_max_warning_clips: int = Field(3, ge=0)  # clips QC wants a person to open; more than this holds the episode

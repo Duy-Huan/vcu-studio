@@ -241,9 +241,35 @@ scripts/factory-up.sh --web                     # bật nhà máy + dashboard (c
 scripts/vcu-container.sh exec vcu factory status  # xem nhanh trên terminal
 ```
 
-Dashboard: **http://127.0.0.1:8765/factory** (tự làm mới mỗi 5 giây): hai làn GPU, đơn vị Colab còn lại, tiến độ từng mùa, hàng đợi
-36 tập kế tiếp, sự kiện gần đây; bấm **Xem** để đọc kịch bản và xem storyboard trước khi dựng, **Giữ lại / Cho chạy tiếp** để
-tạm giữ hay thả một tập, **Tạm dừng** để ngừng nhận việc mới (việc đang chạy vẫn xong).
+Dashboard: **http://127.0.0.1:8765/factory** (tự làm mới mỗi 5 giây), chạy trong container (`scripts/vcu-container.sh web`, cổng 8765
+đã mở ra máy): hai làn GPU, đơn vị Colab còn lại, tiến độ từng mùa, hàng đợi 36 tập kế tiếp, sự kiện gần đây.
+
+**Làm mọi việc bằng nút bấm**
+- **Dựng phim:** *Dựng cả mùa*, *Dựng tới tập N*, hoặc tick các tập trong hàng đợi rồi *Dựng các tập đã chọn* (tối đa 12 tập mỗi lần,
+  chọn chạy trên GPU máy, Colab hay tự chọn). Tập được xếp trước các tập khác theo thứ tự bấm; *Bỏ khỏi đơn* để hủy.
+- **Xem trước khi tốn GPU:** nút *Xem* mở bốn tab: *Kịch bản* (thoại, hành động, số thứ tự dòng), *Storyboard* (ảnh contact sheet),
+  *Khung QC* (khung hình từng clip, clip bị gắn cờ), *Lịch sử* (ai đã làm gì với tập này). Shot vẽ hỏng thì bấm *vẽ lại shot*
+  ở dòng đó (tối đa 3 lần mỗi shot, các shot khác giữ nguyên); *Giữ lại / Cho chạy tiếp / Duyệt* cho cả tập.
+- **Cài đặt làn:** bật tắt GPU máy và Colab, chọn GPU Colab (T4/L4/A100), ngưỡng đơn vị tối thiểu (dưới ngưỡng nhà máy tự dừng làn
+  Colab và đóng phiên), bắt buộc duyệt storyboard, giới hạn tập; *Đóng phiên Colab* khi muốn ngừng tốn đơn vị.
+
+**Kết nối Colab giống trang Colab web:** thẻ *Kết nối Colab* có ô chọn GPU (T4/L4/G4/A100/H100) và nút **Kết nối**. Bấm xong
+bạn thấy ba bước chạy như Colab web (gửi yêu cầu, chờ Google cấp GPU, kiểm tra GPU), đồng hồ chờ, và dòng giải thích đang chờ gì
+(ví dụ "Google chưa có A100 rảnh (503), thử lại sau 20 giây, lần 3/40"). Khi xong hiện **Đã kết nối: tên GPU + VRAM** (xanh) hoặc lý do
+thất bại (đỏ: không có quyền GPU đó, đạt giới hạn phiên, hết số lần thử). Phiên này mang đúng tên mà nhà máy render, nên tập kế
+tiếp dùng luôn; nút **Ngắt kết nối** đóng phiên để ngừng tốn đơn vị. Từ chối khi số dư dưới ngưỡng tối thiểu.
+
+**Bảng đơn vị tính toán:** số dư, tốc độ tốn mỗi giờ, biểu đồ số dư 24 giờ, đã dùng 24 giờ, còn chạy được bao nhiêu giờ và
+làm được bao nhiêu tập (chi phí mỗi tập được đo từ số tập đã chốt, mặc định 7 đơn vị), cùng ngưỡng tự dừng.
+
+**Cho AI vận hành thay bạn (MCP qua HTTP):** nhà máy mở `http://127.0.0.1:8765/mcp` (streamable HTTP, chỉ nghe trên máy của bạn)
+và đòi `Authorization: Bearer <token>`. Mục *Kết nối AI* trên dashboard (hoặc `vcu factory token`) hiện token và lệnh dán sẵn:
+Claude Code `claude mcp add --transport http vcu-factory <url> --header "Authorization: Bearer <token>"`; Antigravity thêm
+`serverUrl` + `headers` vào `~/.gemini/config/mcp_config.json`; Codex thêm `[mcp_servers.vcu-factory]` với `url` và
+`bearer_token_env_var` vào `~/.codex/config.toml`. Rồi bảo AI dùng prompt `vcu_run_factory`. AI có 21 công cụ: xem trạng thái, **kết nối Colab và đọc đơn vị**,
+kịch bản, **ảnh storyboard và khung QC** (để tự soi chất lượng), dựng tập/mùa, duyệt, giữ/thả, vẽ lại shot, đổi cài đặt, đóng phiên
+Colab. AI **không có** công cụ đăng TikTok, khóa/mở khóa nhân vật, sửa nhánh `stories` hay xóa dữ liệu. Mọi thao tác ghi ở
+`data/factory_audit.jsonl` (hiện ở dashboard, `vcu factory audit`). *Đổi token* một nút khi nghi bị lộ.
 
 - **Gán thư mục `output`:** nhà máy đọc tiến độ từ chính các thư mục `output/ep_NNN/` của dự án (`VCU_HOME`, mặc định thư mục hiện
   tại): có `script.json` → có storyboard → số clip → file `_final.mp4` → `data/universe_state.json`. Trỏ `VCU_HOME` sang một dự án
@@ -257,7 +283,7 @@ tạm giữ hay thả một tập, **Tạm dừng** để ngừng nhận việc 
   tập bị giữ để người xem.
 - **Cấu hình** (`config.yaml`, mục `factory:`): `last_episode`, `local`, `colab`, `colab_gpu` (T4/L4/A100), `colab_session`,
   `drive_dir` (chép `season_NN/episode_NNN.mp4`), `board_ahead`, `max_tries`, `qc_max_problem_clips`, `qc_max_warning_clips`.
-- **Lệnh:** `vcu factory run|status|pause|resume|approve N|release N|hold N "lý do"`.
+- **Lệnh:** `vcu factory run|status|pause|resume|produce|cancel|retake|set|token|audit|approve N|release N|hold N "lý do"`.
 - **Tự khởi động:** `scripts/factory-up.sh --web` an toàn khi gọi lại. Chạy lúc đăng nhập/khởi động bằng systemd user:
   chép `scripts/vcu-factory.service` vào `~/.config/systemd/user/`, sửa `WorkingDirectory`, rồi
   `systemctl --user enable --now vcu-factory` (thêm `loginctl enable-linger $USER` để chạy cả khi chưa đăng nhập). Hoặc cron:

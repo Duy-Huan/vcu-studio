@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import uuid
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
@@ -52,6 +53,7 @@ from vcu_studio.engines.talk_video import TalkVideoError
 from vcu_studio.engines.tiktok_uploader import auth_check
 from vcu_studio.engines.tts_engine import TtsError
 from vcu_studio.engines.video_editor import EditorError
+from vcu_studio.factory.service import FactoryService, ServiceError
 from vcu_studio.mcp_server import run_server
 from vcu_studio.service import StudioService
 from vcu_studio.web.app import serve_web
@@ -778,46 +780,112 @@ def factory_status(rows: int = typer.Option(14, help="queue rows to show")) -> N
         typer.echo(f"  | {line}")
 
 
+def _factory_service() -> FactoryService:
+    from vcu_studio.factory.stories import StoryCatalog
+
+    root, runner = project_root(), make_runner()
+    return FactoryService(root, StoryCatalog(runner, repo=root), runner)
+
+
+def _refused(action: Callable[[], Any]) -> Any:
+    try:
+        return action()
+    except ServiceError as exc:
+        typer.echo(f"ERROR: {exc}")
+        raise typer.Exit(1) from exc
+
+
 @factory_app.command("pause")
 def factory_pause() -> None:
     """Stop starting new jobs (running ones finish)."""
-    from vcu_studio.factory import control
-
-    control.set_paused(project_root(), True)
+    _factory_service().pause("cli", True)
     typer.echo("paused")
 
 
 @factory_app.command("resume")
 def factory_resume() -> None:
-    from vcu_studio.factory import control
-
-    control.set_paused(project_root(), False)
+    _factory_service().pause("cli", False)
     typer.echo("resumed")
 
 
 @factory_app.command("approve")
 def factory_approve(episode: int) -> None:
     """Allow an episode's storyboard to be rendered (needed only with factory.review_boards: true)."""
-    from vcu_studio.factory import control
-
-    control.approve(project_root(), episode)
+    _factory_service().approve("cli", episode)
     typer.echo(f"ep{episode:03d} approved")
 
 
 @factory_app.command("release")
 def factory_release(episode: int) -> None:
     """Let a held episode go on: the factory retries it."""
-    from vcu_studio.factory import control
-
-    typer.echo(
-        f"ep{episode:03d} released" if control.release(project_root(), episode) else f"ep{episode:03d} was not held"
-    )
+    released = _factory_service().release("cli", episode)
+    typer.echo(f"ep{episode:03d} released" if released else f"ep{episode:03d} was not held")
 
 
 @factory_app.command("hold")
 def factory_hold(episode: int, reason: str = typer.Argument("held by hand")) -> None:
     """Keep an episode from being delivered until `release`."""
-    from vcu_studio.factory import control
-
-    control.put_hold(project_root(), episode, reason)
+    _factory_service().hold("cli", episode, reason)
     typer.echo(f"ep{episode:03d} held")
+
+
+@factory_app.command("produce")
+def factory_produce(
+    episodes: str | None = typer.Option(None, help="comma separated episode numbers, e.g. 13,14,15"),
+    season: int | None = typer.Option(None, help="a whole season"),
+    until: int | None = typer.Option(None, help="everything not yet committed up to this episode"),
+    device: str = typer.Option("auto", help="auto | gpu | colab"),
+) -> None:
+    """Order episodes to be made first (at most 12 per call); the running factory picks the order up."""
+    numbers = [int(x) for x in episodes.split(",") if x.strip()] if episodes else None
+    order = _refused(lambda: _factory_service().produce("cli", numbers, season, until, device))
+    typer.echo(f"order #{order['id']}: episodes {order['episodes']} ({order['device']})")
+
+
+@factory_app.command("cancel")
+def factory_cancel(episode: int) -> None:
+    """Take an episode out of the orders."""
+    typer.echo("removed from the orders" if _factory_service().cancel("cli", episode) else "was not ordered")
+
+
+@factory_app.command("retake")
+def factory_retake(episode: int, line: int, part: str = typer.Option("line", help="line | beat")) -> None:
+    """Draw one shot again (line numbers as in the dashboard); the other shots are kept."""
+    done = _refused(lambda: _factory_service().retake("cli", episode, line, part))
+    typer.echo(f"ep{episode:03d} line {line} ({part}) is now take {done['take']}")
+
+
+@factory_app.command("set")
+def factory_set(key: str, value: str) -> None:
+    """Change a setting while the factory runs (last_episode, local, colab, colab_gpu, review_boards, board_ahead, colab_min_balance)."""
+    from vcu_studio.factory.settings import parse_value
+
+    result = _refused(lambda: _factory_service().set_setting("cli", key, parse_value(value)))
+    typer.echo(f"{key} = {result[key]}")
+
+
+@factory_app.command("token")
+def factory_token(
+    rotate: bool = typer.Option(False, help="issue a new token (connected AIs stop working until given it)"),
+) -> None:
+    """Show the MCP token and how to connect Claude Code, Antigravity and Codex to http://127.0.0.1:8765/mcp."""
+    from vcu_studio.factory import auth
+
+    root = project_root()
+    token = auth.ensure_token(root, rotate)
+    if rotate:
+        _factory_service().audit("cli", "rotate_token")
+    typer.echo(f"token file: {auth.token_path(root)} (keep it private)\n")
+    for name, text in auth.snippets("http://127.0.0.1:8765/mcp", token).items():
+        typer.echo(f"--- {name}\n{text}\n")
+
+
+@factory_app.command("audit")
+def factory_audit(limit: int = typer.Option(20)) -> None:
+    """Who did what to the factory lately (dashboard, CLI, AI)."""
+    import time as _time
+
+    for row in _factory_service().audit_log(limit):
+        typer.echo(
+            f"{_time.strftime('%m-%d %H:%M', _time.localtime(row['time']))} {row['by']:<14} {row['action']} {row['args']}"
+        )

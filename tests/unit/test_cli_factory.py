@@ -78,3 +78,50 @@ def test_run_builds_the_factory_from_config_and_options(root: Path, monkeypatch:
     assert r.exit_code == 0 and "up to 30, local=True, colab=False (L4)" in r.output
     cfg = seen["cfg"]
     assert (cfg.last_episode, cfg.drive_dir, cfg.colab) == (30, str(root / "d"), False)  # type: ignore[attr-defined]
+
+
+class FakeStories:
+    def episodes(self) -> list[int]:
+        return list(range(1, 31))
+
+
+def _fake_service(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from vcu_studio import cli
+    from vcu_studio.factory.service import FactoryService
+
+    monkeypatch.setattr(
+        cli, "_factory_service", lambda: FactoryService(root, FakeStories(), cli.make_runner(), now=lambda: 60.0)
+    )  # type: ignore[arg-type]
+
+
+def test_produce_cancel_set_and_audit(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _state(root, 12)
+    _fake_service(root, monkeypatch)
+    r = runner.invoke(app, ["factory", "produce", "--episodes", "13,14", "--device", "gpu"])
+    assert r.exit_code == 0 and "order #1: episodes [13, 14] (gpu)" in r.output
+    assert "episodes [13, 14, 15]" in runner.invoke(app, ["factory", "produce", "--until", "15"]).output
+    assert "episodes [21" in runner.invoke(app, ["factory", "produce", "--season", "3"]).output
+    bad = runner.invoke(app, ["factory", "produce", "--episodes", "99"])
+    assert bad.exit_code == 1 and "ERROR: no script" in bad.output
+    assert "removed from the orders" in runner.invoke(app, ["factory", "cancel", "13"]).output
+    assert "was not ordered" in runner.invoke(app, ["factory", "cancel", "88"]).output
+    assert "colab_min_balance = 55.0" in runner.invoke(app, ["factory", "set", "colab_min_balance", "55"]).output
+    assert runner.invoke(app, ["factory", "set", "drive_dir", "/x"]).exit_code == 1
+    log = runner.invoke(app, ["factory", "audit", "--limit", "3"]).output
+    assert "cli" in log and "cancel" in log
+
+
+def test_retake_and_token(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _state(root, 12)
+    _fake_service(root, monkeypatch)
+    folder = ep.episode_dir(root, 13)
+    folder.mkdir(parents=True)
+    (folder / "script.json").write_text(json.dumps({"hook": [{"shot": {"take": 1}}]}))
+    assert "line 0 (line) is now take 2" in runner.invoke(app, ["factory", "retake", "13", "0"]).output
+    assert runner.invoke(app, ["factory", "retake", "13", "7"]).exit_code == 1
+    shown = runner.invoke(app, ["factory", "token"]).output
+    token = (root / "data" / "mcp_token").read_text().strip()
+    assert token in shown and "claude mcp add --transport http" in shown and "serverUrl" in shown
+    rotated = runner.invoke(app, ["factory", "token", "--rotate"]).output
+    assert token not in rotated and (root / "data" / "mcp_token").read_text().strip() in rotated
+    assert "rotate_token" in runner.invoke(app, ["factory", "audit"]).output

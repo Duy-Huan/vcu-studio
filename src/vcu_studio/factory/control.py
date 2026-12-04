@@ -102,12 +102,14 @@ def story_preview(root: Path, episode: int, catalog: StoryCatalog) -> dict[str, 
         "pays_off": story.get("pays_off_setup_id"),
         "lines": [
             {
-                "section": s,
+                "index": i,
+                "section": section,
                 "speaker": line.get("character_id", ""),
                 "text": line.get("text", ""),
                 "action": line.get("action", ""),
+                "beat": (line.get("beat") or {}).get("description", ""),
+                "shot": bool(line.get("shot")),
             }
-            for s in SECTIONS
-            for line in story.get(s, [])
+            for i, (section, line) in enumerate((s, x) for s in SECTIONS for x in story.get(s, []))
         ],
     }

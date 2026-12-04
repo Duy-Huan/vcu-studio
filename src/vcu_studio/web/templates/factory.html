@@ -4,8 +4,58 @@
   <span id="state" class="px-3 py-1 rounded-full text-sm bg-stone-200">đang tải…</span>
   <button id="toggle" class="px-3 py-1.5 rounded-full text-sm bg-orange-700 text-white">Tạm dừng</button>
 </div>
+<div id="toast" class="hidden mb-3 px-3 py-2 rounded bg-stone-800 text-white text-sm"></div>
 
 <section class="grid md:grid-cols-3 gap-3 mb-4" id="lanes"></section>
+
+<section class="grid md:grid-cols-2 gap-3 mb-4">
+  <div class="bg-white rounded-xl p-4 border border-stone-200" id="colabcard">
+    <div class="flex items-center gap-2 mb-2"><h2 class="font-semibold mr-auto">Kết nối Colab</h2>
+      <span id="cstate" class="px-2 py-0.5 rounded-full text-xs bg-stone-200">…</span></div>
+    <div class="flex flex-wrap items-end gap-2 text-sm mb-3">
+      <label>GPU <select id="cgpu" class="border rounded px-2 py-1"><option>T4</option><option>L4</option><option>G4</option><option selected>A100</option><option>H100</option></select></label>
+      <button id="cconnect" class="px-4 py-1.5 rounded bg-orange-700 text-white" onclick="colabConnect()">Kết nối</button>
+      <button id="ccancel" class="hidden px-3 py-1.5 rounded border" onclick="post('/api/factory/colab/cancel').then(colabLoop)">Hủy</button>
+      <button id="cdisc" class="hidden px-3 py-1.5 rounded border" onclick="if (confirm('Ngắt kết nối Colab?')) post('/api/factory/colab/stop').then(colabLoop)">Ngắt kết nối</button>
+    </div>
+    <ol id="csteps" class="text-sm space-y-1"></ol>
+    <p id="cmsg" class="text-xs text-stone-500 mt-2"></p>
+  </div>
+  <div class="bg-white rounded-xl p-4 border border-stone-200">
+    <h2 class="font-semibold mb-2">Đơn vị tính toán Colab</h2>
+    <div class="flex items-end gap-4 mb-2"><div><div id="ubalance" class="text-3xl font-bold">—</div><div class="text-xs text-stone-500">đơn vị còn lại</div></div>
+      <div class="text-sm"><div id="urate">—</div><div class="text-xs text-stone-500">đang tốn / giờ</div></div></div>
+    <svg id="uchart" viewBox="0 0 300 50" class="w-full h-12 mb-2"></svg>
+    <div id="ustats" class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-stone-600"></div>
+  </div>
+</section>
+
+<section class="bg-white rounded-xl p-4 border border-stone-200 mb-4">
+  <h2 class="font-semibold mb-3">Dựng phim</h2>
+  <div class="flex flex-wrap items-end gap-3 text-sm">
+    <label>Mùa <select id="season" class="border rounded px-2 py-1"></select></label>
+    <button class="px-3 py-1.5 rounded bg-orange-700 text-white" onclick="produce({season: +$('season').value})">Dựng cả mùa</button>
+    <label>Đến tập <input id="until" type="number" min="1" class="border rounded px-2 py-1 w-20"></label>
+    <button class="px-3 py-1.5 rounded bg-orange-700 text-white" onclick="produce({until: +$('until').value})">Dựng tới tập này</button>
+    <button class="px-3 py-1.5 rounded border border-orange-700 text-orange-800" onclick="produce({episodes: picked()})">Dựng các tập đã chọn</button>
+    <button class="px-3 py-1.5 rounded border" onclick="cancelPicked()">Bỏ khỏi đơn</button>
+    <label>Chạy trên <select id="device" class="border rounded px-2 py-1"><option value="auto">tự chọn</option><option value="gpu">GPU máy</option><option value="colab">Colab</option></select></label>
+  </div>
+  <p class="text-xs text-stone-500 mt-2">Tối đa 12 tập mỗi lần. Tập được xếp trước các tập khác theo thứ tự bạn bấm. Kịch bản lấy từ nhánh <code>stories</code>.</p>
+</section>
+
+<section class="bg-white rounded-xl p-4 border border-stone-200 mb-4">
+  <h2 class="font-semibold mb-3">Cài đặt làn sản xuất</h2>
+  <div class="flex flex-wrap items-end gap-4 text-sm" id="settings">
+    <label class="flex gap-2 items-center"><input type="checkbox" id="s_local" onchange="setting('local', this.checked)"> GPU máy</label>
+    <label class="flex gap-2 items-center"><input type="checkbox" id="s_colab" onchange="setting('colab', this.checked)"> Colab</label>
+    <label>GPU Colab <select id="s_gpu" class="border rounded px-2 py-1" onchange="setting('colab_gpu', this.value)"><option>T4</option><option>L4</option><option>G4</option><option>A100</option><option>H100</option></select></label>
+    <label>Dừng Colab khi còn dưới <input id="s_min" type="number" min="0" class="border rounded px-2 py-1 w-20" onchange="setting('colab_min_balance', this.value)"> đơn vị</label>
+    <label class="flex gap-2 items-center"><input type="checkbox" id="s_review" onchange="setting('review_boards', this.checked)"> Phải duyệt storyboard trước khi render</label>
+    <label>Tới tập <input id="s_last" type="number" min="1" class="border rounded px-2 py-1 w-20" onchange="setting('last_episode', this.value)"></label>
+    <button class="px-3 py-1.5 rounded border" onclick="if (confirm('Đóng phiên Colab? Nhà máy sẽ thuê lại khi cần.')) post('/api/factory/colab/stop')">Đóng phiên Colab</button>
+  </div>
+</section>
 
 <section class="bg-white rounded-xl p-4 border border-stone-200 mb-4">
   <h2 class="font-semibold mb-2">Tiến độ theo mùa <span id="total" class="text-sm font-normal text-stone-500"></span></h2>
@@ -20,24 +70,59 @@
 <section class="grid md:grid-cols-2 gap-4">
   <div class="bg-white rounded-xl p-4 border border-stone-200">
     <h2 class="font-semibold mb-2">Sự kiện gần đây</h2>
-    <pre id="events" class="text-xs whitespace-pre-wrap max-h-80 overflow-auto"></pre>
+    <pre id="events" class="text-xs whitespace-pre-wrap max-h-96 overflow-auto"></pre>
   </div>
   <div class="bg-white rounded-xl p-4 border border-stone-200">
-    <h2 class="font-semibold mb-2">Kịch bản / storyboard <span id="which" class="text-sm font-normal text-stone-500"></span></h2>
-    <div id="detail" class="text-sm text-stone-500">Bấm “Xem” ở một tập để đọc kịch bản trước khi dựng.</div>
+    <h2 class="font-semibold mb-2">Tập <span id="which" class="font-normal text-stone-500"></span></h2>
+    <div id="tabs" class="flex gap-2 mb-2 text-sm"></div>
+    <div id="detail" class="text-sm text-stone-500">Bấm “Xem” ở một tập để đọc kịch bản, soi storyboard và khung QC trước khi dựng.</div>
   </div>
+</section>
+
+<section class="bg-white rounded-xl p-4 border border-stone-200 mt-4" id="connect">
+  <h2 class="font-semibold mb-1">Kết nối AI (MCP)</h2>
+  <p class="text-xs text-stone-500 mb-3">Cho Claude Code, Antigravity hoặc Codex điều khiển nhà máy qua <code id="mcpurl">/mcp</code>. AI chỉ có công cụ sản xuất (dựng, duyệt, giữ/thả, vẽ lại shot, cài đặt), không có công cụ đăng TikTok, khóa nhân vật hay sửa kịch bản. Mọi thao tác được ghi ở nhật ký bên dưới.</p>
+  <div class="flex flex-wrap gap-2 mb-3 text-sm">
+    <button class="px-3 py-1.5 rounded bg-orange-700 text-white" onclick="reveal(false)">Hiện token và lệnh kết nối</button>
+    <button class="px-3 py-1.5 rounded border" onclick="if (confirm('Đổi token? Mọi AI đang kết nối sẽ bị ngắt cho tới khi được cấp token mới.')) reveal(true)">Đổi token</button>
+  </div>
+  <div id="snippets" class="space-y-3 text-xs"></div>
+  <h3 class="font-semibold mt-4 mb-1 text-sm">Nhật ký thao tác</h3>
+  <div id="audit" class="text-xs max-h-60 overflow-auto"></div>
 </section>
 
 <script>
 const STAGE = {queued:["chưa có kịch bản","bg-stone-200"], scripted:["đã có kịch bản","bg-stone-200"], boarded:["đã có storyboard","bg-sky-100"],
-  rendering:["đang render","bg-amber-200"], rendered:["render xong","bg-lime-200"], held:["TẠM GIỮ – cần xem","bg-red-200"],
+  rendering:["đang chạy","bg-amber-200"], rendered:["render xong","bg-lime-200"], held:["TẠM GIỮ – cần xem","bg-red-200"],
   delivered:["đã giao","bg-green-200"], committed:["đã chốt","bg-green-200"]};
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let paused = false;
+let paused = false, current = null, tab = "story", seasonsFilled = false;
+const checked = new Set();
 
-async function post(url) { await fetch(url, {method: "POST"}); load(); }
+function toast(text) { const t = $("toast"); t.textContent = text; t.classList.remove("hidden"); setTimeout(() => t.classList.add("hidden"), 6000); }
+async function call(url, body) {
+  const opts = {method: "POST"};
+  if (body instanceof FormData || typeof body === "string") opts.body = body;
+  else if (body) { opts.body = JSON.stringify(body); opts.headers = {"Content-Type": "application/json"}; }
+  const r = await fetch(url, opts); const j = await r.json().catch(() => ({}));
+  if (!r.ok) toast(j.detail || "lỗi " + r.status);
+  return r.ok ? j : null;
+}
+async function post(url, body) { const j = await call(url, body); await load(); return j; }
+const form = (o) => { const f = new URLSearchParams(); for (const k in o) f.append(k, o[k]); return f.toString(); };
+async function postForm(url, o) { const r = await fetch(url, {method: "POST", body: form(o), headers: {"Content-Type": "application/x-www-form-urlencoded"}}); const j = await r.json().catch(() => ({})); if (!r.ok) toast(j.detail || "lỗi " + r.status); await load(); return r.ok ? j : null; }
+
 $("toggle").onclick = () => post(paused ? "/api/factory/resume" : "/api/factory/pause");
+const picked = () => [...checked].sort((a, b) => a - b);
+async function produce(spec) {
+  if (spec.episodes && !spec.episodes.length) return toast("Chưa chọn tập nào trong hàng đợi.");
+  if (spec.until !== undefined && !(spec.until > 0)) return toast("Nhập số tập.");
+  const o = await post("/api/factory/produce", {...spec, device: $("device").value});
+  if (o) toast(`Đã xếp đơn #${o.id}: tập ${o.episodes.join(", ")}`);
+}
+async function cancelPicked() { for (const n of picked()) await call(`/api/factory/ep/${n}/cancel`); checked.clear(); load(); }
+async function setting(key, value) { const j = await postForm("/api/factory/settings", {key, value}); if (j) toast("Đã lưu " + key); }
 
 function lane(name, job, extra) {
   const what = job ? `${job.kind === "board" ? "vẽ storyboard" : "render"} tập ${job.episode}` : "rảnh";
@@ -47,23 +132,29 @@ function lane(name, job, extra) {
 
 function render(s) {
   paused = s.paused;
-  $("state").textContent = s.factory_running ? (s.paused ? "đang tạm dừng" : "đang chạy") : "KHÔNG chạy (hãy chạy: vcu factory run)";
+  $("state").textContent = s.factory_running ? (s.paused ? "đang tạm dừng" : "đang chạy") : "KHÔNG chạy (hãy chạy: scripts/factory-up.sh)";
   $("state").className = "px-3 py-1 rounded-full text-sm " + (!s.factory_running ? "bg-red-200" : s.paused ? "bg-amber-200" : "bg-green-200");
   $("toggle").textContent = s.paused ? "Tiếp tục" : "Tạm dừng";
   const u = s.colab_units || {};
   const colab = s.colab_up === null || s.colab_up === undefined ? "chưa rõ" : (s.colab_up ? "phiên đang mở" : "chưa có phiên");
-  $("lanes").innerHTML = lane("GPU máy", s.lanes.gpu) + lane("Colab", s.lanes.colab, `${colab}${u.balance !== undefined ? ` · còn ${u.balance} đơn vị · ${u.rate ?? "?"}/giờ` : ""}`) +
+  $("lanes").innerHTML = lane("GPU máy", s.lanes.gpu) + lane("Colab", s.lanes.colab, `${colab}${u.balance !== undefined ? ` · còn ${u.balance} đơn vị · ${u.rate ?? "?"}/giờ` : ""}${s.colab_paused ? " · ĐÃ DỪNG (dưới ngưỡng đơn vị)" : ""}`) +
     `<div class="bg-white rounded-xl p-4 border border-stone-200"><div class="text-xs text-stone-500">Đã chốt</div>
      <div class="font-semibold">${s.committed} / ${s.last_episode} tập</div><div class="text-xs text-stone-500">${s.held.length ? "Cần xem: tập " + s.held.join(", ") : "không có tập bị giữ"}</div></div>`;
+  const cfg = s.settings || {}, active = document.activeElement && document.activeElement.id;
+  const put = (id, v, box) => { if (active !== id) { if (box) $(id).checked = !!v; else $(id).value = v; } };
+  put("s_local", cfg.local, true); put("s_colab", cfg.colab, true); put("s_review", cfg.review_boards, true);
+  put("s_gpu", cfg.colab_gpu); put("s_min", cfg.colab_min_balance); put("s_last", cfg.last_episode);
+  if (!seasonsFilled) { $("season").innerHTML = s.seasons.map((x) => `<option value="${x.season}">${x.season}</option>`).join(""); seasonsFilled = true; }
   $("total").textContent = `· ${s.committed}/${s.last_episode} tập`;
   $("seasons").innerHTML = s.seasons.map((x) => `<div><div class="flex justify-between"><span>Mùa ${x.season}</span><span>${x.committed}/${x.total}</span></div>
     <div class="h-2 rounded bg-stone-200"><div class="h-2 rounded bg-orange-700" style="width:${100 * x.committed / x.total}%"></div></div></div>`).join("");
-  $("queue").innerHTML = `<tr class="text-left text-xs text-stone-500"><th class="py-1">Tập</th><th>Tên</th><th>Trạng thái</th><th>Clip</th><th></th></tr>` +
+  $("queue").innerHTML = `<tr class="text-left text-xs text-stone-500"><th></th><th class="py-1">Tập</th><th>Tên</th><th>Trạng thái</th><th>Clip</th><th></th></tr>` +
     s.queue.map((q) => {
       const [label, cls] = STAGE[q.stage] || [q.stage, "bg-stone-200"];
       const hold = q.hold.length ? `<div class="text-xs text-red-700">${esc(q.hold.join("; "))}</div>` : "";
       const btn = (t, f) => `<button class="px-2 py-0.5 rounded border text-xs mr-1" onclick="${f}">${t}</button>`;
-      return `<tr class="border-t border-stone-100"><td class="py-1 font-mono">${q.number}</td><td>${esc(q.title) || "—"}${hold}</td>
+      return `<tr class="border-t border-stone-100"><td><input type="checkbox" ${checked.has(q.number) ? "checked" : ""} onchange="this.checked ? checked.add(${q.number}) : checked.delete(${q.number})"></td>
+        <td class="py-1 font-mono">${q.number}</td><td>${esc(q.title) || "—"}${hold}</td>
         <td><span class="px-2 py-0.5 rounded-full text-xs ${cls}">${label}</span></td><td>${q.clips || ""}</td>
         <td class="whitespace-nowrap">${btn("Xem", `show(${q.number})`)}${q.stage === "boarded" && s.review_boards && !q.approved ? btn("Duyệt", `post('/api/factory/ep/${q.number}/approve')`) : ""}
         ${q.stage === "held" ? btn("Cho chạy tiếp", `post('/api/factory/ep/${q.number}/release')`) : btn("Giữ lại", `post('/api/factory/ep/${q.number}/hold')`)}
@@ -72,19 +163,90 @@ function render(s) {
   $("events").textContent = s.events.slice(-40).join("\n");
 }
 
-async function show(n) {
-  $("which").textContent = `· tập ${n}`;
+const TABS = [["story", "Kịch bản"], ["board", "Storyboard"], ["qc", "Khung QC"], ["log", "Lịch sử"]];
+function show(n, t) {
+  current = n; tab = t || tab; $("which").textContent = `${n}`;
+  $("tabs").innerHTML = TABS.map(([k, l]) => `<button class="px-3 py-1 rounded-full ${k === tab ? "bg-orange-700 text-white" : "border"}" onclick="show(${n}, '${k}')">${l}</button>`).join("");
+  ({story, board, qc, log})[tab](n);
+}
+async function story(n) {
   $("detail").textContent = "đang tải…";
   const r = await fetch(`/api/factory/story/${n}`);
   if (!r.ok) { $("detail").textContent = "Chưa có kịch bản cho tập này."; return; }
   const s = await r.json();
-  const lines = s.lines.map((l) => `<li class="mb-1"><b>${esc(l.speaker)}</b>: ${esc(l.text)}<div class="text-xs text-stone-500">${esc(l.action)}</div></li>`).join("");
+  const retake = (i, part) => s.source === "output" ? `<button class="ml-2 px-2 py-0.5 rounded border text-xs" onclick="retake(${n}, ${i}, '${part}')">vẽ lại shot${part === "beat" ? " (beat)" : ""}</button>` : "";
+  const lines = s.lines.map((l) => `<li class="mb-2"><span class="text-xs text-stone-400">#${l.index}</span> <b>${esc(l.speaker)}</b>: ${esc(l.text)}${retake(l.index, "line")}
+    <div class="text-xs text-stone-500">${esc(l.action)}</div>${l.beat ? `<div class="text-xs text-stone-500">beat: ${esc(l.beat)}${retake(l.index, "beat")}</div>` : ""}</li>`).join("");
   $("detail").innerHTML = `<div class="font-semibold">${esc(s.title)}</div><div class="text-xs text-stone-500 mb-2">Mùa ${s.season} · ${esc(s.location)} · nguồn: ${s.source}</div>
-    <img src="/factory/ep/${n}/board" class="w-full rounded mb-2" onerror="this.remove()"><ol class="max-h-72 overflow-auto">${lines}</ol>
-    <div class="text-xs mt-2">Cài setup mới: ${esc(s.new_setup)}</div>`;
+    <ol class="max-h-96 overflow-auto">${lines}</ol><div class="text-xs mt-2">Cài setup mới: ${esc(s.new_setup)}</div>`;
+}
+function board(n) { $("detail").innerHTML = `<img src="/factory/ep/${n}/board?${Date.now()}" class="w-full rounded" onerror="this.outerHTML='Chưa có storyboard.'">`; }
+async function qc(n) {
+  const names = await (await fetch(`/factory/ep/${n}/frames`)).json();
+  const info = await (await fetch(`/api/factory/ep/${n}/qc`)).json();
+  const flagged = (info.clips || []).filter((c) => c.problems.length || c.warnings.length).map((c) => `<li>${esc(c.clip)}: ${esc([...c.problems, ...c.warnings].join("; "))}</li>`).join("");
+  $("detail").innerHTML = (flagged ? `<ul class="text-xs text-red-700 mb-2">${flagged}</ul>` : "<p class='text-xs mb-2'>QC không gắn cờ clip nào.</p>") +
+    `<div class="grid grid-cols-3 gap-1 max-h-96 overflow-auto">${names.map((x) => `<img src="/factory/ep/${n}/frame/${x}" title="${x}" class="w-full rounded">`).join("") || "chưa có khung QC"}</div>`;
+}
+async function log(n) {
+  const e = await (await fetch(`/api/factory/ep/${n}`)).json();
+  $("detail").innerHTML = `<p class="mb-2">Giai đoạn: <b>${e.stage}</b>${e.hold.length ? " · " + esc(e.hold.join("; ")) : ""}</p>` +
+    (e.history.map((h) => `<div class="text-xs">${new Date(h.time * 1000).toLocaleString()} · ${esc(h.by)} · ${esc(h.action)} ${esc(JSON.stringify(h.args))}</div>`).join("") || "chưa có thao tác nào");
+}
+async function retake(n, line, part) {
+  if (!confirm(`Vẽ lại shot #${line}${part === "beat" ? " (beat)" : ""} của tập ${n}? Phần còn lại giữ nguyên.`)) return;
+  const j = await postForm(`/api/factory/ep/${n}/retake`, {line, part});
+  if (j) toast(`Đã đặt take ${j.take} cho shot #${line}; nhà máy sẽ vẽ lại.`);
 }
 
-async function load() { try { render(await (await fetch("/api/factory")).json()); } catch (e) { $("state").textContent = "mất kết nối dashboard"; } }
+async function reveal(rotate) {
+  const r = await fetch("/api/factory/connect/token", {method: "POST", body: new URLSearchParams({rotate}), headers: {"Content-Type": "application/x-www-form-urlencoded"}});
+  const j = await r.json(); $("mcpurl").textContent = j.url;
+  const names = {claude: "Claude Code (dán vào terminal)", antigravity: "Antigravity (~/.gemini/config/mcp_config.json)", codex: "Codex (~/.codex/config.toml)"};
+  $("snippets").innerHTML = Object.entries(j.snippets).map(([k, v]) => `<div><div class="font-semibold mb-1">${names[k] || k}
+    <button class="ml-2 px-2 py-0.5 rounded border" onclick="navigator.clipboard.writeText(this.parentElement.nextElementSibling.textContent); toast('Đã chép')">Chép</button></div><pre class="bg-stone-100 rounded p-2 overflow-auto whitespace-pre-wrap">${esc(v)}</pre></div>`).join("");
+  if (rotate) toast("Đã đổi token. Cập nhật lại cho các AI.");
+}
+async function auditLog() {
+  const rows = await (await fetch("/api/factory/audit?limit=40")).json();
+  $("audit").innerHTML = rows.reverse().map((h) => `<div>${new Date(h.time * 1000).toLocaleString()} · <b>${esc(h.by)}</b> · ${esc(h.action)} ${esc(JSON.stringify(h.args))}</div>`).join("") || "chưa có thao tác nào";
+}
+
+const STEPS = ["Gửi yêu cầu tới Google", "Chờ Google cấp GPU", "Kiểm tra GPU"];
+function stepRow(state, label, mark) {
+  const icon = {done: "✔", doing: `<span class="inline-block animate-spin">⟳</span>`, fail: "✖", wait: "○"}[mark];
+  const cls = {done: "text-green-700", doing: "text-amber-700 font-semibold", fail: "text-red-700", wait: "text-stone-400"}[mark];
+  return `<li class="${cls}">${icon} ${label}</li>`;
+}
+function renderColab(c) {
+  const st = c.state, msg = c.message || "";
+  const stage = st === "ready" ? 3 : st === "requesting" ? (msg.startsWith("Đã cấp máy") ? 2 : 1) : st === "failed" ? Math.max(1, c.attempt ? 1 : 0) : 0;
+  $("csteps").innerHTML = STEPS.map((l, i) => stepRow(st, l, st === "ready" || i < stage ? "done" : st === "failed" && i === stage ? "fail" : st === "requesting" && i === stage ? "doing" : "wait")).join("");
+  const badge = {idle: ["chưa kết nối", "bg-stone-200"], requesting: ["đang kết nối…", "bg-amber-200"], ready: ["đã kết nối", "bg-green-200"], failed: ["không kết nối được", "bg-red-200"]}[st] || [st, "bg-stone-200"];
+  $("cstate").textContent = badge[0]; $("cstate").className = "px-2 py-0.5 rounded-full text-xs " + badge[1];
+  $("cmsg").textContent = (st === "ready" ? `GPU: ${c.hardware || c.gpu} · phiên ${c.session}. ` : "") + msg + (c.elapsed ? ` (${Math.floor(c.elapsed / 60)} phút ${c.elapsed % 60} giây)` : "");
+  $("cconnect").classList.toggle("hidden", st === "requesting" || c.up); $("ccancel").classList.toggle("hidden", st !== "requesting"); $("cdisc").classList.toggle("hidden", !c.up);
+  $("cgpu").disabled = st === "requesting" || c.up;
+  const u = c.usage || {};
+  $("ubalance").textContent = u.balance ?? "—"; $("urate").textContent = u.rate !== undefined && u.rate !== null ? u.rate : "—";
+  const h = u.history || [];
+  if (h.length > 1) { const lo = Math.min(...h.map((x) => x.balance)), hi = Math.max(...h.map((x) => x.balance)), t0 = h[0].t, t1 = h[h.length - 1].t || 1;
+    $("uchart").innerHTML = `<polyline fill="none" stroke="#c2410c" stroke-width="2" points="${h.map((x) => `${300 * (x.t - t0) / Math.max(1, t1 - t0)},${48 - 46 * (x.balance - lo) / Math.max(0.01, hi - lo)}`).join(" ")}"/>`; } else $("uchart").innerHTML = "";
+  $("ustats").innerHTML = u.available ? [["Đã dùng 24 giờ", u.spent_24h + " đơn vị"], ["Còn chạy được", u.hours_left === null ? "—" : u.hours_left + " giờ"], ["Tốn mỗi tập", "~" + u.units_per_episode + " đơn vị"], ["Còn làm được", "~" + u.episodes_left + " tập"], ["Ngưỡng tự dừng", u.min_balance + " đơn vị"]].map(([k, v]) => `<div>${k}</div><div class="text-right font-semibold">${v}</div>`).join("") : "<div class='col-span-2'>chưa đọc được đơn vị (Colab chưa đăng nhập?)</div>";
+  return st;
+}
+let colabTimer = null;
+async function colabLoop() {
+  clearTimeout(colabTimer);
+  let st = "idle";
+  try { st = renderColab(await (await fetch("/api/factory/colab")).json()); } catch (e) { /* the dashboard keeps trying */ }
+  colabTimer = setTimeout(colabLoop, st === "requesting" ? 3000 : 10000);
+}
+async function colabConnect() { $("cconnect").disabled = true; const j = await postForm("/api/factory/colab/connect", {gpu: $("cgpu").value}); $("cconnect").disabled = false; if (j) toast("Đang xin GPU từ Google…"); colabLoop(); }
+colabLoop();
+
+async function load() {
+  auditLog(); try { render(await (await fetch("/api/factory")).json()); } catch (e) { $("state").textContent = "mất kết nối dashboard"; } }
 load(); setInterval(load, 5000);
 </script>
 {% endblock %}

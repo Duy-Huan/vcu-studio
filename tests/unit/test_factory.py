@@ -116,6 +116,7 @@ class FakeLauncher:
 class FakeRunner:
     def __init__(self, root: Path) -> None:
         self.root, self.calls, self.fail = root, [], set()
+        self.pgrep = ""
         self.sessions = "[vcu-a100] gpu\n"
         self.usage = "Current balance: 375.39 compute units\nUsage rate: 9.59/hr\n"
         self.duration = "80.5\n"
@@ -124,6 +125,10 @@ class FakeRunner:
         self.calls.append(cmd)
         if cmd[0] in self.fail or " ".join(cmd[:2]) in self.fail:
             raise CommandError("nope")
+        if cmd[0] == "pgrep":
+            if not self.pgrep:
+                raise CommandError("no match")
+            return self.pgrep
         if cmd[0] == "ffprobe":
             return self.duration
         if cmd[0] == "vcu-colab" and cmd[1] == "sessions":
@@ -325,3 +330,68 @@ def test_unreadable_colab_usage_and_a_hold_that_stays(root: Path) -> None:
     factory.tries = {"board:12": 2}
     factory.forgive()
     assert factory.tries == {"board:12": 2}
+
+
+def test_running_jobs_are_taken_over_and_stale_claims_dropped(root: Path) -> None:
+    factory, launcher, runner = _factory(root, last=14, local=True, colab=True)
+    runner.pgrep = (
+        "11 /opt/vcu-venv/bin/vcu farm output/ep_012 --mode gpu\n"
+        "12 /opt/vcu-venv/bin/vcu farm output/ep_014 --mode colab --colab-gpu A100\n"
+        "13 /opt/vcu-venv/bin/vcu storyboard --script output/ep_013/script.json --out-dir output/ep_013\n"
+        "14 something unrelated\n"
+    )
+    (ep.episode_dir(root, 13)).mkdir(parents=True)
+    (ep.episode_dir(root, 13) / ".render.claim").write_text("old")  # nobody renders ep13
+    factory.adopt()
+    assert {d: (j.task.kind, j.task.episode) for d, j in factory.jobs.items() if j} == {
+        "gpu": ("render", 12),
+        "colab": ("render", 14),
+    }
+    assert (
+        not (ep.episode_dir(root, 13) / ".render.claim").exists()
+        and (ep.episode_dir(root, 12) / ".render.claim").exists()
+    )
+    factory.tick()  # both lanes taken: nothing is started
+    assert launcher.started == []
+    runner.pgrep = "12 /opt/vcu-venv/bin/vcu farm output/ep_014 --mode colab\n"  # the ep12 process ended
+    _touch(ep.final_video(root, 12), age=500)
+    factory.tick()
+    assert factory.jobs["gpu"] is None or factory.jobs["gpu"].task.episode != 12
+    runner.pgrep = ""
+    factory.tick()
+    assert factory.jobs["colab"] is None  # its process is gone: the lane is free again
+
+
+def test_orders_settings_and_the_balance_guard(root: Path) -> None:
+    from vcu_studio.factory import orders, settings
+
+    factory, launcher, runner = _factory(root, last=12, local=True, colab=True)
+    for n in (13, 14, 15):
+        _touch(ep.episode_dir(root, n) / "script.json", "{}")
+    orders.add(root, [14, 13], "test", "gpu", now=NOW)
+    settings.set_value(root, factory.cfg, "last_episode", 12)  # the order reaches past it
+    factory.tick()
+    assert launcher.started[0][0][:5] == [
+        "vcu",
+        "storyboard",
+        "--script",
+        "output/ep_014/script.json",
+        "--out-dir",
+    ]  # first ordered, pinned to the local card
+    assert factory.cfg.last_episode == 12
+    factory.jobs["colab"] = None  # a running Colab job would be left to finish before the session is closed
+    settings.set_value(root, factory.cfg, "colab_min_balance", 400)  # balance is 375.39: under the minimum
+    factory.tick()
+    assert factory.colab_paused is True and ["vcu-colab", "stop", "-s", "vcu-a100"] in runner.calls
+    assert any("Colab lane stopped" in e for e in factory.events) and factory.colab_up is False
+    settings.set_value(root, factory.cfg, "colab_min_balance", 10)
+    factory.clock["t"] += 300  # type: ignore[attr-defined]
+    factory.tick()
+    assert factory.colab_paused is False
+
+
+def test_a_session_that_cannot_be_closed_is_reported(root: Path) -> None:
+    factory, _, runner = _factory(root, last=12, local=False, colab=True, colab_min_balance=400)
+    runner.fail = {"vcu-colab stop"}
+    factory.tick()
+    assert any("could not close colab session" in e for e in factory.events)

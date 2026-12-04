@@ -73,7 +73,17 @@ def test_story_preview_reads_the_built_script_first_then_the_stories_branch(root
     catalog = StoryCatalog(Git())
     from_branch = control.story_preview(root, 11, catalog)
     assert from_branch["source"] == "stories" and from_branch["title"] == "From stories"
-    assert from_branch["lines"] == [{"section": "hook", "speaker": "be_na", "text": "Xin chao", "action": "waves"}]
+    assert from_branch["lines"] == [
+        {
+            "index": 0,
+            "section": "hook",
+            "speaker": "be_na",
+            "text": "Xin chao",
+            "action": "waves",
+            "beat": "",
+            "shot": False,
+        }
+    ]
     folder = ep.episode_dir(root, 11)
     folder.mkdir(parents=True)
     (folder / "script.json").write_text(
