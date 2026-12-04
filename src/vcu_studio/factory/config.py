@@ -16,6 +16,7 @@ class FactoryConfig(BaseModel):
     drive_dir: str = ""  # finished episodes are copied to <drive_dir>/season_NN/episode_NNN.mp4 (empty = no copy)
     review_boards: bool = False  # True: a storyboard waits for `vcu factory approve N` before it is rendered
     board_ahead: int = Field(2, ge=1)  # storyboards waiting for a render at most
+    comfyui_url: str = "http://127.0.0.1:8188"  # the local ComfyUI the GPU lane needs; started again if it is down
     tick_sec: float = 15.0
     settle_sec: float = 120.0  # a video counts as finished once untouched for this long
     retry_sec: float = 300.0

@@ -162,6 +162,7 @@ def _factory(root: Path, last: int = 14, **cfg: object) -> tuple[Factory, FakeLa
         DurationPolicy(),
         prepare=lambda n: _make_script(root, n),
         now=lambda: clock["t"],
+        comfy_alive=lambda url: True,  # CI has no ComfyUI; the tests that care replace this
     )
     factory.clock = clock  # type: ignore[attr-defined]
     return factory, launcher, runner
@@ -395,3 +396,30 @@ def test_a_session_that_cannot_be_closed_is_reported(root: Path) -> None:
     runner.fail = {"vcu-colab stop"}
     factory.tick()
     assert any("could not close colab session" in e for e in factory.events)
+
+
+def test_a_dead_comfyui_is_started_again_and_holds_the_gpu_lane(root: Path) -> None:
+    factory, launcher, _ = _factory(root, last=12, local=True, colab=False)
+    spawned: list[tuple[list[str], Path]] = []
+    up = {"yes": False}
+    factory.comfy_alive = lambda url: up["yes"]
+    factory.comfy_spawn = lambda argv, cwd: spawned.append((argv, cwd))
+    factory.tick()
+    assert launcher.started == [] and len(spawned) == 1  # nothing is started while ComfyUI is down
+    assert spawned[0][0][:5] == ["python", "main.py", "--listen", "0.0.0.0", "--port"] and "8188" in spawned[0][0]
+    assert any("started it again" in e for e in factory.events)
+    factory.clock["t"] += 60  # type: ignore[attr-defined]
+    factory.tick()
+    assert len(spawned) == 1  # not again within 5 minutes
+    up["yes"] = True
+    factory.tick()
+    assert len(launcher.started) == 1  # answering again: the GPU job goes
+
+
+def test_a_remote_comfyui_is_never_restarted(root: Path) -> None:
+    factory, launcher, _ = _factory(root, last=12, local=True, colab=False, comfyui_url="http://gpu-box:8188")
+    spawned: list[Path] = []
+    factory.comfy_alive = lambda url: False
+    factory.comfy_spawn = lambda argv, cwd: spawned.append(cwd)
+    factory.tick()
+    assert spawned == [] and launcher.started == []
