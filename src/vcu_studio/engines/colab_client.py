@@ -8,6 +8,7 @@ first use and must be released with `close()`: an idle Colab session keeps burni
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 import time
@@ -25,6 +26,15 @@ BINARY = "vcu-colab"
 POLL_SEC = 30.0
 MAX_POLLS = 360  # 3 h: the first job also installs ComfyUI and downloads tens of GB of weights
 MAX_MISSED = 5
+# Google's assign call answers 503 when a strong GPU takes longer than a short request deadline to find: give the CLI a
+# long request timeout and a few retries (its own knobs, read by `colab`; anything set by the user wins)
+for _name, _value in (
+    ("COLAB_CLI_REQUEST_TIMEOUT", "300"),
+    ("COLAB_CLI_ASSIGN_RETRIES", "5"),
+    ("COLAB_CLI_RETRY_BACKOFF", "15"),
+):
+    os.environ.setdefault(_name, _value)
+WALL_SEC = {"new": 2400, "exec": 300, "upload": 1800, "download": 1800, "stop": 120}  # hard limit per colab call
 EXEC_TIMEOUT = "120"  # seconds without output; long work runs in the background, never inside one exec
 MARKER = "VCU_STATUS "
 
@@ -76,11 +86,17 @@ class ColabVideoClient:
         self.sleep, self.max_polls, self.binary = sleep, max_polls, binary
         self._rented = False
         self._ready = False
+        # a long-lived session shared by many episodes: reused when it is still up, never stopped by close()
+        self.keep = os.environ.get("VCU_COLAB_KEEP", "")
+        if self.keep:
+            self.session = self.keep
 
     # ------------------------------------------------------------ CLI plumbing
     def _cli(self, *args: str) -> str:
         try:
-            return self.runner.run([self.binary, *args])
+            # `colab --timeout` only counts silence and a stuck call never returns (one hung 2 h 15 min): cap the wall clock
+            limit = str(WALL_SEC.get(args[0], 600))
+            return self.runner.run(["timeout", "-k", "10", limit, self.binary, *args])
         except CommandError as exc:
             raise ColabError(f"colab {args[0]} failed: {exc}") from exc
 
@@ -97,7 +113,8 @@ class ColabVideoClient:
         if self._ready:
             return
         if not self._rented:
-            self._cli("new", "-s", self.session, "--gpu", self.gpu)
+            if not (self.keep and f"[{self.session}]" in self._cli("sessions")):
+                self._cli("new", "-s", self.session, "--gpu", self.gpu)
             self._rented = True
         folders = [f"{REMOTE}/{name}" for name in ("jobs", "input", "output")]
         self._exec(f"import os\nfor d in {folders!r}:\n    os.makedirs(d, exist_ok=True)\n")
@@ -175,6 +192,8 @@ class ColabVideoClient:
         if not self._rented:
             return
         self._rented = self._ready = False
+        if self.keep:
+            return  # the session outlives this episode; lanes.py keeps it alive and a person stops it
         try:
             self._cli("stop", "-s", self.session)
         except ColabError as exc:

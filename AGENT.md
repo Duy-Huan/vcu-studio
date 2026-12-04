@@ -3,7 +3,7 @@
 Hard constraints cho mọi AI Agent (Claude Code / Antigravity / Codex). `CLAUDE.md` là symlink tới file này.
 
 ## 0. Luật nội dung số 1: MỌI VIDEO PHẢI DÀI HƠN 1 PHÚT
-- Cửa sổ cứng: **61s ≤ duration ≤ 90s** (mục tiêu 68–78s). Nguồn chân lý duy nhất: `core/duration_policy.py`.
+- Cửa sổ cứng: **61s ≤ duration ≤ 120s** (`duration.max_sec` trong `config.yaml`, đã nâng từ 90s theo quyết định của chủ kênh 2026-12-03; mục tiêu 68–78s). Nguồn chân lý duy nhất: `core/duration_policy.py`.
 - `min_sec` không bao giờ được cấu hình ≤ 60. Không được hạ ngưỡng để "cho test pass".
 - Bốn chốt chặn bắt buộc: (1) brief yêu cầu 185–250 từ; (2) `validate_and_save_script` từ chối kịch bản ngoài cửa sổ;
   (3) `video_editor` tự kéo dài tới ≥ 61.5s rồi `ffprobe` gate; (4) `tiktok_uploader` từ chối file < 61s.
@@ -70,6 +70,7 @@ Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry
 - RAM: `engines/comfy_memory.py` nhả model (`/free`) rồi, nếu chưa đủ, khởi động lại ComfyUI cục bộ giữa hai đồ thị khi nó giữ > 12 GB (hoặc máy < 4 GB trống); đừng tự giữ một server ComfyUI chạy nhiều ngày.
 - Poster mùa (intro kiểu GTA): `vcu poster --season season_NN [--copy-to <Drive>]` đọc `data/posters/season_NN.json`, ra `output/posters/season_NN/`; chạy khi GPU rảnh, 3-4 poster mỗi mùa.
 - Render nhiều tập: `vcu farm <ep_NNN...> --mode gpu|colab|parallel` (`--plan` để kiểm tra trước). Colab tốn đơn vị tính toán thật: không tự chạy `--mode colab|parallel` khi người dùng chưa yêu cầu.
+- **Nhà máy phim (tự động):** `vcu factory run|status|pause|resume|approve|release|hold` (`src/vcu_studio/factory/`): hai làn (GPU máy + một phiên Colab giữ lâu `VCU_COLAB_KEEP`), cổng chất lượng, giao Drive + ghi lore theo thứ tự tập; dashboard `/factory` trên `vcu web`; tự khởi động bằng `scripts/factory-up.sh` hoặc `scripts/vcu-factory.service`. Colab chỉ mở được khi người dùng đã bật nhà máy (nó tốn đơn vị thật). Công cụ nhận phiên mở từ web: `scripts/colab-adopt.sh`; theo dõi log VM: `scripts/colab-tail.sh`.
 - CLI `vcu` (`src/vcu_studio/cli.py`): `vcu doctor`, `vcu script brief|validate`, `vcu render --script <file> [--dry-run]`,
   `vcu stage tts|lipsync|edit --script <file>`, `vcu lore commit`, `vcu tiktok upload`.
 - Studio (sản xuất): `scripts/vcu-container.sh studio build --output <dir>`, rồi `studio claude|agy|codex`. MCP và agent
@@ -94,8 +95,10 @@ Mặc định `private`; `public` chỉ khi cờ tường minh; luôn có `--dry
   `data/world_bible.json` sinh từ `proposal-vu-tru-xom-lang.html` (nguồn canon gốc, qua `core/html_parser`);
   `data/universe_state.json` là state tiến triển theo tập (open setups, sổ nợ, phase); `universe_state.seed.json` để reset.
   Ghi file dùng `core/atomic`. Test dùng fixture `root` để trỏ `VCU_HOME` vào `tmp_path`.
-- **Một đường MCP**: `vcu mcp` (stdio) do agent trong studio khởi chạy (`Containerfile.studio`, `installer.py`). Không SSE,
-  không cấu hình agent trên host hay trong sandbox dev.
+- **MCP**: `vcu mcp` (stdio) do agent trong studio khởi chạy (`Containerfile.studio`, `installer.py`). Ngoại lệ có kiểm soát: nhà máy
+  phim mở `http://127.0.0.1:8765/mcp` (streamable HTTP) trên dashboard, bắt buộc Bearer token (`data/mcp_token`, 0600), chỉ có công cụ
+  sản xuất (`factory/mcp_tools.py`), không đăng TikTok/khóa nhân vật/sửa stories, mọi thao tác ghi audit. Không cấu hình agent trên host
+  hay trong sandbox dev.
 - Spec gốc: `docs/spec_v3_3.md` (ghi 45–60s đã lỗi thời — luật >60s ở mục 0 thắng; container `devapp` trong spec
   nay là `vcu-studio`, `setup_devapp.sh`/`devapp-exec.sh` đã thay bằng `scripts/vcu-container.sh`).
 - `.claude/skills` là symlink tới `skills/`; skill `vcu-director` dùng khi viết kịch bản.

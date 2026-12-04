@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import json
+import uuid
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
@@ -34,10 +36,10 @@ from vcu_studio.engines import (
     video_editor,
     wardrobe,
 )
+from vcu_studio.engines.colab_client import ColabError, ColabVideoClient
 from vcu_studio.engines.image_gen import ImageGenError, build_requests, generate_assets, write_prompt_pack
 from vcu_studio.engines.lipsync_engine import LipsyncError
 from vcu_studio.engines.pipeline import Pipeline, PipelineError, RenderResult, comfy_client, prepare_render
-from vcu_studio.engines.season_poster import PosterError
 from vcu_studio.engines.script_builder import (
     BriefError,
     build_director_brief,
@@ -45,11 +47,13 @@ from vcu_studio.engines.script_builder import (
     script_to_commit,
     validate_and_save_script,
 )
+from vcu_studio.engines.season_poster import PosterError
 from vcu_studio.engines.storyboard import StoryboardError
 from vcu_studio.engines.talk_video import TalkVideoError
 from vcu_studio.engines.tiktok_uploader import auth_check
 from vcu_studio.engines.tts_engine import TtsError
 from vcu_studio.engines.video_editor import EditorError
+from vcu_studio.factory.service import FactoryService, ServiceError
 from vcu_studio.mcp_server import run_server
 from vcu_studio.service import StudioService
 from vcu_studio.web.app import serve_web
@@ -62,7 +66,11 @@ app.add_typer(config_app, name="config")
 app.add_typer(lore_app, name="lore")
 news_app = typer.Typer(help="Hot Vietnamese news", no_args_is_help=True)
 script_app = typer.Typer(help="Director brief + script validation (> 1 minute rule)", no_args_is_help=True)
+factory_app = typer.Typer(
+    help="Film factory: autopilot on the local GPU + a Colab GPU, quality gate, status", no_args_is_help=True
+)
 app.add_typer(assets_app, name="assets")
+app.add_typer(factory_app, name="factory")
 app.add_typer(news_app, name="news")
 tiktok_app = typer.Typer(help="TikTok publisher (private by default, > 1 minute only)", no_args_is_help=True)
 app.add_typer(script_app, name="script")
@@ -430,6 +438,7 @@ RENDER_ERRORS = (
     VramError,
     StoryboardError,
     TalkVideoError,
+    ColabError,
     OSError,
     ValueError,
 )
@@ -466,13 +475,23 @@ def storyboard(
     script: Path = typer.Option(..., "--script", help="validated script JSON with a shot on every line"),
     dry_run: bool = typer.Option(False, "--dry-run"),
     out_dir: Path | None = typer.Option(None, "--out-dir"),
+    colab_gpu: str | None = typer.Option(
+        None, "--colab-gpu", help="draw the pictures on a Colab GPU: T4 | L4 | G4 | A100 | H100"
+    ),
 ) -> None:
     """Compose the opening picture of every shot for the director to review (no video yet)."""
+    client: ColabVideoClient | None = None
     try:
         pipeline, parsed, target, _ = _prepare(script, dry_run, out_dir)
+        if colab_gpu:  # same Qwen-Image-Edit graphs, on a rented GPU; voices and the sheet stay on this machine
+            client = ColabVideoClient(make_runner(), session=f"vcu-sb-{uuid.uuid4().hex[:6]}", gpu=colab_gpu)
+            pipeline = farm_setup.colab_pipeline(project_root(), make_runner(), client)
         board = pipeline.stage_storyboard(parsed, target)
     except RENDER_ERRORS as exc:
         raise fail(str(exc)) from exc
+    finally:
+        if client:
+            client.close()
     say(f"storyboard: {len(board.frames)} segments, {len(set(board.frames))} pictures -> {board.sheet}")
 
 
@@ -702,3 +721,171 @@ _ = cfg_mod  # keep module import for monkeypatching in tests
 
 if __name__ == "__main__":
     main()
+
+
+@factory_app.command("run")
+def factory_run(
+    last: int | None = typer.Option(None, help="produce up to this episode (default: factory.last_episode)"),
+    local: bool | None = typer.Option(None, help="use the local GPU"),
+    colab: bool | None = typer.Option(None, help="use a Colab GPU session in parallel"),
+    colab_gpu: str | None = typer.Option(None, help="T4 | L4 | A100 ..."),
+    drive: str | None = typer.Option(None, help="copy finished episodes to <drive>/season_NN/episode_NNN.mp4"),
+) -> None:
+    """Run the factory until stopped (Ctrl+C): storyboard, render, QC, deliver and commit every episode in order."""
+    from vcu_studio.factory.engine import Factory, PopenLauncher
+    from vcu_studio.factory.shots import build_script
+    from vcu_studio.factory.stories import StoryCatalog
+
+    root = project_root()
+    config = load_config(root)
+    wanted = {"last_episode": last, "local": local, "colab": colab, "colab_gpu": colab_gpu, "drive_dir": drive}
+    cfg = config.factory.model_copy(update={k: v for k, v in wanted.items() if v is not None})
+    runner = make_runner()
+    catalog = StoryCatalog(runner, repo=root)
+    factory = Factory(
+        root, cfg, PopenLauncher(), runner, config.duration, prepare=lambda n: build_script(root, n, catalog)
+    )
+    typer.echo(
+        f"factory: episodes up to {cfg.last_episode}, local={cfg.local}, colab={cfg.colab} ({cfg.colab_gpu}); Ctrl+C stops"
+    )
+    factory.run()
+
+
+@factory_app.command("status")
+def factory_status(rows: int = typer.Option(14, help="queue rows to show")) -> None:
+    """Progress of the factory: running or not, lanes, seasons, queue, held episodes and the last events."""
+    from vcu_studio.factory import control
+
+    root = project_root()
+    snap = control.snapshot(root, load_config(root).factory)
+    state = "running" if snap["factory_running"] else "NOT running"
+    typer.echo(
+        f"factory {state}{' (paused)' if snap['paused'] else ''} - committed {snap['committed']}/{snap['last_episode']}"
+    )
+    for lane, job in snap["lanes"].items():
+        typer.echo(f"  {lane}: {job['kind'] + ' ep' + str(job['episode']) if job else 'idle'}")
+    units = snap["colab_units"]
+    if units:
+        typer.echo(
+            f"  colab: {'up' if snap['colab_up'] else 'down'}, {units.get('balance')} units, {units.get('rate')}/h"
+        )
+    typer.echo(
+        "  seasons: "
+        + " ".join(f"S{s['season']}:{s['committed']}/{s['total']}" for s in snap["seasons"] if s["committed"])
+    )
+    for q in snap["queue"][:rows]:
+        extra = f" HOLD: {'; '.join(q['hold'])}" if q["hold"] else ""
+        typer.echo(f"  ep{q['number']:03d} {q['stage']:<9} clips={q['clips']:<3}{extra} {q['title']}")
+    for line in snap["events"][-6:]:
+        typer.echo(f"  | {line}")
+
+
+def _factory_service() -> FactoryService:
+    from vcu_studio.factory.stories import StoryCatalog
+
+    root, runner = project_root(), make_runner()
+    return FactoryService(root, StoryCatalog(runner, repo=root), runner)
+
+
+def _refused(action: Callable[[], Any]) -> Any:
+    try:
+        return action()
+    except ServiceError as exc:
+        typer.echo(f"ERROR: {exc}")
+        raise typer.Exit(1) from exc
+
+
+@factory_app.command("pause")
+def factory_pause() -> None:
+    """Stop starting new jobs (running ones finish)."""
+    _factory_service().pause("cli", True)
+    typer.echo("paused")
+
+
+@factory_app.command("resume")
+def factory_resume() -> None:
+    _factory_service().pause("cli", False)
+    typer.echo("resumed")
+
+
+@factory_app.command("approve")
+def factory_approve(episode: int) -> None:
+    """Allow an episode's storyboard to be rendered (needed only with factory.review_boards: true)."""
+    _factory_service().approve("cli", episode)
+    typer.echo(f"ep{episode:03d} approved")
+
+
+@factory_app.command("release")
+def factory_release(episode: int) -> None:
+    """Let a held episode go on: the factory retries it."""
+    released = _factory_service().release("cli", episode)
+    typer.echo(f"ep{episode:03d} released" if released else f"ep{episode:03d} was not held")
+
+
+@factory_app.command("hold")
+def factory_hold(episode: int, reason: str = typer.Argument("held by hand")) -> None:
+    """Keep an episode from being delivered until `release`."""
+    _factory_service().hold("cli", episode, reason)
+    typer.echo(f"ep{episode:03d} held")
+
+
+@factory_app.command("produce")
+def factory_produce(
+    episodes: str | None = typer.Option(None, help="comma separated episode numbers, e.g. 13,14,15"),
+    season: int | None = typer.Option(None, help="a whole season"),
+    until: int | None = typer.Option(None, help="everything not yet committed up to this episode"),
+    device: str = typer.Option("auto", help="auto | gpu | colab"),
+) -> None:
+    """Order episodes to be made first (at most 12 per call); the running factory picks the order up."""
+    numbers = [int(x) for x in episodes.split(",") if x.strip()] if episodes else None
+    order = _refused(lambda: _factory_service().produce("cli", numbers, season, until, device))
+    typer.echo(f"order #{order['id']}: episodes {order['episodes']} ({order['device']})")
+
+
+@factory_app.command("cancel")
+def factory_cancel(episode: int) -> None:
+    """Take an episode out of the orders."""
+    typer.echo("removed from the orders" if _factory_service().cancel("cli", episode) else "was not ordered")
+
+
+@factory_app.command("retake")
+def factory_retake(episode: int, line: int, part: str = typer.Option("line", help="line | beat")) -> None:
+    """Draw one shot again (line numbers as in the dashboard); the other shots are kept."""
+    done = _refused(lambda: _factory_service().retake("cli", episode, line, part))
+    typer.echo(f"ep{episode:03d} line {line} ({part}) is now take {done['take']}")
+
+
+@factory_app.command("set")
+def factory_set(key: str, value: str) -> None:
+    """Change a setting while the factory runs (last_episode, local, colab, colab_gpu, review_boards, board_ahead, colab_min_balance)."""
+    from vcu_studio.factory.settings import parse_value
+
+    result = _refused(lambda: _factory_service().set_setting("cli", key, parse_value(value)))
+    typer.echo(f"{key} = {result[key]}")
+
+
+@factory_app.command("token")
+def factory_token(
+    rotate: bool = typer.Option(False, help="issue a new token (connected AIs stop working until given it)"),
+) -> None:
+    """Show the MCP token and how to connect Claude Code, Antigravity and Codex to http://127.0.0.1:8765/mcp."""
+    from vcu_studio.factory import auth
+
+    root = project_root()
+    token = auth.ensure_token(root, rotate)
+    if rotate:
+        _factory_service().audit("cli", "rotate_token")
+    typer.echo(f"token file: {auth.token_path(root)} (keep it private)\n")
+    for name, text in auth.snippets("http://127.0.0.1:8765/mcp", token).items():
+        typer.echo(f"--- {name}\n{text}\n")
+
+
+@factory_app.command("audit")
+def factory_audit(limit: int = typer.Option(20)) -> None:
+    """Who did what to the factory lately (dashboard, CLI, AI)."""
+    import time as _time
+
+    for row in _factory_service().audit_log(limit):
+        typer.echo(
+            f"{_time.strftime('%m-%d %H:%M', _time.localtime(row['time']))} {row['by']:<14} {row['action']} {row['args']}"
+        )

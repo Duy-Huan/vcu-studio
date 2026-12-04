@@ -1,6 +1,27 @@
 # Changelog
 ## [Chưa phát hành]
 
+## [1.11.0] - 2026-12-05
+- **Nhà máy phim (`vcu factory`):** tự động hóa trọn chuỗi storyboard → render → QC → chép Drive → ghi lore theo thứ tự tập, trên GPU máy
+  và một phiên Colab song song (`factory/engine.py`, bộ lập lịch `scheduler.py`, cổng chất lượng `quality.py`, dựng shot từ
+  nhánh `stories` `shots.py`/`stories.py`). Dashboard `/factory` (hai làn GPU, đơn vị Colab, tiến độ mùa, hàng đợi, xem kịch bản và
+  storyboard, giữ/thả/tạm dừng), lệnh `factory run|status|pause|resume|approve|release|hold`, `scripts/factory-up.sh` và
+  `scripts/vcu-factory.service` để tự khởi động.
+- **Điều khiển bằng nút bấm và bằng AI:** dashboard `/factory` dựng cả mùa/tới tập N/các tập đã chọn, xem kịch bản, storyboard, khung
+  QC, vẽ lại một shot, giữ/thả/duyệt, cài đặt làn, ngưỡng đơn vị Colab, đóng phiên Colab. `factory/service.py` là lớp dịch vụ chung
+  (web, CLI, MCP chỉ là vỏ) và ghi nhật ký `data/factory_audit.jsonl`. Cổng MCP `http://127.0.0.1:8765/mcp` (streamable HTTP + Bearer
+  token) với 21 công cụ sản xuất cho Claude Code, Antigravity, Codex (không có đăng TikTok, khóa nhân vật, sửa stories); lệnh
+  `vcu factory produce|cancel|retake|set|token|audit`. **Kết nối Colab từ dashboard** như Colab web (nút Kết nối, ba bước, đồng hồ, lý
+  do chờ/thất bại, tự thử lại khi Google trả 503) và **bảng đơn vị tính toán** (số dư, tốc độ, biểu đồ 24 giờ, giờ và số tập còn
+  làm được); AI dùng được qua `factory_colab_connect|status|usage`. Nhà máy nhận lại việc đang chạy (`adopt`) và tự dừng làn Colab dưới
+  `colab_min_balance`.
+- **Colab:** mọi lệnh `colab` có giới hạn thời gian thực (một lệnh `exec` từng treo 2 giờ 15 phút); biến `COLAB_CLI_*` mặc định
+  cho cấp phát chậm; phiên giữ lâu `VCU_COLAB_KEEP` dùng chung cho nhiều tập; `vcu storyboard --colab-gpu`;
+  `scripts/colab-adopt.sh` nhận phiên mở từ web, `scripts/colab-tail.sh` theo dõi log VM.
+- **Canon preview:** storyboard/farm của tập sau chạy được khi tập trước chưa commit lore (`engines/canon_preview.py`), kể cả
+  số tập để tính "tập cuối giai đoạn".
+- Thời lượng tối đa nâng từ 90 lên 120 giây (`config.yaml`).
+
 ## [1.10.0] - 2026-12-02
 - **Poster mùa trong luồng chính thức:** `vcu poster --season season_NN [--copy-to DIR]` (`engines/season_poster.py`) dựng 3-4
   poster intro kiểu màn hình tải GTA từ master đã khóa (hoặc bộ đồ `outfit`) và ảnh bối cảnh thật, danh sách ở

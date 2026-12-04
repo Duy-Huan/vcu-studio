@@ -1,0 +1,17 @@
+# systemd USER unit: starts the film factory and the dashboard at login/boot.
+#   mkdir -p ~/.config/systemd/user && cp scripts/vcu-factory.service ~/.config/systemd/user/
+#   edit WorkingDirectory below, then:  systemctl --user daemon-reload && systemctl --user enable --now vcu-factory
+#   (run `loginctl enable-linger $USER` once so it also starts at boot without a login)
+[Unit]
+Description=VCU Studio film factory
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/mnt/sda1/tiktok/anhemvuoncua/tool/vcu-studio
+ExecStart=/mnt/sda1/tiktok/anhemvuoncua/tool/vcu-studio/scripts/factory-up.sh --web
+Restart=no
+
+[Install]
+WantedBy=default.target
