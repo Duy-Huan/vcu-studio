@@ -27,6 +27,7 @@ from vcu_studio.factory.episodes import (
     episode_dir,
     final_video,
     finished_video,
+    has_shots,
     read_hold,
     scan,
     season_of,
@@ -155,7 +156,7 @@ class Factory:
         return ["vcu", "farm", out, "--mode", "gpu"], env
 
     def start(self, device: Device, task: Task) -> None:
-        if task.kind == "board" and not (episode_dir(self.root, task.episode) / "script.json").exists():
+        if task.kind == "board" and not has_shots(self.root, task.episode):
             if not self.prepare(task.episode):
                 self.fail(task, "the script could not be built from the story")
                 return

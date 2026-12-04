@@ -86,3 +86,13 @@ def scan(
     elif script.exists():
         status.stage = "scripted"
     return status
+
+
+def has_shots(root: Path, episode: int) -> bool:
+    """Does the built script give every line a shot? (A raw copy of the story has none and must be built first.)"""
+    file = episode_dir(root, episode) / "script.json"
+    if not file.exists():
+        return False
+    script = json.loads(file.read_text(encoding="utf-8"))
+    lines = [line for section in ("hook", "banter", "twist", "post_credit") for line in script.get(section, [])]
+    return bool(lines) and all(line.get("shot") for line in lines)

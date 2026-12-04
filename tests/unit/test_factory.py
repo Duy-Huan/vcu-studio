@@ -457,3 +457,19 @@ def test_a_released_episode_is_not_held_again_for_the_clips_somebody_looked_at(r
     )
     control.put_hold(root, 12, "again")
     assert not (folder / ".reviewed").exists()
+
+
+def test_a_raw_story_copy_without_shots_is_built_before_its_storyboard(root: Path) -> None:
+    factory, launcher, _ = _factory(root, last=12, local=True, colab=False)
+    folder = ep.episode_dir(root, 12)
+    built: list[int] = []
+    factory.prepare = lambda n: built.append(n) or True
+    _touch(folder / "script.json", json.dumps({"hook": [{"text": "t"}], "banter": [], "twist": [], "post_credit": []}))
+    assert ep.has_shots(root, 12) is False
+    factory.tick()
+    assert built == [12] and len(launcher.started) == 1  # no shots yet: built first, then drawn
+    _touch(folder / "script.json", json.dumps({"hook": [{"text": "t", "shot": {"take": 2}}]}))
+    assert ep.has_shots(root, 12) is True
+    assert ep.has_shots(root, 99) is False
+    _touch(ep.episode_dir(root, 13) / "script.json", "{}")
+    assert ep.has_shots(root, 13) is False  # an empty script is not a built one
