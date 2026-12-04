@@ -35,9 +35,13 @@ def approve(root: Path, episode: int) -> None:
 
 def release(root: Path, episode: int) -> bool:
     """Let a held episode go on (the factory retries it). False if it was not held."""
-    file = episode_dir(root, episode) / ".hold"
-    held = file.exists()
-    file.unlink(missing_ok=True)
+    folder = episode_dir(root, episode)
+    held = (folder / ".hold").exists()
+    (folder / ".hold").unlink(missing_ok=True)
+    if held:
+        (folder / ".reviewed").write_text(
+            "", encoding="utf-8"
+        )  # somebody looked: the quality gate will not hold it for the same clips
     return held
 
 
@@ -45,6 +49,7 @@ def put_hold(root: Path, episode: int, reason: str) -> None:
     folder = episode_dir(root, episode)
     folder.mkdir(parents=True, exist_ok=True)
     (folder / ".hold").write_text(json.dumps([reason], ensure_ascii=False), encoding="utf-8")
+    (folder / ".reviewed").unlink(missing_ok=True)
 
 
 def seasons(committed: int, last: int) -> list[dict[str, int]]:

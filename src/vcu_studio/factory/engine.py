@@ -219,7 +219,11 @@ class Factory:
         except CommandError as exc:
             self.say(f"qc ep{episode} could not run: {exc}")
         reasons = quality.judge(
-            episode_dir(self.root, episode) / "qc" / "qc_report.json", self.duration(video), self.policy, self.cfg
+            episode_dir(self.root, episode) / "qc" / "qc_report.json",
+            self.duration(video),
+            self.policy,
+            self.cfg,
+            reviewed=(episode_dir(self.root, episode) / ".reviewed").exists(),
         )
         if reasons:
             self.hold(episode, reasons)

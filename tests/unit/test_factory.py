@@ -73,6 +73,9 @@ def test_quality_gate(tmp_path: Path) -> None:
     assert "1 broken clip(s): b" in quality.judge(_report(tmp_path / "r.json", bad), 80.0, policy, cfg)[0]
     odd = [{"clip": "x", "problems": [], "warnings": ["w"]}, {"clip": "y", "problems": [], "warnings": ["w"]}]
     assert "2 clips to look at" in quality.judge(_report(tmp_path / "r.json", odd), 80.0, policy, cfg)[0]
+    assert quality.judge(_report(tmp_path / "r.json", odd), 80.0, policy, cfg, reviewed=True) == []  # somebody looked
+    assert quality.judge(tmp_path / "none.json", 80.0, policy, cfg, reviewed=True) == []
+    assert "outside" in quality.judge(_report(tmp_path / "r.json", odd), 30.0, policy, cfg, reviewed=True)[0]
 
 
 def test_scheduler_prefers_by_device() -> None:
@@ -141,9 +144,8 @@ class FakeRunner:
         if cmd[:2] == ["vcu", "qc"]:
             folder = self.root / cmd[3]
             (folder / "qc").mkdir(parents=True, exist_ok=True)
-            (folder / "qc" / "qc_report.json").write_text(
-                json.dumps({"clips": [{"clip": "a", "problems": [], "warnings": []}]})
-            )
+            report = getattr(self, "qc_report", {"clips": [{"clip": "a", "problems": [], "warnings": []}]})
+            (folder / "qc" / "qc_report.json").write_text(json.dumps(report))
         return ""
 
 
@@ -433,3 +435,22 @@ def test_the_local_card_takes_the_latest_ready_episode_and_leaves_the_earliest_t
     one = [_status(5, "boarded")]
     assert pick("gpu", one, cfg, set(), colab_free=True) is None  # the free Colab takes it
     assert pick("gpu", one, cfg, set(), colab_free=False) == Task("render", 5)
+
+
+def test_a_released_episode_is_not_held_again_for_the_clips_somebody_looked_at(root: Path) -> None:
+    from vcu_studio.factory import control
+
+    factory, _, runner = _factory(root, last=12, local=False, colab=False, qc_max_warning_clips=0)
+    folder = ep.episode_dir(root, 12)
+    _touch(ep.final_video(root, 12), age=500)
+    runner.qc_report = {"clips": [{"clip": "a", "problems": [], "warnings": ["hard jump"]}]}
+    factory.tick()
+    assert ep.read_hold(root, 12) and "1 clips to look at" in ep.read_hold(root, 12)[0]
+    assert control.release(root, 12) is True and (folder / ".reviewed").exists()
+    factory.tick()
+    assert (
+        not ep.read_hold(root, 12)
+        and json.loads((root / "data" / "universe_state.json").read_text())["episode_count"] == 12
+    )
+    control.put_hold(root, 12, "again")
+    assert not (folder / ".reviewed").exists()
