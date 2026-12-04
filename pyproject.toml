@@ -4,12 +4,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vcu-studio"
-version = "1.11.0"
+version = "1.11.1"
 description = "VCU Studio - Anh em Vườn Cừa: MCP-native local video factory (always > 60s)"
 requires-python = ">=3.11"
 dependencies = [
   "mcp[cli]>=1.9,<2", "typer", "rich", "pydantic>=2.0", "pyyaml", "beautifulsoup4",
-  "feedparser", "fastapi", "uvicorn[standard]", "jinja2", "python-multipart",
+  "feedparser", "fastapi<0.165.1", "uvicorn[standard]", "jinja2", "python-multipart",
   "websockets", "aiosqlite", "httpx", "pillow",
 ]
 

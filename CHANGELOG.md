@@ -1,6 +1,11 @@
 # Changelog
 ## [Chưa phát hành]
 
+## [1.11.1] - 2026-12-05
+- **Sửa CI:** `fastapi` ghim `<0.165.1` (bản 0.165.1 gọi `opentelemetry._logs.get_logger` bằng chữ ký mà `opentelemetry-api` 1.46 từ chối,
+  mọi request của dashboard và cổng MCP đều lỗi trên máy cài mới); test `poster` không còn cần ComfyUI thật. Không đổi chức năng.
+  (Bản v1.11.0 có tag nhưng CI đỏ vì hai lỗi này, nên không có Release.)
+
 ## [1.11.0] - 2026-12-05
 - **Nhà máy phim (`vcu factory`):** tự động hóa trọn chuỗi storyboard → render → QC → chép Drive → ghi lore theo thứ tự tập, trên GPU máy
   và một phiên Colab song song (`factory/engine.py`, bộ lập lịch `scheduler.py`, cổng chất lượng `quality.py`, dựng shot từ
