@@ -393,7 +393,8 @@ class Factory:
             blocked = {n for n, t in self.retry_at.items() if t > self.now()}
             for device in self.devices():
                 if self.jobs[device] is None and not (device == "gpu" and not self.comfy_ready()):
-                    task = pick(device, episodes, self.cfg, blocked, order, pins)
+                    free_colab = "colab" in self.devices() and self.jobs["colab"] is None
+                    task = pick(device, episodes, self.cfg, blocked, order, pins, free_colab)
                     if task:
                         self.start(device, task)
                         episodes = self.statuses()

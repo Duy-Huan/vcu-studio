@@ -81,7 +81,7 @@ def test_scheduler_prefers_by_device() -> None:
     assert pick("colab", eps, cfg, set()) == Task("render", 1)  # the fast card renders first
     assert pick("gpu", eps, cfg, set()) == Task("board", 2)  # the local card keeps storyboards coming
     full = [_status(1, "boarded"), _status(2, "boarded"), _status(3, "queued")]
-    assert pick("gpu", full, cfg, set()) == Task("render", 1)  # enough boards wait
+    assert pick("gpu", full, cfg, set()) == Task("render", 2)  # enough boards wait: the local card takes the later one
     assert pick("gpu", full, cfg, {1}) == Task("board", 3)  # ep1 is in its retry pause, so a board is missing
     assert pick("colab", [_status(1, "queued", ["board"])], cfg, set()) is None
     assert pick("colab", [_status(1, "queued")], cfg, set()) == Task("board", 1)
@@ -423,3 +423,13 @@ def test_a_remote_comfyui_is_never_restarted(root: Path) -> None:
     factory.comfy_spawn = lambda argv, cwd: spawned.append(cwd)
     factory.tick()
     assert spawned == [] and launcher.started == []
+
+
+def test_the_local_card_takes_the_latest_ready_episode_and_leaves_the_earliest_to_colab() -> None:
+    cfg = FactoryConfig(board_ahead=1)
+    ready = [_status(1, "boarded"), _status(2, "boarded"), _status(3, "boarded")]
+    assert pick("gpu", ready, cfg, set()) == Task("render", 3)
+    assert pick("colab", ready, cfg, set()) == Task("render", 1)
+    one = [_status(5, "boarded")]
+    assert pick("gpu", one, cfg, set(), colab_free=True) is None  # the free Colab takes it
+    assert pick("gpu", one, cfg, set(), colab_free=False) == Task("render", 5)
