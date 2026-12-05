@@ -652,3 +652,23 @@ def test_a_late_drive_copy_raises_an_alert(root: Path) -> None:
     )
     factory.tick()
     assert "Drive is behind" in recent(root)[-1]["text"]
+
+
+def test_a_colab_session_near_its_24_hour_limit_is_renewed_between_jobs(root: Path) -> None:
+    factory, _, runner = _factory(
+        root, last=12, local=False, colab=True, colab_idle_close_sec=0, colab_max_session_hours=22
+    )
+    factory.tick()
+    assert factory.colab_opened is not None and ["vcu-colab", "stop", "-s", "vcu-a100"] not in runner.calls
+    factory.clock["t"] += 23 * 3600  # type: ignore[attr-defined]
+    factory.jobs["colab"] = None
+    factory.tick()
+    assert ["vcu-colab", "stop", "-s", "vcu-a100"] in runner.calls and any(
+        "older than 22 hours" in e for e in factory.events
+    )
+    runner.fail = {"vcu-colab stop"}
+    factory.colab_up, factory.colab_opened = True, 0.0
+    factory.renew_old_session()
+    assert any("could not renew" in e for e in factory.events)
+    factory.cfg.colab_max_session_hours = 0  # never
+    factory.renew_old_session()

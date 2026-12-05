@@ -1,5 +1,6 @@
 # Changelog
 ## [Chưa phát hành]
+- **Colab:** phiên cũ hơn `colab_max_session_hours` (22 giờ) được đóng giữa hai job và thuê lại, trước giới hạn 24 giờ của Colab. Đã chạy thật `scripts/drive-sync.sh` (Drive tới tập 34/34, ghi `data/drive_sync.json`).
 ## [1.12.0] - 2026-12-05
 - **Kiểm tra trước kịch bản (P1):** `vcu factory preflight` và công cụ MCP `factory_preflight` đưa từng tập qua đúng các luật sản xuất không tốn GPU (dựng shot, validate, người nói, nhân vật/địa điểm, hook, `beat`, cảnh báo `action` lệch); nhà máy tự chạy khi nhánh `stories` đổi và giữ tập lỗi gần tới lượt; thẻ "Sức khỏe kịch bản" trên dashboard. Nhà máy tự lấy `origin/stories` mỗi 5 phút và dựng lại kịch bản chưa vẽ khi có commit mới.
 - **Soát hình bằng AI (P2):** `scripts/factory-reviewer.py` (Claude Code hoặc Antigravity qua MCP) xem storyboard, `retake` shot lỗi hoặc duyệt; `review_boards` kèm `review_wait_sec` (không ai duyệt thì vẫn render sau thời hạn); công cụ MCP `factory_storyboard_map` cho biết ảnh nào của contact sheet ứng với dòng thoại nào.

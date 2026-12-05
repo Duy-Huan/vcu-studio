@@ -36,6 +36,9 @@ class FactoryConfig(BaseModel):
         default_factory=list
     )  # GPUs to try, in order, when colab_gpu cannot be had (503): e.g. ["L4", "T4"]
     colab_daily_budget: float = Field(0.0, ge=0)  # compute units the Colab lane may spend per day (0 = no limit)
+    colab_max_session_hours: float = Field(
+        22.0, ge=0
+    )  # Colab ends a session after ~24 h: between two jobs, one older than this is closed and rented anew (0 = never)
     tick_sec: float = 15.0
     settle_sec: float = 120.0  # a video counts as finished once untouched for this long
     retry_sec: float = 300.0

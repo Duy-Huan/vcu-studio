@@ -105,6 +105,7 @@ class Factory:
     check_due: bool = True
     alerts: Alerts | None = None
     colab_idle_since: float | None = None
+    colab_opened: float | None = None
     colab_level: int = 0
     colab_level_since: float = 0.0
     over_budget: bool = False
@@ -314,6 +315,7 @@ class Factory:
                 f"colab session {self.cfg.colab_session} is {'up' if up else 'not running (the next render rents it again)'}"
             )
             self.colab_up = up
+        self.colab_opened = (self.colab_opened if self.colab_opened is not None else self.now()) if up else None
 
     def read_units(self) -> None:
         try:
@@ -499,6 +501,22 @@ class Factory:
             except CommandError as exc:
                 self.say(f"could not close colab session: {exc}")
 
+    def renew_old_session(self) -> None:
+        """Colab ends a session after about 24 hours, in the middle of a render if it can: close an old one between two jobs."""
+        limit = self.cfg.colab_max_session_hours * 3600
+        if not (limit and self.colab_up and self.colab_opened is not None and self.jobs["colab"] is None):
+            return
+        if self.now() - self.colab_opened > limit:
+            try:
+                self.runner.run(["vcu-colab", "stop", "-s", self.cfg.colab_session])
+                self.colab_up, self.colab_opened = False, None
+                self.say(
+                    f"colab session {self.cfg.colab_session} is older than {self.cfg.colab_max_session_hours:.0f} hours: closed between jobs, rented anew for the next one"
+                )
+                self.alert("colab", "The Colab session was renewed before its 24-hour limit", "renew")
+            except CommandError as exc:
+                self.say(f"could not renew the old colab session: {exc}")
+
     def check_drive(self) -> None:
         """Tell a person when the Drive copy (a host script) is late or an episode did not copy."""
         status = drive_status(self.root, self.now())
@@ -550,6 +568,7 @@ class Factory:
                         self.start(device, task)
                         episodes = self.statuses()
         self.close_idle_colab(self.cfg.colab and self.jobs["colab"] is None)
+        self.renew_old_session()
         self.check_drive()
         self.save()
 
