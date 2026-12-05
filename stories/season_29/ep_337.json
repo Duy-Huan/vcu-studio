@@ -11,387 +11,75 @@
   ],
   "hook": [
     {
-      "character_id": "tuan_seo",
-      "text": "Tôi hát trước nhé. Đừng ai quay, hôm nay tôi chỉ muốn chứng minh giọng mình không thua ai.",
+      "character_id": "den_dat_dai",
+      "text": "Tao hát trước nghen! Hôm ni khoe giọng cho cả xóm nghe.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "cầm micro đứng trước màn hình karaoke",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "quan_karaoke_xom",
-        "location_name": "Quán Karaoke Xóm",
-        "scene_master": "assets/scenes/quan_karaoke_xom.png",
-        "angle_asset": "assets/scenes/quan_karaoke_xom/side_left.png",
-        "background": "Phòng karaoke gia đình cải tạo từ nhà cấp 4: đèn LED đổi màu, loa thùng to, TV màn hình lớn, ghế sofa da cũ và đĩa trái cây. Nơi cả xóm hát \"bolero\" tranh mic và cãi nhau vì điểm số.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "cầm micro đứng trước màn hình karaoke"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: cầm micro đứng trước màn hình karaoke. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "den_dat_dai",
-      "text": "Anh Đen hát đi. Nhưng nhớ đứng xa ly trà đá, lần trước anh lên nốt cao làm cái ly rung như động đất.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "ngửa cổ lấy hơi rồi nhắm mắt hát",
-      "beat": null,
-      "reactions": {
-        "tuan_seo": "nheo mắt, quan sát xung quanh rồi mới lên tiếng. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "angle": "side_right",
-      "shot": {
-        "location_id": "quan_karaoke_xom",
-        "location_name": "Quán Karaoke Xóm",
-        "scene_master": "assets/scenes/quan_karaoke_xom.png",
-        "angle_asset": "assets/scenes/quan_karaoke_xom/side_right.png",
-        "background": "Phòng karaoke gia đình cải tạo từ nhà cấp 4: đèn LED đổi màu, loa thùng to, TV màn hình lớn, ghế sofa da cũ và đĩa trái cây. Nơi cả xóm hát \"bolero\" tranh mic và cãi nhau vì điểm số.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_right",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ngửa cổ lấy hơi rồi nhắm mắt hát"
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, quan sát xung quanh rồi mới lên tiếng. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ngửa cổ lấy hơi rồi nhắm mắt hát. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "cau_vang",
-      "text": "Tuấn Sẹo, tới lượt mi. Hát bolero mà đừng biến thành còi xe ben.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "chỉ tay về phía Tuấn Sẹo khi tới lượt",
-      "beat": null,
-      "reactions": {
-        "tuan_seo": "khoanh tay, giữ vẻ cảnh giác. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "quan_karaoke_xom",
-        "location_name": "Quán Karaoke Xóm",
-        "scene_master": "assets/scenes/quan_karaoke_xom.png",
-        "angle_asset": "assets/scenes/quan_karaoke_xom/side_left.png",
-        "background": "Phòng karaoke gia đình cải tạo từ nhà cấp 4: đèn LED đổi màu, loa thùng to, TV màn hình lớn, ghế sofa da cũ và đĩa trái cây. Nơi cả xóm hát \"bolero\" tranh mic và cãi nhau vì điểm số.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ tay về phía Tuấn Sẹo khi tới lượt"
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ vẻ cảnh giác. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ tay về phía Tuấn Sẹo khi tới lượt. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "meo_muop",
-      "text": "Em hát bài này từ nhỏ. Nếu ly vỡ thì chắc do ly cũ, không phải do em.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "vươn tay rút phích điện khỏi ổ cắm",
-      "beat": null,
-      "reactions": {
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "den_dat_dai": "chống tay, chờ câu trả lời cụ thể. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "angle": "side_right",
-      "shot": {
-        "location_id": "quan_karaoke_xom",
-        "location_name": "Quán Karaoke Xóm",
-        "scene_master": "assets/scenes/quan_karaoke_xom.png",
-        "angle_asset": "assets/scenes/quan_karaoke_xom/side_right.png",
-        "background": "Phòng karaoke gia đình cải tạo từ nhà cấp 4: đèn LED đổi màu, loa thùng to, TV màn hình lớn, ghế sofa da cũ và đĩa trái cây. Nơi cả xóm hát \"bolero\" tranh mic và cãi nhau vì điểm số.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_right",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "vươn tay rút phích điện khỏi ổ cắm"
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay, chờ câu trả lời cụ thể. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: vươn tay rút phích điện khỏi ổ cắm. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "side_left"
     }
   ],
   "banter": [
     {
-      "character_id": "tuan_seo",
-      "text": "Trời ơi, hai ông lệch tông tới mức loa cũng xin nghỉ phép.",
-      "pause_after_sec": 0.35,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "cầm micro đứng trước màn hình karaoke",
-      "beat": null,
-      "reactions": {
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "quan_karaoke_xom",
-        "location_name": "Quán Karaoke Xóm",
-        "scene_master": "assets/scenes/quan_karaoke_xom.png",
-        "angle_asset": "assets/scenes/quan_karaoke_xom/medium.png",
-        "background": "Phòng karaoke gia đình cải tạo từ nhà cấp 4: đèn LED đổi màu, loa thùng to, TV màn hình lớn, ghế sofa da cũ và đĩa trái cây. Nơi cả xóm hát \"bolero\" tranh mic và cãi nhau vì điểm số.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "cầm micro đứng trước màn hình karaoke"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: cầm micro đứng trước màn hình karaoke. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "den_dat_dai",
-      "text": "Đừng cười. Tui đang hát bằng cảm xúc, không phải bằng cao độ.",
-      "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "character_id": "cau_vang",
+      "text": "Đứng xa ly trà ra Đen! Bữa trước mày rống nứt ly rồi.",
+      "pause_after_sec": 0.25,
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "ngửa cổ lấy hơi rồi nhắm mắt hát",
       "beat": null,
-      "reactions": {
-        "tuan_seo": "nheo mắt, quan sát xung quanh rồi mới lên tiếng. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "quan_karaoke_xom",
-        "location_name": "Quán Karaoke Xóm",
-        "scene_master": "assets/scenes/quan_karaoke_xom.png",
-        "angle_asset": "assets/scenes/quan_karaoke_xom/medium.png",
-        "background": "Phòng karaoke gia đình cải tạo từ nhà cấp 4: đèn LED đổi màu, loa thùng to, TV màn hình lớn, ghế sofa da cũ và đĩa trái cây. Nơi cả xóm hát \"bolero\" tranh mic và cãi nhau vì điểm số.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ngửa cổ lấy hơi rồi nhắm mắt hát"
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, quan sát xung quanh rồi mới lên tiếng. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ngửa cổ lấy hơi rồi nhắm mắt hát. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "side_right"
     },
     {
-      "character_id": "meo_muop",
-      "text": "Cảm xúc thì có, nhưng nốt nhạc đang chạy sang khối phố khác rồi.",
-      "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "character_id": "tuan_seo",
+      "text": "Xì, tới lượt tui! Tui hát bolero là chuẩn không cần chỉnh luôn.",
+      "pause_after_sec": 0.25,
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "chỉ tay về phía Tuấn Sẹo khi tới lượt",
       "beat": null,
-      "reactions": {
-        "tuan_seo": "khoanh tay, giữ vẻ cảnh giác. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành.",
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-      },
-      "shot": {
-        "location_id": "quan_karaoke_xom",
-        "location_name": "Quán Karaoke Xóm",
-        "scene_master": "assets/scenes/quan_karaoke_xom.png",
-        "angle_asset": "assets/scenes/quan_karaoke_xom/medium.png",
-        "background": "Phòng karaoke gia đình cải tạo từ nhà cấp 4: đèn LED đổi màu, loa thùng to, TV màn hình lớn, ghế sofa da cũ và đĩa trái cây. Nơi cả xóm hát \"bolero\" tranh mic và cãi nhau vì điểm số.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ tay về phía Tuấn Sẹo khi tới lượt"
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ vẻ cảnh giác. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ tay về phía Tuấn Sẹo khi tới lượt. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "side_left"
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Giọng ông Tuấn nghe y chang còi xe ben ngoài bến cát!",
+      "pause_after_sec": 0.35,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "cầm micro đứng trước màn hình karaoke",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "tuan_seo",
+      "text": "Nói chi kỳ rứa Mướp? Tui hát bài ni từ hồi nhỏ tới chừ!",
+      "pause_after_sec": 0.35,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "ngửa cổ lấy hơi rồi nhắm mắt hát",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Tao hát bằng cảm xúc! Nốt cao cỡ ni ai theo kịp?",
+      "pause_after_sec": 0.35,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "chỉ tay về phía Tuấn Sẹo khi tới lượt",
+      "beat": null,
+      "reactions": {}
     },
     {
       "character_id": "cau_vang",
-      "text": "Rút phích đi. Nếu để thêm một bài, cả hai bên sẽ phải ký hiệp ước bảo vệ kính cửa.",
+      "text": "Cảm xúc mô, nốt nhạc chạy tuốt qua xóm bên kia rồi!",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "vươn tay rút phích điện khỏi ổ cắm",
       "beat": null,
@@ -439,14 +127,47 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Hai ông hát lệch tông tới mức cái loa cũng muốn xin nghỉ hưu.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Ly vỡ là tại ly dỏm, đâu phải tại giọng triệu đô!",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Hát thêm bài nữa chắc xóm mình bể sạch kính cửa!",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "meo_muop",
-      "text": "Mèo Mướp rút phích điện, quán karaoke im bặt. Cả nhóm vỗ tay vì cuối cùng cũng có một tiết mục đúng nhịp.",
+      "text": "Xong! Tui rút phích điện rồi đó. Im re nghe sướng cái lỗ tai hỉ!",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "cầm micro đứng trước màn hình karaoke",
       "beat": null,
@@ -497,9 +218,9 @@
     },
     {
       "character_id": "tuan_seo",
-      "text": "Tối nay ai muốn hát tiếp thì mua vé, còn tui không chịu trách nhiệm nếu ly trà rung nữa.",
+      "text": "Ủa, răng tắt ngang rứa? Tui đang tới khúc điệp khúc mùi nhất mà!",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "ngửa cổ lấy hơi rồi nhắm mắt hát",
       "beat": null,
@@ -547,61 +268,40 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Khúc im lặng ni mới là tiết mục đúng nhịp nhất đêm nay đó Tuấn!",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "tuan_seo",
-      "text": "Quán karaoke im tiếng, nhưng Đài Loa Phường vừa phát tin dự án trục đường ven sông nối Hồng Lư với Hương Trà.",
+      "character_id": "meo_muop",
+      "text": "Khoan! Loa phường báo có dự án đường ven sông nối hai khối phố!",
       "pause_after_sec": 0.6,
-      "emotion": "wry",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "chỉ tay về phía Tuấn Sẹo khi tới lượt",
       "beat": "closing_poem",
-      "reactions": {
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-      },
-      "shot": {
-        "location_id": "quan_karaoke_xom",
-        "location_name": "Quán Karaoke Xóm",
-        "scene_master": "assets/scenes/quan_karaoke_xom.png",
-        "angle_asset": "assets/scenes/quan_karaoke_xom/medium.png",
-        "background": "Phòng karaoke gia đình cải tạo từ nhà cấp 4: đèn LED đổi màu, loa thùng to, TV màn hình lớn, ghế sofa da cũ và đĩa trái cây. Nơi cả xóm hát \"bolero\" tranh mic và cãi nhau vì điểm số.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ tay về phía Tuấn Sẹo khi tới lượt"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ tay về phía Tuấn Sẹo khi tới lượt. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Đường ven sông hả? Thôi khỏi hát, về gom tiền mua đất liền!",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "cau_vu",
-      "text": "Dự án có tầm nhìn xanh, mỗi căn hộ đều hướng về không gian sinh thái.",
+      "text": "Đất đứng yên thì bán giấc mơ, trăm phần trăm view công viên!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "meo_munchkin",
-      "text": "Chú Vũ mượn vườn nhà cháu làm công viên mà không xin phép nha!",
+      "text": "Công viên mô ra? Vườn cau nhà cháu trên màn hình tê!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "nghiêng đầu kiểm tra góc quay rồi nhìn sang Bé Bi",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "be_bi",
-      "text": "Đây là vườn cau của người dân, không phải tiện ích thuộc dự án.",
+      "text": "Ủa sao kỳ vậy chú, vườn dân làng sao thành của dự án?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đưa hai bàn tay ra trước như muốn giải thích điều đơn giản",
       "beat": null,
@@ -173,66 +175,10 @@
       }
     },
     {
-      "character_id": "thu_ky_meo_xiem",
-      "text": "Tôi sẽ kiểm tra bản quyền hình ảnh, nội dung quảng cáo và tài liệu dự án.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đẩy kính lên, rà lại danh mục tài liệu rồi mới lên tiếng",
-      "beat": null,
-      "reactions": {
-        "be_bi": "ngước mắt nhìn người lớn, chờ câu trả lời thật. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_munchkin": "nghiêng đầu, nhanh nhẹn nhìn qua lại giữa mọi người. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "sanh_chung_cu_cao_cap",
-        "location_name": "Sảnh Chung Cư Cao Cấp Sát Vách Làng",
-        "scene_master": "assets/scenes/sanh_chung_cu_cao_cap.png",
-        "angle_asset": "assets/scenes/sanh_chung_cu_cao_cap/side_left.png",
-        "background": "Sảnh chung cư lát đá cẩm thạch sáng bóng, cổng từ an ninh, cây cảnh cắt tỉa — qua cửa kính lớn nhìn thẳng xuống rặng tre xanh Làng Vườn Cừa.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy kính lên, rà lại danh mục tài liệu rồi mới lên tiếng"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngước mắt nhìn người lớn, chờ câu trả lời thật. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nhanh nhẹn nhìn qua lại giữa mọi người. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy kính lên, rà lại danh mục tài liệu rồi mới lên tiếng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
       "character_id": "cau_vu",
-      "text": "Hình ảnh chỉ minh họa tầm nhìn cảnh quan tương lai.",
+      "text": "Hiểu nhầm thôi, hình ni chỉ minh họa tầm nhìn tương lai.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc",
       "beat": null,
@@ -282,171 +228,75 @@
       }
     },
     {
-      "character_id": "be_bi",
-      "text": "Vậy phải ghi rõ minh họa, không được khiến khách tưởng công viên nằm trong quyền quản lý dự án.",
+      "character_id": "meo_munchkin",
+      "text": "Minh họa chi mà ghép luôn hàng rào tre nhà cháu vô?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện",
       "beat": null,
-      "reactions": {
-        "meo_munchkin": "ngẩng cằm, ánh mắt tò mò liên tục quan sát chi tiết. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cau_vu": "vuốt nhẹ ve áo, quan sát phản ứng đối diện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "thu_ky_meo_xiem": "nghiêng đầu ghi nhận chi tiết rồi mới lên tiếng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "sanh_chung_cu_cao_cap",
-        "location_name": "Sảnh Chung Cư Cao Cấp Sát Vách Làng",
-        "scene_master": "assets/scenes/sanh_chung_cu_cao_cap.png",
-        "angle_asset": "assets/scenes/sanh_chung_cu_cao_cap/medium.png",
-        "background": "Sảnh chung cư lát đá cẩm thạch sáng bóng, cổng từ an ninh, cây cảnh cắt tỉa — qua cửa kính lớn nhìn thẳng xuống rặng tre xanh Làng Vườn Cừa.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện"
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngẩng cằm, ánh mắt tò mò liên tục quan sát chi tiết. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt nhẹ ve áo, quan sát phản ứng đối diện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu ghi nhận chi tiết rồi mới lên tiếng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "meo_munchkin",
-      "text": "Gimbal quay được góc rộng, nhưng không thể quay ra quyền sở hữu.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa tay ra hiệu tránh khung hình có dữ liệu riêng tư",
-      "beat": null,
-      "reactions": {
-        "be_bi": "chớp mắt ngạc nhiên trước lời giải thích. Mọi người chờ xác nhận trước khi có thêm thao tác.",
-        "cau_vu": "giữ nụ cười xã giao, ánh mắt tính toán. Mọi người chờ xác nhận trước khi có thêm thao tác.",
-        "thu_ky_meo_xiem": "giữ lưng thẳng, ánh mắt theo dõi từng phản ứng. Mọi người chờ xác nhận trước khi có thêm thao tác."
-      },
-      "shot": {
-        "location_id": "sanh_chung_cu_cao_cap",
-        "location_name": "Sảnh Chung Cư Cao Cấp Sát Vách Làng",
-        "scene_master": "assets/scenes/sanh_chung_cu_cao_cap.png",
-        "angle_asset": "assets/scenes/sanh_chung_cu_cao_cap/medium.png",
-        "background": "Sảnh chung cư lát đá cẩm thạch sáng bóng, cổng từ an ninh, cây cảnh cắt tỉa — qua cửa kính lớn nhìn thẳng xuống rặng tre xanh Làng Vườn Cừa.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu tránh khung hình có dữ liệu riêng tư"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chớp mắt ngạc nhiên trước lời giải thích. Mọi người chờ xác nhận trước khi có thêm thao tác."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười xã giao, ánh mắt tính toán. Mọi người chờ xác nhận trước khi có thêm thao tác."
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ lưng thẳng, ánh mắt theo dõi từng phản ứng. Mọi người chờ xác nhận trước khi có thêm thao tác."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu tránh khung hình có dữ liệu riêng tư. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "thu_ky_meo_xiem",
-      "text": "Tôi khuyến nghị tạm gỡ nội dung và sửa chú thích trước khi tiếp tục.",
+      "text": "Để tôi kiểm lại nguồn ảnh trên màn hình LED và tờ rơi.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "đưa tay ra hiệu tránh khung hình có dữ liệu riêng tư",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "be_bi",
+      "text": "Không ghi rõ, khách mua tưởng công viên của chú thì răng?",
+      "pause_after_sec": 0.3,
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đẩy kính lên, rà lại danh mục tài liệu rồi mới lên tiếng",
       "beat": null,
-      "reactions": {
-        "be_bi": "ngước mắt nhìn người lớn, chờ câu trả lời thật. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_munchkin": "nghiêng đầu, nhanh nhẹn nhìn qua lại giữa mọi người. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "sanh_chung_cu_cao_cap",
-        "location_name": "Sảnh Chung Cư Cao Cấp Sát Vách Làng",
-        "scene_master": "assets/scenes/sanh_chung_cu_cao_cap.png",
-        "angle_asset": "assets/scenes/sanh_chung_cu_cao_cap/medium.png",
-        "background": "Sảnh chung cư lát đá cẩm thạch sáng bóng, cổng từ an ninh, cây cảnh cắt tỉa — qua cửa kính lớn nhìn thẳng xuống rặng tre xanh Làng Vườn Cừa.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy kính lên, rà lại danh mục tài liệu rồi mới lên tiếng"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngước mắt nhìn người lớn, chờ câu trả lời thật. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nhanh nhẹn nhìn qua lại giữa mọi người. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy kính lên, rà lại danh mục tài liệu rồi mới lên tiếng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Nhìn sang vườn cau mát mắt, có mất cọng lá mô đâu.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "meo_munchkin",
+      "text": "Gimbal quay rộng cỡ mô cũng không quay ra quyền sở hữu nghen!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thu_ky_meo_xiem",
+      "text": "Cậu Vũ, khách đang xì xào rồi, nên tắt màn hình sửa liền.",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "cau_vu",
-      "text": "Tôi sẽ yêu cầu chỉnh quảng cáo, nêu rõ khu vườn thuộc cộng đồng dân cư.",
+      "text": "Thôi được, sửa chú thích lại là vườn cộng đồng Vườn Cừa.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc",
       "beat": null,
@@ -496,112 +346,48 @@
       }
     },
     {
-      "character_id": "meo_munchkin",
-      "text": "Nhóm blogger nhí không nhận tiền để đổi góc máy đâu.",
+      "character_id": "be_bi",
+      "text": "Chừ chú chịu ghi rõ ràng rứa thì khách khỏi bị hớ.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "nghiêng đầu kiểm tra góc quay rồi nhìn sang Bé Bi",
       "beat": null,
-      "reactions": {
-        "be_bi": "nghiêng đầu, vẻ ngây thơ nhưng câu hỏi rất thẳng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế.",
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế.",
-        "thu_ky_meo_xiem": "đẩy kính lên, rà lại thông tin với vẻ tỉnh táo. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-      },
-      "shot": {
-        "location_id": "sanh_chung_cu_cao_cap",
-        "location_name": "Sảnh Chung Cư Cao Cấp Sát Vách Làng",
-        "scene_master": "assets/scenes/sanh_chung_cu_cao_cap.png",
-        "angle_asset": "assets/scenes/sanh_chung_cu_cao_cap/medium.png",
-        "background": "Sảnh chung cư lát đá cẩm thạch sáng bóng, cổng từ an ninh, cây cảnh cắt tỉa — qua cửa kính lớn nhìn thẳng xuống rặng tre xanh Làng Vườn Cừa.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu kiểm tra góc quay rồi nhìn sang Bé Bi"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, vẻ ngây thơ nhưng câu hỏi rất thẳng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, rà lại thông tin với vẻ tỉnh táo. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu kiểm tra góc quay rồi nhìn sang Bé Bi. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_munchkin",
+      "text": "Tụi cháu quay sự thật thôi, không đổi góc máy đâu hỉ.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "be_bi",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Vũ quảng cáo chung cư 100% view công viên xanh nhưng hình thực chất mượn vườn cau Vườn Cừa; Bé Bi và Munchkin chỉ ra trên màn hình LED.",
+      "character_id": "thu_ky_meo_xiem",
+      "text": "Đã xóa sạch ảnh cũ xong rồi, màn hình chừ trắng tinh.",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "returns the story to the village tea stall for the closing beat",
       "beat": null,
-      "reactions": {
-        "meo_munchkin": "reacts to the closing beat of Gimbal 4K Đụng Độ Cậu Vũ Ở Chung Cư Cao Cấp",
-        "cau_vu": "reacts to the closing beat of Gimbal 4K Đụng Độ Cậu Vũ Ở Chung Cư Cao Cấp",
-        "thu_ky_meo_xiem": "reacts to the closing beat of Gimbal 4K Đụng Độ Cậu Vũ Ở Chung Cư Cao Cấp"
-      },
-      "shot": {
-        "location_id": "sanh_chung_cu_cao_cap",
-        "location_name": "Sảnh Chung Cư Cao Cấp Sát Vách Làng",
-        "scene_master": "assets/scenes/sanh_chung_cu_cao_cap.png",
-        "angle_asset": "assets/scenes/sanh_chung_cu_cao_cap/medium.png",
-        "background": "Sảnh chung cư lát đá cẩm thạch sáng bóng, cổng từ an ninh, cây cảnh cắt tỉa — qua cửa kính lớn nhìn thẳng xuống rặng tre xanh Làng Vườn Cừa.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "returns the story to the village tea stall for the closing beat"
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Gimbal 4K Đụng Độ Cậu Vũ Ở Chung Cư Cao Cấp"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Gimbal 4K Đụng Độ Cậu Vũ Ở Chung Cư Cao Cấp"
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Gimbal 4K Đụng Độ Cậu Vũ Ở Chung Cư Cao Cấp"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: returns the story to the village tea stall for the closing beat. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Trắng tinh rồi chừ lấy chi mà bán giấc mơ đây trời!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

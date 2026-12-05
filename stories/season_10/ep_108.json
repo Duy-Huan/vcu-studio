@@ -11,734 +11,156 @@
   ],
   "hook": [
     {
-      "character_id": "Đen",
-      "text": "Cô Tám, tiệm mình có thể thành chuỗi nhượng quyền. Mỗi điểm bán là một mắt xích hệ sinh thái.",
+      "character_id": "den_dat_dai",
+      "text": "Cô Tám, biến tiệm ni thành chuỗi nhượng quyền triệu đô đi!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "chống nạnh, nhìn thẳng người đang chất vấn",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "chống tay, chờ câu trả lời cụ thể. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ba_tam": "ngừng cử động để nghe cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_na": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/side_left.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "Đen",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chống nạnh, nhìn thẳng người đang chất vấn"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay, chờ câu trả lời cụ thể. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng cử động để nghe cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng tay, nhìn sang với vẻ châm biếm. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chống nạnh, nhìn thẳng người đang chất vấn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "Bà Tám",
-      "text": "Tiệm tao bán chai nước mắm hai chục nghìn lời hai nghìn mà nuôi cả xóm. Nhượng quyền chi cho lỗ vốn?",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa tay ra hiệu dừng lại",
-      "beat": null,
-      "reactions": {
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "be_na": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cu_ti": "lắc đầu cười khô. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/side_left.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "Bà Tám",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu dừng lại"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu dừng lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "Cu Tí",
-      "text": "Có quy trình nhập hàng, quản lý tồn kho và kiểm soát chất lượng chưa?",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "xua nhẹ một tay, dứt khoát bác bỏ",
-      "beat": null,
-      "reactions": {
-        "den_dat_dai": "chống tay, chờ câu trả lời cụ thể. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "ba_tam": "ngừng cử động để nghe cho rõ. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "be_na": "giữ im lặng, quan sát phản ứng xung quanh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/side_left.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "Cu Tí",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "xua nhẹ một tay, dứt khoát bác bỏ"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay, chờ câu trả lời cụ thể. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng cử động để nghe cho rõ. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng tay, nhìn sang với vẻ châm biếm. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: xua nhẹ một tay, dứt khoát bác bỏ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "Bé Na",
-      "text": "Hay mới có logo với bảng phí?",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ",
-      "beat": null,
-      "reactions": {
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_na": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cu_ti": "lắc đầu cười khô. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/side_left.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "Bé Na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "side_left"
     }
   ],
   "banter": [
     {
-      "character_id": "Đen",
-      "text": "Thu phí nhượng quyền trước để có vốn mở rộng.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "chống nạnh, nhìn thẳng người đang chất vấn",
-      "beat": null,
-      "reactions": {
-        "den_dat_dai": "nheo mắt, vẻ nghi ngờ không giấu. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "cu_ti": "nhếch mép, khoanh tay trước ngực. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/medium.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "Đen",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chống nạnh, nhìn thẳng người đang chất vấn"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, vẻ nghi ngờ không giấu. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép, khoanh tay trước ngực. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chống nạnh, nhìn thẳng người đang chất vấn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "Bà Tám",
-      "text": "Người ta trả tiền để nhận được cái gì?",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "character_id": "ba_tam",
+      "text": "Chai nước mắm lời hai nghìn nuôi cả xóm. Nhượng quyền chi cho lỗ vốn?",
+      "pause_after_sec": 0.25,
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu dừng lại",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "chống tay, chờ câu trả lời cụ thể. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "ba_tam": "ngừng cử động để nghe cho rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "be_na": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/medium.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "Bà Tám",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu dừng lại"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay, chờ câu trả lời cụ thể. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng cử động để nghe cho rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng tay, nhìn sang với vẻ châm biếm. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu dừng lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "side_left"
     },
     {
-      "character_id": "Bé Na",
-      "text": "Thương hiệu, quy trình, nguồn hàng, đào tạo và hỗ trợ vận hành phải có thật.",
+      "character_id": "cu_ti",
+      "text": "Có quy trình nhập hàng với kiểm tra chất lượng chưa Đen?",
+      "pause_after_sec": 0.25,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": "xua nhẹ một tay, dứt khoát bác bỏ",
+      "beat": null,
+      "reactions": {},
+      "angle": "side_left"
+    },
+    {
+      "character_id": "be_na",
+      "text": "Hay mới vẽ xong cái logo với bảng thu phí rồi đi rao bán?",
+      "pause_after_sec": 0.25,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ",
+      "beat": null,
+      "reactions": {},
+      "angle": "side_left"
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Phải thu phí nhượng quyền trước mới có vốn mở rộng chứ mấy người!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "chống nạnh, nhìn thẳng người đang chất vấn",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Người ta đóng tiền cho mi rồi nhận lại cái chi, tờ giấy lộn hả?",
+      "pause_after_sec": 0.3,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "đưa tay ra hiệu dừng lại",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "be_na",
+      "text": "Muốn nhượng quyền phải có nguồn hàng, đào tạo, hỗ trợ chạy tiệm đàng hoàng.",
+      "pause_after_sec": 0.3,
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đưa bàn tay lên nhẹ như xin nói tiếp",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "nheo mắt, vẻ nghi ngờ không giấu. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "cu_ti": "nhếch mép, khoanh tay trước ngực. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-      },
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/medium.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "Bé Na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa bàn tay lên nhẹ như xin nói tiếp"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, vẻ nghi ngờ không giấu. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép, khoanh tay trước ngực. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa bàn tay lên nhẹ như xin nói tiếp. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "Cu Tí",
-      "text": "Nếu tiệm mẫu còn chưa chạy ổn, đừng bán quyền mở tiệm cho người khác.",
+      "character_id": "cu_ti",
+      "text": "Tiệm gốc còn ghi sổ bằng tay, bán công thức cho người ta sập sớm!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đứng vững, khoanh tay phản biện",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "chống tay, chờ câu trả lời cụ thể. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "ba_tam": "ngừng cử động để nghe cho rõ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_na": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/medium.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "Cu Tí",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng vững, khoanh tay phản biện"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay, chờ câu trả lời cụ thể. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng cử động để nghe cho rõ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng tay, nhìn sang với vẻ châm biếm. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng vững, khoanh tay phản biện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "Đen",
-      "text": "Mấy người cứ thích làm nhỏ.",
+      "character_id": "den_dat_dai",
+      "text": "Mấy người cứ thích làm nhỏ, rứa biết bao giờ mới thành đại gia?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "xòe hai tay như muốn biến lời hứa thành điều hiển nhiên",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "chống tay, chờ câu trả lời cụ thể. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ba_tam": "ngừng cử động để nghe cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_na": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/medium.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "Đen",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "xòe hai tay như muốn biến lời hứa thành điều hiển nhiên"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay, chờ câu trả lời cụ thể. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng cử động để nghe cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng tay, nhìn sang với vẻ châm biếm. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: xòe hai tay như muốn biến lời hứa thành điều hiển nhiên. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Làm nhỏ mà có khách quen, sổ sách rõ ràng, tối ngủ khỏi giật mình.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "Bé Na",
-      "text": "Em sẽ quay clip về một tiệm nhỏ có sổ sách, khách quen và hàng rõ nguồn gốc.",
+      "character_id": "be_na",
+      "text": "Em quay clip tiệm cô Tám, so làm ăn thật với khóa ảo.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên.",
-        "be_na": "khẽ nhíu mày, chăm chú theo dõi. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên.",
-        "cu_ti": "lắc đầu cười khô. Mọi chú ý chuyển về micro và phản ứng trước máy quay."
-      },
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/medium.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "Bé Na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Mọi chú ý chuyển về micro và phản ứng trước máy quay."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "Bà Tám",
-      "text": "Quay cả cảnh tui đòi nợ, cho nó chân thực.",
+      "character_id": "ba_tam",
+      "text": "Quay luôn cảnh tao đòi nợ Cậu Vàng cho thật nghen!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu dừng lại",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "be_na": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cu_ti": "lắc đầu cười khô. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/medium.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "Bà Tám",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu dừng lại"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu dừng lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Thôi, quay cảnh đó chắc chẳng ai thèm đăng ký nhượng quyền nữa mô.",
+      "pause_after_sec": 0.4,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "Bà Tám",
-      "text": "Lời hai nghìn mà ngủ ngon. Lời triệu đô trên giấy mà đêm nào cũng phải canh điện thoại.",
+      "character_id": "cu_ti",
+      "text": "Lời hai nghìn mà ăn ngon ngủ kỹ, hơn lời triệu đô trên giấy nhiều!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "chống nạnh, nhìn từng người một",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "be_na": "khẽ nhíu mày, chăm chú theo dõi. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "cu_ti": "lắc đầu cười khô. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-      },
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/medium.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "Bà Tám",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chống nạnh, nhìn từng người một"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chống nạnh, nhìn từng người một. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     }
   ],
   "easter_eggs": [

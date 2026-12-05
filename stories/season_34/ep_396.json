@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "ba_thanh_tra_cho_san",
-      "text": "Hai phong bì nặc danh, hai bộ tài liệu, cùng chỉ vào hai phe đang ngồi trước mặt tôi. Trùng hợp quá mức rồi đó.",
+      "text": "Hai phong bì nặc danh tới cùng một sáng. Trùng hợp ghê hỉ?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "xếp hai phong bì cạnh nhau trên bàn thanh tra",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "ong_quan",
-      "text": "Tôi gửi để làm rõ giao dịch của Quân Thị, không phải để che giấu phần việc của mình.",
+      "text": "Ủa... cái phong bì bên trái đâu phải của tui mô.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đẩy bản sao kê về phía Bà Thanh Tra",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "cau_vu",
-      "text": "Tôi cũng gửi hồ sơ vì không muốn bị kéo xuống cùng đối tác. Không ngờ cả hai cùng chọn một buổi sáng.",
+      "text": "Cái bên phải cũng lạ hoắc, tui có biết chi đâu.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu giữ im lặng khi đối phương định ngắt lời",
       "beat": null,
@@ -174,279 +176,84 @@
     },
     {
       "character_id": "ong_bec_gie_nghiem",
-      "text": "Hai ông gửi thư tố nhau mà quên mất người nhận có quyền kiểm tra cả hai. Đúng là tự giao bài làm cho giám thị.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "kéo ghế ngồi xuống, nhìn hai đại gia đang tránh ánh mắt nhau",
-      "beat": null,
-      "reactions": {
-        "ba_thanh_tra_cho_san": "giữ ánh mắt sắc và bình tĩnh, quan sát người trả lời. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "ong_quan": "nhìn lần lượt từng người rồi mới lên tiếng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "phong_thanh_tra_kin",
-        "location_name": "Phòng Hỏi Cung / Thanh Tra Kín",
-        "scene_master": "assets/scenes/phong_thanh_tra_kin.png",
-        "angle_asset": "assets/scenes/phong_thanh_tra_kin/side_left.png",
-        "background": "Phòng họp thanh tra tối giản lạnh lẽo: một bóng đèn trần rọi thẳng xuống bàn kim loại, cặp hồ sơ niêm phong đỏ dày cộp, bóng đổ căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_bec_gie_nghiem",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "kéo ghế ngồi xuống, nhìn hai đại gia đang tránh ánh mắt nhau"
-          },
-          {
-            "character_id": "ba_thanh_tra_cho_san",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ ánh mắt sắc và bình tĩnh, quan sát người trả lời. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhìn lần lượt từng người rồi mới lên tiếng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: kéo ghế ngồi xuống, nhìn hai đại gia đang tránh ánh mắt nhau. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "ba_thanh_tra_cho_san",
-      "text": "Tôi sẽ không kết luận từ thư nặc danh. Nhưng từng chứng từ trong này đều có thể xác minh, và tôi sẽ xác minh cả hai phía.",
+      "text": "Nhấp miếng trà đi hai ông. Răng mồ hôi ướt áo rứa?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "xếp hai phong bì cạnh nhau trên bàn thanh tra",
       "beat": null,
-      "reactions": {
-        "ong_quan": "nhíu mày, giữ giọng điềm tĩnh nhưng không nhượng bộ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cau_vu": "giữ nụ cười xã giao, ánh mắt tính toán. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "ong_bec_gie_nghiem": "tháo kính, quan sát người vừa nói kỹ hơn. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "shot": {
-        "location_id": "phong_thanh_tra_kin",
-        "location_name": "Phòng Hỏi Cung / Thanh Tra Kín",
-        "scene_master": "assets/scenes/phong_thanh_tra_kin.png",
-        "angle_asset": "assets/scenes/phong_thanh_tra_kin/medium.png",
-        "background": "Phòng họp thanh tra tối giản lạnh lẽo: một bóng đèn trần rọi thẳng xuống bàn kim loại, cặp hồ sơ niêm phong đỏ dày cộp, bóng đổ căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_thanh_tra_cho_san",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "xếp hai phong bì cạnh nhau trên bàn thanh tra"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhíu mày, giữ giọng điềm tĩnh nhưng không nhượng bộ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười xã giao, ánh mắt tính toán. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "ong_bec_gie_nghiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "tháo kính, quan sát người vừa nói kỹ hơn. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: xếp hai phong bì cạnh nhau trên bàn thanh tra. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "ong_quan",
-      "text": "Đề nghị làm rõ nguồn tài liệu trước. Tôi không muốn bị quy kết chỉ vì một bản sao không đầy đủ.",
+      "character_id": "ba_thanh_tra_cho_san",
+      "text": "Một tập tố bến cát Quân Thị, một tập tố app ảo Vườn Cừa.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đẩy bản sao kê về phía Bà Thanh Tra",
       "beat": null,
-      "reactions": {
-        "ba_thanh_tra_cho_san": "giữ ánh mắt sắc và bình tĩnh, quan sát người trả lời. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "cau_vu": "vuốt nhẹ ve áo, quan sát phản ứng đối diện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ong_bec_gie_nghiem": "đặt hai tay lên bàn, vẻ điềm tĩnh nhưng cứng rắn. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "phong_thanh_tra_kin",
-        "location_name": "Phòng Hỏi Cung / Thanh Tra Kín",
-        "scene_master": "assets/scenes/phong_thanh_tra_kin.png",
-        "angle_asset": "assets/scenes/phong_thanh_tra_kin/medium.png",
-        "background": "Phòng họp thanh tra tối giản lạnh lẽo: một bóng đèn trần rọi thẳng xuống bàn kim loại, cặp hồ sơ niêm phong đỏ dày cộp, bóng đổ căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_quan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy bản sao kê về phía Bà Thanh Tra"
-          },
-          {
-            "character_id": "ba_thanh_tra_cho_san",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ ánh mắt sắc và bình tĩnh, quan sát người trả lời. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt nhẹ ve áo, quan sát phản ứng đối diện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ong_bec_gie_nghiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hai tay lên bàn, vẻ điềm tĩnh nhưng cứng rắn. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy bản sao kê về phía Bà Thanh Tra. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "cau_vu",
-      "text": "Tôi không cần anh giải thích hộ. Tôi chỉ cần anh giao nộp sổ sách đúng hạn.",
+      "character_id": "ong_quan",
+      "text": "Vũ! Mới khoác vai hôm qua, nay mi đâm sau lưng tao?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu giữ im lặng khi đối phương định ngắt lời",
       "beat": null,
-      "reactions": {
-        "ba_thanh_tra_cho_san": "đứng thẳng, ra hiệu mọi người lần lượt trình bày. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "ong_quan": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ong_bec_gie_nghiem": "tháo kính, quan sát người vừa nói kỹ hơn. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "phong_thanh_tra_kin",
-        "location_name": "Phòng Hỏi Cung / Thanh Tra Kín",
-        "scene_master": "assets/scenes/phong_thanh_tra_kin.png",
-        "angle_asset": "assets/scenes/phong_thanh_tra_kin/medium.png",
-        "background": "Phòng họp thanh tra tối giản lạnh lẽo: một bóng đèn trần rọi thẳng xuống bàn kim loại, cặp hồ sơ niêm phong đỏ dày cộp, bóng đổ căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu giữ im lặng khi đối phương định ngắt lời"
-          },
-          {
-            "character_id": "ba_thanh_tra_cho_san",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đứng thẳng, ra hiệu mọi người lần lượt trình bày. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ong_bec_gie_nghiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "tháo kính, quan sát người vừa nói kỹ hơn. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu giữ im lặng khi đối phương định ngắt lời. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "ong_bec_gie_nghiem",
-      "text": "Tôi tưởng hai ông định gài nhau, ai dè tự đưa cả hai cái bẫy lên bàn. Giờ ai cũng có phần để giải trình.",
+      "character_id": "cau_vu",
+      "text": "Anh nhìn lại mình đi! Ai gửi tập app ảo nằm kia?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "kéo ghế ngồi xuống, nhìn hai đại gia đang tránh ánh mắt nhau",
       "beat": null,
-      "reactions": {
-        "ba_thanh_tra_cho_san": "giữ ánh mắt sắc và bình tĩnh, quan sát người trả lời. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "ong_quan": "nhìn lần lượt từng người rồi mới lên tiếng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "phong_thanh_tra_kin",
-        "location_name": "Phòng Hỏi Cung / Thanh Tra Kín",
-        "scene_master": "assets/scenes/phong_thanh_tra_kin.png",
-        "angle_asset": "assets/scenes/phong_thanh_tra_kin/medium.png",
-        "background": "Phòng họp thanh tra tối giản lạnh lẽo: một bóng đèn trần rọi thẳng xuống bàn kim loại, cặp hồ sơ niêm phong đỏ dày cộp, bóng đổ căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_bec_gie_nghiem",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "kéo ghế ngồi xuống, nhìn hai đại gia đang tránh ánh mắt nhau"
-          },
-          {
-            "character_id": "ba_thanh_tra_cho_san",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ ánh mắt sắc và bình tĩnh, quan sát người trả lời. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhìn lần lượt từng người rồi mới lên tiếng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: kéo ghế ngồi xuống, nhìn hai đại gia đang tránh ánh mắt nhau. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "ong_bec_gie_nghiem",
+      "text": "Tưởng hai ông gài nhau, ai dè tự nộp bài cho giám thị.",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_thanh_tra_cho_san",
+      "text": "Đỡ công tui đi kiếm. Hồ sơ hai bên gom giùm đầy đủ ghê.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Thư nặc danh đâu có tính. Biết đứa mô bày trò hại tụi tui.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "ba_thanh_tra_cho_san",
-      "text": "Mở cuộc kiểm tra toàn bộ dự án ven sông, từ vật liệu, thuế, hợp đồng đến dòng tiền. Không bên nào được chọn phạm vi kiểm tra.",
+      "text": "Tui không tin thư, tui chỉ kiểm từng tờ sao kê trong ni.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "xếp hai phong bì cạnh nhau trên bàn thanh tra",
       "beat": null,
@@ -497,9 +304,9 @@
     },
     {
       "character_id": "ong_quan",
-      "text": "Vậy là hai phong bì thành một cuộc kiểm toán. Tui ngồi ngoài mà còn thấy lạnh sống lưng.",
+      "text": "Kiểm cả hai bên luôn sao? Liên minh tụi tui đang yên ổn!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đẩy bản sao kê về phía Bà Thanh Tra",
       "beat": null,
@@ -547,61 +354,40 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "ba_thanh_tra_cho_san",
+      "text": "Yên thì càng dễ rà. Cát, thuế, dòng tiền... tui kiểm hết nghen.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "ba_thanh_tra_cho_san",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Hai phong bì tố cáo của Vũ và Quân cùng tới bàn Thanh Tra; bà đặt cạnh nhau, cả hai chết lặng.",
+      "character_id": "ong_bec_gie_nghiem",
+      "text": "Thôi hai ông về soạn sổ sách đi. Nhìn mặt hết hồn chưa.",
       "pause_after_sec": 0.3,
       "emotion": "wry",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu giữ im lặng khi đối phương định ngắt lời",
       "beat": null,
-      "reactions": {
-        "ong_quan": "reacts to the closing beat of Hai Phong Bì Nặc Danh Trên Bàn Bà Thanh Tra Chó Săn",
-        "cau_vu": "reacts to the closing beat of Hai Phong Bì Nặc Danh Trên Bàn Bà Thanh Tra Chó Săn",
-        "ong_bec_gie_nghiem": "reacts to the closing beat of Hai Phong Bì Nặc Danh Trên Bàn Bà Thanh Tra Chó Săn"
-      },
-      "shot": {
-        "location_id": "phong_thanh_tra_kin",
-        "location_name": "Phòng Hỏi Cung / Thanh Tra Kín",
-        "scene_master": "assets/scenes/phong_thanh_tra_kin.png",
-        "angle_asset": "assets/scenes/phong_thanh_tra_kin/medium.png",
-        "background": "Phòng họp thanh tra tối giản lạnh lẽo: một bóng đèn trần rọi thẳng xuống bàn kim loại, cặp hồ sơ niêm phong đỏ dày cộp, bóng đổ căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_thanh_tra_cho_san",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu giữ im lặng khi đối phương định ngắt lời"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Hai Phong Bì Nặc Danh Trên Bàn Bà Thanh Tra Chó Săn"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Hai Phong Bì Nặc Danh Trên Bàn Bà Thanh Tra Chó Săn"
-          },
-          {
-            "character_id": "ong_bec_gie_nghiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Hai Phong Bì Nặc Danh Trên Bàn Bà Thanh Tra Chó Săn"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu giữ im lặng khi đối phương định ngắt lời. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Anh Quân... hay mình xin rút hai phong bì về được không?",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

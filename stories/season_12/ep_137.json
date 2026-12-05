@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "den_dat_dai",
-      "text": "Tao đã chuyển khoản phần tiền còn thiếu, ghi rõ đây là khoản tao tự chịu trách nhiệm.",
+      "text": "Tao chuyển trả đủ phần tiền hụt rồi nghen, tự bù hết.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "chống nạnh, nhìn thẳng người đang chất vấn",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "cu_ti",
-      "text": "Tiền đã rõ. Giờ làm cầu phải có người kiểm tra vật liệu và tải trọng.",
+      "text": "Tiền rõ rồi thì làm. Tre già tao tự chọn từng cây.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "be_na",
-      "text": "Em đăng bảng dự toán, ai góp gì ghi rõ, ai làm gì cũng ghi.",
+      "text": "Em dán bảng chi tiêu lên tường rồi, ai góp chi cũng rõ.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đưa bàn tay lên nhẹ như xin nói tiếp",
       "beat": null,
@@ -174,332 +176,83 @@
     },
     {
       "character_id": "bay_lanh",
-      "text": "Không cần livestream suốt buổi. Làm cho chắc trước đã.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "chống nạnh, nhìn thẳng người đang quanh co",
-      "beat": null,
-      "reactions": {
-        "cu_ti": "lắc đầu cười khô. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Mọi chú ý chuyển về micro và phản ứng trước máy quay.",
-        "den_dat_dai": "nheo mắt, vẻ nghi ngờ không giấu. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "ben_song_tam_ky",
-        "location_name": "Bến Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_song_tam_ky.png",
-        "angle_asset": "assets/scenes/ben_song_tam_ky/side_left.png",
-        "background": "Bờ kè sông Tam Kỳ đầu làng: bến đò nhỏ, thuyền gỗ, lưới đánh cá phơi trên cọc tre, hàng cây đa rủ rễ xuống mặt nước. Nơi đi câu, hóng mát và tâm sự lúc hoàng hôn.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chống nạnh, nhìn thẳng người đang quanh co"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Mọi chú ý chuyển về micro và phản ứng trước máy quay."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, vẻ nghi ngờ không giấu. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chống nạnh, nhìn thẳng người đang quanh co. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "den_dat_dai",
-      "text": "Tao biết xin lỗi không đủ. Tao sẽ phụ vận chuyển và làm cùng mọi người.",
+      "text": "Bữa ni cấm livestream! Lo đóng cầu cho chắc trước đi.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "chống nạnh, nhìn thẳng người đang chất vấn",
       "beat": null,
-      "reactions": {
-        "cu_ti": "lắc đầu cười khô. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "ben_song_tam_ky",
-        "location_name": "Bến Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_song_tam_ky.png",
-        "angle_asset": "assets/scenes/ben_song_tam_ky/medium.png",
-        "background": "Bờ kè sông Tam Kỳ đầu làng: bến đò nhỏ, thuyền gỗ, lưới đánh cá phơi trên cọc tre, hàng cây đa rủ rễ xuống mặt nước. Nơi đi câu, hóng mát và tâm sự lúc hoàng hôn.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chống nạnh, nhìn thẳng người đang chất vấn"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chống nạnh, nhìn thẳng người đang chất vấn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "cu_ti",
-      "text": "Tao nhận lời mày góp công. Còn chuyện bạn bè, để thời gian trả lời.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình",
-      "beat": null,
-      "reactions": {
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "den_dat_dai": "nheo mắt, vẻ nghi ngờ không giấu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "ben_song_tam_ky",
-        "location_name": "Bến Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_song_tam_ky.png",
-        "angle_asset": "assets/scenes/ben_song_tam_ky/medium.png",
-        "background": "Bờ kè sông Tam Kỳ đầu làng: bến đò nhỏ, thuyền gỗ, lưới đánh cá phơi trên cọc tre, hàng cây đa rủ rễ xuống mặt nước. Nơi đi câu, hóng mát và tâm sự lúc hoàng hôn.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, vẻ nghi ngờ không giấu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu, nhìn thẳng người đang thuyết phục mình. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "be_na",
-      "text": "Cầu tre phải có lan can, mặt cầu chống trượt và kiểm tra định kỳ.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa bàn tay lên nhẹ như xin nói tiếp",
-      "beat": null,
-      "reactions": {
-        "cu_ti": "nhếch mép, khoanh tay trước ngực. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "ben_song_tam_ky",
-        "location_name": "Bến Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_song_tam_ky.png",
-        "angle_asset": "assets/scenes/ben_song_tam_ky/medium.png",
-        "background": "Bờ kè sông Tam Kỳ đầu làng: bến đò nhỏ, thuyền gỗ, lưới đánh cá phơi trên cọc tre, hàng cây đa rủ rễ xuống mặt nước. Nơi đi câu, hóng mát và tâm sự lúc hoàng hôn.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa bàn tay lên nhẹ như xin nói tiếp"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép, khoanh tay trước ngực. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa bàn tay lên nhẹ như xin nói tiếp. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "bay_lanh",
-      "text": "Mỗi khoản thu chi đều có người xác nhận. Lần này không ai phải đoán.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "chống nạnh, nhìn thẳng người đang quanh co",
-      "beat": null,
-      "reactions": {
-        "cu_ti": "lắc đầu cười khô. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "den_dat_dai": "nheo mắt, vẻ nghi ngờ không giấu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "ben_song_tam_ky",
-        "location_name": "Bến Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_song_tam_ky.png",
-        "angle_asset": "assets/scenes/ben_song_tam_ky/medium.png",
-        "background": "Bờ kè sông Tam Kỳ đầu làng: bến đò nhỏ, thuyền gỗ, lưới đánh cá phơi trên cọc tre, hàng cây đa rủ rễ xuống mặt nước. Nơi đi câu, hóng mát và tâm sự lúc hoàng hôn.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chống nạnh, nhìn thẳng người đang quanh co"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, vẻ nghi ngờ không giấu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chống nạnh, nhìn thẳng người đang quanh co. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "den_dat_dai",
-      "text": "Làm thật thì chậm hơn, nhưng không cần giấu.",
+      "text": "Biết rồi chị. Xin lỗi suông hổng đủ, để em vác tre phụ Tí.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Vác tre tao nhận. Chơi lại hay không, coi mày làm răng.",
+      "pause_after_sec": 0.3,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "đưa bàn tay lên nhẹ như xin nói tiếp",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "be_na",
+      "text": "Đóng thêm tay vịn chắc chắn, mặt tre đỡ trơn mùa mưa.",
+      "pause_after_sec": 0.3,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "chống nạnh, nhìn thẳng người đang quanh co",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Thu chi đều hai người ký, khỏi ai nghi ngờ chi nữa.",
+      "pause_after_sec": 0.3,
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "xòe hai tay như muốn giải thích",
       "beat": null,
-      "reactions": {
-        "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "be_na": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-      },
-      "shot": {
-        "location_id": "ben_song_tam_ky",
-        "location_name": "Bến Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_song_tam_ky.png",
-        "angle_asset": "assets/scenes/ben_song_tam_ky/medium.png",
-        "background": "Bờ kè sông Tam Kỳ đầu làng: bến đò nhỏ, thuyền gỗ, lưới đánh cá phơi trên cọc tre, hàng cây đa rủ rễ xuống mặt nước. Nơi đi câu, hóng mát và tâm sự lúc hoàng hôn.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "xòe hai tay như muốn giải thích"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng tay, nhìn sang với vẻ châm biếm. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: xòe hai tay như muốn giải thích. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Làm thiệt cực hơn quay clip, nhưng chừ tối ngủ ngon ghê.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Mồ hôi ướt áo rứa mà mặt mày đỡ giả tạo hẳn.",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "cu_ti",
-      "text": "Cầu đã hoàn thành, tải thử ổn. Mọi khoản chi đã công khai.",
+      "text": "Xong cầu rồi! Bước thử chắc nịch, sổ sách treo sẵn đó.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đứng vững, khoanh tay phản biện",
       "beat": null,
@@ -550,9 +303,9 @@
     },
     {
       "character_id": "den_dat_dai",
-      "text": "Cảm ơn mọi người cho tao cơ hội sửa sai.",
+      "text": "Cảm ơn cả xóm cho sửa sai. Mai tao dọn đầu cầu.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "xòe hai tay như muốn giải thích",
       "beat": null,
@@ -600,61 +353,40 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Đúng lúc mùa thi tới, Bé Bi qua cầu đi học gần hơn.",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "bay_lanh",
-      "text": "Cầu tre bắc lại bên sông. Chẳng cần trống kèn, chỉ cần người qua lại an toàn.",
+      "character_id": "be_na",
+      "text": "Ủa anh Đen, răng bữa ni hổng gọi Bà Công Đỏ tới cắt băng?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "chống nạnh, nhìn thẳng người đang quanh co",
       "beat": null,
-      "reactions": {
-        "cu_ti": "lắc đầu cười khô. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "den_dat_dai": "nheo mắt, vẻ nghi ngờ không giấu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "ben_song_tam_ky",
-        "location_name": "Bến Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_song_tam_ky.png",
-        "angle_asset": "assets/scenes/ben_song_tam_ky/medium.png",
-        "background": "Bờ kè sông Tam Kỳ đầu làng: bến đò nhỏ, thuyền gỗ, lưới đánh cá phơi trên cọc tre, hàng cây đa rủ rễ xuống mặt nước. Nơi đi câu, hóng mát và tâm sự lúc hoàng hôn.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chống nạnh, nhìn thẳng người đang quanh co"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, vẻ nghi ngờ không giấu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chống nạnh, nhìn thẳng người đang quanh co. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Thôi khỏi! Gọi bả tới lại moi chuyện trà sữa ra nữa!",
+      "pause_after_sec": 0.4,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

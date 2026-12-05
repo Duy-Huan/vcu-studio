@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "sao_may_40",
-      "text": "Khuôn mặt không khớp dữ liệu định danh. Vui lòng giữ nguyên diện mạo.",
+      "text": "Tít! Khuôn mặt không khớp. Mời công dân quét lại lần năm.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đèn báo trạng thái nhấp nháy đều khi phát thông báo",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "cau_vang",
-      "text": "Tôi mới cắt lông mũi chứ có thay đầu đâu mà máy không nhận!",
+      "text": "Răng kỳ rứa? Tao mới tỉa lông mũi, có thay cái mặt mô!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "xòe hai tay, nói với vẻ khoe khoang",
       "beat": null,
@@ -119,173 +121,31 @@
       }
     },
     {
-      "character_id": "bac_truong_thon",
-      "text": "Để tôi thử. Máy có nhận người đeo kính lão không?",
+      "character_id": "ba_tam",
+      "text": "Tỉa xong nhìn lạ hoắc, máy tưởng đứa mô lẻn vô lấy sổ.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "gật đầu chậm rồi nói bằng giọng ôn tồn",
       "beat": null,
-      "reactions": {
-        "sao_may_40": "chớp đèn báo trạng thái rồi phát thông báo bình tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ba_tam": "ngừng cử động để nghe cho rõ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "tram_hanh_chinh_so",
-        "location_name": "Trạm Hành Chính Số 1 Cửa",
-        "scene_master": "assets/scenes/tram_hanh_chinh_so.png",
-        "angle_asset": "assets/scenes/tram_hanh_chinh_so/side_left.png",
-        "background": "Ki-ốt kính hiện đại đặt ngay sân làng với màn hình cảm ứng phát sáng, áp-phích mã QR và hàng dài các cụ chó mèo ngơ ngác xếp hàng quét mặt.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gật đầu chậm rồi nói bằng giọng ôn tồn"
-          },
-          {
-            "character_id": "sao_may_40",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chớp đèn báo trạng thái rồi phát thông báo bình tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng cử động để nghe cho rõ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gật đầu chậm rồi nói bằng giọng ôn tồn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "side_left"
     },
     {
-      "character_id": "ba_tam",
-      "text": "Nhận được người thì tốt, chứ nhận được nợ của Vàng là máy thông minh thiệt.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "chống nạnh, nhìn từng người một",
-      "beat": null,
-      "reactions": {
-        "sao_may_40": "giữ tư thế thẳng, phản hồi bằng giọng đều và rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "bac_truong_thon": "đưa tay ra hiệu mọi người bình tĩnh. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "tram_hanh_chinh_so",
-        "location_name": "Trạm Hành Chính Số 1 Cửa",
-        "scene_master": "assets/scenes/tram_hanh_chinh_so.png",
-        "angle_asset": "assets/scenes/tram_hanh_chinh_so/side_left.png",
-        "background": "Ki-ốt kính hiện đại đặt ngay sân làng với màn hình cảm ứng phát sáng, áp-phích mã QR và hàng dài các cụ chó mèo ngơ ngác xếp hàng quét mặt.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chống nạnh, nhìn từng người một"
-          },
-          {
-            "character_id": "sao_may_40",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ tư thế thẳng, phản hồi bằng giọng đều và rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người bình tĩnh. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chống nạnh, nhìn từng người một. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "cau_vang",
-      "text": "Tôi quét lần thứ năm rồi. Máy bắt tôi sống lại với bộ lông mũi cũ à?",
+      "character_id": "bac_truong_thon",
+      "text": "Tránh ra tui thử. Máy ni có nhận kính lão không hỉ?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "ưỡn ngực làm bộ tự tin rồi nhún vai",
       "beat": null,
-      "reactions": {
-        "sao_may_40": "chớp đèn báo trạng thái rồi phát thông báo bình tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "bac_truong_thon": "thở dài, nhìn từng người với vẻ không hài lòng. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "ba_tam": "ngừng cử động để nghe cho rõ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "tram_hanh_chinh_so",
-        "location_name": "Trạm Hành Chính Số 1 Cửa",
-        "scene_master": "assets/scenes/tram_hanh_chinh_so.png",
-        "angle_asset": "assets/scenes/tram_hanh_chinh_so/medium.png",
-        "background": "Ki-ốt kính hiện đại đặt ngay sân làng với màn hình cảm ứng phát sáng, áp-phích mã QR và hàng dài các cụ chó mèo ngơ ngác xếp hàng quét mặt.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ưỡn ngực làm bộ tự tin rồi nhún vai"
-          },
-          {
-            "character_id": "sao_may_40",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chớp đèn báo trạng thái rồi phát thông báo bình tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "thở dài, nhìn từng người với vẻ không hài lòng. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng cử động để nghe cho rõ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ưỡn ngực làm bộ tự tin rồi nhún vai. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "sao_may_40",
-      "text": "Vui lòng tháo khẩu trang, đứng đúng vị trí và tránh ánh sáng ngược.",
+      "text": "Đang quét. Đã nhận diện thành công một cây cau phía sau.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "xoay nhẹ cụm cảm biến về phía người dùng",
       "beat": null,
@@ -335,118 +195,76 @@
       }
     },
     {
-      "character_id": "bac_truong_thon",
-      "text": "Tôi đứng đúng vị trí mà sao nó cứ nhận cái cây cau phía sau?",
+      "character_id": "cau_vang",
+      "text": "Đó thấy chưa! Cây cau còn đậu, mặt bác bị gạt ra rìa.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "gật đầu chậm rồi nói bằng giọng ôn tồn",
       "beat": null,
-      "reactions": {
-        "sao_may_40": "chớp đèn báo trạng thái rồi phát thông báo bình tĩnh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "ba_tam": "ngừng cử động để nghe cho rõ. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-      },
-      "shot": {
-        "location_id": "tram_hanh_chinh_so",
-        "location_name": "Trạm Hành Chính Số 1 Cửa",
-        "scene_master": "assets/scenes/tram_hanh_chinh_so.png",
-        "angle_asset": "assets/scenes/tram_hanh_chinh_so/medium.png",
-        "background": "Ki-ốt kính hiện đại đặt ngay sân làng với màn hình cảm ứng phát sáng, áp-phích mã QR và hàng dài các cụ chó mèo ngơ ngác xếp hàng quét mặt.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gật đầu chậm rồi nói bằng giọng ôn tồn"
-          },
-          {
-            "character_id": "sao_may_40",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chớp đèn báo trạng thái rồi phát thông báo bình tĩnh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng cử động để nghe cho rõ. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gật đầu chậm rồi nói bằng giọng ôn tồn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "ba_tam",
-      "text": "Cây cau còn có danh tính ổn định hơn mấy ông.",
+      "character_id": "bac_truong_thon",
+      "text": "Cái máy chi kỳ cục, tui đứng chình ình ngay giữa ống kính!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "chống nạnh, nhìn từng người một",
       "beat": null,
-      "reactions": {
-        "sao_may_40": "giữ tư thế thẳng, phản hồi bằng giọng đều và rõ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bac_truong_thon": "đưa tay ra hiệu mọi người bình tĩnh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "tram_hanh_chinh_so",
-        "location_name": "Trạm Hành Chính Số 1 Cửa",
-        "scene_master": "assets/scenes/tram_hanh_chinh_so.png",
-        "angle_asset": "assets/scenes/tram_hanh_chinh_so/medium.png",
-        "background": "Ki-ốt kính hiện đại đặt ngay sân làng với màn hình cảm ứng phát sáng, áp-phích mã QR và hàng dài các cụ chó mèo ngơ ngác xếp hàng quét mặt.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chống nạnh, nhìn từng người một"
-          },
-          {
-            "character_id": "sao_may_40",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ tư thế thẳng, phản hồi bằng giọng đều và rõ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người bình tĩnh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chống nạnh, nhìn từng người một. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Cây cau đứng im không lắc, còn mặt hai ông nhăn như khỉ.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Tại sáng nay tao chải tóc lệch ngôi, đẹp trai quá máy ngợp!",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "sao_may_40",
+      "text": "Phát hiện hai sợi lông mũi mất tích. Từ chối cấp giấy.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Máy khôn thiệt, chớ nó mà nhận nợ của Vàng là cháy mạch.",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "sao_may_40",
-      "text": "Đã nhận diện. Vui lòng cập nhật ảnh chân dung nếu ngoại hình thay đổi đáng kể.",
+      "text": "Vui lòng giữ nguyên mặt cũ hoặc quay lại sau ba ngày.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đèn báo trạng thái nhấp nháy đều khi phát thông báo",
       "beat": null,
@@ -497,9 +315,9 @@
     },
     {
       "character_id": "cau_vang",
-      "text": "Tôi sẽ để ria mép mọc lại. Công nghệ không thể bắt tôi hy sinh nhan sắc.",
+      "text": "Thôi dẹp! Tao về nuôi lông mũi lại, chừ mất công chờ.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "xòe hai tay, nói với vẻ khoe khoang",
       "beat": null,
@@ -547,61 +365,29 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "bac_truong_thon",
+      "text": "Khoan, máy vừa khen cây cau đẹp lão hơn tui đó hả?",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "sao_may_40",
-      "text": "Cậu Vàng quét mặt năm lần đều bị từ chối; Sáo Máy báo khuôn mặt không khớp vì vừa cắt lông mũi và chải lệch ngôi.",
+      "character_id": "cau_vang",
+      "text": "Ê Tám, cho mượn cây bút lông vẽ hai cọng râu quét đỡ nghen!",
       "pause_after_sec": 0.3,
       "emotion": "wry",
       "vocal_fx": null,
       "action": "holds on the final visual beat",
       "beat": null,
-      "reactions": {
-        "cau_vang": "reacts to the closing beat of Khuôn Mặt Không Khớp Vì Mới Cắt Lông Mũi",
-        "bac_truong_thon": "reacts to the closing beat of Khuôn Mặt Không Khớp Vì Mới Cắt Lông Mũi",
-        "ba_tam": "reacts to the closing beat of Khuôn Mặt Không Khớp Vì Mới Cắt Lông Mũi"
-      },
-      "shot": {
-        "location_id": "tram_hanh_chinh_so",
-        "location_name": "Trạm Hành Chính Số 1 Cửa",
-        "scene_master": "assets/scenes/tram_hanh_chinh_so.png",
-        "angle_asset": "assets/scenes/tram_hanh_chinh_so/medium.png",
-        "background": "Ki-ốt kính hiện đại đặt ngay sân làng với màn hình cảm ứng phát sáng, áp-phích mã QR và hàng dài các cụ chó mèo ngơ ngác xếp hàng quét mặt.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "sao_may_40",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "holds on the final visual beat"
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Khuôn Mặt Không Khớp Vì Mới Cắt Lông Mũi"
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Khuôn Mặt Không Khớp Vì Mới Cắt Lông Mũi"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Khuôn Mặt Không Khớp Vì Mới Cắt Lông Mũi"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: holds on the final visual beat. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     }
   ],
   "easter_eggs": [

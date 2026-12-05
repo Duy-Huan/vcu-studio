@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "meo_muop",
-      "text": "Địa chỉ em ghi chuẩn lắm: Siêu Đô Thị, Phường Vườn Cừa, khu dân cư văn minh.",
+      "text": "Địa chỉ em ghi sang lắm: Siêu Đô Thị, Phường Vườn Cừa.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "khoanh tay, nhướng mày đầy nghi ngờ",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "anh_ba_shiper",
-      "text": "App chỉ tôi rẽ trái… giờ tôi đang đứng giữa luống rau.",
+      "text": "App chỉ quẹo trái, chừ xe tui lún nửa bánh giữa ruộng rau ni!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "nghiêng người, quan sát kỹ rồi mới đáp",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "thay_giao_hung",
-      "text": "Xe anh đậu lên luống cải rồi! Cải này có định vị đâu mà né.",
+      "text": "Xe anh cán nát luống cải rồi! Cải có gắn GPS mô mà né!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đẩy kính lên, nhìn thẳng người đối diện",
       "beat": null,
@@ -174,387 +176,117 @@
     },
     {
       "character_id": "be_na",
-      "text": "Tên phường đổi rồi, dữ liệu bản đồ chưa cập nhật đồng bộ.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ",
-      "beat": null,
-      "reactions": {
-        "anh_ba_shiper": "mở bàn tay như muốn hỏi cho rõ. Sự chú ý dồn vào người đang nắm thông tin.",
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Sự chú ý dồn vào người đang nắm thông tin.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "vuon_rau_thay_hung",
-        "location_name": "Vườn Thầy Hùng",
-        "scene_master": "assets/scenes/vuon_rau_thay_hung.png",
-        "angle_asset": "assets/scenes/vuon_rau_thay_hung/side_left.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ"
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mở bàn tay như muốn hỏi cho rõ. Sự chú ý dồn vào người đang nắm thông tin."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Sự chú ý dồn vào người đang nắm thông tin."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "anh_ba_shiper",
-      "text": "Tôi giao đồ ăn chứ không giao máy cày. Ai cứu cái bánh xe?",
+      "text": "Tên phường đổi mà bản đồ chưa sửa, nó dẫn thẳng ra ruộng luôn.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "đưa bàn tay mở ra yêu cầu làm rõ",
       "beat": null,
-      "reactions": {
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "vuon_rau_thay_hung",
-        "location_name": "Vườn Thầy Hùng",
-        "scene_master": "assets/scenes/vuon_rau_thay_hung.png",
-        "angle_asset": "assets/scenes/vuon_rau_thay_hung/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa bàn tay mở ra yêu cầu làm rõ"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa bàn tay mở ra yêu cầu làm rõ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "meo_muop",
-      "text": "Em trả thêm phí giao hàng ngoại thành… à, nội đô.",
+      "character_id": "anh_ba_shiper",
+      "text": "Tui chở trà sữa chứ có lái máy cày mô. Ra phụ đẩy xe!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "nghiêng đầu, nheo mắt nhìn người vừa nói",
       "beat": null,
-      "reactions": {
-        "anh_ba_shiper": "đổi chân trụ, nhìn người nói với vẻ chân thành. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_na": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "vuon_rau_thay_hung",
-        "location_name": "Vườn Thầy Hùng",
-        "scene_master": "assets/scenes/vuon_rau_thay_hung.png",
-        "angle_asset": "assets/scenes/vuon_rau_thay_hung/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu, nheo mắt nhìn người vừa nói"
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi chân trụ, nhìn người nói với vẻ chân thành. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu, nheo mắt nhìn người vừa nói. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "thay_giao_hung",
-      "text": "Đừng đổ lỗi cho cái tên mới. Cần cập nhật địa chỉ, mốc đường và chỉ dẫn thực tế.",
+      "character_id": "meo_muop",
+      "text": "Để em thêm hai nghìn phí giao hàng nội đô cho anh nghen.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đẩy kính lên, nhìn thẳng người đối diện",
       "beat": null,
-      "reactions": {
-        "anh_ba_shiper": "gãi má, ngập ngừng trước lời hứa hẹn. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "vuon_rau_thay_hung",
-        "location_name": "Vườn Thầy Hùng",
-        "scene_master": "assets/scenes/vuon_rau_thay_hung.png",
-        "angle_asset": "assets/scenes/vuon_rau_thay_hung/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy kính lên, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi má, ngập ngừng trước lời hứa hẹn. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy kính lên, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "be_na",
-      "text": "Em sẽ gửi phản ánh kèm tọa độ và ảnh, không đăng địa chỉ nhà riêng của ai.",
+      "character_id": "thay_giao_hung",
+      "text": "Hai nghìn không đủ đền bó cải dập! Ghi tên sang làm chi.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ",
       "beat": null,
-      "reactions": {
-        "anh_ba_shiper": "mở bàn tay như muốn hỏi cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "vuon_rau_thay_hung",
-        "location_name": "Vườn Thầy Hùng",
-        "scene_master": "assets/scenes/vuon_rau_thay_hung.png",
-        "angle_asset": "assets/scenes/vuon_rau_thay_hung/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ"
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mở bàn tay như muốn hỏi cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "be_na",
+      "text": "Để em gửi tọa độ sửa bản đồ, không lộ địa chỉ nhà ai.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "anh_ba_shiper",
+      "text": "Săn sale không đồng mà ghi địa chỉ như khu biệt thự rứa!",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Lên phường rồi phải thử cảm giác dân phố lớn một bữa chớ!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "anh_ba_shiper",
-      "text": "Từ nay tôi gọi khách xác nhận mốc đường khi bản đồ chưa khớp.",
+      "character_id": "thay_giao_hung",
+      "text": "Muốn giao đúng thì ghi mốc đường, đừng trông vô tên đẹp.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đưa bàn tay mở ra yêu cầu làm rõ",
       "beat": null,
-      "reactions": {
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân.",
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Sự chú ý dồn vào người đang nắm thông tin.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Sự chú ý dồn vào người đang nắm thông tin."
-      },
-      "shot": {
-        "location_id": "vuon_rau_thay_hung",
-        "location_name": "Vườn Thầy Hùng",
-        "scene_master": "assets/scenes/vuon_rau_thay_hung.png",
-        "angle_asset": "assets/scenes/vuon_rau_thay_hung/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa bàn tay mở ra yêu cầu làm rõ"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Sự chú ý dồn vào người đang nắm thông tin."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Sự chú ý dồn vào người đang nắm thông tin."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa bàn tay mở ra yêu cầu làm rõ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "meo_muop",
-      "text": "Em đặt lại, lần này ghi cạnh cây mít. GPS có biết cây mít không?",
+      "character_id": "anh_ba_shiper",
+      "text": "Từ mai tui gọi hỏi mốc đường trước, hết dám tin app chỉ bậy.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "nghiêng đầu, nheo mắt nhìn người vừa nói",
       "beat": null,
-      "reactions": {
-        "anh_ba_shiper": "đổi chân trụ, nhìn người nói với vẻ chân thành. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_na": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "vuon_rau_thay_hung",
-        "location_name": "Vườn Thầy Hùng",
-        "scene_master": "assets/scenes/vuon_rau_thay_hung.png",
-        "angle_asset": "assets/scenes/vuon_rau_thay_hung/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu, nheo mắt nhìn người vừa nói"
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi chân trụ, nhìn người nói với vẻ chân thành. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu, nheo mắt nhìn người vừa nói. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Đơn sau em ghi cạnh cây mít. GPS biết cây mít không hỉ?",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "anh_ba_shiper",
-      "text": "Mèo Mướp đặt hàng với địa chỉ siêu đô thị sang chảnh; GPS dẫn Anh Ba Shiper xuống ruộng rau Thầy Hùng, sa lầy nửa bánh xe.",
+      "text": "Nó không biết cây mít, nhưng biết chắc tui sắp lỗ tiền sửa xe!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "holds on the final visual beat",
       "beat": null,

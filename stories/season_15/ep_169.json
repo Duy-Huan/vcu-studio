@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "cau_am_poodle",
-      "text": "CV của tôi ghi: kỹ năng lãnh đạo, networking, strategic mindset và xử lý việc qua điện thoại.",
+      "text": "Nhìn CV tao nè: leadership, networking, chốt deal qua điện thoại chú tao!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "ưỡn ngực, nhấc cằm đầy tự mãn",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "anh_ba_shiper",
-      "text": "Có biết chạy xe, tìm địa chỉ, bê hàng và gọi khách không?",
+      "text": "Rứa có biết chạy xe, coi bản đồ, bê thùng hàng không cậu?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "nghiêng người, quan sát kỹ rồi mới đáp",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "cu_ti",
-      "text": "Anh thử làm một ca với tụi tôi, không cần viết chữ chiến lược lên thùng hàng.",
+      "text": "Ra phụ tụi tui một ca đi, đừng viết tiếng Anh lên thùng giấy.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "xua nhẹ một tay, dứt khoát bác bỏ",
       "beat": null,
@@ -174,279 +176,95 @@
     },
     {
       "character_id": "meo_muop",
-      "text": "Nhớ ghi kỹ năng né chó và né mưa, hai môn này khó hơn tiếng Anh.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "khoanh tay, nhướng mày đầy nghi ngờ",
-      "beat": null,
-      "reactions": {
-        "cau_am_poodle": "cười khẩy, không giấu vẻ coi thường. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "anh_ba_shiper": "đổi chân trụ, nhìn người nói với vẻ chân thành. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cu_ti": "nhếch mép, khoanh tay trước ngực. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "quan_cafe_vong",
-        "location_name": "Quán Cà Phê Võng",
-        "scene_master": "assets/scenes/quan_cafe_vong.png",
-        "angle_asset": "assets/scenes/quan_cafe_vong/side_left.png",
-        "background": "Quán cà phê võng dưới vườn cau: hàng võng xếp dưới mái lá, ly cà phê phin, TV chiếu bóng đá. Nơi trai làng nằm võng bàn chuyện thế sự và \"cày\" điện thoại.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "khoanh tay, nhướng mày đầy nghi ngờ"
-          },
-          {
-            "character_id": "cau_am_poodle",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "cười khẩy, không giấu vẻ coi thường. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi chân trụ, nhìn người nói với vẻ chân thành. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép, khoanh tay trước ngực. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: khoanh tay, nhướng mày đầy nghi ngờ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "cau_am_poodle",
-      "text": "Tôi tưởng giao hàng chỉ cần chạy xe. Sao còn phải nhớ mã đơn, kiểm tra hàng và gọi khách?",
+      "text": "Ghi thêm kỹ năng né chó với né mưa nghen, khó hơn tiếng Anh.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "ưỡn ngực, nhấc cằm đầy tự mãn",
       "beat": null,
-      "reactions": {
-        "anh_ba_shiper": "gãi má, ngập ngừng trước lời hứa hẹn. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cu_ti": "lắc đầu cười khô. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "quan_cafe_vong",
-        "location_name": "Quán Cà Phê Võng",
-        "scene_master": "assets/scenes/quan_cafe_vong.png",
-        "angle_asset": "assets/scenes/quan_cafe_vong/medium.png",
-        "background": "Quán cà phê võng dưới vườn cau: hàng võng xếp dưới mái lá, ly cà phê phin, TV chiếu bóng đá. Nơi trai làng nằm võng bàn chuyện thế sự và \"cày\" điện thoại.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_am_poodle",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ưỡn ngực, nhấc cằm đầy tự mãn"
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi má, ngập ngừng trước lời hứa hẹn. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ưỡn ngực, nhấc cằm đầy tự mãn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "anh_ba_shiper",
-      "text": "Đi làm thật là vậy. Khách không trả tiền cho cái CV đẹp.",
+      "character_id": "cau_am_poodle",
+      "text": "Ủa giao hàng mà sao phải nhớ mã đơn với gọi khách nữa rứa?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "nghiêng người, quan sát kỹ rồi mới đáp",
       "beat": null,
-      "reactions": {
-        "cau_am_poodle": "cười khẩy, không giấu vẻ coi thường. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "shot": {
-        "location_id": "quan_cafe_vong",
-        "location_name": "Quán Cà Phê Võng",
-        "scene_master": "assets/scenes/quan_cafe_vong.png",
-        "angle_asset": "assets/scenes/quan_cafe_vong/medium.png",
-        "background": "Quán cà phê võng dưới vườn cau: hàng võng xếp dưới mái lá, ly cà phê phin, TV chiếu bóng đá. Nơi trai làng nằm võng bàn chuyện thế sự và \"cày\" điện thoại.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng người, quan sát kỹ rồi mới đáp"
-          },
-          {
-            "character_id": "cau_am_poodle",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "cười khẩy, không giấu vẻ coi thường. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng tay, nhìn sang với vẻ châm biếm. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng người, quan sát kỹ rồi mới đáp. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "cu_ti",
-      "text": "Tay anh run rồi. Nghỉ uống nước đi, đừng cố chứng minh bằng cách ngất.",
+      "character_id": "anh_ba_shiper",
+      "text": "Trưa nắng bốn chục độ, khách bom hàng còn đứng khóc đó!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "xua nhẹ một tay, dứt khoát bác bỏ",
       "beat": null,
-      "reactions": {
-        "cau_am_poodle": "nhếch môi, vuốt lại ve áo. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "anh_ba_shiper": "mở bàn tay như muốn hỏi cho rõ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "quan_cafe_vong",
-        "location_name": "Quán Cà Phê Võng",
-        "scene_master": "assets/scenes/quan_cafe_vong.png",
-        "angle_asset": "assets/scenes/quan_cafe_vong/medium.png",
-        "background": "Quán cà phê võng dưới vườn cau: hàng võng xếp dưới mái lá, ly cà phê phin, TV chiếu bóng đá. Nơi trai làng nằm võng bàn chuyện thế sự và \"cày\" điện thoại.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "xua nhẹ một tay, dứt khoát bác bỏ"
-          },
-          {
-            "character_id": "cau_am_poodle",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi, vuốt lại ve áo. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mở bàn tay như muốn hỏi cho rõ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: xua nhẹ một tay, dứt khoát bác bỏ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "meo_muop",
-      "text": "Đơn cuối cùng là ly nước cho chính anh.",
+      "character_id": "cau_am_poodle",
+      "text": "Nóng quá! Lông tui bết hết rồi, gọi chú cứu được không?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "khoanh tay, nhướng mày đầy nghi ngờ",
       "beat": null,
-      "reactions": {
-        "cau_am_poodle": "cười khẩy, không giấu vẻ coi thường. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "anh_ba_shiper": "đổi chân trụ, nhìn người nói với vẻ chân thành. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cu_ti": "nhếch mép, khoanh tay trước ngực. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "quan_cafe_vong",
-        "location_name": "Quán Cà Phê Võng",
-        "scene_master": "assets/scenes/quan_cafe_vong.png",
-        "angle_asset": "assets/scenes/quan_cafe_vong/medium.png",
-        "background": "Quán cà phê võng dưới vườn cau: hàng võng xếp dưới mái lá, ly cà phê phin, TV chiếu bóng đá. Nơi trai làng nằm võng bàn chuyện thế sự và \"cày\" điện thoại.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "khoanh tay, nhướng mày đầy nghi ngờ"
-          },
-          {
-            "character_id": "cau_am_poodle",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "cười khẩy, không giấu vẻ coi thường. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi chân trụ, nhìn người nói với vẻ chân thành. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép, khoanh tay trước ngực. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: khoanh tay, nhướng mày đầy nghi ngờ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Chú cậu chừ đang lo giữ ghế, rảnh mô mà cứu cháu!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Tay cậu run bần bật rồi kìa. Ngồi xuống uống miếng nước đi.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "anh_ba_shiper",
+      "text": "Đi làm thiệt là rứa. Khách không trả tiền cho CV đẹp.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Đơn cuối hôm ni là ly trà đá cho cậu ấm nghen.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "cau_am_poodle",
-      "text": "Tôi sẽ viết lại CV, ghi đúng thứ mình làm được và học thêm kỹ năng còn thiếu.",
+      "text": "Thôi hiểu rồi! Mai tui xóa chữ Tây, viết lại CV thiệt.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "ưỡn ngực, nhấc cằm đầy tự mãn",
       "beat": null,
@@ -497,9 +315,9 @@
     },
     {
       "character_id": "anh_ba_shiper",
-      "text": "Vậy mới là bắt đầu.",
+      "text": "Rứa mới được. Chịu khó chạy vài bữa là quen đường liền.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "nghiêng người, quan sát kỹ rồi mới đáp",
       "beat": null,
@@ -547,14 +365,25 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Cậu qua xưởng tui phụ cầm đồ nghề, khỏi sợ nắng cháy lông.",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "cau_am_poodle",
-      "text": "Poodle hết chỗ dựa phải viết CV, kỹ năng ghi biết gọi điện nhờ chú và nói năm chữ tiếng Anh; Anh Ba cho thử giao hàng, Poodle kiệt sức giữa nắng.",
+      "text": "Khoan, xưởng hàn có máy lạnh không? Không có thì cho tui chạy tiếp!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "holds on the final visual beat",
       "beat": null,

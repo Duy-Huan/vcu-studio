@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "anh_ba_shiper",
-      "text": "Xe điện chạy êm, không khói. Nhưng giờ hết pin giữa đường, tôi thành người đi bộ xanh.",
+      "text": "Xe điện êm ru, mỗi tội hết pin tui thành người đi bộ!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "đưa bàn tay mở ra yêu cầu làm rõ",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "cu_ti",
-      "text": "Đưa xe vào xưởng, tôi kiểm tra bộ sạc và nguồn điện trước.",
+      "text": "Dắt vô xưởng đi anh, tui kiểm tra ổ cắm với cục sạc.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "meo_muop",
-      "text": "Em tưởng anh giao hàng, ai dè hôm nay giao luôn cái xe về xưởng.",
+      "text": "Tưởng anh đi giao đơn, ai dè trưa ni anh giao luôn cái xe!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "lắc đầu chậm, vẻ mỉa mai",
       "beat": null,
@@ -174,9 +176,39 @@
     },
     {
       "character_id": "cau_vang",
-      "text": "Có trạm sạc gần đây không? Hay mình sạc bằng lời động viên?",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "text": "Trạm sạc ngoài xóm có mô không, hay mình sạc bằng lời động viên?",
+      "pause_after_sec": 0.3,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "đưa bàn tay mở ra yêu cầu làm rõ",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "anh_ba_shiper",
+      "text": "Trưa nắng bốn chục độ, dắt bộ hai cây số muốn xỉu luôn rứa!",
+      "pause_after_sec": 0.3,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Chở nặng phải tính giờ sạc, cắm bậy ổ yếu dễ cháy lắm.",
+      "pause_after_sec": 0.3,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": "lắc đầu chậm, vẻ mỉa mai",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Sống xanh thì tốt, đừng để ông shipper xanh mặt giữa trưa nắng!",
+      "pause_after_sec": 0.3,
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "ưỡn ngực làm bộ tự tin rồi nhún vai",
       "beat": null,
@@ -185,15 +217,14 @@
         "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
         "meo_muop": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
       },
-      "angle": "side_left",
       "shot": {
         "location_id": "cong_lang_bang_tin",
         "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
         "scene_master": "assets/scenes/cong_lang_bang_tin.png",
-        "angle_asset": "assets/scenes/cong_lang_bang_tin/side_left.png",
+        "angle_asset": "assets/scenes/cong_lang_bang_tin/medium.png",
         "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
         "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
+        "camera_angle": "medium",
         "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
         "subjects": [
           {
@@ -222,231 +253,50 @@
           }
         ],
         "focus": "Thể hiện đúng hành động của người phát thoại: ưỡn ngực làm bộ tự tin rồi nhún vai. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "anh_ba_shiper",
-      "text": "Tôi cần điểm sạc dọc tuyến, không phải chỉ một trạm ở trung tâm.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa bàn tay mở ra yêu cầu làm rõ",
-      "beat": null,
-      "reactions": {
-        "cu_ti": "nhếch mép, khoanh tay trước ngực. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "cong_lang_bang_tin",
-        "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
-        "scene_master": "assets/scenes/cong_lang_bang_tin.png",
-        "angle_asset": "assets/scenes/cong_lang_bang_tin/medium.png",
-        "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa bàn tay mở ra yêu cầu làm rõ"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép, khoanh tay trước ngực. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa bàn tay mở ra yêu cầu làm rõ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "cu_ti",
-      "text": "Phải tính thời gian sạc, quãng đường, tải hàng và nguồn điện an toàn.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình",
-      "beat": null,
-      "reactions": {
-        "anh_ba_shiper": "đổi chân trụ, nhìn người nói với vẻ chân thành. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "cong_lang_bang_tin",
-        "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
-        "scene_master": "assets/scenes/cong_lang_bang_tin.png",
-        "angle_asset": "assets/scenes/cong_lang_bang_tin/medium.png",
-        "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình"
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi chân trụ, nhìn người nói với vẻ chân thành. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu, nhìn thẳng người đang thuyết phục mình. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
       "character_id": "meo_muop",
-      "text": "Em sẽ lập bản đồ trạm sạc mà không đưa vị trí nhà riêng của người dùng.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "text": "Để em gom danh sách trạm sạc quanh vùng, né nhà riêng người ta ra.",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
       "vocal_fx": null,
-      "action": "lắc đầu chậm, vẻ mỉa mai",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "anh_ba_shiper": "gãi má, ngập ngừng trước lời hứa hẹn. Sự chú ý dồn vào người đang nắm thông tin.",
-        "cu_ti": "lắc đầu cười khô. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-      },
-      "shot": {
-        "location_id": "cong_lang_bang_tin",
-        "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
-        "scene_master": "assets/scenes/cong_lang_bang_tin.png",
-        "angle_asset": "assets/scenes/cong_lang_bang_tin/medium.png",
-        "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "lắc đầu chậm, vẻ mỉa mai"
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi má, ngập ngừng trước lời hứa hẹn. Sự chú ý dồn vào người đang nắm thông tin."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: lắc đầu chậm, vẻ mỉa mai. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
-      "character_id": "cau_vang",
-      "text": "Sống xanh thì tốt, nhưng đừng để shipper xanh mặt giữa đường.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "character_id": "anh_ba_shiper",
+      "text": "Đang dắt xe mà chuông nhận đơn kêu ting ting, nghe mà đau ruột.",
+      "pause_after_sec": 0.4,
+      "emotion": "sad",
       "vocal_fx": null,
-      "action": "ưỡn ngực làm bộ tự tin rồi nhún vai",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "anh_ba_shiper": "mở bàn tay như muốn hỏi cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "cong_lang_bang_tin",
-        "location_name": "Cổng Làng & Bảng Tin Văn Hóa",
-        "scene_master": "assets/scenes/cong_lang_bang_tin.png",
-        "angle_asset": "assets/scenes/cong_lang_bang_tin/medium.png",
-        "background": "Cổng gạch cổ kính gắn loa phát thanh phường và bảng tin dán thông báo quy hoạch, họp dân. Địa bàn hoạt động chính của Bác Trưởng Thôn và Chị Dậu Tổ Trưởng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ưỡn ngực làm bộ tự tin rồi nhún vai"
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mở bàn tay như muốn hỏi cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng tay, nhìn sang với vẻ châm biếm. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ưỡn ngực làm bộ tự tin rồi nhún vai. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Cắm rồi đó anh, ngồi uống miếng nước đợi pin lên rồi chạy tiếp.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "anh_ba_shiper",
-      "text": "Xe đã sạc đủ. Tôi sẽ điều chỉnh tuyến và dự phòng thời gian sạc.",
+      "text": "Pin đầy rồi! Chừ tui phải chia tuyến kỹ, chừa giờ ghé trạm sạc.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đưa bàn tay mở ra yêu cầu làm rõ",
       "beat": null,
@@ -497,9 +347,9 @@
     },
     {
       "character_id": "cu_ti",
-      "text": "Chuyển đổi cần hạ tầng đi cùng, không thể chỉ đổi phương tiện.",
+      "text": "Đổi xe mà thiếu trạm sạc cũng như có gàu mà không có giếng.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình",
       "beat": null,
@@ -547,14 +397,25 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Xưởng Cu Tí mở trạm sạc đi, thu năm nghìn một lượt nghen!",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "anh_ba_shiper",
-      "text": "Anh Ba chuyển sang xe máy điện nhưng hết pin giữa trưa, phải dắt bộ hai cây số về xưởng Cu Tí xin sạc.",
+      "text": "Ối trời, khách mới nhắn bom đơn trà sữa vì giao trễ, khổ chi rứa!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "holds on the final visual beat",
       "beat": null,

@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "cau_hai",
-      "text": "Anh Hải, em nghe nói anh trả lương gấp ba nếu em qua quản lý bãi cát. Nhưng em đang làm ở xưởng Cu Tí, em chưa tính nghỉ.",
+      "text": "Đen! Qua quản lý bãi cát, tao trả lương gấp ba!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đứng trước cửa xưởng, nhìn sang xe của Cậu Hải",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "den_dat_dai",
-      "text": "Cậu cứ nghĩ đi. Ở đây làm cả tháng mới có đồng lương, qua bên tôi một tuần là thấy tiền.",
+      "text": "Nghe đã thiệt. Nhưng em đang làm với Cu Tí, không nghỉ.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đưa lời mời làm việc cho Đen",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "cu_ti",
-      "text": "Đen, anh không giữ người bằng tiền. Nhưng em đã biết một lần chạy theo lời hứa thì hậu quả ra sao.",
+      "text": "Tao chẳng giữ bằng tiền. Từng sập bẫy rồi, tự tính nghen.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đặt mỏ hàn xuống, chỉ vào mối hàn vừa hoàn thành",
       "beat": null,
@@ -173,66 +175,10 @@
       }
     },
     {
-      "character_id": "be_na",
-      "text": "Em nếm đủ rồi. Lương cao mà tối nằm không ngủ được thì em xin ở lại xưởng, làm chậm nhưng chắc.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "gấp tờ đề nghị lương rồi trả lại",
-      "beat": null,
-      "reactions": {
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo.",
-        "cau_hai": "ưỡn ngực, nhấc cằm đầy thách thức. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình.",
-        "cu_ti": "khẽ nhíu mày, chăm chú theo dõi. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "xuong_han_cu_ti",
-        "location_name": "Xưởng Cơ Khí Cu Tí",
-        "scene_master": "assets/scenes/xuong_han_cu_ti.png",
-        "angle_asset": "assets/scenes/xuong_han_cu_ti/side_left.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gấp tờ đề nghị lương rồi trả lại"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ưỡn ngực, nhấc cằm đầy thách thức. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gấp tờ đề nghị lương rồi trả lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
       "character_id": "cau_hai",
-      "text": "Anh Hải, em cảm ơn. Nhưng em không muốn quay lại cảnh đi giới thiệu dự án mà chính mình cũng không hiểu.",
+      "text": "Hàn sắt cả tháng được mấy đồng? Bên tao một tuần thấy tiền!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "đứng trước cửa xưởng, nhìn sang xe của Cậu Hải",
       "beat": null,
@@ -282,171 +228,75 @@
       }
     },
     {
-      "character_id": "den_dat_dai",
-      "text": "Đừng tưởng làm thợ hàn là có tương lai. Người ta đang xây cả một đế chế ở bên kia.",
+      "character_id": "be_na",
+      "text": "Kèo lương gấp ba nè cả nhà! Mà không biết ngủ ngon không?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đưa lời mời làm việc cho Đen",
       "beat": null,
-      "reactions": {
-        "cau_hai": "ưỡn ngực, nhấc cằm đầy thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cu_ti": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "be_na": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "xuong_han_cu_ti",
-        "location_name": "Xưởng Cơ Khí Cu Tí",
-        "scene_master": "assets/scenes/xuong_han_cu_ti.png",
-        "angle_asset": "assets/scenes/xuong_han_cu_ti/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa lời mời làm việc cho Đen"
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ưỡn ngực, nhấc cằm đầy thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa lời mời làm việc cho Đen. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "cu_ti",
-      "text": "Đế chế của anh xây bằng cách nào thì em không biết. Còn ở đây, em biết mỗi mối hàn phải chịu được lực bao nhiêu.",
+      "character_id": "den_dat_dai",
+      "text": "Em tởn rồi. Lương cao mà tối lo ngay ngáy thì thôi.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "đặt mỏ hàn xuống, chỉ vào mối hàn vừa hoàn thành",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "nheo mắt, vẻ nghi ngờ không giấu. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "cau_hai": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-      },
-      "shot": {
-        "location_id": "xuong_han_cu_ti",
-        "location_name": "Xưởng Cơ Khí Cu Tí",
-        "scene_master": "assets/scenes/xuong_han_cu_ti.png",
-        "angle_asset": "assets/scenes/xuong_han_cu_ti/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt mỏ hàn xuống, chỉ vào mối hàn vừa hoàn thành"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, vẻ nghi ngờ không giấu. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt mỏ hàn xuống, chỉ vào mối hàn vừa hoàn thành. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "be_na",
-      "text": "Đen nói đúng. Nghề thật có thể không làm giàu nhanh, nhưng ít nhất không bắt mình lừa người khác.",
+      "character_id": "cau_hai",
+      "text": "Thợ hàn có tương lai chi mô? Bên tê đang xây đế chế!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "gấp tờ đề nghị lương rồi trả lại",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_hai": "ưỡn ngực, nhấc cằm đầy thách thức. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "cu_ti": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "xuong_han_cu_ti",
-        "location_name": "Xưởng Cơ Khí Cu Tí",
-        "scene_master": "assets/scenes/xuong_han_cu_ti.png",
-        "angle_asset": "assets/scenes/xuong_han_cu_ti/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gấp tờ đề nghị lương rồi trả lại"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ưỡn ngực, nhấc cằm đầy thách thức. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gấp tờ đề nghị lương rồi trả lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Đế chế răng tui không biết. Ở ni mỗi mối hàn đều chắc.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_na",
+      "text": "Nghề thật chậm giàu, nhưng khỏi lừa ai cho mang tiếng hỉ?",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Em không đi rủ người ta góp vốn vô thứ mình chẳng hiểu.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "den_dat_dai",
-      "text": "Tôi không nhận lời. Nếu cần người làm thật, cứ ký hợp đồng lao động và trả đúng công. Đừng hứa cổ phần tương lai.",
+      "text": "Cần người thì ký hợp đồng trả công. Đừng hứa cổ phần rứa.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đứng trước cửa xưởng, nhìn sang xe của Cậu Hải",
       "beat": null,
@@ -497,9 +347,9 @@
     },
     {
       "character_id": "cau_hai",
-      "text": "Được. Nhưng tôi sẽ tìm người khác. Cậu Hải không quen bị từ chối đâu.",
+      "text": "Láo! Xưa giờ chưa ai dám từ chối Cậu Hải ni đâu!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đưa lời mời làm việc cho Đen",
       "beat": null,
@@ -547,61 +397,40 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Chừ có rồi đó. Đen, vô hàn tiếp cái cổng cho kịp!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "den_dat_dai",
-      "text": "Cậu Hải tức tối bỏ đi, quyết định nhắm vào nhóm thanh niên khác đang mê tiền nhanh ở cả hai khối phố.",
+      "character_id": "cau_hai",
+      "text": "Khỏi cần mày! Hai xóm thiếu chi đứa mê tiền nhanh hơn mày.",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đặt mỏ hàn xuống, chỉ vào mối hàn vừa hoàn thành",
       "beat": null,
-      "reactions": {
-        "cau_hai": "reacts to the closing beat of Đen Đất Đai & Bài Test Giữ Vững Bản Lĩnh",
-        "cu_ti": "reacts to the closing beat of Đen Đất Đai & Bài Test Giữ Vững Bản Lĩnh",
-        "be_na": "reacts to the closing beat of Đen Đất Đai & Bài Test Giữ Vững Bản Lĩnh"
-      },
-      "shot": {
-        "location_id": "xuong_han_cu_ti",
-        "location_name": "Xưởng Cơ Khí Cu Tí",
-        "scene_master": "assets/scenes/xuong_han_cu_ti.png",
-        "angle_asset": "assets/scenes/xuong_han_cu_ti/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt mỏ hàn xuống, chỉ vào mối hàn vừa hoàn thành"
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Đen Đất Đai & Bài Test Giữ Vững Bản Lĩnh"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Đen Đất Đai & Bài Test Giữ Vững Bản Lĩnh"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Đen Đất Đai & Bài Test Giữ Vững Bản Lĩnh"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt mỏ hàn xuống, chỉ vào mối hàn vừa hoàn thành. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "be_na",
+      "text": "Ổng hầm hầm bỏ đi rồi! Cả nhà coi chừng kèo mới nghen!",
+      "pause_after_sec": 0.4,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

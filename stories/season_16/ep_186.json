@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "ong_trau_mong",
-      "text": "Chúc mừng bà con đã hoàn thành chuyển đổi số. Nhiệm vụ tiếp theo: tăng trưởng hai con số.",
+      "text": "Xong chuyển đổi số rồi! Chừ nhận KPI tăng trưởng hai con số.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "nhíu mày, nhìn xuống như đang tính toán",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "bac_truong_thon",
-      "text": "Tôi vừa học xong OTP, giờ lại phải nhập mã tăng trưởng à?",
+      "text": "Tui mới thuộc OTP, giờ lại bắt nhập mã tăng trưởng hả?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn lần lượt từng người",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "cau_vang",
-      "text": "Con gà nhà tôi đẻ được mấy trứng mới đạt chỉ tiêu hai con số?",
+      "text": "Răng kỳ rứa? Con gà nhà tui đẻ mấy trứng mới đạt hai con số?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới",
       "beat": null,
@@ -173,66 +175,10 @@
       }
     },
     {
-      "character_id": "bay_lanh",
-      "text": "Chỉ tiêu phải đi cùng nguồn lực, cách đo và lợi ích thực tế. Đừng giao con số rồi bắt dân tự xoay.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "chống nạnh, nhìn thẳng người đang quanh co",
-      "beat": null,
-      "reactions": {
-        "ong_trau_mong": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bac_truong_thon": "thở dài, nhìn từng người với vẻ không hài lòng. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/side_left.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chống nạnh, nhìn thẳng người đang quanh co"
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "thở dài, nhìn từng người với vẻ không hài lòng. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chống nạnh, nhìn thẳng người đang quanh co. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
       "character_id": "ong_trau_mong",
-      "text": "Địa phương cần quyết tâm cao, khai thác dư địa và tăng tốc toàn diện.",
+      "text": "Làng mình phải quyết tâm cao, khai thác hết dư địa mà tăng tốc.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "nhíu mày, nhìn xuống như đang tính toán",
       "beat": null,
@@ -283,9 +229,9 @@
     },
     {
       "character_id": "bay_lanh",
-      "text": "Dư địa ở đâu? Hạ tầng, vốn, nhân lực và thị trường có tính chưa?",
+      "text": "Dư địa ở mô ông? Đường mương xin sửa thì ông kêu ngân sách cạn!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu người kia nói cho rõ",
       "beat": null,
@@ -336,9 +282,9 @@
     },
     {
       "character_id": "bac_truong_thon",
-      "text": "Tôi có thể báo cáo số lượt người quét mã, nhưng không thể biến nó thành thu nhập của dân.",
+      "text": "Tui báo cáo lượt quét mã thì được, chớ biến thành tiền mặt chịu thua.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "gật đầu chậm rồi nói bằng giọng ôn tồn",
       "beat": null,
@@ -389,9 +335,9 @@
     },
     {
       "character_id": "cau_vang",
-      "text": "Tui tăng trưởng hai con số nợ trà đá rồi. Bà Tám có công nhận không?",
+      "text": "Tui đạt rồi nè: nợ trà đá lên tới mười lăm ly!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "ưỡn ngực làm bộ tự tin rồi nhún vai",
       "beat": null,
@@ -439,14 +385,47 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "ong_trau_mong",
+      "text": "Đừng giỡn! Chỉ tiêu ni là bước đệm cho mùa sau thu nhập cao.",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Giao con số cho đẹp giấy rồi bắt dân tự xoay, ai chịu nổi hỉ?",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Ông Trâu gõ máy đếm tiền tanh tách, dân tụi tui gõ bát mì tôm.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "ong_trau_mong",
-      "text": "Tôi sẽ yêu cầu từng chỉ tiêu có căn cứ, đầu mối và nguồn lực thực hiện.",
+      "text": "Thôi được, tui về tính lại nguồn lực với vốn liếng rồi mới chốt bảng.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "nhíu mày, nhìn xuống như đang tính toán",
       "beat": null,
@@ -497,9 +476,9 @@
     },
     {
       "character_id": "bay_lanh",
-      "text": "Vậy mới có thể bàn chuyện tăng trưởng mà không biến người dân thành con số.",
+      "text": "Phải rứa nghen, bàn tăng trưởng thì tính chuyện làm ăn thiệt, đừng vẽ số.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu người kia nói cho rõ",
       "beat": null,
@@ -551,57 +530,14 @@
   ],
   "post_credit": [
     {
-      "character_id": "ong_trau_mong",
-      "text": "Vừa quen OTP, cả làng choáng khi Ông Trâu Mộng mang bảng chỉ tiêu tăng trưởng hai con số xuống giao tận quán trà đá.",
+      "character_id": "bac_truong_thon",
+      "text": "Mùa tới lại đòi thu nhập cao, chắc tui xin nghỉ hưu sớm!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "holds on the final visual beat",
       "beat": null,
-      "reactions": {
-        "bac_truong_thon": "reacts to the closing beat of Chuyển Đổi Số Xong, KPI Hai Con Số Ập Về!",
-        "cau_vang": "reacts to the closing beat of Chuyển Đổi Số Xong, KPI Hai Con Số Ập Về!",
-        "bay_lanh": "reacts to the closing beat of Chuyển Đổi Số Xong, KPI Hai Con Số Ập Về!"
-      },
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/medium.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "holds on the final visual beat"
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Chuyển Đổi Số Xong, KPI Hai Con Số Ập Về!"
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Chuyển Đổi Số Xong, KPI Hai Con Số Ập Về!"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Chuyển Đổi Số Xong, KPI Hai Con Số Ập Về!"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: holds on the final visual beat. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     }
   ],
   "easter_eggs": [

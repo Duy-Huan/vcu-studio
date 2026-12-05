@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "ech_xanh_carbon",
-      "text": "Thiết bị ghi nhận mức phát thải tại bếp củi. Tôi cần đo theo quy trình.",
+      "text": "Bíp bíp! Bếp củi ni vượt chuẩn khói rồi, tui ghi sổ nghen.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "kiểm tra lại thiết bị rồi giải thích phạm vi đo",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "ba_tam",
-      "text": "Tui đang nấu mì Quảng, không mở nhà máy xi măng. Máy kêu chi dữ vậy?",
+      "text": "Tui nấu mì Quảng chứ có mở lò xi măng mô mà đo?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu dừng lại",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "bay_lanh",
-      "text": "Ống khói to như cột đình ngoài kia không đo, vô đây đo bếp nhà nghèo rứa chú?",
+      "text": "Ống khói nhà máy ngoài kia to rứa sao chú không ra đo?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "khoanh tay, nhếch môi chờ câu trả lời",
       "beat": null,
@@ -173,66 +175,10 @@
       }
     },
     {
-      "character_id": "cau_vang",
-      "text": "Đo luôn miệng tui đi. Nói nhiều chắc phát thải hơn cái bếp.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "ưỡn ngực làm bộ tự tin rồi nhún vai",
-      "beat": null,
-      "reactions": {
-        "ech_xanh_carbon": "quan sát hiện trường rồi mới giải thích kết quả. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "tram_carbon_vuon_cau",
-        "location_name": "Trạm Đo Tín Chỉ Carbon Vườn Cau",
-        "scene_master": "assets/scenes/tram_carbon_vuon_cau.png",
-        "angle_asset": "assets/scenes/tram_carbon_vuon_cau/side_left.png",
-        "background": "Vườn cau thôn quê mộc mạc bị gắn đầy cảm biến không khí kim loại, tấm pin mặt trời và biển hiệu 'Net Zero' châm biếm trò thương mại hóa bóng mát.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ưỡn ngực làm bộ tự tin rồi nhún vai"
-          },
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "quan sát hiện trường rồi mới giải thích kết quả. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ưỡn ngực làm bộ tự tin rồi nhún vai. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
       "character_id": "ech_xanh_carbon",
-      "text": "Một phép đo đơn lẻ chưa đủ kết luận tổng phát thải hay áp nghĩa vụ tài chính.",
+      "text": "Ngoài tê khác tuyến. Tui đang đo từng bếp củi trong xóm trước.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "kiểm tra lại thiết bị rồi giải thích phạm vi đo",
       "beat": null,
@@ -282,63 +228,20 @@
       }
     },
     {
-      "character_id": "bay_lanh",
-      "text": "Vậy phải đo công bằng các nguồn, có tiêu chí rõ và hướng dẫn cải thiện.",
+      "character_id": "cau_vang",
+      "text": "Đo luôn miệng tui đi! Tui nổ còn nhiều khói hơn cái bếp.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu người kia nói cho rõ",
       "beat": null,
-      "reactions": {
-        "ech_xanh_carbon": "nghiêng đầu kiểm tra chỉ số, giữ vẻ chuyên môn thận trọng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ba_tam": "ngừng cử động để nghe cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "tram_carbon_vuon_cau",
-        "location_name": "Trạm Đo Tín Chỉ Carbon Vườn Cau",
-        "scene_master": "assets/scenes/tram_carbon_vuon_cau.png",
-        "angle_asset": "assets/scenes/tram_carbon_vuon_cau/medium.png",
-        "background": "Vườn cau thôn quê mộc mạc bị gắn đầy cảm biến không khí kim loại, tấm pin mặt trời và biển hiệu 'Net Zero' châm biếm trò thương mại hóa bóng mát.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu người kia nói cho rõ"
-          },
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu kiểm tra chỉ số, giữ vẻ chuyên môn thận trọng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng cử động để nghe cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu người kia nói cho rõ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "ba_tam",
-      "text": "Bếp tui dùng củi khô, có thể cải thiện ống khói. Nhưng đừng bắt tui mua bếp mới ngay lập tức.",
+      "text": "Chú bắt đổi bếp điện, cuối tháng hóa đơn về rồi ai trả?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "khoanh tay, giữ vẻ cứng rắn",
       "beat": null,
@@ -388,65 +291,55 @@
       }
     },
     {
-      "character_id": "cau_vang",
-      "text": "Nếu chuyển bếp điện thì ai trả tiền điện?",
+      "character_id": "ech_xanh_carbon",
+      "text": "Đổi bếp điện mới xanh, mới hết tiếng bíp trên máy của tui.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "ưỡn ngực làm bộ tự tin rồi nhún vai",
       "beat": null,
-      "reactions": {
-        "ech_xanh_carbon": "quan sát hiện trường rồi mới giải thích kết quả. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "shot": {
-        "location_id": "tram_carbon_vuon_cau",
-        "location_name": "Trạm Đo Tín Chỉ Carbon Vườn Cau",
-        "scene_master": "assets/scenes/tram_carbon_vuon_cau.png",
-        "angle_asset": "assets/scenes/tram_carbon_vuon_cau/medium.png",
-        "background": "Vườn cau thôn quê mộc mạc bị gắn đầy cảm biến không khí kim loại, tấm pin mặt trời và biển hiệu 'Net Zero' châm biếm trò thương mại hóa bóng mát.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ưỡn ngực làm bộ tự tin rồi nhún vai"
-          },
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "quan sát hiện trường rồi mới giải thích kết quả. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ưỡn ngực làm bộ tự tin rồi nhún vai. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Bà Tám chụm củi khô chút xíu, ngoài kia xả đen cả bầu trời.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Chĩa máy ra hướng nhà máy thử coi, chắc máy nổ cái đùng!",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Tui sửa ống khói thì được, chừ bắt mua bếp mới lấy chi sống?",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "ech_xanh_carbon",
-      "text": "Tôi sẽ ghi biên bản khảo sát, phạm vi đo và đề xuất đánh giá toàn diện hơn.",
+      "text": "Khoan... gió ngoài nhà máy thổi vô, máy tui nhảy số đỏ chót rồi!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "kiểm tra lại thiết bị rồi giải thích phạm vi đo",
       "beat": null,
@@ -497,9 +390,9 @@
     },
     {
       "character_id": "bay_lanh",
-      "text": "Tốt. Đừng để cái máy chỉ biết kêu bíp với người nghèo.",
+      "text": "Thấy chưa? Đừng để cái máy chỉ biết kêu bíp với người nghèo.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu người kia nói cho rõ",
       "beat": null,
@@ -547,61 +440,29 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "ech_xanh_carbon",
+      "text": "Thôi tui tắt máy, đi ra cổng nhà máy kia đo lại cho chắc.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "ech_xanh_carbon",
-      "text": "Ếch Xanh đo khói bếp củi và đề nghị chuyển sang bếp điện; Bảy Lanh hỏi vì sao không đo ống khói nhà máy gần đó.",
+      "character_id": "cau_vang",
+      "text": "Ra đó nhớ mang dép tổ ong nghen chú, chạy cho lẹ!",
       "pause_after_sec": 0.3,
       "emotion": "wry",
       "vocal_fx": null,
       "action": "holds on the final visual beat",
       "beat": null,
-      "reactions": {
-        "ba_tam": "reacts to the closing beat of Máy Đo Carbon Chĩa Vào Nồi Mì Quảng",
-        "cau_vang": "reacts to the closing beat of Máy Đo Carbon Chĩa Vào Nồi Mì Quảng",
-        "bay_lanh": "reacts to the closing beat of Máy Đo Carbon Chĩa Vào Nồi Mì Quảng"
-      },
-      "shot": {
-        "location_id": "tram_carbon_vuon_cau",
-        "location_name": "Trạm Đo Tín Chỉ Carbon Vườn Cau",
-        "scene_master": "assets/scenes/tram_carbon_vuon_cau.png",
-        "angle_asset": "assets/scenes/tram_carbon_vuon_cau/medium.png",
-        "background": "Vườn cau thôn quê mộc mạc bị gắn đầy cảm biến không khí kim loại, tấm pin mặt trời và biển hiệu 'Net Zero' châm biếm trò thương mại hóa bóng mát.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "holds on the final visual beat"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Máy Đo Carbon Chĩa Vào Nồi Mì Quảng"
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Máy Đo Carbon Chĩa Vào Nồi Mì Quảng"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Máy Đo Carbon Chĩa Vào Nồi Mì Quảng"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: holds on the final visual beat. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     }
   ],
   "easter_eggs": [

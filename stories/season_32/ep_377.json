@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "meo_muop",
-      "text": "App báo bảo trì từ nửa đêm. Tiền vẫn hiện trong tài khoản nhưng nút rút bị khóa, gọi hỗ trợ không ai nghe.",
+      "text": "Chết rồi! App báo bảo trì, nút rút tiền khóa cứng!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "giơ màn hình app báo bảo trì lên trước mặt mọi người",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "bao_ngao",
-      "text": "Tui nạp cả tiền dành dụm rồi. Giờ lấy chi trả khoản vay bên tiệm cầm đồ?",
+      "text": "Tui nạp sạch tiền dành dụm rồi! Chừ lấy chi sống?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "gọi vào số hỗ trợ rồi bật loa ngoài",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "tuan_seo",
-      "text": "Em cũng bị khóa. Hay mình vay thêm ở Quân Thị để gỡ lỗ, chờ app mở lại rồi trả?",
+      "text": "Gọi hỗ trợ chẳng ai nghe! Tụi mình dính bẫy rồi hả?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "chỉ về phía tiệm cầm đồ sáng đèn bên kia đường",
       "beat": null,
@@ -173,280 +175,85 @@
       }
     },
     {
-      "character_id": "cau_vang",
-      "text": "Hai đứa vừa bị app khóa tiền, giờ định vay tiền thật để cứu tiền ảo? Dừng lại trước khi mất luôn xe.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa tập chứng từ cho Bảy Lanh",
-      "beat": null,
-      "reactions": {
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "bao_ngao": "nhún vai, cười gượng trước câu hỏi khó. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "quan_tra_da_dau_ngo",
-        "location_name": "Quán Trà Đá Đầu Ngõ",
-        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
-        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/side_left.png",
-        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tập chứng từ cho Bảy Lanh"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhún vai, cười gượng trước câu hỏi khó. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tập chứng từ cho Bảy Lanh. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "meo_muop",
-      "text": "Hệ thống đang bảo trì định kỳ. Vui lòng không chia sẻ thông tin sai lệch.",
+      "character_id": "bao_ngao",
+      "text": "Hay qua tiệm cầm đồ Quân Thị vay nóng chờ app mở?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "giơ màn hình app báo bảo trì lên trước mặt mọi người",
       "beat": null,
-      "reactions": {
-        "bao_ngao": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "tuan_seo": "khoanh tay, giữ vẻ cảnh giác. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "cau_vang": "nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "quan_tra_da_dau_ngo",
-        "location_name": "Quán Trà Đá Đầu Ngõ",
-        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
-        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
-        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giơ màn hình app báo bảo trì lên trước mặt mọi người"
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ vẻ cảnh giác. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giơ màn hình app báo bảo trì lên trước mặt mọi người. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "bao_ngao",
-      "text": "Bảo trì mà không có thời hạn, không có hotline, không có thông báo pháp nhân. Ai chịu trách nhiệm cho tiền của người dùng?",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "gọi vào số hỗ trợ rồi bật loa ngoài",
-      "beat": null,
-      "reactions": {
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo.",
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo.",
-        "cau_vang": "ưỡn ngực làm bộ tự tin rồi nhún vai. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-      },
-      "shot": {
-        "location_id": "quan_tra_da_dau_ngo",
-        "location_name": "Quán Trà Đá Đầu Ngõ",
-        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
-        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
-        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gọi vào số hỗ trợ rồi bật loa ngoài"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ưỡn ngực làm bộ tự tin rồi nhún vai. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gọi vào số hỗ trợ rồi bật loa ngoài. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "cau_vang",
-      "text": "Cậu Hải đang mở cửa nhận cầm xe. Nếu không có tiền mặt, tụi em không biết xoay đâu.",
+      "text": "Tỉnh đi! Bị khóa tiền ảo còn định vay tiền thật hả?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "gọi vào số hỗ trợ rồi bật loa ngoài",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Họ nhắn bảo trì tạm, cấm tụi tui nói bậy trên mạng.",
+      "pause_after_sec": 0.3,
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "chỉ về phía tiệm cầm đồ sáng đèn bên kia đường",
       "beat": null,
-      "reactions": {
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình.",
-        "bao_ngao": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình.",
-        "tuan_seo": "khoanh tay, giữ vẻ cảnh giác. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-      },
-      "shot": {
-        "location_id": "quan_tra_da_dau_ngo",
-        "location_name": "Quán Trà Đá Đầu Ngõ",
-        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
-        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
-        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ về phía tiệm cầm đồ sáng đèn bên kia đường"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ vẻ cảnh giác. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ về phía tiệm cầm đồ sáng đèn bên kia đường. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "tuan_seo",
-      "text": "Đừng chạy qua đó. Mang hợp đồng app và lịch sử giao dịch tới đây, mình kiểm tra trước khi ký thêm bất cứ khoản vay nào.",
+      "character_id": "cau_vang",
+      "text": "Bảo trì chi không hẹn ngày mở? Nghe mùi khét rồi nghen!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đưa tập chứng từ cho Bảy Lanh",
       "beat": null,
-      "reactions": {
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo.",
-        "bao_ngao": "nhún vai, cười gượng trước câu hỏi khó. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo.",
-        "cau_vang": "nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-      },
-      "shot": {
-        "location_id": "quan_tra_da_dau_ngo",
-        "location_name": "Quán Trà Đá Đầu Ngõ",
-        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
-        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
-        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tập chứng từ cho Bảy Lanh"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhún vai, cười gượng trước câu hỏi khó. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tập chứng từ cho Bảy Lanh. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "tuan_seo",
+      "text": "Đừng cầm xe! App sập luôn là đi bộ cả đời rứa.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bao_ngao",
+      "text": "Chủ nợ réo ngoài kia. Không có tiền mặt biết mần răng?",
+      "pause_after_sec": 0.4,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Gom hết biên lai lại. Đem qua nhờ chị Bảy Lanh coi giùm.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "meo_muop",
-      "text": "Hai đứa quyết định không vay thêm. Bảy Lanh sẽ giúp tập hợp chứng từ và gửi yêu cầu tra soát.",
+      "text": "Thôi nghe chú Vàng. Chậm một bữa còn hơn mất luôn xe.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "giơ màn hình app báo bảo trì lên trước mặt mọi người",
       "beat": null,
@@ -496,112 +303,48 @@
       }
     },
     {
-      "character_id": "bao_ngao",
-      "text": "Chậm một ngày còn hơn mất thêm chiếc xe. Lần này đừng để nỗi sợ kéo mình vào cái bẫy thứ hai.",
+      "character_id": "tuan_seo",
+      "text": "Đúng! Đừng sợ quá mà nhảy vô cái bẫy thứ hai ni.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "gọi vào số hỗ trợ rồi bật loa ngoài",
       "beat": null,
-      "reactions": {
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "ưỡn ngực làm bộ tự tin rồi nhún vai. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "quan_tra_da_dau_ngo",
-        "location_name": "Quán Trà Đá Đầu Ngõ",
-        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
-        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
-        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gọi vào số hỗ trợ rồi bật loa ngoài"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ưỡn ngực làm bộ tự tin rồi nhún vai. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gọi vào số hỗ trợ rồi bật loa ngoài. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Tụi bây dừng kịp, chứ đám bên tê đang kéo tới rồi.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "meo_muop",
-      "text": "Cửa Tiệm Cầm Đồ Quân Thị 24/7 sáng đèn, xe máy bắt đầu xếp hàng. Bảy Lanh gọi cho Bà Lan cầu cứu.",
+      "character_id": "bao_ngao",
+      "text": "Tiệm cầm đồ Quân Thị sáng rực, xe máy xếp hàng dài ngoằng!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "chỉ về phía tiệm cầm đồ sáng đèn bên kia đường",
       "beat": null,
-      "reactions": {
-        "bao_ngao": "reacts to the closing beat of App Bảo Trì Đột Ngột & Cơn Hoảng Loạn Đêm Khuya",
-        "tuan_seo": "reacts to the closing beat of App Bảo Trì Đột Ngột & Cơn Hoảng Loạn Đêm Khuya",
-        "cau_vang": "reacts to the closing beat of App Bảo Trì Đột Ngột & Cơn Hoảng Loạn Đêm Khuya"
-      },
-      "shot": {
-        "location_id": "quan_tra_da_dau_ngo",
-        "location_name": "Quán Trà Đá Đầu Ngõ",
-        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
-        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
-        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ về phía tiệm cầm đồ sáng đèn bên kia đường"
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of App Bảo Trì Đột Ngột & Cơn Hoảng Loạn Đêm Khuya"
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of App Bảo Trì Đột Ngột & Cơn Hoảng Loạn Đêm Khuya"
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of App Bảo Trì Đột Ngột & Cơn Hoảng Loạn Đêm Khuya"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ về phía tiệm cầm đồ sáng đèn bên kia đường. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Toang thiệt rồi hỉ! Chị Bảy đang gọi cầu cứu Bà Lan kìa!",
+      "pause_after_sec": 0.4,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

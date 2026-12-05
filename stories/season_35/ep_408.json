@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "lao_luong",
-      "text": "Tôi đề xuất Quân Thị phụ trách logistics và vật liệu theo phạm vi đã thẩm định. Đầu mối, tiến độ, trách nhiệm phải ghi rõ.",
+      "text": "Quân Thị lo vận tải, vật liệu xanh. Tiến độ ghi rõ.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "trải bản dự thảo lên bàn kính, chỉ từng hạng mục phân chia",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "thu_ky_meo_xiem",
-      "text": "Hệ sinh thái Vũ phụ trách thương mại dịch vụ và công nghệ, nhưng dữ liệu nào được dùng phải có giới hạn. Không có chuyện tiện tay lấy luôn dữ liệu đối tác.",
+      "text": "Phe Vũ lo dịch vụ, công nghệ. Cấm tiện tay lấy dữ liệu nhau.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "lật tới phụ lục trách nhiệm và gõ nhẹ vào điều khoản kiểm toán",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "ong_quan",
-      "text": "Hai bên cần cơ chế phối hợp và kiểm toán độc lập. Hợp tác mà không kiểm tra thì chỉ là tin nhau bằng miệng.",
+      "text": "Hợp tác mà không kiểm toán thì chỉ tin nhau bằng miệng.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đưa bản hợp đồng điện tử lên màn hình, phóng to phần chữ ký",
       "beat": null,
@@ -174,387 +176,117 @@
     },
     {
       "character_id": "cau_vu",
-      "text": "Tôi nói trước: không bên nào được tự ý truy cập dữ liệu hoặc sửa hợp đồng của bên kia. Ai làm thì khỏi viện chữ tình.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "nhấp ngụm trà rồi nhìn hai người như chờ họ nói thật",
-      "beat": null,
-      "reactions": {
-        "lao_luong": "đẩy kính lên sống mũi, rà lại từng điều khoản trong tập hồ sơ",
-        "thu_ky_meo_xiem": "đối chiếu hai bản hợp đồng trên máy tính bảng, ghi chú từng sai khác",
-        "ong_quan": "ngồi thẳng lưng, xoay chuỗi hạt chậm rãi và quan sát đối phương"
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "ca_phe_san_thuong",
-        "location_name": "Quán Cà Phê Sân Thượng View Toàn Cảnh",
-        "scene_master": "assets/scenes/ca_phe_san_thuong.png",
-        "angle_asset": "assets/scenes/ca_phe_san_thuong/side_left.png",
-        "background": "Quán cà phê tầng thượng tòa nhà cao tầng nhìn bao quát cả siêu đô thị lấp lánh lẫn ốc đảo xanh Làng Vườn Cừa nhỏ bé bên dưới.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhấp ngụm trà rồi nhìn hai người như chờ họ nói thật"
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, rà lại từng điều khoản trong tập hồ sơ"
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đối chiếu hai bản hợp đồng trên máy tính bảng, ghi chú từng sai khác"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, xoay chuỗi hạt chậm rãi và quan sát đối phương"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhấp ngụm trà rồi nhìn hai người như chờ họ nói thật. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "lao_luong",
-      "text": "Tôi không ngại chia việc. Tôi ngại nhất là lúc lợi nhuận chia đôi, còn rủi ro đẩy hết về một phía.",
+      "text": "Nói trước nghen: ai lén sửa giấy tờ thì khỏi viện chữ tình.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đẩy bản dự thảo sang phía đối tác và giữ tay trên trang tỷ lệ góp vốn",
       "beat": null,
-      "reactions": {
-        "thu_ky_meo_xiem": "đối chiếu hai bản hợp đồng trên máy tính bảng, ghi chú từng sai khác",
-        "ong_quan": "ngồi thẳng lưng, xoay chuỗi hạt chậm rãi và quan sát đối phương",
-        "cau_vu": "mỉm cười vừa đủ, đặt bút xuống trước khi trả lời"
-      },
-      "shot": {
-        "location_id": "ca_phe_san_thuong",
-        "location_name": "Quán Cà Phê Sân Thượng View Toàn Cảnh",
-        "scene_master": "assets/scenes/ca_phe_san_thuong.png",
-        "angle_asset": "assets/scenes/ca_phe_san_thuong/medium.png",
-        "background": "Quán cà phê tầng thượng tòa nhà cao tầng nhìn bao quát cả siêu đô thị lấp lánh lẫn ốc đảo xanh Làng Vườn Cừa nhỏ bé bên dưới.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "lao_luong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy bản dự thảo sang phía đối tác và giữ tay trên trang tỷ lệ góp vốn"
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đối chiếu hai bản hợp đồng trên máy tính bảng, ghi chú từng sai khác"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, xoay chuỗi hạt chậm rãi và quan sát đối phương"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười vừa đủ, đặt bút xuống trước khi trả lời"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy bản dự thảo sang phía đối tác và giữ tay trên trang tỷ lệ góp vốn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "thu_ky_meo_xiem",
-      "text": "Bản dự thảo ghi rõ tỷ lệ góp vốn, quyền kiểm tra và trách nhiệm khi chậm tiến độ. Không ai được sửa phụ lục sau khi ký.",
+      "character_id": "lao_luong",
+      "text": "Chia việc không ngại. Chỉ ngại lời chia đôi, rủi ro đẩy một bên.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "đánh dấu điều khoản kiểm toán bằng bút đỏ",
       "beat": null,
-      "reactions": {
-        "lao_luong": "đẩy kính lên sống mũi, rà lại từng điều khoản trong tập hồ sơ",
-        "ong_quan": "ngồi thẳng lưng, xoay chuỗi hạt chậm rãi và quan sát đối phương",
-        "cau_vu": "mỉm cười vừa đủ, đặt bút xuống trước khi trả lời"
-      },
-      "shot": {
-        "location_id": "ca_phe_san_thuong",
-        "location_name": "Quán Cà Phê Sân Thượng View Toàn Cảnh",
-        "scene_master": "assets/scenes/ca_phe_san_thuong.png",
-        "angle_asset": "assets/scenes/ca_phe_san_thuong/medium.png",
-        "background": "Quán cà phê tầng thượng tòa nhà cao tầng nhìn bao quát cả siêu đô thị lấp lánh lẫn ốc đảo xanh Làng Vườn Cừa nhỏ bé bên dưới.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đánh dấu điều khoản kiểm toán bằng bút đỏ"
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, rà lại từng điều khoản trong tập hồ sơ"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, xoay chuỗi hạt chậm rãi và quan sát đối phương"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười vừa đủ, đặt bút xuống trước khi trả lời"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đánh dấu điều khoản kiểm toán bằng bút đỏ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "ong_quan",
-      "text": "Tôi sẽ lưu bản điện tử có dấu thời gian, đồng thời phát hành bản giấy cho mỗi bên. Có tranh chấp thì đối chiếu được.",
+      "character_id": "thu_ky_meo_xiem",
+      "text": "Bản ni ghi rõ góp vốn với phạt trễ. Ký xong cấm sửa phụ lục.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "lưu bản hợp đồng trên máy tính bảng rồi in hai bản giấy",
       "beat": null,
-      "reactions": {
-        "lao_luong": "đẩy kính lên sống mũi, rà lại từng điều khoản trong tập hồ sơ",
-        "thu_ky_meo_xiem": "đối chiếu hai bản hợp đồng trên máy tính bảng, ghi chú từng sai khác",
-        "cau_vu": "mỉm cười vừa đủ, đặt bút xuống trước khi trả lời"
-      },
-      "shot": {
-        "location_id": "ca_phe_san_thuong",
-        "location_name": "Quán Cà Phê Sân Thượng View Toàn Cảnh",
-        "scene_master": "assets/scenes/ca_phe_san_thuong.png",
-        "angle_asset": "assets/scenes/ca_phe_san_thuong/medium.png",
-        "background": "Quán cà phê tầng thượng tòa nhà cao tầng nhìn bao quát cả siêu đô thị lấp lánh lẫn ốc đảo xanh Làng Vườn Cừa nhỏ bé bên dưới.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_quan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "lưu bản hợp đồng trên máy tính bảng rồi in hai bản giấy"
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, rà lại từng điều khoản trong tập hồ sơ"
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đối chiếu hai bản hợp đồng trên máy tính bảng, ghi chú từng sai khác"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười vừa đủ, đặt bút xuống trước khi trả lời"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: lưu bản hợp đồng trên máy tính bảng rồi in hai bản giấy. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "cau_vu",
-      "text": "Tốt. Hai ông nhớ: ký xong không có nghĩa là thành bạn. Mới chỉ thống nhất cách làm ăn thôi.",
+      "character_id": "ong_quan",
+      "text": "Lưu bản điện tử đóng dấu giờ, thêm bản giấy. Có chi cứ đối chiếu.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đặt ly xuống bàn, nhấn mạnh câu cuối bằng một cái nhìn thẳng",
       "beat": null,
-      "reactions": {
-        "lao_luong": "đẩy kính lên sống mũi, rà lại từng điều khoản trong tập hồ sơ",
-        "thu_ky_meo_xiem": "đối chiếu hai bản hợp đồng trên máy tính bảng, ghi chú từng sai khác",
-        "ong_quan": "ngồi thẳng lưng, xoay chuỗi hạt chậm rãi và quan sát đối phương"
-      },
-      "shot": {
-        "location_id": "ca_phe_san_thuong",
-        "location_name": "Quán Cà Phê Sân Thượng View Toàn Cảnh",
-        "scene_master": "assets/scenes/ca_phe_san_thuong.png",
-        "angle_asset": "assets/scenes/ca_phe_san_thuong/medium.png",
-        "background": "Quán cà phê tầng thượng tòa nhà cao tầng nhìn bao quát cả siêu đô thị lấp lánh lẫn ốc đảo xanh Làng Vườn Cừa nhỏ bé bên dưới.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt ly xuống bàn, nhấn mạnh câu cuối bằng một cái nhìn thẳng"
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, rà lại từng điều khoản trong tập hồ sơ"
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đối chiếu hai bản hợp đồng trên máy tính bảng, ghi chú từng sai khác"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, xoay chuỗi hạt chậm rãi và quan sát đối phương"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt ly xuống bàn, nhấn mạnh câu cuối bằng một cái nhìn thẳng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Chặt chẽ rứa! Nhưng ký xong đâu có nghĩa hai bên thành bạn.",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "lao_luong",
+      "text": "Mới thống nhất nước sông không phạm nước giếng thôi, bạn bè chi.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thu_ky_meo_xiem",
+      "text": "Kiểm toán độc lập mỗi quý, công khai phần dự án công. Chịu thì ký.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "lao_luong",
-      "text": "Tôi đề nghị kiểm toán độc lập mỗi quý và công bố phần việc liên quan đến dự án công. Ai không chịu điều khoản đó thì khỏi ký.",
+      "character_id": "ong_quan",
+      "text": "Quân Thị ký. Rõ ràng còn hơn bắt tay rồi tối cho người dò.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đưa bút ký cho hai bên, chờ họ đọc hết phụ lục",
       "beat": null,
-      "reactions": {
-        "thu_ky_meo_xiem": "đối chiếu hai bản hợp đồng trên máy tính bảng, ghi chú từng sai khác",
-        "ong_quan": "ngồi thẳng lưng, xoay chuỗi hạt chậm rãi và quan sát đối phương",
-        "cau_vu": "mỉm cười vừa đủ, đặt bút xuống trước khi trả lời"
-      },
-      "shot": {
-        "location_id": "ca_phe_san_thuong",
-        "location_name": "Quán Cà Phê Sân Thượng View Toàn Cảnh",
-        "scene_master": "assets/scenes/ca_phe_san_thuong.png",
-        "angle_asset": "assets/scenes/ca_phe_san_thuong/medium.png",
-        "background": "Quán cà phê tầng thượng tòa nhà cao tầng nhìn bao quát cả siêu đô thị lấp lánh lẫn ốc đảo xanh Làng Vườn Cừa nhỏ bé bên dưới.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "lao_luong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa bút ký cho hai bên, chờ họ đọc hết phụ lục"
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đối chiếu hai bản hợp đồng trên máy tính bảng, ghi chú từng sai khác"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, xoay chuỗi hạt chậm rãi và quan sát đối phương"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười vừa đủ, đặt bút xuống trước khi trả lời"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa bút ký cho hai bên, chờ họ đọc hết phụ lục. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "thu_ky_meo_xiem",
-      "text": "Tôi ký. Hợp tác có điều kiện còn hơn bắt tay rồi tối về sai người đi dò nhau.",
+      "character_id": "cau_vu",
+      "text": "Vũ cũng ký. Ông Quân bớt gõ chuỗi trầm dọa người ta đi.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "ký vào dòng cam kết, không rời mắt khỏi đối tác",
       "beat": null,
-      "reactions": {
-        "lao_luong": "đẩy kính lên sống mũi, rà lại từng điều khoản trong tập hồ sơ",
-        "ong_quan": "ngồi thẳng lưng, xoay chuỗi hạt chậm rãi và quan sát đối phương",
-        "cau_vu": "mỉm cười vừa đủ, đặt bút xuống trước khi trả lời"
-      },
-      "shot": {
-        "location_id": "ca_phe_san_thuong",
-        "location_name": "Quán Cà Phê Sân Thượng View Toàn Cảnh",
-        "scene_master": "assets/scenes/ca_phe_san_thuong.png",
-        "angle_asset": "assets/scenes/ca_phe_san_thuong/medium.png",
-        "background": "Quán cà phê tầng thượng tòa nhà cao tầng nhìn bao quát cả siêu đô thị lấp lánh lẫn ốc đảo xanh Làng Vườn Cừa nhỏ bé bên dưới.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ký vào dòng cam kết, không rời mắt khỏi đối tác"
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, rà lại từng điều khoản trong tập hồ sơ"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, xoay chuỗi hạt chậm rãi và quan sát đối phương"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười vừa đủ, đặt bút xuống trước khi trả lời"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ký vào dòng cam kết, không rời mắt khỏi đối tác. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "thu_ky_meo_xiem",
+      "text": "Đã lưu xong. Chừ ai xé bản giấy vẫn còn bản gốc trên máy.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "lao_luong",
-      "text": "Thỏa thuận đã ký, nhưng lòng tin chưa có trong phụ lục. Ngày mai Bà Lan và Bà Tám mở hội chợ đặc sản chung hai khối phố.",
+      "text": "Giấy ký rồi mà lòng chưa yên. Mai Bà Lan với Bà Tám mở chợ chung.",
       "pause_after_sec": 0.3,
-      "emotion": "warm",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "xếp hai bản đã ký vào hai bìa riêng",
       "beat": null,

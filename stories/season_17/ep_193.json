@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "den_dat_dai",
-      "text": "Ba con bò này có tiềm năng thành bò Wagyu Vườn Cừa. Nghe bolero mỗi tối, giá trị tăng gấp ba.",
+      "text": "Ba con bò ni là Wagyu Vườn Cừa! Nghe bolero tăng gấp ba.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn thẳng người đối diện",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "cau_vang",
-      "text": "Bò nghe nhạc có biết phân biệt bolero với nhạc sàn không?",
+      "text": "Bò ngoài đê mà Wagyu! Nó biết bolero là chi mô?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "xòe hai tay, nói với vẻ khoe khoang",
       "beat": null,
@@ -119,120 +121,21 @@
       }
     },
     {
-      "character_id": "meo_muop",
-      "text": "Nếu bò nghe nhạc rồi tăng giá, tui mở lớp dạy bò hát.",
+      "character_id": "be_bi",
+      "text": "Ủa chú Đen, bò nghe loa kẹo kéo có bị xì-trét không?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "lắc đầu chậm, vẻ mỉa mai",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "nheo mắt, vẻ nghi ngờ không giấu. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "cau_vang": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "be_bi": "đổi tư thế, nhìn thẳng người vừa phát biểu. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "bai_dat_quy_hoach_bo_de",
-        "location_name": "Bờ Đê / Khu Đất Quy Hoạch Cuối Làng",
-        "scene_master": "assets/scenes/bai_dat_quy_hoach_bo_de.png",
-        "angle_asset": "assets/scenes/bai_dat_quy_hoach_bo_de/side_left.png",
-        "background": "Bãi đất trống cắm cọc bê tông phân lô nhìn ra cánh đồng hoàng hôn. Nơi Đen \"Đất Đai\" dắt khách đi xem đất ảo hoặc nơi cả xóm ra hóng gió \"chữa lành\" cuối tuần.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "lắc đầu chậm, vẻ mỉa mai"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, vẻ nghi ngờ không giấu. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: lắc đầu chậm, vẻ mỉa mai. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "side_left"
     },
     {
-      "character_id": "be_bi",
-      "text": "Chú Đen ơi, bò nghe loa kẹo kéo có bị stress không?",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò",
-      "beat": null,
-      "reactions": {
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Mọi chú ý chuyển về micro và phản ứng trước máy quay."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "bai_dat_quy_hoach_bo_de",
-        "location_name": "Bờ Đê / Khu Đất Quy Hoạch Cuối Làng",
-        "scene_master": "assets/scenes/bai_dat_quy_hoach_bo_de.png",
-        "angle_asset": "assets/scenes/bai_dat_quy_hoach_bo_de/side_left.png",
-        "background": "Bãi đất trống cắm cọc bê tông phân lô nhìn ra cánh đồng hoàng hôn. Nơi Đen \"Đất Đai\" dắt khách đi xem đất ảo hoặc nơi cả xóm ra hóng gió \"chữa lành\" cuối tuần.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Mọi chú ý chuyển về micro và phản ứng trước máy quay."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
       "character_id": "den_dat_dai",
-      "text": "Tôi đang xây thương hiệu nông sản cao cấp.",
+      "text": "Trẻ con biết chi! Chú đang làm thương hiệu bò cao cấp.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn thẳng người đối diện",
       "beat": null,
@@ -282,171 +185,75 @@
       }
     },
     {
-      "character_id": "be_bi",
-      "text": "Có giống, quy trình chăn nuôi, kiểm định và thị trường chưa?",
+      "character_id": "meo_muop",
+      "text": "Nghe nhạc mà lên giá, tui mở lớp dạy bò hát luôn.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "chống tay, chờ câu trả lời cụ thể. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-      },
-      "shot": {
-        "location_id": "bai_dat_quy_hoach_bo_de",
-        "location_name": "Bờ Đê / Khu Đất Quy Hoạch Cuối Làng",
-        "scene_master": "assets/scenes/bai_dat_quy_hoach_bo_de.png",
-        "angle_asset": "assets/scenes/bai_dat_quy_hoach_bo_de/medium.png",
-        "background": "Bãi đất trống cắm cọc bê tông phân lô nhìn ra cánh đồng hoàng hôn. Nơi Đen \"Đất Đai\" dắt khách đi xem đất ảo hoặc nơi cả xóm ra hóng gió \"chữa lành\" cuối tuần.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay, chờ câu trả lời cụ thể. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "cau_vang",
-      "text": "Tui thấy bò chỉ quan tâm cỏ non, không quan tâm thương hiệu.",
+      "character_id": "be_bi",
+      "text": "Nhưng chú có giống bò Nhật, sổ kiểm định với đầu ra chưa?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "nheo mắt, vẻ nghi ngờ không giấu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_bi": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "bai_dat_quy_hoach_bo_de",
-        "location_name": "Bờ Đê / Khu Đất Quy Hoạch Cuối Làng",
-        "scene_master": "assets/scenes/bai_dat_quy_hoach_bo_de.png",
-        "angle_asset": "assets/scenes/bai_dat_quy_hoach_bo_de/medium.png",
-        "background": "Bãi đất trống cắm cọc bê tông phân lô nhìn ra cánh đồng hoàng hôn. Nơi Đen \"Đất Đai\" dắt khách đi xem đất ảo hoặc nơi cả xóm ra hóng gió \"chữa lành\" cuối tuần.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, vẻ nghi ngờ không giấu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "meo_muop",
-      "text": "Ba con bò gặm cỏ hoang mà chú nói như đang ở trang trại Thụy Sĩ.",
+      "character_id": "den_dat_dai",
+      "text": "Cần chi rườm rà rứa! Gắn mác sang là khách mua.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "khoanh tay, nhướng mày đầy nghi ngờ",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_bi": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "bai_dat_quy_hoach_bo_de",
-        "location_name": "Bờ Đê / Khu Đất Quy Hoạch Cuối Làng",
-        "scene_master": "assets/scenes/bai_dat_quy_hoach_bo_de.png",
-        "angle_asset": "assets/scenes/bai_dat_quy_hoach_bo_de/medium.png",
-        "background": "Bãi đất trống cắm cọc bê tông phân lô nhìn ra cánh đồng hoàng hôn. Nơi Đen \"Đất Đai\" dắt khách đi xem đất ảo hoặc nơi cả xóm ra hóng gió \"chữa lành\" cuối tuần.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "khoanh tay, nhướng mày đầy nghi ngờ"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: khoanh tay, nhướng mày đầy nghi ngờ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Bò chỉ mê cỏ non, không thèm thương hiệu của mày.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Bò gặm cỏ bờ đê mà Đen nổ như trang trại bên Thụy Sĩ.",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_bi",
+      "text": "Khách mua về ăn thấy dai rồi đòi lại tiền thì sao?",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "den_dat_dai",
-      "text": "Thôi, tôi ghi đúng giống bò, trọng lượng và tình trạng chăn nuôi. Không tự gắn mác ngoại nhập nữa.",
+      "text": "Ờ... bị trả hàng quê lắm. Thôi ghi đúng bò cỏ.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn thẳng người đối diện",
       "beat": null,
@@ -496,65 +303,33 @@
       }
     },
     {
-      "character_id": "be_bi",
-      "text": "Thông tin đúng giúp người mua tin lâu hơn.",
+      "character_id": "cau_vang",
+      "text": "Ghi thật rứa khách mới tin lâu chớ, nổ quá ai dám mua.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "chống tay, chờ câu trả lời cụ thể. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-      },
-      "shot": {
-        "location_id": "bai_dat_quy_hoach_bo_de",
-        "location_name": "Bờ Đê / Khu Đất Quy Hoạch Cuối Làng",
-        "scene_master": "assets/scenes/bai_dat_quy_hoach_bo_de.png",
-        "angle_asset": "assets/scenes/bai_dat_quy_hoach_bo_de/medium.png",
-        "background": "Bãi đất trống cắm cọc bê tông phân lô nhìn ra cánh đồng hoàng hôn. Nơi Đen \"Đất Đai\" dắt khách đi xem đất ảo hoặc nơi cả xóm ra hóng gió \"chữa lành\" cuối tuần.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay, chờ câu trả lời cụ thể. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Chừ mày dẹp cái loa kẹo kéo đi, con bò đang liếc mày kìa.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "den_dat_dai",
-      "text": "Đen định giá ba con bò ngoài đê thành bò Wagyu Vườn Cừa nghe bolero; Bé Bi hỏi bò nghe loa kẹo kéo có bị stress không.",
+      "text": "Ấy khoan, con bò vàng nó húc đổ cái loa rồi!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "holds on the final visual beat",
       "beat": null,
@@ -602,6 +377,17 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "be_bi",
+      "text": "Cháu nói rồi mà, bò không thích nghe chú hát bolero đâu nghen!",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

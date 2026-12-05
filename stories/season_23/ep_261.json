@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "bac_truong_thon",
-      "text": "Có ý kiến phản ánh dãy trọ công nhân đông, xe cộ nhiều và ngõ hơi ồn.",
+      "text": "Bà con phản ánh dãy trọ công nhân đông quá, xe dựng chật ngõ ni.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn thẳng người đối diện",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "chuot_tui_cong_nhan",
-      "text": "Chúng tôi đi làm theo ca, có lúc về muộn. Tôi xin nhắc anh em giữ trật tự.",
+      "text": "Tụi tui đi làm theo ca về trễ, để tui nhắc anh em gọn.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "đổi chân trụ, đưa mắt nhìn những người cùng ca",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "bay_lanh",
-      "text": "Ai cũng từ tứ xứ góp sức làm giàu vùng ni. Nhà tui xưa cũng là dân ngụ cư chớ mô!",
+      "text": "Khoan bác ơi, hồi xưa xóm ni vắng hoe, ai đổ mồ hôi dựng quán?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "khoanh tay, nhếch môi chờ câu trả lời",
       "beat": null,
@@ -173,66 +175,10 @@
       }
     },
     {
-      "character_id": "chi_dau",
-      "text": "Phản ánh phải cụ thể, xử lý hành vi vi phạm chứ không gắn nhãn cả nhóm người.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đứng thẳng, nhìn thẳng người đối diện",
-      "beat": null,
-      "reactions": {
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "chuot_tui_cong_nhan": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "bac_truong_thon": "thở dài, nhìn từng người với vẻ không hài lòng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "day_tro_cong_nhan",
-        "location_name": "Dãy Trọ Công Nhân Ngõ Sâu",
-        "scene_master": "assets/scenes/day_tro_cong_nhan.png",
-        "angle_asset": "assets/scenes/day_tro_cong_nhan/side_left.png",
-        "background": "Con hẻm nhỏ hai bên dãy phòng trọ san sát, dây phơi quần áo giăng ngang đầu, xe máy cũ dựng sát tường, phản ánh đời sống cơm áo gạo tiền chân thực.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chi_dau",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "thở dài, nhìn từng người với vẻ không hài lòng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
       "character_id": "bac_truong_thon",
-      "text": "Có hộ nói công nhân làm xóm mất nếp cũ.",
+      "text": "Thì mấy hộ gốc phố bảo công nhân tới làm mất hết nếp cũ.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn thẳng người đối diện",
       "beat": null,
@@ -283,9 +229,9 @@
     },
     {
       "character_id": "bay_lanh",
-      "text": "Nếp xóm là biết nhường nhau, không phải chỉ người sinh ra ở đây mới được ở.",
+      "text": "Gốc mô bác? Nhà tui xưa cũng dân ngụ cư tới đây lập nghiệp chớ!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu người kia nói cho rõ",
       "beat": null,
@@ -335,118 +281,65 @@
       }
     },
     {
-      "character_id": "chuot_tui_cong_nhan",
-      "text": "Chúng tôi sẵn sàng cùng dọn ngõ, đăng ký giờ sinh hoạt và giữ vệ sinh.",
+      "character_id": "chi_dau",
+      "text": "Ai dựng xe sai hay mở loa to thì nhắc đúng người, đừng gom đũa.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế",
       "beat": null,
-      "reactions": {
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "bac_truong_thon": "ngồi thẳng lưng, giữ thái độ ôn tồn nhưng cứng rắn. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "chi_dau": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "day_tro_cong_nhan",
-        "location_name": "Dãy Trọ Công Nhân Ngõ Sâu",
-        "scene_master": "assets/scenes/day_tro_cong_nhan.png",
-        "angle_asset": "assets/scenes/day_tro_cong_nhan/medium.png",
-        "background": "Con hẻm nhỏ hai bên dãy phòng trọ san sát, dây phơi quần áo giăng ngang đầu, xe máy cũ dựng sát tường, phản ánh đời sống cơm áo gạo tiền chân thực.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, giữ thái độ ôn tồn nhưng cứng rắn. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "chi_dau",
-      "text": "Tôi sẽ tổ chức buổi đối thoại giữa các hộ, ghi nhận nội quy chung.",
+      "character_id": "chuot_tui_cong_nhan",
+      "text": "Cuối tuần tụi tui ra quét ngõ, sắp xe thẳng hàng cho bà con đi.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn thẳng người đối diện",
       "beat": null,
-      "reactions": {
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "chuot_tui_cong_nhan": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "bac_truong_thon": "thở dài, nhìn từng người với vẻ không hài lòng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "day_tro_cong_nhan",
-        "location_name": "Dãy Trọ Công Nhân Ngõ Sâu",
-        "scene_master": "assets/scenes/day_tro_cong_nhan.png",
-        "angle_asset": "assets/scenes/day_tro_cong_nhan/medium.png",
-        "background": "Con hẻm nhỏ hai bên dãy phòng trọ san sát, dây phơi quần áo giăng ngang đầu, xe máy cũ dựng sát tường, phản ánh đời sống cơm áo gạo tiền chân thực.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chi_dau",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "thở dài, nhìn từng người với vẻ không hài lòng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "bac_truong_thon",
+      "text": "Nói rứa chớ tui lỡ treo bảng lưu ý ngay đầu dãy trọ rồi.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Bác treo bảng chi mà đọc nghe như đuổi khách? Tối ni gỡ nghen!",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Để tui họp xóm, viết bảng chung cho cả hộ cũ lẫn phòng trọ luôn.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "bac_truong_thon",
-      "text": "Tôi sẽ gỡ thông báo chung chung và thay bằng quy ước áp dụng công bằng cho mọi hộ.",
+      "text": "Ủa viết chung thì nhà tui để xe lấn ngõ cũng bị nhắc hả?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn thẳng người đối diện",
       "beat": null,
@@ -496,112 +389,37 @@
       }
     },
     {
-      "character_id": "bay_lanh",
-      "text": "Đừng chia người thành gốc với ngọn. Cùng sống thì cùng giữ xóm.",
+      "character_id": "chi_dau",
+      "text": "Chớ răng nữa bác! Luật xóm áp chung, ai sai người đó dắt xe vô.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu người kia nói cho rõ",
       "beat": null,
-      "reactions": {
-        "chuot_tui_cong_nhan": "ôm sát túi đồ, ánh mắt dè dặt khi nhắc chuyện tiền nhà. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bac_truong_thon": "ngồi thẳng lưng, giữ thái độ ôn tồn nhưng cứng rắn. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "chi_dau": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "day_tro_cong_nhan",
-        "location_name": "Dãy Trọ Công Nhân Ngõ Sâu",
-        "scene_master": "assets/scenes/day_tro_cong_nhan.png",
-        "angle_asset": "assets/scenes/day_tro_cong_nhan/medium.png",
-        "background": "Con hẻm nhỏ hai bên dãy phòng trọ san sát, dây phơi quần áo giăng ngang đầu, xe máy cũ dựng sát tường, phản ánh đời sống cơm áo gạo tiền chân thực.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu người kia nói cho rõ"
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ôm sát túi đồ, ánh mắt dè dặt khi nhắc chuyện tiền nhà. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, giữ thái độ ôn tồn nhưng cứng rắn. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu người kia nói cho rõ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Đừng chia gốc với ngọn nữa, sống chung một ngõ thì thương nhau hỉ.",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "bay_lanh",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Một số người cũ phàn nàn công nhân trọ ồn ào; Bảy Lanh nhắc chính gia đình mình từng là dân ngụ cư.",
+      "character_id": "bac_truong_thon",
+      "text": "Thôi chết, xe tui dựng chắn cửa quán chị Bảy, để tui dắt liền!",
       "pause_after_sec": 0.3,
       "emotion": "wry",
       "vocal_fx": null,
       "action": "returns the story to the village tea stall for the closing beat",
       "beat": null,
-      "reactions": {
-        "chuot_tui_cong_nhan": "reacts to the closing beat of Kỳ Thị Ngầm Giữa \"Dân Gốc Phố\" & \"Dân Ngụ Cư\"",
-        "bac_truong_thon": "reacts to the closing beat of Kỳ Thị Ngầm Giữa \"Dân Gốc Phố\" & \"Dân Ngụ Cư\"",
-        "chi_dau": "reacts to the closing beat of Kỳ Thị Ngầm Giữa \"Dân Gốc Phố\" & \"Dân Ngụ Cư\""
-      },
-      "shot": {
-        "location_id": "day_tro_cong_nhan",
-        "location_name": "Dãy Trọ Công Nhân Ngõ Sâu",
-        "scene_master": "assets/scenes/day_tro_cong_nhan.png",
-        "angle_asset": "assets/scenes/day_tro_cong_nhan/medium.png",
-        "background": "Con hẻm nhỏ hai bên dãy phòng trọ san sát, dây phơi quần áo giăng ngang đầu, xe máy cũ dựng sát tường, phản ánh đời sống cơm áo gạo tiền chân thực.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "returns the story to the village tea stall for the closing beat"
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Kỳ Thị Ngầm Giữa \"Dân Gốc Phố\" & \"Dân Ngụ Cư\""
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Kỳ Thị Ngầm Giữa \"Dân Gốc Phố\" & \"Dân Ngụ Cư\""
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Kỳ Thị Ngầm Giữa \"Dân Gốc Phố\" & \"Dân Ngụ Cư\""
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: returns the story to the village tea stall for the closing beat. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     }
   ],
   "easter_eggs": [

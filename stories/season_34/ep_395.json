@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "lao_luong",
-      "text": "Tôi đã rà lại hồ sơ app đầu tư ảo. Có giao dịch chuyển tiền qua công ty trung gian liên quan đến hệ sinh thái Vũ; nếu gửi thanh tra, phải gửi cả chứng từ gốc.",
+      "text": "Hồ sơ app tài chính ảo đây. Tiền chảy thẳng về phe Vũ.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đặt xấp sao kê lên bàn gỗ, tách tài liệu gốc khỏi bản photo",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "ong_quan",
-      "text": "Ông muốn nộp hồ sơ của phe Vũ? Nhưng mình vừa ký liên minh, làm vậy khác nào tự châm lửa trong nhà?",
+      "text": "Mới bắt tay hôm qua, chừ gửi đơn tố có sớm quá không?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "chỉ vào giao dịch chuyển khoản được khoanh đỏ",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "cau_hai",
-      "text": "Liên minh không phải giấy miễn trách nhiệm. Nếu bên kia định đẩy Quân Thị ra trước, tôi phải có bằng chứng để tự bảo vệ.",
+      "text": "Sớm chi nữa bố! Không đánh trước là thằng Vũ úp sọt mình.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đóng tập hồ sơ rồi nhìn thẳng Cậu Hải",
       "beat": null,
@@ -174,118 +176,19 @@
     },
     {
       "character_id": "ba_lan",
-      "text": "Cậu Hải, con đừng vội mừng. Hồ sơ mà thiếu căn cứ, người chịu hậu quả đầu tiên là người ký tên.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đặt bút lên trang xác nhận nguồn chứng cứ",
-      "beat": null,
-      "reactions": {
-        "ong_quan": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình.",
-        "lao_luong": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình.",
-        "cau_hai": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Mọi người chờ câu trả lời có căn cứ thay vì lời hứa."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "biet_phu_hong_lu",
-        "location_name": "Biệt Phủ Hồng Lư (Phòng Phán Xử)",
-        "scene_master": "assets/scenes/biet_phu_hong_lu.png",
-        "angle_asset": "assets/scenes/biet_phu_hong_lu/side_left.png",
-        "background": "Nội thất biệt phủ Hồng Lư kết hợp gỗ lim cổ điển và kiến trúc hiện đại: bàn trà gỗ dài chạm khắc uy nghi, cửa kính nhìn ra hồ cá koi, không khí trang nghiêm. Nơi Ông Quân họp gia tộc và phân xử.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_lan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt bút lên trang xác nhận nguồn chứng cứ"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Mọi người chờ câu trả lời có căn cứ thay vì lời hứa."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt bút lên trang xác nhận nguồn chứng cứ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "lao_luong",
-      "text": "Tôi không gửi lời đồn. Đây là sao kê, hợp đồng và danh sách tài khoản nhận tiền. Mỗi tài liệu đều có nguồn.",
+      "text": "Khoan bàn! Ký tiền quà từ thiện cho em đi quay phóng sự đã.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đặt xấp sao kê lên bàn gỗ, tách tài liệu gốc khỏi bản photo",
       "beat": null,
-      "reactions": {
-        "ong_quan": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình.",
-        "cau_hai": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình.",
-        "ba_lan": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình."
-      },
-      "shot": {
-        "location_id": "biet_phu_hong_lu",
-        "location_name": "Biệt Phủ Hồng Lư (Phòng Phán Xử)",
-        "scene_master": "assets/scenes/biet_phu_hong_lu.png",
-        "angle_asset": "assets/scenes/biet_phu_hong_lu/medium.png",
-        "background": "Nội thất biệt phủ Hồng Lư kết hợp gỗ lim cổ điển và kiến trúc hiện đại: bàn trà gỗ dài chạm khắc uy nghi, cửa kính nhìn ra hồ cá koi, không khí trang nghiêm. Nơi Ông Quân họp gia tộc và phân xử.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "lao_luong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt xấp sao kê lên bàn gỗ, tách tài liệu gốc khỏi bản photo"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt xấp sao kê lên bàn gỗ, tách tài liệu gốc khỏi bản photo. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "ong_quan",
-      "text": "Vậy phải nộp bản đầy đủ, kể cả phần chứng minh Quân Thị từng hưởng lợi từ giao dịch liên quan.",
+      "text": "Để anh xử xong vụ ni. Đụng chuyện lớn rồi đó em.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "chỉ vào giao dịch chuyển khoản được khoanh đỏ",
       "beat": null,
@@ -335,63 +238,20 @@
       }
     },
     {
-      "character_id": "cau_hai",
-      "text": "Tôi biết. Nhưng nếu không làm gì, ngày mai họ sẽ nói chỉ có Quân Thị sai, còn Vũ đứng ngoài sạch sẽ.",
+      "character_id": "lao_luong",
+      "text": "Sao kê với tài khoản đủ hết. Gửi lên là Vũ cứng họng.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đóng tập hồ sơ rồi nhìn thẳng Cậu Hải",
       "beat": null,
-      "reactions": {
-        "ong_quan": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "lao_luong": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "ba_lan": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "biet_phu_hong_lu",
-        "location_name": "Biệt Phủ Hồng Lư (Phòng Phán Xử)",
-        "scene_master": "assets/scenes/biet_phu_hong_lu.png",
-        "angle_asset": "assets/scenes/biet_phu_hong_lu/medium.png",
-        "background": "Nội thất biệt phủ Hồng Lư kết hợp gỗ lim cổ điển và kiến trúc hiện đại: bàn trà gỗ dài chạm khắc uy nghi, cửa kính nhìn ra hồ cá koi, không khí trang nghiêm. Nơi Ông Quân họp gia tộc và phân xử.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_hai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đóng tập hồ sơ rồi nhìn thẳng Cậu Hải"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đóng tập hồ sơ rồi nhìn thẳng Cậu Hải. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "ba_lan",
-      "text": "Tôi sẽ kiểm tra lần cuối. Một khi phong bì rời khỏi đây, không ai được phép gọi đó là chuyện nội bộ nữa.",
+      "text": "Hải đừng mừng vội nghen. Lỡ dính tới nhà mình thì răng?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đặt bút lên trang xác nhận nguồn chứng cứ",
       "beat": null,
@@ -439,169 +299,95 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "cau_hai",
+      "text": "Nhà mình sạch trơn, có dính chi mô mẹ lo xa rứa.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "lao_luong",
+      "text": "Dính chút đỉnh ở khoản cũ. Nhưng gửi trước thì mình nắm đằng chuôi.",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ong_quan",
+      "text": "Thà ra tay trước, hơn ngồi chờ nó đẩy Quân Thị lên thớt.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "lao_luong",
-      "text": "Gửi hồ sơ đi. Tôi chấp nhận bị kiểm tra nếu chứng cứ cho thấy mình có liên quan.",
+      "character_id": "ba_lan",
+      "text": "Gửi nặc danh thôi nghen, bể ra là hư hết hình ảnh quỹ em.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đặt xấp sao kê lên bàn gỗ, tách tài liệu gốc khỏi bản photo",
       "beat": null,
-      "reactions": {
-        "ong_quan": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình.",
-        "cau_hai": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình.",
-        "ba_lan": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình."
-      },
-      "shot": {
-        "location_id": "biet_phu_hong_lu",
-        "location_name": "Biệt Phủ Hồng Lư (Phòng Phán Xử)",
-        "scene_master": "assets/scenes/biet_phu_hong_lu.png",
-        "angle_asset": "assets/scenes/biet_phu_hong_lu/medium.png",
-        "background": "Nội thất biệt phủ Hồng Lư kết hợp gỗ lim cổ điển và kiến trúc hiện đại: bàn trà gỗ dài chạm khắc uy nghi, cửa kính nhìn ra hồ cá koi, không khí trang nghiêm. Nơi Ông Quân họp gia tộc và phân xử.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "lao_luong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt xấp sao kê lên bàn gỗ, tách tài liệu gốc khỏi bản photo"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt xấp sao kê lên bàn gỗ, tách tài liệu gốc khỏi bản photo. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "ong_quan",
-      "text": "Vừa hay, phía Vườn Cừa cũng đang gửi một bộ hồ sơ khác. Hai phong bì có thể cùng tới bàn thanh tra.",
+      "character_id": "lao_luong",
+      "text": "Phong bì nâu không tên xong rồi. Chiều tới thẳng bàn Thanh Tra.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "chỉ vào giao dịch chuyển khoản được khoanh đỏ",
       "beat": null,
-      "reactions": {
-        "lao_luong": "đẩy kính lên, rà soát lập luận trước khi đáp. Mọi người chờ câu trả lời có căn cứ thay vì lời hứa.",
-        "cau_hai": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình.",
-        "ba_lan": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình."
-      },
-      "shot": {
-        "location_id": "biet_phu_hong_lu",
-        "location_name": "Biệt Phủ Hồng Lư (Phòng Phán Xử)",
-        "scene_master": "assets/scenes/biet_phu_hong_lu.png",
-        "angle_asset": "assets/scenes/biet_phu_hong_lu/medium.png",
-        "background": "Nội thất biệt phủ Hồng Lư kết hợp gỗ lim cổ điển và kiến trúc hiện đại: bàn trà gỗ dài chạm khắc uy nghi, cửa kính nhìn ra hồ cá koi, không khí trang nghiêm. Nơi Ông Quân họp gia tộc và phân xử.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_quan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ vào giao dịch chuyển khoản được khoanh đỏ"
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, rà soát lập luận trước khi đáp. Mọi người chờ câu trả lời có căn cứ thay vì lời hứa."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Sự chú ý dồn vào điều khoản, hồ sơ và người có trách nhiệm giải trình."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào giao dịch chuyển khoản được khoanh đỏ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_hai",
+      "text": "Kỳ ni Vũ hết đường nổ! Chắc đang rung đùi chưa biết chi.",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "ong_quan",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Lão Lương trình hồ sơ chứng minh phe Vũ liên quan đường dây app tài chính ảo, đề xuất gửi Thanh Tra trước khi Vũ ra tay.",
+      "character_id": "lao_luong",
+      "text": "Khoan... tin báo bên Vườn Cừa cũng vừa gửi phong bì y chang!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đóng tập hồ sơ rồi nhìn thẳng Cậu Hải",
       "beat": null,
-      "reactions": {
-        "lao_luong": "reacts to the closing beat of Nước Cờ Lật Mặt Của Lão Lương",
-        "cau_hai": "reacts to the closing beat of Nước Cờ Lật Mặt Của Lão Lương",
-        "ba_lan": "reacts to the closing beat of Nước Cờ Lật Mặt Của Lão Lương"
-      },
-      "shot": {
-        "location_id": "biet_phu_hong_lu",
-        "location_name": "Biệt Phủ Hồng Lư (Phòng Phán Xử)",
-        "scene_master": "assets/scenes/biet_phu_hong_lu.png",
-        "angle_asset": "assets/scenes/biet_phu_hong_lu/medium.png",
-        "background": "Nội thất biệt phủ Hồng Lư kết hợp gỗ lim cổ điển và kiến trúc hiện đại: bàn trà gỗ dài chạm khắc uy nghi, cửa kính nhìn ra hồ cá koi, không khí trang nghiêm. Nơi Ông Quân họp gia tộc và phân xử.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_quan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đóng tập hồ sơ rồi nhìn thẳng Cậu Hải"
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Nước Cờ Lật Mặt Của Lão Lương"
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Nước Cờ Lật Mặt Của Lão Lương"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Nước Cờ Lật Mặt Của Lão Lương"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đóng tập hồ sơ rồi nhìn thẳng Cậu Hải. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "ong_quan",
+      "text": "Thôi rồi, hai phong bì gặp nhau trên bàn bả là tiêu hết!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

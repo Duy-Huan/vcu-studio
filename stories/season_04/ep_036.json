@@ -12,7 +12,7 @@
   "hook": [
     {
       "character_id": "den_dat_dai",
-      "text": "Cu Tí ơi, tui xin nghỉ hàn nghen! Chừ tui lên trợ lý Cậu Vũ rồi!",
+      "text": "Cu Tí ơi, tui nghỉ hàn nghen! Chừ tui lên trợ lý Cậu Vũ rồi.",
       "pause_after_sec": 0.3,
       "emotion": "smug",
       "vocal_fx": null,
@@ -68,62 +68,41 @@
   "banter": [
     {
       "character_id": "be_na",
-      "text": "Trời ơi anh Đen! Mới hồi Mùa Một mất sạch cọc đất phải xin phụ xưởng, răng chừ nghe mật ngọt lại bỏ nghề đi theo người ta rứa?",
-      "pause_after_sec": 0.35,
+      "text": "Trời ơi anh Đen! Mùa Một mất sạch cọc đất mà chưa tởn hả?",
+      "pause_after_sec": 0.4,
       "emotion": "angry",
       "vocal_fx": null,
-      "action": "steps forward planting her hands on her hips staring squarely at Den's flashy shirt",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "waves her off laughing loudly with misplaced confidence",
-        "cu_ti": "sets his welding torch safely on the metal bench listening quietly",
-        "bay_lanh": "stops beside the workbench laying the rusty hinge down and listening intently"
-      },
-      "shot": {
-        "location_id": "xuong_han_cu_ti",
-        "location_name": "Xưởng Cơ Khí Cu Tí",
-        "scene_master": "assets/scenes/xuong_han_cu_ti.png",
-        "angle_asset": "assets/scenes/xuong_han_cu_ti/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "steps forward planting her hands on her hips staring squarely at Den's flashy shirt"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "waves her off laughing loudly with misplaced confidence"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "sets his welding torch safely on the metal bench listening quietly"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "stops beside the workbench laying the rusty hinge down and listening intently"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: steps forward planting her hands on her hips staring squarely at Den's flashy shirt. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "den_dat_dai",
-      "text": "Khỉ gió, lần ni khác chớ Na! Cậu Vũ hồi xưa làm chung công ty địa ốc 'Sóng Vàng' lớn nhất Phố Biển đó, uy tín trốc trời luôn!",
+      "text": "Áo mới Cậu Vũ tặng nè! Thời tới cản không kịp đâu Na ơi.",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Mày đi tao không cản. Sợ làm trợ lý mà chẳng rõ việc chi.",
       "pause_after_sec": 0.35,
-      "emotion": "excited",
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "steps forward planting her hands on her hips staring squarely at Den's flashy shirt",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Lần ni khác! Cậu Vũ từng làm bên địa ốc Sóng Vàng Phố Biển.",
+      "pause_after_sec": 0.35,
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "puffs out his chest boastfully snapping his fingers as he drops the big-city company name",
       "beat": {
@@ -178,7 +157,7 @@
     },
     {
       "character_id": "bay_lanh",
-      "text": "Cậu vừa nhắc công ty chi? 'Sóng Vàng' Phố Biển hả? Bố khỉ, chính cái tên công ty nớ lừa nhà tui mất trắng căn nhà phố năm xưa đó cha nội!",
+      "text": "Khoan! Cậu mới nhắc công ty chi? Sóng Vàng trên Phố Biển hả?",
       "pause_after_sec": 0.4,
       "emotion": "shocked",
       "vocal_fx": null,
@@ -231,9 +210,9 @@
     },
     {
       "character_id": "den_dat_dai",
-      "text": "Chắc… chắc trùng tên thôi chị Bảy ơi! Chứ Cậu Vũ trả nợ giùm tui năm chục nghìn, ăn nói hiền khô à, làm chi có chuyện lừa lọc mô!",
+      "text": "Đúng rồi chị Bảy! Công ty lớn dữ lắm, uy tín khỏi chê luôn.",
       "pause_after_sec": 0.35,
-      "emotion": "scared",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "backs slowly toward the workshop doorway nervously straightening his new polo collar",
       "beat": null,
@@ -281,68 +260,69 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Chính cái tên Sóng Vàng nớ lừa nhà tui trắng tay năm xưa đó!",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Chắc trùng tên thôi! Vũ mới ứng giùm tui năm chục nghìn, hiền khô.",
+      "pause_after_sec": 0.4,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "cu_ti",
-      "text": "Đen muốn đi anh không cản, nhưng nhớ lời ni: Xưởng hàn tia lửa bắn ra, mồ hôi rớt xuống mới là của mình. Áo sang ai khoác lên hình, đừng quên món nợ ân tình khó trả!",
+      "character_id": "be_na",
+      "text": "Ứng năm chục nghìn mà anh bỏ nghề, kèo ni nghe lỗ quá nghen.",
       "pause_after_sec": 0.6,
-      "emotion": "normal",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "picks up Bay Lanh's rusty hinge and sets it firmly on the anvil ready to weld",
       "beat": null,
-      "reactions": {
-        "den_dat_dai": "hesitates at the gate for one second before hurrying away",
-        "be_na": "places a gentle, supportive hand on Cu Ti's arm",
-        "bay_lanh": "nods deeply appreciating Cu Ti's quiet wisdom"
-      },
-      "angle": "medium",
-      "shot": {
-        "location_id": "xuong_han_cu_ti",
-        "location_name": "Xưởng Cơ Khí Cu Tí",
-        "scene_master": "assets/scenes/xuong_han_cu_ti.png",
-        "angle_asset": "assets/scenes/xuong_han_cu_ti/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ rõ hành động kết và phản ứng của nhóm",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "picks up Bay Lanh's rusty hinge and sets it firmly on the anvil ready to weld"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "hesitates at the gate for one second before hurrying away"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "places a gentle, supportive hand on Cu Ti's arm"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nods deeply appreciating Cu Ti's quiet wisdom"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: picks up Bay Lanh's rusty hinge and sets it firmly on the anvil ready to weld. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "medium"
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Tia lửa hàn nóng tay mới là tiền mình. Nợ ân tình khó trả lắm Đen.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Mấy người ghen tị! Đợi tui kiếm tỷ bạc rồi quay lại cho coi.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "bay_lanh",
-      "text": "Cu Tí hàn giùm chị cái bản lề nghen! Tối ni chị phải kêu anh Tám lục lại xấp giấy nợ cũ ở phố coi có dấu tay Cậu Vũ trong nớ không!",
+      "text": "Cu Tí hàn giùm chị bản lề nghen! Tối ni có chuyện lớn phải làm.",
       "pause_after_sec": 0.6,
       "emotion": "angry",
       "vocal_fx": null,
@@ -393,6 +373,17 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Phải kêu anh Tám lục xấp giấy cũ, coi có dấu tay Vũ không!",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

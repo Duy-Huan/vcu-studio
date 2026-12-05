@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "ba_cong_do",
-      "text": "Chúng tôi đang ghi hình phong cách sống của phụ huynh trường chuyên.",
+      "text": "Chỉnh sáng lên, chèn nhạc hào hùng quay trường tinh hoa!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn thẳng người đối diện",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "meo_munchkin",
-      "text": "Sao máy quay chỉ lia dàn xe sang mà không quay chiếc xe đạp bên kia?",
+      "text": "Ủa cô, sao quay dàn xe sang mà né xe đạp tê?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "nghiêng đầu kiểm tra góc quay rồi nhìn sang Bé Bi",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "tam_coi",
-      "text": "Tui đưa con đi học bằng xe này, nó vẫn tới lớp đúng giờ.",
+      "text": "Xe tui cũ rồi, né ra cho đẹp khung cũng không sao mô.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "lắc đầu, nhìn thẳng người đang nói",
       "beat": null,
@@ -174,434 +176,132 @@
     },
     {
       "character_id": "be_bi",
-      "text": "Bố con là người tuyệt vời nhất, không cần che chiếc xe của bố.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò",
-      "beat": null,
-      "reactions": {
-        "meo_munchkin": "đưa tay ra hiệu giữ khung hình rộng, tránh quay cận mặt. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "tam_coi": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "ba_cong_do": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "cong_truong_chuyen",
-        "location_name": "Cổng Trường Chuyên Siêu Đô Thị",
-        "scene_master": "assets/scenes/cong_truong_chuyen.png",
-        "angle_asset": "assets/scenes/cong_truong_chuyen/side_left.png",
-        "background": "Cổng trường hiện đại giăng băng-rôn điện tử rực rỡ, xe sang đưa đón học sinh đỗ san sát cạnh những chiếc xe đạp cà tàng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò"
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu giữ khung hình rộng, tránh quay cận mặt. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "ba_cong_do",
-      "text": "Hình ảnh cần đồng nhất với định vị ngôi trường tinh hoa.",
+      "text": "Né chi mà né! Bố đón con có chi phải giấu?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn thẳng người đối diện",
       "beat": null,
-      "reactions": {
-        "be_bi": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_munchkin": "đưa tay ra hiệu giữ khung hình rộng, tránh quay cận mặt. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "tam_coi": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "cong_truong_chuyen",
-        "location_name": "Cổng Trường Chuyên Siêu Đô Thị",
-        "scene_master": "assets/scenes/cong_truong_chuyen.png",
-        "angle_asset": "assets/scenes/cong_truong_chuyen/medium.png",
-        "background": "Cổng trường hiện đại giăng băng-rôn điện tử rực rỡ, xe sang đưa đón học sinh đỗ san sát cạnh những chiếc xe đạp cà tàng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu giữ khung hình rộng, tránh quay cận mặt. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "be_bi",
-      "text": "Tinh hoa nằm ở việc học và cách đối xử, không nằm ở logo trên capo.",
+      "character_id": "ba_cong_do",
+      "text": "Trường sang phải đồng bộ, xe cà tàng lọt vô kỳ lắm.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện",
       "beat": null,
-      "reactions": {
-        "meo_munchkin": "ngẩng cằm, ánh mắt tò mò liên tục quan sát chi tiết. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "tam_coi": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "ba_cong_do": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "cong_truong_chuyen",
-        "location_name": "Cổng Trường Chuyên Siêu Đô Thị",
-        "scene_master": "assets/scenes/cong_truong_chuyen.png",
-        "angle_asset": "assets/scenes/cong_truong_chuyen/medium.png",
-        "background": "Cổng trường hiện đại giăng băng-rôn điện tử rực rỡ, xe sang đưa đón học sinh đỗ san sát cạnh những chiếc xe đạp cà tàng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện"
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngẩng cằm, ánh mắt tò mò liên tục quan sát chi tiết. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "tam_coi",
-      "text": "Xe cũ nhưng bố chở con đi học, đi làm và đi qua bao mùa mưa.",
+      "character_id": "be_bi",
+      "text": "Ủa sao kỳ vậy cô, giỏi ở đầu chứ đâu ở bánh xe.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "lắc đầu, nhìn thẳng người đang nói",
       "beat": null,
-      "reactions": {
-        "be_bi": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_munchkin": "nghiêng đầu, nhanh nhẹn nhìn qua lại giữa mọi người. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ba_cong_do": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "cong_truong_chuyen",
-        "location_name": "Cổng Trường Chuyên Siêu Đô Thị",
-        "scene_master": "assets/scenes/cong_truong_chuyen.png",
-        "angle_asset": "assets/scenes/cong_truong_chuyen/medium.png",
-        "background": "Cổng trường hiện đại giăng băng-rôn điện tử rực rỡ, xe sang đưa đón học sinh đỗ san sát cạnh những chiếc xe đạp cà tàng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tam_coi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "lắc đầu, nhìn thẳng người đang nói"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nhanh nhẹn nhìn qua lại giữa mọi người. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: lắc đầu, nhìn thẳng người đang nói. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "meo_munchkin",
-      "text": "Bọn em sẽ đăng toàn cảnh, không cắt người lao động ra khỏi câu chuyện.",
+      "character_id": "tam_coi",
+      "text": "Xe ni cũ rứa thôi, chở con đi học chưa trễ buổi mô.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "giữ gimbal ổn định, lia máy rộng để ghi nhận toàn cảnh",
       "beat": null,
-      "reactions": {
-        "be_bi": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không ai vội cắt lời; phản ứng tập trung vào hoàn cảnh được kể.",
-        "tam_coi": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt chuyển sang người lao động vừa lên tiếng.",
-        "ba_cong_do": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt chuyển sang người lao động vừa lên tiếng."
-      },
-      "shot": {
-        "location_id": "cong_truong_chuyen",
-        "location_name": "Cổng Trường Chuyên Siêu Đô Thị",
-        "scene_master": "assets/scenes/cong_truong_chuyen.png",
-        "angle_asset": "assets/scenes/cong_truong_chuyen/medium.png",
-        "background": "Cổng trường hiện đại giăng băng-rôn điện tử rực rỡ, xe sang đưa đón học sinh đỗ san sát cạnh những chiếc xe đạp cà tàng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giữ gimbal ổn định, lia máy rộng để ghi nhận toàn cảnh"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không ai vội cắt lời; phản ứng tập trung vào hoàn cảnh được kể."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt chuyển sang người lao động vừa lên tiếng."
-          },
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt chuyển sang người lao động vừa lên tiếng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giữ gimbal ổn định, lia máy rộng để ghi nhận toàn cảnh. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_munchkin",
+      "text": "Cô cắt kệ cô, cháu quay bốn ca đăng đủ hết chừ!",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_cong_do",
+      "text": "Khoan, đăng lên người ta chê đài cô khinh người thì chết!",
+      "pause_after_sec": 0.4,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "tam_coi",
+      "text": "Xe này đi qua bao mùa mưa, bền hơn mấy lời khen sáo.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "ba_cong_do",
-      "text": "Tôi sẽ phát lại bản đầy đủ và bỏ cách dựng khiến người xem hiểu sai.",
+      "character_id": "be_bi",
+      "text": "Bố cười lên, bố là phụ huynh ngầu nhất cổng trường ni!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn thẳng người đối diện",
       "beat": null,
-      "reactions": {
-        "be_bi": "khẽ nhíu mày, chăm chú theo dõi. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "meo_munchkin": "đưa tay ra hiệu giữ khung hình rộng, tránh quay cận mặt. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "tam_coi": "đổi tư thế, nhìn thẳng người vừa phát biểu. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-      },
-      "shot": {
-        "location_id": "cong_truong_chuyen",
-        "location_name": "Cổng Trường Chuyên Siêu Đô Thị",
-        "scene_master": "assets/scenes/cong_truong_chuyen.png",
-        "angle_asset": "assets/scenes/cong_truong_chuyen/medium.png",
-        "background": "Cổng trường hiện đại giăng băng-rôn điện tử rực rỡ, xe sang đưa đón học sinh đỗ san sát cạnh những chiếc xe đạp cà tàng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu giữ khung hình rộng, tránh quay cận mặt. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "be_bi",
-      "text": "Một chiếc xe đạp không làm trường kém sang. Cách nhìn người mới làm.",
+      "character_id": "ba_cong_do",
+      "text": "Thôi được, cô giữ nguyên cảnh hai cha con vô bản phát sóng.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện",
       "beat": null,
-      "reactions": {
-        "meo_munchkin": "ngẩng cằm, ánh mắt tò mò liên tục quan sát chi tiết. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "tam_coi": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "ba_cong_do": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "cong_truong_chuyen",
-        "location_name": "Cổng Trường Chuyên Siêu Đô Thị",
-        "scene_master": "assets/scenes/cong_truong_chuyen.png",
-        "angle_asset": "assets/scenes/cong_truong_chuyen/medium.png",
-        "background": "Cổng trường hiện đại giăng băng-rôn điện tử rực rỡ, xe sang đưa đón học sinh đỗ san sát cạnh những chiếc xe đạp cà tàng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện"
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngẩng cằm, ánh mắt tò mò liên tục quan sát chi tiết. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_munchkin",
+      "text": "Khỏi chèn nhạc hào hùng luôn, tiếng chuông xe đạp nghe đã hơn!",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "be_bi",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Bà Công Đỏ quay phóng sự trường tinh hoa, cố tình loại xe đạp cũ của Tám Còi khỏi khung; Bé Bi kéo bố vào hình và khẳng định tự hào.",
+      "character_id": "tam_coi",
+      "text": "Lên xe bố chở về ăn cơm, tối mua thêm kem nghen.",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "returns the story to the village tea stall for the closing beat",
       "beat": null,
-      "reactions": {
-        "meo_munchkin": "reacts to the closing beat of Hội Phụ Huynh \"Xe Sang Đón Con\" vs Xe Đạp Cà Tàng",
-        "tam_coi": "reacts to the closing beat of Hội Phụ Huynh \"Xe Sang Đón Con\" vs Xe Đạp Cà Tàng",
-        "ba_cong_do": "reacts to the closing beat of Hội Phụ Huynh \"Xe Sang Đón Con\" vs Xe Đạp Cà Tàng"
-      },
-      "shot": {
-        "location_id": "cong_truong_chuyen",
-        "location_name": "Cổng Trường Chuyên Siêu Đô Thị",
-        "scene_master": "assets/scenes/cong_truong_chuyen.png",
-        "angle_asset": "assets/scenes/cong_truong_chuyen/medium.png",
-        "background": "Cổng trường hiện đại giăng băng-rôn điện tử rực rỡ, xe sang đưa đón học sinh đỗ san sát cạnh những chiếc xe đạp cà tàng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "returns the story to the village tea stall for the closing beat"
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Hội Phụ Huynh \"Xe Sang Đón Con\" vs Xe Đạp Cà Tàng"
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Hội Phụ Huynh \"Xe Sang Đón Con\" vs Xe Đạp Cà Tàng"
-          },
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Hội Phụ Huynh \"Xe Sang Đón Con\" vs Xe Đạp Cà Tàng"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: returns the story to the village tea stall for the closing beat. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "ba_cong_do",
+      "text": "Ê Tám Còi, đạp chậm thôi cho máy quay theo kịp hỉ!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

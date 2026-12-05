@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "tuan_seo",
-      "text": "Cậu Hải ra lệnh không cho xe chở thép giao sang xưởng Vườn Cừa để gây áp lực lên Vũ. Cu Tí, anh có nghe chưa?",
+      "text": "Cu Tí ơi, cậu Hải cấm xe thép sang xưởng mi rồi nghen.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đứng trước cửa xưởng, nhìn xe chở thép quay đầu",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "cu_ti",
-      "text": "Hai đại gia đánh nhau mắc chi chặn đường làm ăn người lao động? Tôi còn đơn hàng phải giao, không thể ngồi chờ.",
+      "text": "Hai ông lớn đánh nhau mắc chi chặn cần câu cơm của tui?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "cầm mỏ hàn, chỉ vào đơn hàng đang chờ",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "be_na",
-      "text": "Tôi chỉ truyền lệnh. Nếu anh cần, tôi chỉ đường vòng qua bến cát cũ, xe nhỏ vẫn đi được.",
+      "text": "Chơi kỳ rứa? Để em bật live cho cả xóm vô coi mặt!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đưa tờ lệnh chặn xe cho Tuấn Sẹo xem",
       "beat": null,
@@ -174,118 +176,19 @@
     },
     {
       "character_id": "bay_lanh",
-      "text": "Đừng giúp lén rồi về báo công. Cứ nói rõ ai ra lệnh chặn, ai đang chịu thiệt.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "ghi lại biển số xe và thời điểm bị chặn",
-      "beat": null,
-      "reactions": {
-        "cu_ti": "giữ im lặng, quan sát phản ứng xung quanh. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "tuan_seo": "khoanh tay, giữ vẻ cảnh giác. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "xuong_han_cu_ti",
-        "location_name": "Xưởng Cơ Khí Cu Tí",
-        "scene_master": "assets/scenes/xuong_han_cu_ti.png",
-        "angle_asset": "assets/scenes/xuong_han_cu_ti/side_left.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ghi lại biển số xe và thời điểm bị chặn"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ vẻ cảnh giác. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ghi lại biển số xe và thời điểm bị chặn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "tuan_seo",
-      "text": "Xưởng tôi không làm cho riêng phe nào. Ai đặt hàng, trả tiền đúng hợp đồng thì tôi làm.",
+      "text": "Mấy ổng đấu đá, cuối cùng toàn dân đen lãnh đủ chớ ai.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đứng trước cửa xưởng, nhìn xe chở thép quay đầu",
       "beat": null,
-      "reactions": {
-        "cu_ti": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "bay_lanh": "đưa tay ra hiệu người kia nói cho rõ. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "xuong_han_cu_ti",
-        "location_name": "Xưởng Cơ Khí Cu Tí",
-        "scene_master": "assets/scenes/xuong_han_cu_ti.png",
-        "angle_asset": "assets/scenes/xuong_han_cu_ti/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng trước cửa xưởng, nhìn xe chở thép quay đầu"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu người kia nói cho rõ. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng trước cửa xưởng, nhìn xe chở thép quay đầu. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "cu_ti",
-      "text": "Tôi biết. Nhưng nếu anh nhận hàng từ Vườn Cừa, Cậu Hải sẽ gây khó cho bến bãi bên tôi.",
+      "text": "Tui làm thợ hàn có theo phe mô đâu. Đơn hàng đang gấp.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "cầm mỏ hàn, chỉ vào đơn hàng đang chờ",
       "beat": null,
@@ -335,118 +238,65 @@
       }
     },
     {
-      "character_id": "be_na",
-      "text": "Tôi không muốn dính vào chuyện của hai ông chủ. Tôi chỉ muốn giữ việc cho công nhân.",
+      "character_id": "tuan_seo",
+      "text": "Tui chỉ báo lại thôi. Xe vô đây là cậu Hải quậy bến.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "đưa tờ lệnh chặn xe cho Tuấn Sẹo xem",
       "beat": null,
-      "reactions": {
-        "cu_ti": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bay_lanh": "chống nạnh, nhìn thẳng người đang quanh co. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "xuong_han_cu_ti",
-        "location_name": "Xưởng Cơ Khí Cu Tí",
-        "scene_master": "assets/scenes/xuong_han_cu_ti.png",
-        "angle_asset": "assets/scenes/xuong_han_cu_ti/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tờ lệnh chặn xe cho Tuấn Sẹo xem"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, nhìn thẳng người đang quanh co. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tờ lệnh chặn xe cho Tuấn Sẹo xem. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "bay_lanh",
-      "text": "Thế thì phải ghi nhận việc chặn đường và phản ánh đúng nơi. Đừng để người lao động tự chịu trận.",
+      "character_id": "be_na",
+      "text": "Chừ xưởng nghỉ hết hả anh Tí? Anh em thợ lấy chi ăn?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "ghi lại biển số xe và thời điểm bị chặn",
       "beat": null,
-      "reactions": {
-        "cu_ti": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "tuan_seo": "khoanh tay, giữ vẻ cảnh giác. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "xuong_han_cu_ti",
-        "location_name": "Xưởng Cơ Khí Cu Tí",
-        "scene_master": "assets/scenes/xuong_han_cu_ti.png",
-        "angle_asset": "assets/scenes/xuong_han_cu_ti/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ghi lại biển số xe và thời điểm bị chặn"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ vẻ cảnh giác. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ghi lại biển số xe và thời điểm bị chặn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Cứ ghi tên ai chặn đường rồi báo xã, không thể ngồi im.",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "tuan_seo",
+      "text": "Nói nhỏ nè: chạy đường vòng qua bến cũ, xe nhỏ vẫn lọt.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Đừng có vừa chặn cửa trước vừa hé cửa sau lấy công nghen.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "tuan_seo",
-      "text": "Tôi sẽ giao thép theo đường vòng, nhưng vẫn lập biên bản về việc cản trở vận chuyển. Không thể để chuyện này thành tiền lệ.",
+      "text": "Tui thương thợ mất việc thôi, ham hố công trạng chi mô chị.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "đứng trước cửa xưởng, nhìn xe chở thép quay đầu",
       "beat": null,
@@ -497,9 +347,9 @@
     },
     {
       "character_id": "cu_ti",
-      "text": "Tôi sẽ báo lại. Nhưng tôi cũng không muốn công nhân mất việc chỉ vì mấy ông lớn hơn thua.",
+      "text": "Cảm ơn anh Tuấn. Tui đi đường vòng, nhưng vẫn phản ánh lên xã.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "cầm mỏ hàn, chỉ vào đơn hàng đang chờ",
       "beat": null,
@@ -547,61 +397,40 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "be_na",
+      "text": "Em quay clip xe đi đường vòng rồi, lát đăng cho hai sếp quê.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "cu_ti",
-      "text": "Chị Dậu và Bà Tám nghe chuyện xe thép bị chặn, quyết định lên tiếng yêu cầu cả hai phe dừng gây khó cho dân.",
+      "character_id": "bay_lanh",
+      "text": "Bà Tám với chị Dậu nghe tin rồi, đang đi ra đầu cầu kìa.",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đưa tờ lệnh chặn xe cho Tuấn Sẹo xem",
       "beat": null,
-      "reactions": {
-        "be_na": "reacts to the closing beat of Xưởng Hàn Cu Tí Bị Vạ Lây Giữa Hai Làn Đạn",
-        "tuan_seo": "reacts to the closing beat of Xưởng Hàn Cu Tí Bị Vạ Lây Giữa Hai Làn Đạn",
-        "bay_lanh": "reacts to the closing beat of Xưởng Hàn Cu Tí Bị Vạ Lây Giữa Hai Làn Đạn"
-      },
-      "shot": {
-        "location_id": "xuong_han_cu_ti",
-        "location_name": "Xưởng Cơ Khí Cu Tí",
-        "scene_master": "assets/scenes/xuong_han_cu_ti.png",
-        "angle_asset": "assets/scenes/xuong_han_cu_ti/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tờ lệnh chặn xe cho Tuấn Sẹo xem"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Xưởng Hàn Cu Tí Bị Vạ Lây Giữa Hai Làn Đạn"
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Xưởng Hàn Cu Tí Bị Vạ Lây Giữa Hai Làn Đạn"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Xưởng Hàn Cu Tí Bị Vạ Lây Giữa Hai Làn Đạn"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tờ lệnh chặn xe cho Tuấn Sẹo xem. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Phen ni hai ông lớn gặp bà Tám chắc hết đường nổ luôn hỉ!",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

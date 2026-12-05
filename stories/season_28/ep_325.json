@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "ba_lan",
-      "text": "Bà Lan giao Bảo Ngáo phát hai mươi suất quà thiện nguyện. Đây là danh sách, phát đúng tên, đúng người, đừng tự ý đổi.",
+      "text": "Hai chục suất quà ni phát đúng tên, đừng lộn nghen Bảo!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đưa danh sách hai mươi suất quà cho Bảo Ngáo",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "bao_ngao",
-      "text": "Dạ, em làm ngay. Nhưng sao trong danh sách có hai mươi suất mà xe cơm trưa của Tuấn Sẹo cũng để đây?",
+      "text": "Rõ phu nhân! Cả nhà thả tim buổi phát quà Quỹ Tâm An nghen!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "cầm hộp cơm có tên Tuấn Sẹo",
       "beat": null,
@@ -119,120 +121,21 @@
       }
     },
     {
-      "character_id": "tuan_seo",
-      "text": "Vì đó là cơm của Tuấn, không phải quà từ thiện. Bảo, đừng phát nhầm đồ người khác nữa.",
+      "character_id": "cau_vang",
+      "text": "Khoan Bảo, sổ danh sách mô rồi? Phát bằng niềm tin hả?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "kiểm tra chữ ký của người nhận",
       "beat": null,
-      "reactions": {
-        "bao_ngao": "nhún vai, cười gượng trước câu hỏi khó. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "ba_lan": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/side_left.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "kiểm tra chữ ký của người nhận"
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhún vai, cười gượng trước câu hỏi khó. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: kiểm tra chữ ký của người nhận. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "side_left"
     },
     {
-      "character_id": "cau_vang",
-      "text": "Em tưởng hộp nào cũng là quà. Tuấn, anh ăn chung với bà con không?",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đặt hộp cơm mới trước mặt Tuấn",
-      "beat": null,
-      "reactions": {
-        "bao_ngao": "đứng hơi khép vai, cố tỏ ra nghiêm túc. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "tuan_seo": "nheo mắt, quan sát xung quanh rồi mới lên tiếng. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "ba_lan": "đưa tay ra hiệu mọi người chú ý. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-      },
-      "angle": "side_right",
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/side_right.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_right",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt hộp cơm mới trước mặt Tuấn"
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đứng hơi khép vai, cố tỏ ra nghiêm túc. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, quan sát xung quanh rồi mới lên tiếng. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người chú ý. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt hộp cơm mới trước mặt Tuấn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
       "character_id": "bao_ngao",
-      "text": "Mỗi suất quà phải có ký nhận. Không có ký nhận thì cuối buổi không biết đã phát cho ai.",
+      "text": "Chết! Nãy vội cầm gậy quay phim, em quên cuốn sổ trên xe rồi!",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đưa danh sách hai mươi suất quà cho Bảo Ngáo",
       "beat": null,
@@ -282,326 +185,112 @@
       }
     },
     {
-      "character_id": "ba_lan",
-      "text": "Em phát xong rồi. Có điều em phát luôn phần cơm của Tuấn, giờ ảnh đói bụng.",
+      "character_id": "tuan_seo",
+      "text": "Ê Bảo! Hộp cơm sườn tao để trên bàn đi mô rồi?",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "cầm hộp cơm có tên Tuấn Sẹo",
       "beat": null,
-      "reactions": {
-        "bao_ngao": "nhún vai, cười gượng trước câu hỏi khó. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_lan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "cầm hộp cơm có tên Tuấn Sẹo"
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhún vai, cười gượng trước câu hỏi khó. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: cầm hộp cơm có tên Tuấn Sẹo. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "tuan_seo",
-      "text": "Bảo, lần sau đọc nhãn trước khi đưa. Làm thiện nguyện mà phát nhầm thì người nhận cũng khó xử.",
+      "character_id": "bao_ngao",
+      "text": "Ủa, tưởng suất quà đặc biệt nên em mới tặng bà cụ áo hoa kia!",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "kiểm tra chữ ký của người nhận",
       "beat": null,
-      "reactions": {
-        "bao_ngao": "nhún vai, cười gượng trước câu hỏi khó. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "ba_lan": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "kiểm tra chữ ký của người nhận"
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhún vai, cười gượng trước câu hỏi khó. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: kiểm tra chữ ký của người nhận. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "cau_vang",
-      "text": "Không sao. Tôi nhịn một bữa được. Nhưng đừng phát nhầm luôn cái điện thoại của tôi.",
+      "character_id": "tuan_seo",
+      "text": "Trời ơi! Cơm trưa tao, răng mày đem làm từ thiện rứa?",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đặt hộp cơm mới trước mặt Tuấn",
       "beat": null,
-      "reactions": {
-        "bao_ngao": "đứng hơi khép vai, cố tỏ ra nghiêm túc. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "tuan_seo": "nheo mắt, quan sát xung quanh rồi mới lên tiếng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ba_lan": "đưa tay ra hiệu mọi người chú ý. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt hộp cơm mới trước mặt Tuấn"
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đứng hơi khép vai, cố tỏ ra nghiêm túc. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, quan sát xung quanh rồi mới lên tiếng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người chú ý. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt hộp cơm mới trước mặt Tuấn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Bà cụ mở ra thấy hộp cơm sườn đang cười tươi rói kìa Tuấn!",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_lan",
+      "text": "Quay phóng sự mà phát nhầm cơm đồng đội, quê muốn chết!",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "tuan_seo",
+      "text": "Tao nhịn được, chỉ sợ mày phát luôn điện thoại tao!",
+      "pause_after_sec": 0.4,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "bao_ngao",
-      "text": "Bảo Ngáo phải đi mua lại cơm cho Tuấn, còn danh sách quà được kiểm tra từng dòng trước khi phát tiếp.",
+      "character_id": "ba_lan",
+      "text": "Dừng quay ngay! Chạy mua cơm đền Tuấn rồi kiểm lại từng suất đi.",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đưa danh sách hai mươi suất quà cho Bảo Ngáo",
       "beat": null,
-      "reactions": {
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "ba_lan": "chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa danh sách hai mươi suất quà cho Bảo Ngáo"
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa danh sách hai mươi suất quà cho Bảo Ngáo. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "ba_lan",
-      "text": "Làm việc tốt cũng phải làm cho đúng. Nhiệt tình mà thiếu kiểm tra thì thành gây rối.",
+      "character_id": "cau_vang",
+      "text": "Làm việc tốt mà hấp tấp quá, nhiệt tình kiểu ni thành phá đám.",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "cầm hộp cơm có tên Tuấn Sẹo",
       "beat": null,
-      "reactions": {
-        "bao_ngao": "nhún vai, cười gượng trước câu hỏi khó. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_lan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "cầm hộp cơm có tên Tuấn Sẹo"
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhún vai, cười gượng trước câu hỏi khó. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: cầm hộp cơm có tên Tuấn Sẹo. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "bao_ngao",
+      "text": "Chừ em chừa rồi, mai em dán chữ to lên hộp cơm anh Tuấn.",
+      "pause_after_sec": 0.4,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "bao_ngao",
-      "text": "Buổi phát quà kết thúc vui vẻ, nhưng Cậu Hải lại gọi Lão Lương về biệt phủ để bàn chuyện mở tiệm cầm đồ.",
+      "character_id": "tuan_seo",
+      "text": "Cậu Hải mới gọi Lão Lương về biệt phủ, chắc lại bàn vụ cầm đồ!",
       "pause_after_sec": 0.6,
       "emotion": "wry",
       "vocal_fx": null,
       "action": "kiểm tra chữ ký của người nhận",
       "beat": "closing_poem",
-      "reactions": {
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "ba_lan": "chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "kiểm tra chữ ký của người nhận"
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: kiểm tra chữ ký của người nhận. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     }
   ],
   "easter_eggs": [

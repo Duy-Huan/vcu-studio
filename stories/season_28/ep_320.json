@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "tuan_seo",
-      "text": "Quỹ Tương Thân Tương Ái giải ngân trong ngày, không cần thế chấp phức tạp. Ai khó khăn cứ tới, chúng tôi giúp nhanh.",
+      "text": "Quỹ Tương Thân phát tiền trong ngày, ai bí cứ tới tụi tui!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đặt bảng lãi suất lên quầy tiếp nhận",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "bay_lanh",
-      "text": "Lãi suất bao nhiêu? Đừng đọc tên quỹ nghe nhân văn rồi giấu con số ở cuối hợp đồng.",
+      "text": "Nghe thơm hỉ! Đọc lãi suất đi, đừng giấu cuối tờ giấy nghen.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "chỉ vào dòng phí gia hạn trong hợp đồng",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "cau_hai",
-      "text": "Mười phần trăm mỗi tuần. Nếu trả đúng hạn thì có thể vay tiếp.",
+      "text": "Nhẹ hều, mười phần trăm một tuần. Trả đúng hẹn cho vay tiếp.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đưa máy tính cho người vay xem tổng số phải trả",
       "beat": null,
@@ -173,66 +175,10 @@
       }
     },
     {
-      "character_id": "lao_luong",
-      "text": "Tương thân chi mà thân ai nấy lo, lãi gấp năm ngân hàng. Tuấn Sẹo, mi đọc kỹ chưa?",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "gập tập hồ sơ, yêu cầu tạm dừng nhận khách",
-      "beat": null,
-      "reactions": {
-        "cau_hai": "ưỡn ngực, nhấc cằm đầy thách thức. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "tuan_seo": "khoanh tay, giữ vẻ cảnh giác. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "angle": "side_right",
-      "shot": {
-        "location_id": "biet_phu_hong_lu",
-        "location_name": "Biệt Phủ Hồng Lư (Phòng Phán Xử)",
-        "scene_master": "assets/scenes/biet_phu_hong_lu.png",
-        "angle_asset": "assets/scenes/biet_phu_hong_lu/side_right.png",
-        "background": "Nội thất biệt phủ Hồng Lư kết hợp gỗ lim cổ điển và kiến trúc hiện đại: bàn trà gỗ dài chạm khắc uy nghi, cửa kính nhìn ra hồ cá koi, không khí trang nghiêm. Nơi Ông Quân họp gia tộc và phân xử.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_right",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "lao_luong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gập tập hồ sơ, yêu cầu tạm dừng nhận khách"
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ưỡn ngực, nhấc cằm đầy thách thức. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ vẻ cảnh giác. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gập tập hồ sơ, yêu cầu tạm dừng nhận khách. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
       "character_id": "bay_lanh",
-      "text": "Hợp đồng ghi phí quản lý, phí gia hạn và phí chậm trả. Tổng lại thì người vay trả gần gấp đôi.",
+      "text": "Tương thân chi mà lãi gấp năm ngân hàng, thân ai nấy lo rứa?",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đặt bảng lãi suất lên quầy tiếp nhận",
       "beat": null,
@@ -283,9 +229,9 @@
     },
     {
       "character_id": "tuan_seo",
-      "text": "Đó là chi phí vận hành quỹ. Người cần tiền gấp phải hiểu điều kiện trước khi ký.",
+      "text": "Còn phí mở sổ, phí nhắc nợ, phí trễ hẹn nữa chị Bảy.",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "chỉ vào dòng phí gia hạn trong hợp đồng",
       "beat": null,
@@ -336,9 +282,9 @@
     },
     {
       "character_id": "lao_luong",
-      "text": "Nếu đã gọi là tương thân, sao không công khai tổng số tiền phải trả ngay từ đầu?",
+      "text": "Tuấn Sẹo im! Chữ ghi nhỏ xíu, mi đọc oang oang làm chi?",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đưa máy tính cho người vay xem tổng số phải trả",
       "beat": null,
@@ -386,169 +332,95 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Cộng lại trả gần gấp đôi. Phô mai miễn phí chỉ nằm trên bẫy!",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_hai",
+      "text": "Đất Hồng Lư ni, tiền tui, ai cần gấp thì tự ký!",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "lao_luong",
+      "text": "Cậu bớt nóng. Gọi tương thân mà giấu phí thì khách chạy sạch.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "tuan_seo",
+      "text": "Ủa, bà con nghe tui đọc xong bỏ về hết trơn rồi kìa!",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "cau_hai",
-      "text": "Bảy Lanh yêu cầu dừng nhận hồ sơ mới cho tới khi quỹ công khai lãi suất và mọi khoản phí.",
+      "character_id": "bay_lanh",
+      "text": "Chừng mô chưa dán bảng lãi rõ, tui đứng cửa nhắc từng người.",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "gập tập hồ sơ, yêu cầu tạm dừng nhận khách",
       "beat": null,
-      "reactions": {
-        "lao_luong": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-      },
-      "shot": {
-        "location_id": "biet_phu_hong_lu",
-        "location_name": "Biệt Phủ Hồng Lư (Phòng Phán Xử)",
-        "scene_master": "assets/scenes/biet_phu_hong_lu.png",
-        "angle_asset": "assets/scenes/biet_phu_hong_lu/medium.png",
-        "background": "Nội thất biệt phủ Hồng Lư kết hợp gỗ lim cổ điển và kiến trúc hiện đại: bàn trà gỗ dài chạm khắc uy nghi, cửa kính nhìn ra hồ cá koi, không khí trang nghiêm. Nơi Ông Quân họp gia tộc và phân xử.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_hai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gập tập hồ sơ, yêu cầu tạm dừng nhận khách"
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gập tập hồ sơ, yêu cầu tạm dừng nhận khách. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "bay_lanh",
-      "text": "Cậu Hải muốn biến quỹ thành chuỗi tiệm cầm đồ 4.0. Tôi e chuyện sẽ còn rắc rối hơn.",
+      "character_id": "cau_hai",
+      "text": "Dẹp quỹ! Chừ tui mở chuỗi tiệm cầm đồ bốn chấm không cho biết!",
       "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đặt bảng lãi suất lên quầy tiếp nhận",
       "beat": null,
-      "reactions": {
-        "lao_luong": "đẩy kính lên, rà soát lập luận trước khi đáp. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cau_hai": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-      },
-      "shot": {
-        "location_id": "biet_phu_hong_lu",
-        "location_name": "Biệt Phủ Hồng Lư (Phòng Phán Xử)",
-        "scene_master": "assets/scenes/biet_phu_hong_lu.png",
-        "angle_asset": "assets/scenes/biet_phu_hong_lu/medium.png",
-        "background": "Nội thất biệt phủ Hồng Lư kết hợp gỗ lim cổ điển và kiến trúc hiện đại: bàn trà gỗ dài chạm khắc uy nghi, cửa kính nhìn ra hồ cá koi, không khí trang nghiêm. Nơi Ông Quân họp gia tộc và phân xử.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt bảng lãi suất lên quầy tiếp nhận"
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, rà soát lập luận trước khi đáp. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt bảng lãi suất lên quầy tiếp nhận. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "lao_luong",
+      "text": "Lại cầm đồ... Năm phút sau lại tới tay tui đi dọn.",
+      "pause_after_sec": 0.4,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "lao_luong",
-      "text": "Quỹ Tương Thân bị yêu cầu công khai điều kiện vay. Cậu Hải bắt đầu nghĩ tới một mô hình kinh doanh mới.",
+      "character_id": "tuan_seo",
+      "text": "Chị Bảy cho tui mượn hai trăm đi, quỹ sếp tui chát quá!",
       "pause_after_sec": 0.6,
       "emotion": "wry",
       "vocal_fx": null,
       "action": "chỉ vào dòng phí gia hạn trong hợp đồng",
       "beat": "closing_poem",
-      "reactions": {
-        "cau_hai": "ưỡn ngực, nhấc cằm đầy thách thức. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "tuan_seo": "khoanh tay, giữ vẻ cảnh giác. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-      },
-      "shot": {
-        "location_id": "biet_phu_hong_lu",
-        "location_name": "Biệt Phủ Hồng Lư (Phòng Phán Xử)",
-        "scene_master": "assets/scenes/biet_phu_hong_lu.png",
-        "angle_asset": "assets/scenes/biet_phu_hong_lu/medium.png",
-        "background": "Nội thất biệt phủ Hồng Lư kết hợp gỗ lim cổ điển và kiến trúc hiện đại: bàn trà gỗ dài chạm khắc uy nghi, cửa kính nhìn ra hồ cá koi, không khí trang nghiêm. Nơi Ông Quân họp gia tộc và phân xử.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "lao_luong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ vào dòng phí gia hạn trong hợp đồng"
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ưỡn ngực, nhấc cằm đầy thách thức. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ vẻ cảnh giác. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào dòng phí gia hạn trong hợp đồng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     }
   ],
   "easter_eggs": [

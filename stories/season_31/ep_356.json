@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "cau_vu",
-      "text": "Cát Hồng Lư muốn vào công trình phải có chứng chỉ xanh. Tôi mời chuyên viên tới đo bụi, kiểm tra nguồn gốc và quy trình vận chuyển.",
+      "text": "Cát Hồng Lư muốn vô công trình phải có chứng chỉ xanh nghen.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đeo thiết bị đo bụi, lấy mẫu cát tại bến",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "ech_xanh_carbon",
-      "text": "Chứng chỉ nào? Cậu đưa tiêu chuẩn, phương pháp lấy mẫu và đơn vị kiểm định ra đây. Đừng bắt bến cát chạy theo một tờ giấy không rõ nguồn.",
+      "text": "Máy đo bụi kêu bíp bíp rồi! Tui tới lấy mẫu kiểm tra.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đưa tập giấy phép cho chuyên viên kiểm tra",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "cau_hai",
-      "text": "Tôi có giấy phép khai thác, hồ sơ môi trường và chứng từ nguồn gốc. Cậu muốn kiểm tra thì kiểm tra đủ cả hai bên.",
+      "text": "Cát nào mà màu xanh? Anh bày trò làm khó bến nhà tao hả?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đặt hồ sơ môi trường cạnh biên bản lấy mẫu",
       "beat": null,
@@ -174,279 +176,84 @@
     },
     {
       "character_id": "lao_luong",
-      "text": "Đây là giấy phép từ năm năm trước. Hồi đó các anh vẫn dùng nguồn cát này, giờ tự nhiên mới nhớ tới chữ xanh à?",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "lật giấy phép cũ, chỉ vào ngày cấp",
-      "beat": null,
-      "reactions": {
-        "cau_vu": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình.",
-        "ech_xanh_carbon": "khẽ nhíu mày, chăm chú theo dõi. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình.",
-        "cau_hai": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/side_left.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "lao_luong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "lật giấy phép cũ, chỉ vào ngày cấp"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: lật giấy phép cũ, chỉ vào ngày cấp. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "cau_vu",
-      "text": "Tiêu chuẩn môi trường không phải trò gây khó. Bến cát phải chứng minh nguồn gốc và kiểm soát bụi thật.",
+      "text": "Giấy phép bến ni có năm năm rồi. Hồi xưa vẫn xài.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đeo thiết bị đo bụi, lấy mẫu cát tại bến",
       "beat": null,
-      "reactions": {
-        "ech_xanh_carbon": "đổi tư thế, nhìn thẳng người vừa phát biểu. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "lao_luong": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "cau_hai": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đeo thiết bị đo bụi, lấy mẫu cát tại bến"
-          },
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đeo thiết bị đo bụi, lấy mẫu cát tại bến. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "lao_luong",
-      "text": "Tôi đồng ý kiểm tra, nhưng tiêu chuẩn phải áp dụng đồng đều cho mọi nhà cung cấp.",
+      "character_id": "cau_vu",
+      "text": "Thời ni khác rồi ông ơi. Bụi bay mù trời, dân kêu quá.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đưa tập giấy phép cho chuyên viên kiểm tra",
       "beat": null,
-      "reactions": {
-        "cau_vu": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "ech_xanh_carbon": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "cau_hai": "ưỡn ngực, nhấc cằm đầy thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "lao_luong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tập giấy phép cho chuyên viên kiểm tra"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ưỡn ngực, nhấc cằm đầy thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tập giấy phép cho chuyên viên kiểm tra. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "ech_xanh_carbon",
-      "text": "Tôi sẽ lấy mẫu độc lập, lập biên bản và gửi kết quả cho cả hai bên. Không ai được tự chọn mẫu đẹp.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đặt hồ sơ môi trường cạnh biên bản lấy mẫu",
-      "beat": null,
-      "reactions": {
-        "cau_vu": "ngả vai thư thả, nhấc cằm đầy tự tin. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "lao_luong": "đẩy kính lên, rà soát lập luận trước khi đáp. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "cau_hai": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt hồ sơ môi trường cạnh biên bản lấy mẫu"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả vai thư thả, nhấc cằm đầy tự tin. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, rà soát lập luận trước khi đáp. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt hồ sơ môi trường cạnh biên bản lấy mẫu. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "cau_hai",
-      "text": "Vậy mới công bằng. Đừng biến chứng chỉ thành cái gậy chỉ đánh vào đối thủ.",
+      "text": "Rứa xe chở đất bên anh chạy không bụi chắc? Đo cả hai đi!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "đặt hồ sơ môi trường cạnh biên bản lấy mẫu",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "lao_luong",
+      "text": "Muốn đổi luật chơi thì phải áp cho cả hai bên chớ.",
+      "pause_after_sec": 0.3,
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "lật giấy phép cũ, chỉ vào ngày cấp",
       "beat": null,
-      "reactions": {
-        "cau_vu": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành.",
-        "ech_xanh_carbon": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành.",
-        "lao_luong": "đẩy kính lên, rà soát lập luận trước khi đáp. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_hai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "lật giấy phép cũ, chỉ vào ngày cấp"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-          },
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, rà soát lập luận trước khi đáp. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: lật giấy phép cũ, chỉ vào ngày cấp. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "ech_xanh_carbon",
+      "text": "Tui tự lấy mẫu. Không ai được chọn đống cát đẹp đâu.",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Cứ đo kỹ vô chú Ếch. Thiếu tờ giấy xanh là khỏi xuất bến.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_hai",
+      "text": "Anh đừng có mượn cây gậy xanh mà gõ đầu tụi tui chớ!",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "ech_xanh_carbon",
-      "text": "Kết quả sơ bộ cho thấy một số lô cát cần kiểm tra bổ sung, nhưng chưa đủ căn cứ để loại toàn bộ bến cát.",
+      "text": "Kết quả ra rồi. Vài đống hơi bụi, nhưng chưa đủ cớ cấm bến.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đeo thiết bị đo bụi, lấy mẫu cát tại bến",
       "beat": null,
@@ -496,112 +303,48 @@
       }
     },
     {
-      "character_id": "cau_vu",
-      "text": "Cậu Vũ muốn chặn đường tôi bằng giấy tờ, nhưng giấy tờ cũ của tôi vẫn còn nguyên. Để coi ai phải giải trình trước.",
+      "character_id": "lao_luong",
+      "text": "Nghe chưa Cậu Vũ? Giấy cũ bên tui vẫn xài ngon ơ.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đưa tập giấy phép cho chuyên viên kiểm tra",
       "beat": null,
-      "reactions": {
-        "ech_xanh_carbon": "khẽ nhíu mày, chăm chú theo dõi. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa.",
-        "lao_luong": "gật nhẹ, rồi nhìn thẳng người đang phát biểu. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình.",
-        "cau_hai": "ưỡn ngực, nhấc cằm đầy thách thức. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tập giấy phép cho chuyên viên kiểm tra"
-          },
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ, rồi nhìn thẳng người đang phát biểu. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ưỡn ngực, nhấc cằm đầy thách thức. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tập giấy phép cho chuyên viên kiểm tra. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Không cấm được hôm nay thì mai đo tiếp. Chạy mô cho thoát hỉ?",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "cau_vu",
-      "text": "Cậu Hải tức giận vì bị kiểm tra, ra lệnh hạn chế xe chở thép tới xưởng của Cu Tí ở Vườn Cừa.",
+      "character_id": "cau_hai",
+      "text": "Tức thiệt! Hắn chơi giấy xanh, tao cấm xe thép sang Vườn Cừa.",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đặt hồ sơ môi trường cạnh biên bản lấy mẫu",
       "beat": null,
-      "reactions": {
-        "ech_xanh_carbon": "reacts to the closing beat of Đòn Phản Công \"Chứng Chỉ Cát Xanh Chuẩn Quốc Tế\"",
-        "lao_luong": "reacts to the closing beat of Đòn Phản Công \"Chứng Chỉ Cát Xanh Chuẩn Quốc Tế\"",
-        "cau_hai": "reacts to the closing beat of Đòn Phản Công \"Chứng Chỉ Cát Xanh Chuẩn Quốc Tế\""
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt hồ sơ môi trường cạnh biên bản lấy mẫu"
-          },
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Đòn Phản Công \"Chứng Chỉ Cát Xanh Chuẩn Quốc Tế\""
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Đòn Phản Công \"Chứng Chỉ Cát Xanh Chuẩn Quốc Tế\""
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Đòn Phản Công \"Chứng Chỉ Cát Xanh Chuẩn Quốc Tế\""
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt hồ sơ môi trường cạnh biên bản lấy mẫu. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "lao_luong",
+      "text": "Khoan cậu Hải! Xưởng hàn Cu Tí có dính chi tới Vũ mô?",
+      "pause_after_sec": 0.4,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "ba_tam",
-      "text": "Hai ông đấu đá tới bao giờ? Đường bụi mù, xe cứu thương phải vòng xa, dân đi làm thì trễ. Tụi tui không chịu nữa.",
+      "text": "Đấu đá tới chừ nào? Đường bụi mù, xe cộ kẹt cứng!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đứng giữa cầu, giơ tay yêu cầu hai bên dừng tranh cãi",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "chi_dau",
-      "text": "Tôi không yêu cầu bên nào nhường hết. Tôi yêu cầu mở đường cho dân đi trước khi hai ông tính chuyện thắng thua.",
+      "text": "Mở đường cho dân đi trước! Chuyện thắng thua tính sau.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đưa danh sách phản ánh của dân cho hai đại diện",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "ba_lan",
-      "text": "Công trình phải có phương án thi công an toàn. Không ai được tự ý dựng chốt hay đóng bến để ép đối thủ.",
+      "text": "Tôi cũng không bênh chồng đâu. Làm kiểu ni mất mặt quá.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "chỉ vào xe cứu thương đang phải đi vòng",
       "beat": null,
@@ -174,434 +176,132 @@
     },
     {
       "character_id": "cau_vang",
-      "text": "Bà Lan, bà cũng thấy rồi đó. Hai ông chủ chỉ cần đổi một cái gật đầu là cả xóm đỡ khổ.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đặt tờ giấy ghi địa điểm trung lập lên bàn",
-      "beat": null,
-      "reactions": {
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "chi_dau": "chống nạnh, nhìn thẳng người đang quanh co. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "ba_lan": "đưa tay ra hiệu mọi người chú ý. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "cau_noi_huong_tra_hong_lu",
-        "location_name": "Cây Cầu Nối Hương Trà – Hồng Lư",
-        "scene_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
-        "angle_asset": "assets/scenes/cau_noi_huong_tra_hong_lu/side_left.png",
-        "background": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt tờ giấy ghi địa điểm trung lập lên bàn"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, nhìn thẳng người đang quanh co. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người chú ý. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt tờ giấy ghi địa điểm trung lập lên bàn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "ba_tam",
-      "text": "Tôi đã gọi đại diện hai bên. Hôm nay không ai được cắt ngang lời người dân.",
+      "text": "Bà Lan nói chí lý! Hai ông gật cái là xong.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đứng giữa cầu, giơ tay yêu cầu hai bên dừng tranh cãi",
       "beat": null,
-      "reactions": {
-        "chi_dau": "chống nạnh, nhìn thẳng người đang quanh co. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "ba_lan": "đưa tay ra hiệu mọi người chú ý. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "cau_vang": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-      },
-      "shot": {
-        "location_id": "cau_noi_huong_tra_hong_lu",
-        "location_name": "Cây Cầu Nối Hương Trà – Hồng Lư",
-        "scene_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
-        "angle_asset": "assets/scenes/cau_noi_huong_tra_hong_lu/medium.png",
-        "background": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng giữa cầu, giơ tay yêu cầu hai bên dừng tranh cãi"
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, nhìn thẳng người đang quanh co. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người chú ý. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng giữa cầu, giơ tay yêu cầu hai bên dừng tranh cãi. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "chi_dau",
-      "text": "Tôi đồng ý tạm ngừng các biện pháp gây cản trở, nhưng phải có cam kết bằng văn bản.",
+      "character_id": "ba_tam",
+      "text": "Mày bớt nổ đi Vàng. Dọn ghế kẻo xe nó cán.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đưa danh sách phản ánh của dân cho hai đại diện",
       "beat": null,
-      "reactions": {
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "ba_lan": "chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "cau_noi_huong_tra_hong_lu",
-        "location_name": "Cây Cầu Nối Hương Trà – Hồng Lư",
-        "scene_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
-        "angle_asset": "assets/scenes/cau_noi_huong_tra_hong_lu/medium.png",
-        "background": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chi_dau",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa danh sách phản ánh của dân cho hai đại diện"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa danh sách phản ánh của dân cho hai đại diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "ba_lan",
-      "text": "Tôi muốn có lịch vận chuyển công khai, tuyến đường tạm và đầu mối tiếp nhận phản ánh.",
+      "character_id": "chi_dau",
+      "text": "Tôi gọi hai bên rồi. Hôm nay phải ngồi xuống nói rõ.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "chỉ vào xe cứu thương đang phải đi vòng",
       "beat": null,
-      "reactions": {
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "chi_dau": "chống nạnh, nhìn thẳng người đang quanh co. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "cau_noi_huong_tra_hong_lu",
-        "location_name": "Cây Cầu Nối Hương Trà – Hồng Lư",
-        "scene_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
-        "angle_asset": "assets/scenes/cau_noi_huong_tra_hong_lu/medium.png",
-        "background": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_lan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ vào xe cứu thương đang phải đi vòng"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, nhìn thẳng người đang quanh co. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào xe cứu thương đang phải đi vòng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "cau_vang",
-      "text": "Tốt. Chúng tôi sẽ chọn một địa điểm trung lập, không phải biệt phủ của bên nào.",
+      "character_id": "ba_lan",
+      "text": "Ông Quân chịu mở đường, nhưng đòi gặp chỗ trung lập nghen.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đặt tờ giấy ghi địa điểm trung lập lên bàn",
       "beat": null,
-      "reactions": {
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "chi_dau": "chống nạnh, nhìn thẳng người đang quanh co. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "ba_lan": "đưa tay ra hiệu mọi người chú ý. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-      },
-      "shot": {
-        "location_id": "cau_noi_huong_tra_hong_lu",
-        "location_name": "Cây Cầu Nối Hương Trà – Hồng Lư",
-        "scene_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
-        "angle_asset": "assets/scenes/cau_noi_huong_tra_hong_lu/medium.png",
-        "background": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt tờ giấy ghi địa điểm trung lập lên bàn"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, nhìn thẳng người đang quanh co. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người chú ý. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt tờ giấy ghi địa điểm trung lập lên bàn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Chỗ mô? Biệt phủ ông Vũ hay phòng VIP nhà bà?",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_lan",
+      "text": "Không chỗ nào hết! Ổng chọn ngay quán trà đá bà Tám.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Quá hay! Ngồi ngoài ngõ, có cả xóm đứng làm chứng.",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "ba_lan",
-      "text": "Ông Quân đề xuất vùng trung lập là quán trà đá Bà Tám. Mọi cuộc thương lượng phải có biên bản và người dân chứng kiến.",
+      "character_id": "ba_tam",
+      "text": "Ghế đủ ngồi, chỉ sợ cái tôi hai ổng lọt không qua cửa.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "đứng giữa cầu, giơ tay yêu cầu hai bên dừng tranh cãi",
       "beat": null,
-      "reactions": {
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "chi_dau": "nhướng mày, siết bàn tay. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "cau_vang": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "cau_noi_huong_tra_hong_lu",
-        "location_name": "Cây Cầu Nối Hương Trà – Hồng Lư",
-        "scene_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
-        "angle_asset": "assets/scenes/cau_noi_huong_tra_hong_lu/medium.png",
-        "background": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_lan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng giữa cầu, giơ tay yêu cầu hai bên dừng tranh cãi"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng giữa cầu, giơ tay yêu cầu hai bên dừng tranh cãi. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "ba_tam",
-      "text": "Quán trà đá nhỏ thôi, nhưng ghế đủ cho hai ông ngồi. Chỉ sợ cái tôi của hai ông không lọt qua cửa.",
+      "character_id": "cau_vang",
+      "text": "Để tui làm trọng tài! Công canh bàn hai ly trà đá.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đưa danh sách phản ánh của dân cho hai đại diện",
       "beat": null,
-      "reactions": {
-        "chi_dau": "nhướng mày, siết bàn tay. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "ba_lan": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-      },
-      "shot": {
-        "location_id": "cau_noi_huong_tra_hong_lu",
-        "location_name": "Cây Cầu Nối Hương Trà – Hồng Lư",
-        "scene_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
-        "angle_asset": "assets/scenes/cau_noi_huong_tra_hong_lu/medium.png",
-        "background": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa danh sách phản ánh của dân cho hai đại diện"
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa danh sách phản ánh của dân cho hai đại diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Trọng tài chi mày? Nợ cũ chưa trả mà đòi uống ké rứa?",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "ba_tam",
-      "text": "Hai phe tạm dừng đối đầu. Quán trà đá Vườn Cừa được chọn làm vùng trung lập cho cuộc đàm phán.",
+      "character_id": "ba_lan",
+      "text": "Chốt tối nay nghen. Tui nhắc ông Quân mang tiền trả trà.",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "chỉ vào xe cứu thương đang phải đi vòng",
       "beat": null,
-      "reactions": {
-        "chi_dau": "reacts to the closing beat of Dân Hai Làng Đồng Loạt Ra Cầu Đòi Mở Đường",
-        "ba_lan": "reacts to the closing beat of Dân Hai Làng Đồng Loạt Ra Cầu Đòi Mở Đường",
-        "cau_vang": "reacts to the closing beat of Dân Hai Làng Đồng Loạt Ra Cầu Đòi Mở Đường"
-      },
-      "shot": {
-        "location_id": "cau_noi_huong_tra_hong_lu",
-        "location_name": "Cây Cầu Nối Hương Trà – Hồng Lư",
-        "scene_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
-        "angle_asset": "assets/scenes/cau_noi_huong_tra_hong_lu/medium.png",
-        "background": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ vào xe cứu thương đang phải đi vòng"
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Dân Hai Làng Đồng Loạt Ra Cầu Đòi Mở Đường"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Dân Hai Làng Đồng Loạt Ra Cầu Đòi Mở Đường"
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Dân Hai Làng Đồng Loạt Ra Cầu Đòi Mở Đường"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào xe cứu thương đang phải đi vòng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Nhắc luôn vụ dọn bụi, không thì mai dân ra cầu tiếp!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

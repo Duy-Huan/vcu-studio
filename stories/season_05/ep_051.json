@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "bay_lanh",
-      "text": "Ông xuống khảo sát hay xuống đọc văn mẫu? Tui hỏi đất nhà tui có yên không, đừng trả lời kiểu vừa có vừa không nghen!",
+      "text": "Ông xuống khảo sát hay đọc văn mẫu? Đất tui có yên không?",
       "pause_after_sec": 0.2,
-      "emotion": "blunt",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đặt chổi dựa bàn, kéo ghế ngồi đối diện",
       "beat": null,
@@ -68,168 +68,61 @@
   "banter": [
     {
       "character_id": "ong_cao_quy_hoach",
-      "text": "Chúng tôi định hướng bảo tồn giá trị hiện hữu đồng thời tối ưu hóa không gian phát triển, bảo đảm hài hòa tổng thể.",
-      "pause_after_sec": 0.3,
-      "emotion": "formal",
+      "text": "Chúng tôi vừa bảo tồn hiện hữu, vừa phát triển hài hòa tổng thể.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
       "vocal_fx": null,
-      "action": "mở tập tài liệu, giọng đều đều",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "tam_coi": "nhìn quanh, không tin mình lại phải chờ. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "cau_vang": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "shot": {
-        "location_id": "quan_tra_da_dau_ngo",
-        "location_name": "Quán Trà Đá Đầu Ngõ",
-        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
-        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
-        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_cao_quy_hoach",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "mở tập tài liệu, giọng đều đều"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhìn quanh, không tin mình lại phải chờ. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: mở tập tài liệu, giọng đều đều. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "bay_lanh",
-      "text": "Dịch ra là giữ cái tên làng, còn đất thì tính sau. Đúng không? Tui nói tiếng Quảng cho nhanh, khỏi cần sơ đồ!",
-      "pause_after_sec": 0.3,
-      "emotion": "sarcastic",
+      "text": "Dịch tiếng Quảng là giữ tên làng, còn đất tính sau. Đúng không?",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
       "vocal_fx": null,
-      "action": "nhấp trà, không rời mắt khỏi ông Cáo",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "ong_cao_quy_hoach": "cười mỏng, khép tập hồ sơ lại. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân.",
-        "tam_coi": "siết tờ đơn, vẻ sốt ruột tăng lên. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin."
-      },
-      "shot": {
-        "location_id": "quan_tra_da_dau_ngo",
-        "location_name": "Quán Trà Đá Đầu Ngõ",
-        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
-        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
-        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhấp trà, không rời mắt khỏi ông Cáo"
-          },
-          {
-            "character_id": "ong_cao_quy_hoach",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "cười mỏng, khép tập hồ sơ lại. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "siết tờ đơn, vẻ sốt ruột tăng lên. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhấp trà, không rời mắt khỏi ông Cáo. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "tam_coi",
-      "text": "Tui chỉ cần biết nhà trọ có nằm trong diện phải dời không. Nếu có thì báo sớm, tui còn kiếm chỗ, chớ đừng để đồ đạc chất lên xe mới nói.",
+      "text": "Tui chỉ hỏi nhà trọ có dời không. Báo sớm để tui dọn.",
       "pause_after_sec": 0.3,
-      "emotion": "worried",
+      "emotion": "sad",
       "vocal_fx": null,
-      "action": "đặt chìa khóa nhà trọ lên bàn",
+      "action": "mở tập tài liệu, giọng đều đều",
       "beat": null,
-      "reactions": {
-        "ong_cao_quy_hoach": "gật đầu xã giao nhưng ánh mắt lảng sang bên. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "bay_lanh": "khoanh tay, quan sát với vẻ sốt ruột. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "quan_tra_da_dau_ngo",
-        "location_name": "Quán Trà Đá Đầu Ngõ",
-        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
-        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
-        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tam_coi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt chìa khóa nhà trọ lên bàn"
-          },
-          {
-            "character_id": "ong_cao_quy_hoach",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật đầu xã giao nhưng ánh mắt lảng sang bên. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, quan sát với vẻ sốt ruột. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt chìa khóa nhà trọ lên bàn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "ong_cao_quy_hoach",
-      "text": "Chưa có phương án cuối cùng nên không thể khẳng định có hay không. Mọi ý kiến đều được ghi nhận và xem xét trên tinh thần cầu thị.",
+      "text": "Chưa có phương án cuối. Tui ghi nhận trên tinh thần cầu thị.",
       "pause_after_sec": 0.3,
-      "emotion": "evasive",
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "nhấp trà, không rời mắt khỏi ông Cáo",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Dân hỏi chỗ ở, ông đáp tinh thần. Chuyển hộ khẩu vô đó hả?",
+      "pause_after_sec": 0.3,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "đặt chìa khóa nhà trọ lên bàn",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "ong_cao_quy_hoach",
+      "text": "Khụ... khụ! Trà nóng quá. Bà con đừng suy diễn lời tui nói rứa.",
+      "pause_after_sec": 0.3,
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "lật trang giấy không có nội dung",
       "beat": null,
@@ -280,9 +173,9 @@
     },
     {
       "character_id": "cau_vang",
-      "text": "Rứa tui hỏi cái ghế nhựa đỏ có nằm trong diện quy hoạch không? Nó gãy một lần rồi, đừng bắt nó di dời thêm lần nữa!",
+      "text": "Rứa cái ghế nhựa đỏ của tui có dính quy hoạch không ông?",
       "pause_after_sec": 0.3,
-      "emotion": "comic",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "ngồi xuống ghế, ghế kêu rắc",
       "beat": null,
@@ -332,65 +225,33 @@
       }
     },
     {
-      "character_id": "bay_lanh",
-      "text": "Ông nghe chưa, dân hỏi chỗ ở, ông trả lời tinh thần. Tinh thần mà có địa chỉ thì tui xin chuyển hộ khẩu qua đó ở!",
+      "character_id": "cau_vang",
+      "text": "Nó gãy một lần rồi, đừng bắt nó di dời thêm lần nữa nghen!",
       "pause_after_sec": 0.3,
-      "emotion": "mocking",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "chỉ vào tập tài liệu",
       "beat": null,
-      "reactions": {
-        "ong_cao_quy_hoach": "cười mỏng, khép tập hồ sơ lại. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "tam_coi": "siết tờ đơn, vẻ sốt ruột tăng lên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "quan_tra_da_dau_ngo",
-        "location_name": "Quán Trà Đá Đầu Ngõ",
-        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
-        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
-        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ vào tập tài liệu"
-          },
-          {
-            "character_id": "ong_cao_quy_hoach",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "cười mỏng, khép tập hồ sơ lại. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "siết tờ đơn, vẻ sốt ruột tăng lên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào tập tài liệu. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "tam_coi",
+      "text": "Hỏi nhà trọ, hàng rào cứ cười. Biết đường mô mà tính?",
+      "pause_after_sec": 0.4,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "ong_cao_quy_hoach",
-      "text": "Tôi nghĩ chúng ta nên kết thúc buổi khảo sát tại đây để tránh hiểu nhầm các thông tin chưa chính thức.",
+      "text": "Thôi kết thúc khảo sát tại đây. Nói nữa lại hiểu nhầm thông tin.",
       "pause_after_sec": 0.3,
-      "emotion": "uneasy",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "gấp tài liệu vội vàng",
       "beat": null,
@@ -441,9 +302,9 @@
     },
     {
       "character_id": "cau_vang",
-      "text": "Khỏi tiễn. Đường làng có ổ gà, ông đi chậm thôi, kẻo rớt mất mấy chữ hài hòa trên xe!",
+      "text": "Khỏi tiễn! Đường nhiều ổ gà, đi chậm kẻo rớt chữ hài hòa!",
       "pause_after_sec": 0.3,
-      "emotion": "teasing",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "vẫy tay khi ông Cáo đứng dậy",
       "beat": null,
@@ -491,14 +352,25 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Miếng phô mai miễn phí chỉ nằm trên bẫy chuột thôi nha mấy cậu!",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "ong_cao_quy_hoach",
-      "text": "Về báo Cậu Vũ, dân chưa hiểu dự án. Muốn họ ủng hộ thì phải tạo dư luận trước, chứ cứ nói thẳng là hỏng việc.",
+      "text": "Về báo Cậu Vũ, dân chưa chịu nghe. Nói thẳng kiểu ni hỏng việc.",
       "pause_after_sec": 0.3,
-      "emotion": "calculating",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "gọi điện khi vừa ra khỏi quán",
       "beat": null,
@@ -546,6 +418,17 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "ong_cao_quy_hoach",
+      "text": "Phải tạo dư luận trước, cho dân quen tai rồi hẵng công bố.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "meo_muop",
-      "text": "Chèn ơi! Hồ cá koi với nhà chòi Cậu Vũ đẹp banh nóc Phố Biển luôn hỉ!",
+      "text": "Trời ơi, hồ cá koi Cậu Vũ đẹp ăn đứt Phố Biển luôn hỉ!",
       "pause_after_sec": 0.3,
-      "emotion": "excited",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "leans eagerly over the carved wooden gazebo railing gazing wide-eyed at shimmering koi fish and seafood platters",
       "beat": null,
@@ -68,115 +68,51 @@
   "banter": [
     {
       "character_id": "den_dat_dai",
-      "text": "Thấy chưa Cu Tí! Đi theo Cậu Vũ là lên tầm hệ sinh thái du lịch ngay, ở xưởng hàn hoài tới đời mô mới có hồ cá koi rứa!",
-      "pause_after_sec": 0.3,
+      "text": "Thấy chưa Cu Tí? Ở xưởng hàn tới đời mô mới có hồ ni!",
+      "pause_after_sec": 0.4,
       "emotion": "smug",
       "vocal_fx": null,
-      "action": "claps Cu Ti's shoulder boastfully while sweeping his arm across the luxurious garden villa",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "cu_ti": "keeps his posture calm squinting thoughtfully at the high concrete walls surrounding the villa",
-        "meo_muop": "munches grilled shrimp nodding wildly at every word Den says",
-        "cau_vu": "smiles subtly enjoying how easily Den sells his vision for him"
-      },
-      "shot": {
-        "location_id": "biet_phu_cau_vu",
-        "location_name": "Biệt Phủ Vườn Cậu Vũ",
-        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
-        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
-        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
-        "framing": "medium, ưu tiên người nói và phản ứng",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; nhân vật phản ứng bố trí lệch hai bên hoặc hậu cảnh theo subjects. Giữ các chi tiết nhận diện của scene master trong khung.",
-        "subjects": [
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "claps Cu Ti's shoulder boastfully while sweeping his arm across the luxurious garden villa"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "keeps his posture calm squinting thoughtfully at the high concrete walls surrounding the villa"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải hoặc hậu cảnh, không che người nói",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "munches grilled shrimp nodding wildly at every word Den says"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải hoặc hậu cảnh, không che người nói",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "smiles subtly enjoying how easily Den sells his vision for him"
-          }
-        ],
-        "focus": "Chỉ thể hiện action của người phát thoại và reactions đã ghi cho từng nhân vật; không thêm tình tiết hoặc đạo cụ.",
-        "continuity": "Giữ trục nhìn, hướng di chuyển và vị trí tương đối giữa các shot liên tiếp. Dùng đúng angle asset thuộc location bible.",
-        "asset_constraints": "Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Chỉ dùng asset và set dressing đã có trong location bible/prop đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Đẹp thiệt, mà tui quen mùi sắt hàn rồi. Ngồi đây thấy cứ sao sao.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "cau_vu",
-      "text": "Vũ về quê là muốn kéo anh em cùng lên! Mấy đứa phụ Vũ lo khâu đón khách với kết nối đất rìa làng, lợi nhuận chia đều, khỏi lo chuyện ăn ở nghen!",
+      "text": "Vũ về quê là muốn kéo anh em lên. Khỏi lo ăn ở nghen!",
+      "pause_after_sec": 0.3,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "claps Cu Ti's shoulder boastfully while sweeping his arm across the luxurious garden villa",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Cậu Vũ giao việc chi tui cũng nhận! Miễn tối nào cũng có hải sản.",
       "pause_after_sec": 0.35,
       "emotion": "happy",
       "vocal_fx": null,
       "action": "gestures generously toward the banquet table letting his chunky gold watch catch the warm lantern light",
       "beat": null,
-      "reactions": {
-        "meo_muop": "almost drops his shrimp shouting silent cheers in his head",
-        "den_dat_dai": "raises his glass ready to toast immediately",
-        "cu_ti": "sets his teacup down firmly looking straight into Cau Vu's eyes"
-      },
-      "shot": {
-        "location_id": "biet_phu_cau_vu",
-        "location_name": "Biệt Phủ Vườn Cậu Vũ",
-        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
-        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
-        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
-        "framing": "medium, ưu tiên người nói và phản ứng",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; nhân vật phản ứng bố trí lệch hai bên hoặc hậu cảnh theo subjects. Giữ các chi tiết nhận diện của scene master trong khung.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gestures generously toward the banquet table letting his chunky gold watch catch the warm lantern light"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "almost drops his shrimp shouting silent cheers in his head"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch phải hoặc hậu cảnh, không che người nói",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "raises his glass ready to toast immediately"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải hoặc hậu cảnh, không che người nói",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "sets his teacup down firmly looking straight into Cau Vu's eyes"
-          }
-        ],
-        "focus": "Chỉ thể hiện action của người phát thoại và reactions đã ghi cho từng nhân vật; không thêm tình tiết hoặc đạo cụ.",
-        "continuity": "Giữ trục nhìn, hướng di chuyển và vị trí tương đối giữa các shot liên tiếp. Dùng đúng angle asset thuộc location bible.",
-        "asset_constraints": "Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Chỉ dùng asset và set dressing đã có trong location bible/prop đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "cu_ti",
-      "text": "Khoan anh Vũ! Tui thợ hàn quê mùa hỏi thiệt: chưa bán được vé du lịch mô mà răng anh xây biệt phủ, đãi tiệc lớn rứa? Tiền từ đâu ra hỉ?",
+      "character_id": "cau_vu",
+      "text": "Mấy đứa phụ Vũ đón khách, kết nối đất rìa làng. Lợi nhuận chia đều!",
       "pause_after_sec": 0.4,
-      "emotion": "thinking",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "leans forward resting sturdy forearms on the wooden table asking the blunt question without blinking",
       "beat": {
@@ -184,109 +120,45 @@
         "seconds": 3,
         "angle": "low_angle"
       },
-      "reactions": {
-        "cau_vu": "chuckles smoothly tapping his agarwood beads to deflect the sharp question",
-        "den_dat_dai": "nudges Cu Ti awkwardly whispering him not to ruin the fancy dinner",
-        "meo_muop": "gulps nervously glancing back and forth between Cu Ti and Cau Vu"
-      },
-      "shot": {
-        "location_id": "biet_phu_cau_vu",
-        "location_name": "Biệt Phủ Vườn Cậu Vũ",
-        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
-        "angle_asset": "assets/scenes/biet_phu_cau_vu/low_angle.png",
-        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
-        "framing": "medium-wide, bao quát hành động và phản ứng",
-        "camera_angle": "low_angle",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; nhân vật phản ứng bố trí lệch hai bên hoặc hậu cảnh theo subjects. Giữ các chi tiết nhận diện của scene master trong khung.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "leans forward resting sturdy forearms on the wooden table asking the blunt question without blinking"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chuckles smoothly tapping his agarwood beads to deflect the sharp question"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch phải hoặc hậu cảnh, không che người nói",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nudges Cu Ti awkwardly whispering him not to ruin the fancy dinner"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải hoặc hậu cảnh, không che người nói",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gulps nervously glancing back and forth between Cu Ti and Cau Vu"
-          }
-        ],
-        "focus": "Bám đúng beat: Silence ripples across the koi pond gazebo; Den freezes mid-toast, Meo Muop stops chewing, and Cau Vu's eyes narrow for a fraction of a second before he lets out a smooth, cultured chuckle. Không thêm hành động ngoài dữ liệu nguồn.",
-        "continuity": "Giữ trục nhìn, hướng di chuyển và vị trí tương đối giữa các shot liên tiếp. Dùng đúng angle asset thuộc location bible.",
-        "asset_constraints": "Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Chỉ dùng asset và set dressing đã có trong location bible/prop đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "cau_vu",
-      "text": "Khỉ gió, chú Tí thật thà quá! Kinh doanh lớn là bán niềm tin trước, thu bạc sau — tiền nằm ở tầm nhìn chứ ai đếm từng đồng lẻ!",
+      "character_id": "cu_ti",
+      "text": "Khoan anh Vũ! Chưa bán vé mô mà răng anh xây biệt phủ lớn rứa?",
       "pause_after_sec": 0.35,
-      "emotion": "smug",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "raises his glass smoothly with effortless polish dodging every specific detail about his funding",
       "beat": null,
-      "reactions": {
-        "cu_ti": "nods slowly unconvinced and quietly stands up to leave",
-        "den_dat_dai": "applauds Cau Vu's grand philosophy completely hooked",
-        "meo_muop": "reaches for another prawn grinning happily"
-      },
-      "shot": {
-        "location_id": "biet_phu_cau_vu",
-        "location_name": "Biệt Phủ Vườn Cậu Vũ",
-        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
-        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
-        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
-        "framing": "medium, ưu tiên người nói và phản ứng",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; nhân vật phản ứng bố trí lệch hai bên hoặc hậu cảnh theo subjects. Giữ các chi tiết nhận diện của scene master trong khung.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "raises his glass smoothly with effortless polish dodging every specific detail about his funding"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nods slowly unconvinced and quietly stands up to leave"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch phải hoặc hậu cảnh, không che người nói",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "applauds Cau Vu's grand philosophy completely hooked"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải hoặc hậu cảnh, không che người nói",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reaches for another prawn grinning happily"
-          }
-        ],
-        "focus": "Chỉ thể hiện action của người phát thoại và reactions đã ghi cho từng nhân vật; không thêm tình tiết hoặc đạo cụ.",
-        "continuity": "Giữ trục nhìn, hướng di chuyển và vị trí tương đối giữa các shot liên tiếp. Dùng đúng angle asset thuộc location bible.",
-        "asset_constraints": "Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Chỉ dùng asset và set dressing đã có trong location bible/prop đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Hỏi kỳ cha! Đại gia tiền nằm ở tầm nhìn, ai đếm đồng lẻ.",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Tí thật thà quá! Làm lớn là bán niềm tin trước, thu bạc sau.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "cu_ti",
-      "text": "Cảm ơn anh Vũ bữa cơm, tui xin về xưởng trước! Ao koi sóng gợn lung linh, rượu ngon rót sẵn, chữ tình đong đưa. Kẻ say tưởng mộng thành vua, người tỉnh ngó kỹ: tiệc chưa tính tiền!",
+      "text": "Cảm ơn bữa cơm anh Vũ. Tiệc ni chưa tính tiền, tui về trước.",
       "pause_after_sec": 0.6,
       "emotion": "normal",
       "vocal_fx": null,
@@ -337,14 +209,36 @@
         "continuity": "Giữ trục nhìn, hướng di chuyển và vị trí tương đối giữa các shot liên tiếp. Dùng đúng angle asset thuộc location bible.",
         "asset_constraints": "Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Chỉ dùng asset và set dressing đã có trong location bible/prop đã duyệt."
       }
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Ủa về chi sớm rứa Tí? Tôm hùm ngoài kia còn nguyên dĩa kìa!",
+      "pause_after_sec": 0.4,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Tôm ngon mà ăn xong mang nợ ân tình, tui nuốt không vô đâu.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "den_dat_dai",
-      "text": "Anh Vũ kệ nó đi! Mai em xin nghỉ phụ xưởng Cu Tí mấy bữa, qua chạy việc vặt cho anh Vũ đổi đời luôn nghen!",
+      "text": "Kệ nó anh Vũ! Mai em nghỉ xưởng, qua phụ anh đổi đời nghen!",
       "pause_after_sec": 0.6,
-      "emotion": "excited",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "springs up enthusiastically bowing to Cau Vu with a bright, eager grin",
       "beat": null,
@@ -393,6 +287,17 @@
         "continuity": "Giữ trục nhìn, hướng di chuyển và vị trí tương đối giữa các shot liên tiếp. Dùng đúng angle asset thuộc location bible.",
         "asset_constraints": "Không tự tạo kiến trúc, thời tiết, biển hiệu, phương tiện hoặc đạo cụ mới. Chỉ dùng asset và set dressing đã có trong location bible/prop đã duyệt."
       }
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Đen sáng mắt đó! Cầm áo mới kia mặc, mai mình ra mắt xóm.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

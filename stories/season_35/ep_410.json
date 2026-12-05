@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "be_bi",
-      "text": "Cầu mới sơn xong rồi. Mẹ ơi, từ đây con đi học qua Hồng Lư không phải vòng xuống bến đò nữa!",
+      "text": "Cầu sơn xong rồi! Mai con đi học khỏi vòng xuống bến đò!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "chạy chậm trên cầu, chỉ tay về phía lối đi bộ",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "meo_munchkin",
-      "text": "Đi chậm thôi con. Cầu mới thì mới, nhưng phải nhìn xe và đi đúng phần đường dành cho người đi bộ.",
+      "text": "Đi đúng làn đi Bi. Cháu đang quay bốn ca nét căng nha!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "nắm tay con, nhắc nhìn hai bên trước khi qua đường",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "cu_ti",
-      "text": "Ngày trước hai bên còn tranh nhau từng mét. Chừ cây cầu nối được đường, quan trọng là người lớn có giữ được lời đã hứa không.",
+      "text": "Xưa giành từng mét. Chừ cầu nối rồi, mong người lớn giữ lời.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "đứng cạnh lan can, nhìn về hai đầu cầu",
       "beat": null,
@@ -174,118 +176,19 @@
     },
     {
       "character_id": "be_na",
-      "text": "Ba với mẹ làm ở xưởng và kho hàng, tụi con chỉ mong con đường an toàn, sáng đèn và không bị ai dựng rào chặn nữa.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đặt tay lên vai con, nhìn với vẻ tự hào",
-      "beat": null,
-      "reactions": {
-        "be_bi": "giơ điện thoại chụp lại bảng giá và vạch sơn",
-        "meo_munchkin": "chỉ vào đoạn vạch sơn bị mờ, trao đổi với bạn",
-        "cu_ti": "đứng cạnh lan can, nhìn xuống mặt cầu và kiểm tra mối nối"
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "cau_noi_huong_tra_hong_lu",
-        "location_name": "Cây Cầu Nối Hương Trà – Hồng Lư",
-        "scene_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
-        "angle_asset": "assets/scenes/cau_noi_huong_tra_hong_lu/side_left.png",
-        "background": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt tay lên vai con, nhìn với vẻ tự hào"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giơ điện thoại chụp lại bảng giá và vạch sơn"
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chỉ vào đoạn vạch sơn bị mờ, trao đổi với bạn"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đứng cạnh lan can, nhìn xuống mặt cầu và kiểm tra mối nối"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt tay lên vai con, nhìn với vẻ tự hào. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "be_bi",
-      "text": "Con với Bé Bi thử đi hết cây cầu, ghi lại chỗ nào thiếu đèn, lan can hay vạch sang đường nhé. Đừng chỉ quay clip đẹp.",
+      "text": "Hai đứa đi coi chỗ mô thiếu đèn, vạch mờ thì ghi lại.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "chỉ vào đoạn vạch sơn đã mờ trên mặt cầu",
       "beat": null,
-      "reactions": {
-        "meo_munchkin": "chỉ vào đoạn vạch sơn bị mờ, trao đổi với bạn",
-        "cu_ti": "đứng cạnh lan can, nhìn xuống mặt cầu và kiểm tra mối nối",
-        "be_na": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-      },
-      "shot": {
-        "location_id": "cau_noi_huong_tra_hong_lu",
-        "location_name": "Cây Cầu Nối Hương Trà – Hồng Lư",
-        "scene_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
-        "angle_asset": "assets/scenes/cau_noi_huong_tra_hong_lu/medium.png",
-        "background": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ vào đoạn vạch sơn đã mờ trên mặt cầu"
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chỉ vào đoạn vạch sơn bị mờ, trao đổi với bạn"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đứng cạnh lan can, nhìn xuống mặt cầu và kiểm tra mối nối"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào đoạn vạch sơn đã mờ trên mặt cầu. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "meo_munchkin",
-      "text": "Con sẽ ghi từng chỗ. Munchkin nói có đoạn vạch sơn bị mờ, xe máy hay lấn qua.",
+      "text": "Khúc giữa vạch sơn mờ căm. Xe máy cứ chạy lấn qua hoài.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "mở điện thoại ghi chú từng vị trí cần sửa",
       "beat": null,
@@ -335,171 +238,75 @@
       }
     },
     {
-      "character_id": "cu_ti",
-      "text": "Ghi lại rồi gửi đúng nơi tiếp nhận. Đừng đăng mỗi tấm hình than thở rồi không ai biết phải sửa chỗ nào.",
+      "character_id": "be_bi",
+      "text": "Ủa sao mới sơn đã mờ? Tụi con quay lại hỏi cho ra lẽ!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "đưa danh sách phản ánh cho người phụ trách",
       "beat": null,
-      "reactions": {
-        "be_bi": "giơ điện thoại chụp lại bảng giá và vạch sơn",
-        "meo_munchkin": "chỉ vào đoạn vạch sơn bị mờ, trao đổi với bạn",
-        "be_na": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-      },
-      "shot": {
-        "location_id": "cau_noi_huong_tra_hong_lu",
-        "location_name": "Cây Cầu Nối Hương Trà – Hồng Lư",
-        "scene_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
-        "angle_asset": "assets/scenes/cau_noi_huong_tra_hong_lu/medium.png",
-        "background": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa danh sách phản ánh cho người phụ trách"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giơ điện thoại chụp lại bảng giá và vạch sơn"
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chỉ vào đoạn vạch sơn bị mờ, trao đổi với bạn"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa danh sách phản ánh cho người phụ trách. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "be_na",
-      "text": "Con làm bảng theo dõi luôn: ngày gửi, đơn vị nhận, hạn phản hồi. Lần này người lớn phải làm gương cho tụi con.",
+      "character_id": "cu_ti",
+      "text": "Ghi rồi gửi đúng chỗ sửa. Đừng đăng than suông rồi chẳng ai làm.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "vẽ bảng theo dõi lên cuốn sổ nhỏ",
       "beat": null,
-      "reactions": {
-        "be_bi": "giơ điện thoại chụp lại bảng giá và vạch sơn",
-        "meo_munchkin": "chỉ vào đoạn vạch sơn bị mờ, trao đổi với bạn",
-        "cu_ti": "đứng cạnh lan can, nhìn xuống mặt cầu và kiểm tra mối nối"
-      },
-      "shot": {
-        "location_id": "cau_noi_huong_tra_hong_lu",
-        "location_name": "Cây Cầu Nối Hương Trà – Hồng Lư",
-        "scene_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
-        "angle_asset": "assets/scenes/cau_noi_huong_tra_hong_lu/medium.png",
-        "background": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "vẽ bảng theo dõi lên cuốn sổ nhỏ"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giơ điện thoại chụp lại bảng giá và vạch sơn"
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chỉ vào đoạn vạch sơn bị mờ, trao đổi với bạn"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đứng cạnh lan can, nhìn xuống mặt cầu và kiểm tra mối nối"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: vẽ bảng theo dõi lên cuốn sổ nhỏ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_munchkin",
+      "text": "Cháu lập bảng theo dõi luôn: ngày gửi, chỗ nhận, hạn sửa rõ ràng.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_na",
+      "text": "Tụi nhỏ làm kỹ hơn người lớn! Kiểu ni mấy chú hết đường né.",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_bi",
+      "text": "Con rủ bạn bên Hồng Lư lập nhóm canh an toàn cầu luôn.",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "be_bi",
-      "text": "Hai đứa nhỏ lập nhóm theo dõi an toàn cây cầu, rủ cả bạn học hai bên cùng tham gia.",
+      "character_id": "cu_ti",
+      "text": "Rứa là tụi nhỏ nắm tay nhau thiệt rồi. Giữ cái tính thẳng ni.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "rủ các bạn hai bên cầu cùng chụp ảnh hiện trạng",
       "beat": null,
-      "reactions": {
-        "meo_munchkin": "chỉ vào đoạn vạch sơn bị mờ, trao đổi với bạn",
-        "cu_ti": "đứng cạnh lan can, nhìn xuống mặt cầu và kiểm tra mối nối",
-        "be_na": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-      },
-      "shot": {
-        "location_id": "cau_noi_huong_tra_hong_lu",
-        "location_name": "Cây Cầu Nối Hương Trà – Hồng Lư",
-        "scene_master": "assets/scenes/cau_noi_huong_tra_hong_lu.png",
-        "angle_asset": "assets/scenes/cau_noi_huong_tra_hong_lu/medium.png",
-        "background": "Cây cầu bê tông cũ bắc qua nhánh sông nối hai khối phố lúc hoàng hôn: đèn đường nhấp nháy, sương chiều bảng lảng đầy kịch tính. Nơi diễn ra các cuộc đàm phán bí mật giữa Ông Quân và Cậu Vũ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "rủ các bạn hai bên cầu cùng chụp ảnh hiện trạng"
-          },
-          {
-            "character_id": "meo_munchkin",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chỉ vào đoạn vạch sơn bị mờ, trao đổi với bạn"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đứng cạnh lan can, nhìn xuống mặt cầu và kiểm tra mối nối"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: rủ các bạn hai bên cầu cùng chụp ảnh hiện trạng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "meo_munchkin",
-      "text": "Tốt. Mai mốt tụi nhỏ hỏi tiến độ, người lớn đừng trả lời kiểu 'đang nghiên cứu' nữa nghen.",
+      "text": "Mai mốt hỏi tiến độ, người lớn cấm trả lời đang nghiên cứu nghen!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đánh dấu các điểm thiếu đèn trên bản đồ",
       "beat": null,
@@ -547,14 +354,25 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "be_na",
+      "text": "Ai nói câu đó, cháu giơ máy quay là cứng họng liền!",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "be_bi",
-      "text": "Sáng mai thông xe chính thức. Anh Ba Shiper đã xin được chuyến giao hàng đầu tiên qua cây cầu mới.",
+      "text": "Sáng mai thông xe chính thức. Anh Ba Shiper xin chạy chuyến đầu tiên qua cầu!",
       "pause_after_sec": 0.3,
-      "emotion": "warm",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "nhìn về phía đầu cầu khi đoàn xe chuẩn bị thông tuyến",
       "beat": null,

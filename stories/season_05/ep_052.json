@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "ong_trau_mong",
-      "text": "Đây là báo cáo ngân sách tổng hợp, năm mươi trang, có biểu đồ, có chỉ số, có đánh giá tác động. Bà con xem cho rõ thành quả!",
+      "text": "Báo cáo ngân sách năm chục trang, đủ biểu đồ, chỉ số!",
       "pause_after_sec": 0.2,
-      "emotion": "proud",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đặt tập báo cáo dày lên bàn đình, chỉnh lại kính",
       "beat": null,
@@ -68,168 +68,61 @@
   "banter": [
     {
       "character_id": "ba_tam",
-      "text": "Tui không cần năm chục trang. Cậu Vàng nợ mười lăm nghìn, Mèo Mướp nợ năm nghìn, quỹ vệ sinh còn thiếu ba hộ. Từng đồng tui nhớ hết.",
-      "pause_after_sec": 0.3,
-      "emotion": "matter_of_fact",
+      "text": "Khỏi cần năm chục trang. Cậu Vàng nợ mười lăm nghìn, Mướp năm nghìn.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
       "vocal_fx": null,
-      "action": "mở cuốn sổ rách gáy, chỉ từng dòng",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "ong_trau_mong": "giữ tập báo cáo, vẻ sốt ruột lộ rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cau_vang": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "meo_muop": "khoanh tay, giữ vẻ tỉnh bơ. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/medium.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "mở cuốn sổ rách gáy, chỉ từng dòng"
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ tập báo cáo, vẻ sốt ruột lộ rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ vẻ tỉnh bơ. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: mở cuốn sổ rách gáy, chỉ từng dòng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Quỹ vệ sinh thiếu ba hộ. Không cần máy tính, tui nhớ từng đồng.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "meo_muop",
-      "text": "Bà Tám nhớ cả tiền tui thiếu từ tháng trước mà không nhớ giảm giá ly trà cho khách quen hả? Dữ liệu này hơi bất lợi cho người dùng!",
+      "text": "Bà nhớ nợ tháng trước mà không nhớ giảm giá trà khách quen hả?",
       "pause_after_sec": 0.3,
-      "emotion": "sheepish",
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "ngó nghiêng cuốn sổ, cười trừ",
+      "action": "mở cuốn sổ rách gáy, chỉ từng dòng",
       "beat": null,
-      "reactions": {
-        "ba_tam": "gõ đầu bút lên mép sổ, chờ nói hết. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "ong_trau_mong": "nhíu mày, đếm nhẩm trên đầu ngón tay. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/medium.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ngó nghiêng cuốn sổ, cười trừ"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gõ đầu bút lên mép sổ, chờ nói hết. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhíu mày, đếm nhẩm trên đầu ngón tay. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ngó nghiêng cuốn sổ, cười trừ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "ong_trau_mong",
-      "text": "Báo cáo của tôi có chỉ tiêu tăng trưởng, tỷ lệ giải ngân và hiệu quả sử dụng vốn. Không thể so với một cuốn sổ ghi nợ cá nhân.",
+      "text": "Đây là hiệu quả giải ngân vốn. Đừng so với cuốn sổ ghi nợ!",
       "pause_after_sec": 0.3,
-      "emotion": "defensive",
+      "emotion": "angry",
       "vocal_fx": null,
-      "action": "gõ lên biểu đồ tròn",
+      "action": "ngó nghiêng cuốn sổ, cười trừ",
       "beat": null,
-      "reactions": {
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/medium.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gõ lên biểu đồ tròn"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gõ lên biểu đồ tròn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "cau_vang",
-      "text": "Rứa ngân sách có nhớ tui nợ bà Tám không? Nếu nhớ thì trích dự phòng trả giùm tui, tui xin ghi nhận thành tích!",
+      "text": "Rứa ngân sách nhớ tui nợ bà Tám không? Trích dự phòng trả giùm!",
       "pause_after_sec": 0.3,
-      "emotion": "cheeky",
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "gõ lên biểu đồ tròn",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Trả xong tui vỗ tay liền. Ghế nhựa kêu rắc kệ nó!",
+      "pause_after_sec": 0.3,
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "ngả lưng lên ghế nhựa đỏ, ghế kêu rắc",
       "beat": null,
@@ -280,9 +173,9 @@
     },
     {
       "character_id": "ba_tam",
-      "text": "Báo cáo đẹp mà tiền chưa về thì giống tô mì Quảng chụp hình đẹp nhưng mở ra không có thịt. Dân ăn bằng bụng chớ không ăn bằng biểu đồ!",
+      "text": "Báo cáo đẹp mà tiền chưa về thì y tô mì Quảng không thịt.",
       "pause_after_sec": 0.3,
-      "emotion": "blunt",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đóng sổ, nhìn thẳng Ông Trâu",
       "beat": null,
@@ -332,65 +225,33 @@
       }
     },
     {
-      "character_id": "ong_trau_mong",
-      "text": "Tôi sẽ ghi nhận ý kiến và rà soát số liệu. Nhưng đề nghị bà con không suy diễn từ vài khoản nhỏ để đánh giá toàn bộ bức tranh.",
+      "character_id": "ba_tam",
+      "text": "Dân ăn bằng bụng, chớ có ai nhai biểu đồ mà no mô!",
       "pause_after_sec": 0.3,
-      "emotion": "stiff",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "ôm tập báo cáo sát ngực",
       "beat": null,
-      "reactions": {
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/medium.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ôm tập báo cáo sát ngực"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ôm tập báo cáo sát ngực. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "ong_trau_mong",
+      "text": "Để tui rà lại. Đừng lấy vài khoản nhỏ chê cả bức tranh.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "meo_muop",
-      "text": "Bà Tám, cho tui xin bản sao sổ nợ để học cách quản trị dữ liệu. Nhưng xóa tên tui khỏi bản demo nghen!",
+      "text": "Bà Tám cho tui bản sao sổ nợ học quản lý nghen!",
       "pause_after_sec": 0.3,
-      "emotion": "playful",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "giơ điện thoại chụp lén cuốn sổ",
       "beat": null,
@@ -440,65 +301,33 @@
       }
     },
     {
-      "character_id": "ba_tam",
-      "text": "Muốn học thì trả nợ trước. Dữ liệu có thể sao lưu, còn nợ thì không có nút hoàn tác đâu con!",
+      "character_id": "meo_muop",
+      "text": "Mà nhớ xóa tên tui khỏi trang đầu, lộ ra quê chết.",
       "pause_after_sec": 0.3,
-      "emotion": "dry",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đưa lòng bàn tay ra chờ tiền",
       "beat": null,
-      "reactions": {
-        "ong_trau_mong": "cau mặt rồi cúi xuống rà lại con số. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/medium.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ rõ hành động kết và phản ứng của nhóm",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa lòng bàn tay ra chờ tiền"
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "cau mặt rồi cúi xuống rà lại con số. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa lòng bàn tay ra chờ tiền. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Trả năm nghìn trước đi con. Nợ ở đây không có nút hoàn tác.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "ong_trau_mong",
-      "text": "Tôi phải về chỉnh lại báo cáo. Không ngờ cái sổ rách ở quán trà đá lại có độ chính xác khiến phòng tôi mất ngủ.",
+      "text": "Chắc phải về sửa lại báo cáo năm chục trang ni quá.",
       "pause_after_sec": 0.3,
-      "emotion": "defeated",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "ôm tập giấy đi khỏi sân đình",
       "beat": null,
@@ -546,6 +375,17 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "ong_trau_mong",
+      "text": "Không ngờ cuốn sổ rách quán trà đá lại làm phòng tui mất ngủ.",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

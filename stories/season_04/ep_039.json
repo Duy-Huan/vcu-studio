@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "anh_ba_shiper",
-      "text": "Giao hàng tận trốc nghen! Ba thùng rượu ngoại xịn vô Biệt phủ Cậu Vũ nè Đen ơi!",
+      "text": "Giao hàng tận cửa nghen! Ba thùng rượu ngoại vô Biệt phủ nè Đen.",
       "pause_after_sec": 0.3,
-      "emotion": "normal",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "rolls his delivery motorbike through the villa courtyard carrying a heavy cardboard liquor crate in both paws",
       "beat": null,
@@ -68,62 +68,41 @@
   "banter": [
     {
       "character_id": "den_dat_dai",
-      "text": "Khỉ gió, nói nhỏ nhỏ thôi cha nội Ba! Chiều ni Cậu Vũ có khách quý từ Phố Biển ghé thăm, đặt thùng rượu vô góc tê rồi nhận tiền ship lẹ đi!",
-      "pause_after_sec": 0.3,
-      "emotion": "scared",
+      "text": "Nói nhỏ thôi cha! Chiều ni Cậu Vũ có khách quý Phố Biển.",
+      "pause_after_sec": 0.4,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "grabs the liquor crate hastily trying to steer Anh Ba Shiper away from the hidden parking spot",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "anh_ba_shiper": "cranes his neck curiously spotting the gleaming bumper of an official-looking dark car behind the bamboo",
-        "cau_vu": "hands Anh Ba a generous tip bill with a silky, unhurried smile",
-        "be_bi": "trots right inside the half-open gate raising his phone excitedly"
-      },
-      "shot": {
-        "location_id": "biet_phu_cau_vu",
-        "location_name": "Biệt Phủ Vườn Cậu Vũ",
-        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
-        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
-        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "grabs the liquor crate hastily trying to steer Anh Ba Shiper away from the hidden parking spot"
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "cranes his neck curiously spotting the gleaming bumper of an official-looking dark car behind the bamboo"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "hands Anh Ba a generous tip bill with a silky, unhurried smile"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "trots right inside the half-open gate raising his phone excitedly"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: grabs the liquor crate hastily trying to steer Anh Ba Shiper away from the hidden parking spot. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "anh_ba_shiper",
+      "text": "Khách chi mà tắt đèn cổng, để rượu lén ngoài góc rứa?",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "be_bi",
-      "text": "Ủa chú Vũ ơi! Chiếc xe biển màu xanh đậu trốn sau bụi tre tê đẹp dữ thần luôn, cho con chụp một tấm khoe bạn nghen!",
+      "text": "Ủa chú Vũ ơi! Con tìm mèo, thấy xe biển xanh đậu sau bụi tre.",
+      "pause_after_sec": 0.3,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "grabs the liquor crate hastily trying to steer Anh Ba Shiper away from the hidden parking spot",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "be_bi",
+      "text": "Xe đẹp dữ thần! Con bấm chụp một tấm khoe bạn nghen chú!",
       "pause_after_sec": 0.35,
-      "emotion": "excited",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "snaps a bright flash photo toward the hidden dark sedan behind the bamboo hedge with wide innocent eyes",
       "beat": {
@@ -178,9 +157,9 @@
     },
     {
       "character_id": "cau_vu",
-      "text": "Cháu Bi ngoan quá! Xe bạn cũ của chú từ Phố Biển ghé uống trà thôi mà, chú tặng cháu bịch kẹo ngon, đừng đăng lung tung kẻo chú bạn ngại nghen!",
+      "text": "Khoan... cháu Bi ngoan quá! Xe bạn cũ chú ghé uống trà thôi.",
       "pause_after_sec": 0.35,
-      "emotion": "happy",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "offers Be Bi a shiny imported candy pack gently while guiding him smoothly toward the gate",
       "beat": null,
@@ -230,65 +209,44 @@
       }
     },
     {
-      "character_id": "anh_ba_shiper",
-      "text": "Rứa thôi tui nổ máy chạy đơn tiếp nghen Cậu Vũ! Chèn ơi, bạn cũ mà đậu xe kỹ dữ thần, trốn luôn sau bụi tre mát rười rượi!",
+      "character_id": "cau_vu",
+      "text": "Tặng cháu bịch kẹo ni. Đừng đăng mạng kẻo bạn chú ngại nghen.",
       "pause_after_sec": 0.35,
-      "emotion": "normal",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "hops onto his motorbike flashing a goofy, unintentionally sharp grin as he revs the engine",
       "beat": null,
-      "reactions": {
-        "cau_vu": "smiles thinly waving Anh Ba off with immaculate politeness",
-        "den_dat_dai": "glares after Anh Ba muttering nervously",
-        "be_bi": "waves goodbye jogging happily beside Anh Ba's slow-rolling bike"
-      },
-      "shot": {
-        "location_id": "biet_phu_cau_vu",
-        "location_name": "Biệt Phủ Vườn Cậu Vũ",
-        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
-        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
-        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "hops onto his motorbike flashing a goofy, unintentionally sharp grin as he revs the engine"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "smiles thinly waving Anh Ba off with immaculate politeness"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "glares after Anh Ba muttering nervously"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "waves goodbye jogging happily beside Anh Ba's slow-rolling bike"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: hops onto his motorbike flashing a goofy, unintentionally sharp grin as he revs the engine. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "be_bi",
+      "text": "Ủa sao bạn chú đậu xe trốn kỹ sau bụi tre rứa?",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Đậu chỗ mát chớ chi! Thôi anh Ba nhận tiền ship lẹ đi.",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "anh_ba_shiper",
-      "text": "Trên phố người ta đồn không sai mô: Đèn vườn rực sáng thâu đêm, xe sang đỗ khuất bên thềm rặng tre. Trẻ con ngơ ngác bấm nhè, chụp ngay bí mật chẳng dè người lớn!",
+      "text": "Tối hù mà sợ nắng hả Đen? Bạn cũ kỹ tính dữ hỉ!",
       "pause_after_sec": 0.6,
-      "emotion": "happy",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "glances back over his shoulder delivering the cheeky rhyming punchline as he rides out the gate",
       "beat": null,
@@ -337,12 +295,34 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Chú Ba vất vả, Vũ gửi thêm tiền trà đá. Về sớm nghen.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "anh_ba_shiper",
+      "text": "Cảm ơn cậu! Tui đi đây, nhớ hoài cái bụi tre mát ni.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "cau_vu",
-      "text": "Đen! Mai đặt sẵn Phòng VIP quán Hương Biển trên phố đi, mấy sếp bên Sở bảo cuối tuần ni chốt kèo hạ tầng rồi đó!",
+      "text": "Đen! Mai đặt sẵn Phòng VIP quán Hương Biển trên phố cho anh nghen.",
       "pause_after_sec": 0.6,
       "emotion": "smug",
       "vocal_fx": null,
@@ -393,6 +373,17 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Rõ anh Vũ! Cuối tuần mấy sếp Phố Biển chốt kèo hạ tầng hả?",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

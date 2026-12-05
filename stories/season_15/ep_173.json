@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "ong_tac_ke",
-      "text": "Tôi đã chuyển hóa thành chuyên gia dữ liệu và chuyển đổi số toàn diện.",
+      "text": "Thông báo luôn! Chừ tui chuyển hệ làm chuyên gia dữ liệu số rồi nghen.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đứng ngay ngắn, giữ nét mặt công vụ",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "khi_kinh_can",
-      "text": "Ông có thể mở máy, đăng nhập và truy xuất bộ dữ liệu mẫu không?",
+      "text": "Thiệt không ông? Vậy ông mở máy tính lên gõ bảng mẫu tui coi.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "đưa tay chỉ vào phần cần đánh giá, sau đó lắng nghe",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "ong_tac_ke",
-      "text": "Tất nhiên. Máy này chỉ cần… Khỉ, nút nguồn ở đâu?",
+      "text": "Dễ ợt! Chỉ cần bấm... ê Khỉ, nút mở nguồn nằm góc mô rứa?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "siết môi, nhìn thẳng người đang diễn giải",
       "beat": null,
@@ -174,279 +176,95 @@
     },
     {
       "character_id": "ong_trau_mong",
-      "text": "Chuyên gia dữ liệu mà dữ liệu đầu tiên là vị trí nút nguồn.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "nhíu mày, nhìn xuống như đang tính toán",
-      "beat": null,
-      "reactions": {
-        "ong_tac_ke": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "khi_kinh_can": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vu": "giữ nụ cười xã giao, ánh mắt tính toán. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "phong_hop_tinh_gon",
-        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
-        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
-        "angle_asset": "assets/scenes/phong_hop_tinh_gon/side_left.png",
-        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhíu mày, nhìn xuống như đang tính toán"
-          },
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười xã giao, ánh mắt tính toán. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhíu mày, nhìn xuống như đang tính toán. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "cau_vu",
-      "text": "Ông cần chứng minh kỹ năng, không chỉ đổi chức danh trên hồ sơ.",
+      "text": "Chuyên gia dữ liệu mà dữ liệu đầu tiên là đi tìm nút nguồn!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc",
       "beat": null,
-      "reactions": {
-        "ong_tac_ke": "đổi tư thế, nhìn thẳng người vừa phát biểu. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "khi_kinh_can": "nghiêng đầu, quan sát từng người như đang đối chiếu tiêu chuẩn. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "ong_trau_mong": "giữ im lặng, quan sát phản ứng xung quanh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-      },
-      "shot": {
-        "location_id": "phong_hop_tinh_gon",
-        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
-        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
-        "angle_asset": "assets/scenes/phong_hop_tinh_gon/medium.png",
-        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc"
-          },
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, quan sát từng người như đang đối chiếu tiêu chuẩn. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "ong_tac_ke",
-      "text": "Tôi có thể chỉ đạo chuyển đổi số ở tầm chiến lược.",
+      "character_id": "cau_vu",
+      "text": "Đổi chức danh trên giấy thì dễ, làm không nổi thì khách chạy hết.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "khẽ nâng bàn tay như muốn đính chính",
       "beat": null,
-      "reactions": {
-        "khi_kinh_can": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cau_vu": "giữ nụ cười xã giao, ánh mắt tính toán. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ong_trau_mong": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "phong_hop_tinh_gon",
-        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
-        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
-        "angle_asset": "assets/scenes/phong_hop_tinh_gon/medium.png",
-        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "khẽ nâng bàn tay như muốn đính chính"
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười xã giao, ánh mắt tính toán. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: khẽ nâng bàn tay như muốn đính chính. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "khi_kinh_can",
-      "text": "Vậy hãy bắt đầu bằng việc nhập đúng một biểu mẫu, kiểm tra lỗi và bảo vệ dữ liệu cá nhân.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đứng ngay ngắn, quan sát phản ứng của cả phòng",
-      "beat": null,
-      "reactions": {
-        "ong_tac_ke": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "cau_vu": "giữ nụ cười xã giao, ánh mắt tính toán. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "ong_trau_mong": "khẽ nhíu mày, chăm chú theo dõi. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-      },
-      "shot": {
-        "location_id": "phong_hop_tinh_gon",
-        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
-        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
-        "angle_asset": "assets/scenes/phong_hop_tinh_gon/medium.png",
-        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng ngay ngắn, quan sát phản ứng của cả phòng"
-          },
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười xã giao, ánh mắt tính toán. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng ngay ngắn, quan sát phản ứng của cả phòng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "ong_tac_ke",
-      "text": "Tôi đề nghị lập tổ hỗ trợ chuyên gia.",
+      "text": "Bấm nút là việc lính! Tui chỉ đạo chiến lược số thôi.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "đứng ngay ngắn, quan sát phản ứng của cả phòng",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "khi_kinh_can",
+      "text": "Slide bốn nói rõ: chuyên gia phải tự nhập bảng và khóa dữ liệu.",
+      "pause_after_sec": 0.3,
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đứng ngay ngắn, giữ nét mặt công vụ",
       "beat": null,
-      "reactions": {
-        "khi_kinh_can": "nghiêng đầu, quan sát từng người như đang đối chiếu tiêu chuẩn. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ong_trau_mong": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "phong_hop_tinh_gon",
-        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
-        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
-        "angle_asset": "assets/scenes/phong_hop_tinh_gon/medium.png",
-        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng ngay ngắn, giữ nét mặt công vụ"
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, quan sát từng người như đang đối chiếu tiêu chuẩn. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng ngay ngắn, giữ nét mặt công vụ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "ong_tac_ke",
+      "text": "Khóa dễ ợt, rút phích cắm là xong, khỏi sợ mất!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ong_trau_mong",
+      "text": "Rút phích rồi lấy chi chạy! Ông tính đóng cửa luôn hả?",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Khỏi gồng anh ơi. Không biết máy thì nhận cho nhẹ đầu.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ong_tac_ke",
+      "text": "Hay lập tổ hỗ trợ chuyên gia đi? Tui ngồi chỉ, Khỉ ngồi gõ.",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "ong_trau_mong",
-      "text": "Ông sẽ tham gia khóa đào tạo và đánh giá năng lực thực hành trước khi nhận nhiệm vụ.",
+      "text": "Khỏi! Tuần ni ông đi học máy tính rồi thi thực hành.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "nhíu mày, nhìn xuống như đang tính toán",
       "beat": null,
@@ -496,65 +314,33 @@
       }
     },
     {
-      "character_id": "ong_tac_ke",
-      "text": "Tôi xin đổi màu… xin đổi lịch học.",
+      "character_id": "khi_kinh_can",
+      "text": "Tui kèm ông! Bài đầu là phân biệt nút nguồn với loa.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "khẽ nâng bàn tay như muốn đính chính",
       "beat": null,
-      "reactions": {
-        "khi_kinh_can": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cau_vu": "giữ nụ cười xã giao, ánh mắt tính toán. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ong_trau_mong": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "phong_hop_tinh_gon",
-        "location_name": "Phòng Họp \"Tinh Gọn Bộ Máy\"",
-        "scene_master": "assets/scenes/phong_hop_tinh_gon.png",
-        "angle_asset": "assets/scenes/phong_hop_tinh_gon/medium.png",
-        "background": "Bàn họp dài nhưng số ghế ít hơn số quan chức đứng vây quanh, bảng trắng vẽ sơ đồ tổ chức chằng chịt mũi tên trong không khí căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "khẽ nâng bàn tay như muốn đính chính"
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười xã giao, ánh mắt tính toán. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: khẽ nâng bàn tay như muốn đính chính. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Học xong nhớ gõ giùm tui cái hóa đơn trà đá nghen chuyên gia!",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "ong_tac_ke",
-      "text": "Tắc Kè tự nhận chuyên gia chuyển đổi số để tránh tinh gọn, nhưng mở máy tính còn phải nhờ Khỉ bấm nút nguồn.",
+      "text": "Tui đổi màu da nhanh hơn đổi mật khẩu... cho dời lịch thi!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "holds on the final visual beat",
       "beat": null,

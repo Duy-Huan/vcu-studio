@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "meo_muop",
-      "text": "Tui với Tuấn Sẹo góp tiền mở góc rửa xe ngay đầu cầu. Xe Hương Trà hay Hồng Lư cứ ghé, giá như nhau.",
+      "text": "Tui với Tuấn Sẹo hùn mở tiệm rửa xe đầu cầu nghen!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "treo bảng giá rửa xe cạnh vòi nước",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "tuan_seo",
-      "text": "Rửa xe thì được, nhưng đừng có chia hai bên: xe làng trên giá khác, xe làng dưới giá khác nghen.",
+      "text": "Xe Hương Trà hay Hồng Lư cứ ghé, đồng giá ba chục.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đặt xô nước giữa hai xe máy đang chờ",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "cu_ti",
-      "text": "Tụi em treo bảng giá công khai rồi. Rửa xe máy ba chục, không phụ thu vì biển số hay quê quán.",
+      "text": "Để tui hàn khung mái che, đứng nắng kiểu ni sao chịu nổi.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "lau kính chiếu hậu cho khách",
       "beat": null,
@@ -174,9 +176,39 @@
     },
     {
       "character_id": "anh_ba_shiper",
-      "text": "Tôi có máy bơm, có vòi nước, nhưng chưa có mái che. Hai ông tính làm ăn lâu dài hay chỉ chụp hình khai trương?",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "text": "Mới bị bom đơn giữa trưa. Xịt giùm cái xe mát ruột coi.",
+      "pause_after_sec": 0.3,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "treo bảng giá rửa xe cạnh vòi nước",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Lời chia đôi, tiền nước chia đôi. Khỏi giấu khách riêng nghen.",
+      "pause_after_sec": 0.3,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "đặt xô nước giữa hai xe máy đang chờ",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "tuan_seo",
+      "text": "Xe mô tới trước rửa trước. Ai chen hàng tự xịt lấy!",
+      "pause_after_sec": 0.3,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "lau kính chiếu hậu cho khách",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "anh_ba_shiper",
+      "text": "Tui giao hai bên suốt. Khách cần xe sạch, hỏi quê làm chi.",
+      "pause_after_sec": 0.3,
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "chỉ vào dòng không phụ thu trên bảng",
       "beat": null,
@@ -185,15 +217,14 @@
         "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
         "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
       },
-      "angle": "side_left",
       "shot": {
         "location_id": "ben_cat_ven_song",
         "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
         "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/side_left.png",
+        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
         "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
         "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
+        "camera_angle": "medium",
         "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
         "subjects": [
           {
@@ -222,386 +253,98 @@
           }
         ],
         "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào dòng không phụ thu trên bảng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "meo_muop",
-      "text": "Tụi tui làm ăn chung, lời chia đôi, tiền nước cũng chia đôi. Không ai được nhận khách riêng rồi tính thêm.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "treo bảng giá rửa xe cạnh vòi nước",
-      "beat": null,
-      "reactions": {
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "anh_ba_shiper": "gãi má, ngập ngừng trước lời hứa hẹn. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "treo bảng giá rửa xe cạnh vòi nước"
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng tay, nhìn sang với vẻ châm biếm. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi má, ngập ngừng trước lời hứa hẹn. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: treo bảng giá rửa xe cạnh vòi nước. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "tuan_seo",
-      "text": "Xe nào tới trước thì rửa trước. Ai chen hàng là tự rửa, khỏi cãi nhau.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đặt xô nước giữa hai xe máy đang chờ",
-      "beat": null,
-      "reactions": {
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "cu_ti": "nhếch mép, khoanh tay trước ngực. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "anh_ba_shiper": "mở bàn tay như muốn hỏi cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt xô nước giữa hai xe máy đang chờ"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép, khoanh tay trước ngực. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mở bàn tay như muốn hỏi cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt xô nước giữa hai xe máy đang chờ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
       "character_id": "cu_ti",
-      "text": "Tui giao hàng cả hai bên, nói thiệt: khách chỉ cần xe sạch, chớ không ai hỏi ông thuộc khối phố mô.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "text": "Treo bảng 'Không chia làng trên dưới' cho mấy ông lớn đọc.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
       "vocal_fx": null,
-      "action": "lau kính chiếu hậu cho khách",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "anh_ba_shiper": "đổi chân trụ, nhìn người nói với vẻ chân thành. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "lau kính chiếu hậu cho khách"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi chân trụ, nhìn người nói với vẻ chân thành. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: lau kính chiếu hậu cho khách. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
-      "character_id": "anh_ba_shiper",
-      "text": "Vậy làm cái bảng nhỏ: 'Không phân biệt Hương Trà – Hồng Lư'. Treo lên để mấy ông đại gia đọc cho nhớ.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "character_id": "meo_muop",
+      "text": "Khách mở hàng kìa! Xe chở cơm từ Hồng Lư qua Vườn Cừa.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "chỉ vào dòng không phụ thu trên bảng",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ vào dòng không phụ thu trên bảng"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng tay, nhìn sang với vẻ châm biếm. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào dòng không phụ thu trên bảng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "tuan_seo",
+      "text": "Dân tự nối cầu làm ăn, khỏi chờ mấy sếp ký chi rứa.",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "meo_muop",
-      "text": "Khách đầu tiên là một xe giao hàng chở cơm từ Hồng Lư sang Vườn Cừa. Hai người cùng rửa, chẳng cần ai đứng ra phân xử.",
+      "character_id": "anh_ba_shiper",
+      "text": "Chuông nổ đơn rồi! Xịt lẹ giùm tui không khách hủy nữa.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "treo bảng giá rửa xe cạnh vòi nước",
       "beat": null,
-      "reactions": {
-        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "anh_ba_shiper": "gãi má, ngập ngừng trước lời hứa hẹn. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "treo bảng giá rửa xe cạnh vòi nước"
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng tay, nhìn sang với vẻ châm biếm. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi má, ngập ngừng trước lời hứa hẹn. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: treo bảng giá rửa xe cạnh vòi nước. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "tuan_seo",
-      "text": "Tốt. Dân tự nối đường làm ăn trước khi mấy ông lớn kịp ký thêm một bản thỏa thuận.",
+      "character_id": "cu_ti",
+      "text": "Đông ghê hỉ. Tưởng hai ông mở chơi ai dè đắt khách.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đặt xô nước giữa hai xe máy đang chờ",
       "beat": null,
-      "reactions": {
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "cu_ti": "nhếch mép, khoanh tay trước ngực. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "anh_ba_shiper": "mở bàn tay như muốn hỏi cho rõ. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt xô nước giữa hai xe máy đang chờ"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép, khoanh tay trước ngực. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mở bàn tay như muốn hỏi cho rõ. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt xô nước giữa hai xe máy đang chờ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Ủa, trên cầu ai đứng nhìn nhau căng thẳng rứa anh Tuấn?",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "meo_muop",
-      "text": "Góc rửa xe đông khách hơn dự tính. Trong khi đó, Ông Quân và Cậu Vũ hẹn gặp nhau trên cây cầu để nói chuyện riêng.",
+      "character_id": "tuan_seo",
+      "text": "Sếp Quân với Cậu Vũ hẹn nói chuyện riêng trên cầu kìa!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "lau kính chiếu hậu cho khách",
       "beat": null,
-      "reactions": {
-        "tuan_seo": "reacts to the closing beat of Mèo Mướp & Tuấn Sẹo Mở Tiệm Rửa Xe Chung",
-        "cu_ti": "reacts to the closing beat of Mèo Mướp & Tuấn Sẹo Mở Tiệm Rửa Xe Chung",
-        "anh_ba_shiper": "reacts to the closing beat of Mèo Mướp & Tuấn Sẹo Mở Tiệm Rửa Xe Chung"
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "lau kính chiếu hậu cho khách"
-          },
-          {
-            "character_id": "tuan_seo",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Mèo Mướp & Tuấn Sẹo Mở Tiệm Rửa Xe Chung"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Mèo Mướp & Tuấn Sẹo Mở Tiệm Rửa Xe Chung"
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Mèo Mướp & Tuấn Sẹo Mở Tiệm Rửa Xe Chung"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: lau kính chiếu hậu cho khách. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Kệ hai ổng bàn chuyện lớn, chừ tui thu ba chục đã!",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

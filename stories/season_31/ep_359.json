@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "cau_vu",
-      "text": "Tôi giảm giá vật liệu mười lăm phần trăm, kèm gói truyền thông và tiến độ giao hàng. Đây là đề xuất của Vườn Cừa.",
+      "text": "Bên tui giảm mười lăm phần trăm, tặng luôn gói truyền thông.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đẩy bảng giá vật liệu về phía đối tác",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "lao_luong",
-      "text": "Quân Thị có nguồn cát tại chỗ, bến bãi sẵn và xe vận chuyển. Tôi cam kết tiến độ, không cần tô hồng bằng truyền thông.",
+      "text": "Quân Thị sẵn bến, sẵn xe. Giao đúng hẹn, khỏi tô hồng.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đặt tập hồ sơ năng lực lên bàn",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "ong_trau_mong",
-      "text": "Hai bên đều nói giá tốt. Nhưng tôi cần bảng chi phí, năng lực thực tế và điều kiện nghiệm thu.",
+      "text": "Hai bên đều nói rẻ. Nhưng tui cần coi bảng giá thật chớ.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "đối chiếu giá sau thuế với chi phí vận chuyển",
       "beat": null,
@@ -174,434 +176,132 @@
     },
     {
       "character_id": "ong_tac_ke",
-      "text": "Hai ông đang ép giá nhau, còn mấy sếp ngồi giữa ăn tôm hùm. Đấu thầu kiểu ni ai lời nhất?",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "gắp một con tôm rồi nhìn hóa đơn bàn tiệc",
-      "beat": null,
-      "reactions": {
-        "cau_vu": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "ong_trau_mong": "thở dài rồi nhìn thẳng người đối diện. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "lao_luong": "đẩy kính lên, rà soát lập luận trước khi đáp. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/side_left.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gắp một con tôm rồi nhìn hóa đơn bàn tiệc"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "thở dài rồi nhìn thẳng người đối diện. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, rà soát lập luận trước khi đáp. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gắp một con tôm rồi nhìn hóa đơn bàn tiệc. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "cau_vu",
-      "text": "Tôi muốn xem giá sau thuế, phí vận chuyển và chi phí xử lý môi trường. Đừng đưa giá đầu vào rồi giấu phần sau.",
+      "text": "Hai ông ép giá, còn tụi tui ngồi ăn tôm hùm hỉ?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đẩy bảng giá vật liệu về phía đối tác",
       "beat": null,
-      "reactions": {
-        "ong_trau_mong": "nhíu mày, nhìn xuống như đang tính toán. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "lao_luong": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "ong_tac_ke": "siết môi, nhìn thẳng người đang diễn giải. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy bảng giá vật liệu về phía đối tác"
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhíu mày, nhìn xuống như đang tính toán. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "siết môi, nhìn thẳng người đang diễn giải. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy bảng giá vật liệu về phía đối tác. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "lao_luong",
-      "text": "Tôi đã chuẩn bị phụ lục. Nhưng nếu yêu cầu thêm chứng chỉ, thời gian giao hàng sẽ thay đổi.",
+      "character_id": "cau_vu",
+      "text": "Đừng giấu phí xe với phí bụi nghen. Ghi rõ ra hết.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đặt tập hồ sơ năng lực lên bàn",
       "beat": null,
-      "reactions": {
-        "cau_vu": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình.",
-        "ong_trau_mong": "thở dài rồi nhìn thẳng người đối diện. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình.",
-        "ong_tac_ke": "đứng ngay ngắn, giữ nét mặt công vụ. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "lao_luong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt tập hồ sơ năng lực lên bàn"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "thở dài rồi nhìn thẳng người đối diện. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đứng ngay ngắn, giữ nét mặt công vụ. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt tập hồ sơ năng lực lên bàn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "ong_trau_mong",
-      "text": "Tôi cần một bảng so sánh cùng tiêu chí. Không thể lấy tốc độ của bên này so với giá của bên kia.",
+      "character_id": "lao_luong",
+      "text": "Phụ lục đủ cả. Đòi thêm giấy xanh thì giao trễ ráng chịu.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đối chiếu giá sau thuế với chi phí vận chuyển",
       "beat": null,
-      "reactions": {
-        "cau_vu": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "lao_luong": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "ong_tac_ke": "siết môi, nhìn thẳng người đang diễn giải. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đối chiếu giá sau thuế với chi phí vận chuyển"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "siết môi, nhìn thẳng người đang diễn giải. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đối chiếu giá sau thuế với chi phí vận chuyển. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "ong_tac_ke",
-      "text": "Cứ minh bạch đi. Bên nào tốt thật thì thắng, đừng để người dân trả tiền cho cuộc thi nâng ly.",
+      "character_id": "ong_trau_mong",
+      "text": "Gõ máy tính mỏi tay rồi. Phải so cùng một thước chớ răng đoán?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "gắp một con tôm rồi nhìn hóa đơn bàn tiệc",
       "beat": null,
-      "reactions": {
-        "cau_vu": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình.",
-        "ong_trau_mong": "thở dài rồi nhìn thẳng người đối diện. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình.",
-        "lao_luong": "đẩy kính lên, rà soát lập luận trước khi đáp. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa."
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gắp một con tôm rồi nhìn hóa đơn bàn tiệc"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "thở dài rồi nhìn thẳng người đối diện. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, rà soát lập luận trước khi đáp. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gắp một con tôm rồi nhìn hóa đơn bàn tiệc. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "ong_tac_ke",
+      "text": "Đúng quy trình phải rõ ràng! Đừng bắt dân gánh tiền tiệc.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Nói nghe hay quá ha! Chớ ai ký chuyển đất nhanh như chớp rứa?",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ong_tac_ke",
+      "text": "Ê, nói năng cẩn thận nghen! Đang họp bàn chuyện cát chớ đất mô?",
+      "pause_after_sec": 0.4,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "lao_luong",
-      "text": "Tôi sẽ công bố giá sàn và tiêu chí chấm thầu, không nhận đề xuất riêng ngoài hồ sơ.",
+      "character_id": "ong_trau_mong",
+      "text": "Chốt đi: công khai giá sàn, chấm đúng giấy tờ. Không đi đêm.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đẩy bảng giá vật liệu về phía đối tác",
       "beat": null,
-      "reactions": {
-        "cau_vu": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành.",
-        "ong_trau_mong": "đưa tay vuốt cằm, vẻ cân nhắc. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành.",
-        "ong_tac_ke": "siết môi, nhìn thẳng người đang diễn giải. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "lao_luong",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy bảng giá vật liệu về phía đối tác"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay vuốt cằm, vẻ cân nhắc. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-          },
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "siết môi, nhìn thẳng người đang diễn giải. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy bảng giá vật liệu về phía đối tác. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "cau_vu",
-      "text": "Vậy thì cuộc chơi mới bắt đầu. Tôi sẽ kiểm tra xem ai đang rò rỉ giá thầu cho ai.",
+      "character_id": "lao_luong",
+      "text": "Càng tốt! Để coi ai đủ hàng giao, ai chỉ giỏi bán giấc mơ.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đặt tập hồ sơ năng lực lên bàn",
       "beat": null,
-      "reactions": {
-        "ong_trau_mong": "đưa tay vuốt cằm, vẻ cân nhắc. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa.",
-        "lao_luong": "gật nhẹ, rồi nhìn thẳng người đang phát biểu. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình.",
-        "ong_tac_ke": "đứng ngay ngắn, giữ nét mặt công vụ. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt tập hồ sơ năng lực lên bàn"
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay vuốt cằm, vẻ cân nhắc. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ, rồi nhìn thẳng người đang phát biểu. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đứng ngay ngắn, giữ nét mặt công vụ. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt tập hồ sơ năng lực lên bàn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Cuộc chơi mới bắt đầu thôi. Tui đang nghi có người lộ giá thầu.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "cau_vu",
-      "text": "Bảo Ngáo đang cầm tập tài liệu giá thầu ở bến cát. Điện thoại của cậu ta vừa bật livestream.",
+      "character_id": "lao_luong",
+      "text": "Thôi rồi! Tờ giá thầu mật hồi nãy tui đưa thằng Bảo cầm!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đối chiếu giá sau thuế với chi phí vận chuyển",
       "beat": null,
-      "reactions": {
-        "ong_trau_mong": "reacts to the closing beat of Cuộc Đấu Giá Cát Ngầm Tại Phòng VIP",
-        "lao_luong": "reacts to the closing beat of Cuộc Đấu Giá Cát Ngầm Tại Phòng VIP",
-        "ong_tac_ke": "reacts to the closing beat of Cuộc Đấu Giá Cát Ngầm Tại Phòng VIP"
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đối chiếu giá sau thuế với chi phí vận chuyển"
-          },
-          {
-            "character_id": "ong_trau_mong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Cuộc Đấu Giá Cát Ngầm Tại Phòng VIP"
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Cuộc Đấu Giá Cát Ngầm Tại Phòng VIP"
-          },
-          {
-            "character_id": "ong_tac_ke",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Cuộc Đấu Giá Cát Ngầm Tại Phòng VIP"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đối chiếu giá sau thuế với chi phí vận chuyển. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Chúc mừng nghen! Bảo Ngáo vừa bật live ngoài bến sông kìa.",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

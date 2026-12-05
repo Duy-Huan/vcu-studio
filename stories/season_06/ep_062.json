@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "cau_vu",
-      "text": "Na có lượng người xem thật. Em chỉ cần livestream kết nối cơ hội hạ tầng, hoa hồng mười phần trăm mỗi giao dịch.",
+      "text": "Na livestream bán đất giùm anh nghen. Hoa hồng mười phần trăm mỗi kèo.",
       "pause_after_sec": 0.25,
-      "emotion": "smooth",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đặt hợp đồng lên bàn",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "be_na",
-      "text": "Kho này bán mắm, bánh khô, rau sạch. Em biết hàng ở đâu, ai làm, giao ngày nào. Đất chưa có giấy thì em không bán bằng giọng của em.",
+      "text": "Kho em bán mắm với rau sạch có nguồn gốc. Đất không giấy em chịu!",
       "pause_after_sec": 0.25,
-      "emotion": "firm",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đẩy hợp đồng lại",
       "beat": null,
@@ -119,9 +121,9 @@
     },
     {
       "character_id": "meo_muop",
-      "text": "Mười phần trăm? Em có thể livestream từ sáng tới khuya, kể cả lúc mạng lag và lúc lương tâm ngủ quên.",
+      "text": "Mười phần trăm hả? Tui livestream từ sáng tới khuya luôn, mạng lag cũng chơi!",
       "pause_after_sec": 0.25,
-      "emotion": "eager",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "giơ tay",
       "beat": null,
@@ -172,331 +174,72 @@
     },
     {
       "character_id": "cu_ti",
-      "text": "Mướp, mi mới hỏi giấy phép của người ta hôm trước. Nay thấy hoa hồng là quên câu hỏi rồi à?",
-      "pause_after_sec": 0.25,
-      "emotion": "disappointed",
-      "vocal_fx": null,
-      "action": "nhìn bạn",
-      "beat": null,
-      "reactions": {
-        "cau_vu": "vuốt ve áo, quan sát phản ứng đối diện. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "be_na": "mím môi suy nghĩ rồi nhìn thẳng người vừa nói. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "meo_muop": "khoanh tay, giữ vẻ tỉnh bơ. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-      },
-      "shot": {
-        "location_id": "kho_livestream_be_na",
-        "location_name": "Kho Hàng Livestream Nhà Bé Na",
-        "scene_master": "assets/scenes/kho_livestream_be_na.png",
-        "angle_asset": "assets/scenes/kho_livestream_be_na/medium.png",
-        "background": "Căn phòng cải tạo từ nhà kho cũ, chất đầy thùng carton đóng hàng, đèn livestream sáng trưng và phông nền rèm hồng. Nơi Bé Na chốt đơn và tạo drama mạng xã hội.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhìn bạn"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt ve áo, quan sát phản ứng đối diện. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mím môi suy nghĩ rồi nhìn thẳng người vừa nói. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ vẻ tỉnh bơ. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhìn bạn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "cau_vu",
-      "text": "Na từ chối thì thôi. Tôi không ép. Nhưng người làm nội dung hiểu rằng cơ hội đến rồi đi nhanh lắm.",
-      "pause_after_sec": 0.3,
-      "emotion": "calm",
-      "vocal_fx": null,
-      "action": "gấp hợp đồng",
-      "beat": null,
-      "reactions": {
-        "be_na": "mím môi suy nghĩ rồi nhìn thẳng người vừa nói. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cu_ti": "lắc đầu cười khô. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "kho_livestream_be_na",
-        "location_name": "Kho Hàng Livestream Nhà Bé Na",
-        "scene_master": "assets/scenes/kho_livestream_be_na.png",
-        "angle_asset": "assets/scenes/kho_livestream_be_na/medium.png",
-        "background": "Căn phòng cải tạo từ nhà kho cũ, chất đầy thùng carton đóng hàng, đèn livestream sáng trưng và phông nền rèm hồng. Nơi Bé Na chốt đơn và tạo drama mạng xã hội.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gấp hợp đồng"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mím môi suy nghĩ rồi nhìn thẳng người vừa nói. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gấp hợp đồng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "be_na",
-      "text": "Cơ hội thật không sợ em hỏi giấy tờ. Khách mua đặc sản còn được xem ngày sản xuất, không lẽ mua đất chỉ được xem filter?",
+      "text": "Bữa trước đòi giấy phép, chừ thấy hoa hồng quên sạch rứa Mướp?",
       "pause_after_sec": 0.3,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "chỉ camera",
+      "action": "gấp hợp đồng",
       "beat": null,
-      "reactions": {
-        "cau_vu": "vuốt ve áo, quan sát phản ứng đối diện. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân.",
-        "cu_ti": "hạ dụng cụ xuống, chăm chú nghe. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân.",
-        "meo_muop": "khoanh tay, giữ vẻ tỉnh bơ. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-      },
-      "shot": {
-        "location_id": "kho_livestream_be_na",
-        "location_name": "Kho Hàng Livestream Nhà Bé Na",
-        "scene_master": "assets/scenes/kho_livestream_be_na.png",
-        "angle_asset": "assets/scenes/kho_livestream_be_na/medium.png",
-        "background": "Căn phòng cải tạo từ nhà kho cũ, chất đầy thùng carton đóng hàng, đèn livestream sáng trưng và phông nền rèm hồng. Nơi Bé Na chốt đơn và tạo drama mạng xã hội.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ camera"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt ve áo, quan sát phản ứng đối diện. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "hạ dụng cụ xuống, chăm chú nghe. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ vẻ tỉnh bơ. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ camera. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "meo_muop",
-      "text": "Em không bán đất, em chỉ làm cầu nối cảm xúc giữa người mua với… miếng đất.",
-      "pause_after_sec": 0.3,
-      "emotion": "salesy",
-      "vocal_fx": null,
-      "action": "thử bật đèn ring",
-      "beat": null,
-      "reactions": {
-        "cau_vu": "giữ nụ cười xã giao, ánh mắt tính toán. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân.",
-        "be_na": "nghiêng đầu, chờ lời giải thích. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân.",
-        "cu_ti": "hạ dụng cụ xuống, chăm chú nghe. Sự chú ý dồn vào người đang nắm thông tin."
-      },
-      "shot": {
-        "location_id": "kho_livestream_be_na",
-        "location_name": "Kho Hàng Livestream Nhà Bé Na",
-        "scene_master": "assets/scenes/kho_livestream_be_na.png",
-        "angle_asset": "assets/scenes/kho_livestream_be_na/medium.png",
-        "background": "Căn phòng cải tạo từ nhà kho cũ, chất đầy thùng carton đóng hàng, đèn livestream sáng trưng và phông nền rèm hồng. Nơi Bé Na chốt đơn và tạo drama mạng xã hội.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "thử bật đèn ring"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười xã giao, ánh mắt tính toán. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, chờ lời giải thích. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "hạ dụng cụ xuống, chăm chú nghe. Sự chú ý dồn vào người đang nắm thông tin."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: thử bật đèn ring. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "cu_ti",
-      "text": "Cầu nối mà không biết hai bờ ở đâu thì là cái cầu treo giữa sương mù đó Mướp.",
-      "pause_after_sec": 0.3,
-      "emotion": "dry",
-      "vocal_fx": null,
-      "action": "cắm sạc máy",
-      "beat": null,
-      "reactions": {
-        "cau_vu": "vuốt ve áo, quan sát phản ứng đối diện. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_na": "mím môi suy nghĩ rồi nhìn thẳng người vừa nói. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "meo_muop": "khoanh tay, giữ vẻ tỉnh bơ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "kho_livestream_be_na",
-        "location_name": "Kho Hàng Livestream Nhà Bé Na",
-        "scene_master": "assets/scenes/kho_livestream_be_na.png",
-        "angle_asset": "assets/scenes/kho_livestream_be_na/medium.png",
-        "background": "Căn phòng cải tạo từ nhà kho cũ, chất đầy thùng carton đóng hàng, đèn livestream sáng trưng và phông nền rèm hồng. Nơi Bé Na chốt đơn và tạo drama mạng xã hội.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "cắm sạc máy"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt ve áo, quan sát phản ứng đối diện. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mím môi suy nghĩ rồi nhìn thẳng người vừa nói. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ vẻ tỉnh bơ. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: cắm sạc máy. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "cau_vu",
-      "text": "Được. Mướp, nếu em muốn tham gia thì phải hiểu một điều: lời nói có thể tạo khách, nhưng cũng có thể tạo trách nhiệm.",
+      "text": "Na không làm thì thôi. Cơ hội tới nhanh đi nhanh lắm em.",
       "pause_after_sec": 0.3,
-      "emotion": "warning",
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "chỉ camera",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "be_na",
+      "text": "Bán hũ mắm còn phải ghi ngày sản xuất. Không lẽ bán đất bằng filter?",
+      "pause_after_sec": 0.3,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "thử bật đèn ring",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Tui có bán đất mô! Tui chỉ làm cầu nối cảm xúc cho khách.",
+      "pause_after_sec": 0.3,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "cắm sạc máy",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Cầu nối mà không biết hai bờ ở mô thì là cầu treo giữa mù!",
+      "pause_after_sec": 0.3,
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "nhìn thẳng Mướp",
       "beat": null,
-      "reactions": {
-        "be_na": "mím môi suy nghĩ rồi nhìn thẳng người vừa nói. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "cu_ti": "lắc đầu cười khô. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-      },
-      "shot": {
-        "location_id": "kho_livestream_be_na",
-        "location_name": "Kho Hàng Livestream Nhà Bé Na",
-        "scene_master": "assets/scenes/kho_livestream_be_na.png",
-        "angle_asset": "assets/scenes/kho_livestream_be_na/medium.png",
-        "background": "Căn phòng cải tạo từ nhà kho cũ, chất đầy thùng carton đóng hàng, đèn livestream sáng trưng và phông nền rèm hồng. Nơi Bé Na chốt đơn và tạo drama mạng xã hội.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhìn thẳng Mướp"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mím môi suy nghĩ rồi nhìn thẳng người vừa nói. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhìn thẳng Mướp. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Được, Mướp làm thì nhớ nghen: lời nói kéo được khách, cũng kéo trách nhiệm.",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "meo_muop",
-      "text": "Em nhận. Nhưng em muốn hợp đồng ghi rõ em là cộng tác viên, không phải người bảo đảm dự án. Em cũng cần được xem giấy tờ trước khi phát.",
+      "text": "Tui nhận! Nhưng ghi rõ cộng tác viên, với cho coi giấy trước.",
       "pause_after_sec": 0.3,
-      "emotion": "hesitant",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "đặt điện thoại xuống",
       "beat": null,
@@ -547,7 +290,7 @@
     },
     {
       "character_id": "cau_vu",
-      "text": "Em bắt đầu biết hỏi rồi đấy. Chỉ mong câu hỏi còn ở đó sau khi thấy tiền hoa hồng.",
+      "text": "Khôn ra rồi đó. Coi thử cầm hoa hồng rồi mi còn nhớ hỏi không.",
       "pause_after_sec": 0.3,
       "emotion": "smug",
       "vocal_fx": null,
@@ -597,61 +340,40 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "be_na",
+      "text": "Cái kho của mi chừ bán toàn niềm tin của dân đó Mướp.",
+      "pause_after_sec": 0.4,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "cu_ti",
-      "text": "Na giữ được cái kho. Còn Mướp vừa bước vào một cái kho khác, trong đó hàng hóa là niềm tin của người ta.",
+      "character_id": "meo_muop",
+      "text": "Kệ, tui vô đội với thằng Đen, Cậu Vàng đây. Giàu tới nơi rồi!",
       "pause_after_sec": 0.3,
-      "emotion": "concerned",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "nhìn bạn đi",
       "beat": null,
-      "reactions": {
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_na": "chớp mắt ngạc nhiên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "kho_livestream_be_na",
-        "location_name": "Kho Hàng Livestream Nhà Bé Na",
-        "scene_master": "assets/scenes/kho_livestream_be_na.png",
-        "angle_asset": "assets/scenes/kho_livestream_be_na/medium.png",
-        "background": "Căn phòng cải tạo từ nhà kho cũ, chất đầy thùng carton đóng hàng, đèn livestream sáng trưng và phông nền rèm hồng. Nơi Bé Na chốt đơn và tạo drama mạng xã hội.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhìn bạn đi"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chớp mắt ngạc nhiên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhìn bạn đi. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Cụ Hổ Già nghe tin rồi, coi chừng cụ hỏi thăm sớm nghen!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

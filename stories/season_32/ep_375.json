@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "meo_muop",
-      "text": "Mới nạp hai triệu mà sáng nay tài khoản hiện lãi hai trăm nghìn. Thấy chưa, app này chạy thật chứ không phải nói suông!",
+      "text": "Nạp hai triệu, sáng ni lãi hai trăm ngàn! App chạy thiệt rồi!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "giơ điện thoại hiện số lãi màu xanh",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "bao_ngao",
-      "text": "Em cũng nhận được thông báo lãi. Nếu nạp thêm mười triệu, cuối tháng chắc mua được xe mới.",
+      "text": "Máy tao cũng lãi! Nạp thêm chục triệu, cuối tháng mua xe mới!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "nghiêng màn hình cho bạn xem số dư",
       "beat": null,
@@ -119,442 +121,129 @@
       }
     },
     {
-      "character_id": "thu_ky_meo_xiem",
-      "text": "Khoan. Lãi hiển thị không có nghĩa là tiền đã rút được. Ai kiểm tra đơn vị vận hành và điều khoản chưa?",
+      "character_id": "cau_vu",
+      "text": "Tui nói mà. Đất đứng yên thì đổi sang bán giấc mơ nghen!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "chỉ vào mục điều khoản và nút rút tiền",
       "beat": null,
-      "reactions": {
-        "cau_vu": "ngả vai thư thả, nhấc cằm đầy tự tin. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "bao_ngao": "nhún vai, cười gượng trước câu hỏi khó. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "hoi_truong_toa_dam",
-        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
-        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
-        "angle_asset": "assets/scenes/hoi_truong_toa_dam/side_left.png",
-        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ vào mục điều khoản và nút rút tiền"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả vai thư thả, nhấc cằm đầy tự tin. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhún vai, cười gượng trước câu hỏi khó. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào mục điều khoản và nút rút tiền. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "side_left"
     },
     {
-      "character_id": "cau_vu",
-      "text": "Tụi em có đọc đâu. Người giới thiệu nói chỉ cần nạp tiền, app tự sinh lời.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa điện thoại cho người bên cạnh kiểm tra",
-      "beat": null,
-      "reactions": {
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bao_ngao": "nhún vai, cười gượng trước câu hỏi khó. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "thu_ky_meo_xiem": "đưa tay ra hiệu đối chiếu bản gốc trước khi kết luận. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "hoi_truong_toa_dam",
-        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
-        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
-        "angle_asset": "assets/scenes/hoi_truong_toa_dam/side_left.png",
-        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa điện thoại cho người bên cạnh kiểm tra"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhún vai, cười gượng trước câu hỏi khó. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu đối chiếu bản gốc trước khi kết luận. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa điện thoại cho người bên cạnh kiểm tra. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "meo_muop",
-      "text": "Tôi chỉ cung cấp nền tảng kết nối đầu tư. Người dùng tự chịu trách nhiệm với quyết định của mình.",
+      "character_id": "thu_ky_meo_xiem",
+      "text": "Hệ thống mới mở thưởng giới thiệu. Rủ thêm người là có hoa hồng.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "giơ điện thoại hiện số lãi màu xanh",
       "beat": null,
-      "reactions": {
-        "cau_vu": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "bao_ngao": "nhún vai, cười gượng trước câu hỏi khó. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "thu_ky_meo_xiem": "đưa tay ra hiệu đối chiếu bản gốc trước khi kết luận. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "hoi_truong_toa_dam",
-        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
-        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
-        "angle_asset": "assets/scenes/hoi_truong_toa_dam/medium.png",
-        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giơ điện thoại hiện số lãi màu xanh"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhún vai, cười gượng trước câu hỏi khó. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu đối chiếu bản gốc trước khi kết luận. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giơ điện thoại hiện số lãi màu xanh. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "thu_ky_meo_xiem",
-      "text": "Anh quảng cáo lợi nhuận ngày nào cũng có, vậy báo cáo kiểm toán đâu? Đừng trả lời bằng biểu đồ xanh.",
+      "character_id": "meo_muop",
+      "text": "Ủa, lãi ni rút ra tiền mặt liền được không cậu?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "nghiêng màn hình cho bạn xem số dư",
       "beat": null,
-      "reactions": {
-        "cau_vu": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "bao_ngao": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-      },
-      "shot": {
-        "location_id": "hoi_truong_toa_dam",
-        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
-        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
-        "angle_asset": "assets/scenes/hoi_truong_toa_dam/medium.png",
-        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng màn hình cho bạn xem số dư"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng màn hình cho bạn xem số dư. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "bao_ngao",
-      "text": "Tôi sẽ gửi điều khoản. Hệ thống đang có chương trình thưởng cho người giới thiệu thêm thành viên.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "chỉ vào mục điều khoản và nút rút tiền",
-      "beat": null,
-      "reactions": {
-        "cau_vu": "ngả vai thư thả, nhấc cằm đầy tự tin. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "thu_ky_meo_xiem": "giữ lưng thẳng, chuyển ánh mắt từ hồ sơ sang người đối diện. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-      },
-      "shot": {
-        "location_id": "hoi_truong_toa_dam",
-        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
-        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
-        "angle_asset": "assets/scenes/hoi_truong_toa_dam/medium.png",
-        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ vào mục điều khoản và nút rút tiền"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả vai thư thả, nhấc cằm đầy tự tin. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ lưng thẳng, chuyển ánh mắt từ hồ sơ sang người đối diện. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào mục điều khoản và nút rút tiền. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "cau_vu",
-      "text": "Nghe tới thưởng giới thiệu là phải cẩn thận. Tiền của người sau đang trả cho lời lãi của người trước đó.",
+      "text": "Được chớ. Nhưng rút sớm mất lãi kép, uổng lắm hỉ?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "chỉ vào mục điều khoản và nút rút tiền",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "bao_ngao",
+      "text": "Rứa để im cho nó đẻ! Tao rủ cả xóm Hồng Lư vô!",
+      "pause_after_sec": 0.3,
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đưa điện thoại cho người bên cạnh kiểm tra",
       "beat": null,
-      "reactions": {
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo.",
-        "bao_ngao": "nhún vai, cười gượng trước câu hỏi khó. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo.",
-        "thu_ky_meo_xiem": "đưa tay ra hiệu đối chiếu bản gốc trước khi kết luận. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-      },
-      "shot": {
-        "location_id": "hoi_truong_toa_dam",
-        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
-        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
-        "angle_asset": "assets/scenes/hoi_truong_toa_dam/medium.png",
-        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa điện thoại cho người bên cạnh kiểm tra"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhún vai, cười gượng trước câu hỏi khó. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu đối chiếu bản gốc trước khi kết luận. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa điện thoại cho người bên cạnh kiểm tra. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Tao cũng kéo đám thanh niên Vườn Cừa vô luôn chừ!",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thu_ky_meo_xiem",
+      "text": "Đã nhận ba mươi tài khoản mới. Tiền nạp đổ về rất đều.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Cứ cho số xanh nhảy đẹp. Khỏi cần giải thích chi nhiều.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "thu_ky_meo_xiem",
-      "text": "Mèo Mướp và Bảo Ngáo rủ thêm thanh niên hai khối phố nạp tiền. Cả hai không biết mình đang trở thành người kéo người khác vào bẫy.",
+      "character_id": "meo_muop",
+      "text": "Ê Bảo! Bấm rút hai trăm ngàn mà nó xoay vòng vòng hoài!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "giơ điện thoại hiện số lãi màu xanh",
       "beat": null,
-      "reactions": {
-        "cau_vu": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình.",
-        "bao_ngao": "đứng hơi khép vai, cố tỏ ra nghiêm túc. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-      },
-      "shot": {
-        "location_id": "hoi_truong_toa_dam",
-        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
-        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
-        "angle_asset": "assets/scenes/hoi_truong_toa_dam/medium.png",
-        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giơ điện thoại hiện số lãi màu xanh"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đứng hơi khép vai, cố tỏ ra nghiêm túc. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giơ điện thoại hiện số lãi màu xanh. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "meo_muop",
-      "text": "Cậu Hải nghe tin liền tăng hạn mức cầm đồ. Một bên dụ nạp, một bên chờ xe, vòng lặp đã khép.",
+      "character_id": "bao_ngao",
+      "text": "Mạng yếu thôi. Bên Cậu Hải vừa mở thêm quầy cầm xe kìa.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "nghiêng màn hình cho bạn xem số dư",
       "beat": null,
-      "reactions": {
-        "cau_vu": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "bao_ngao": "đứng hơi khép vai, cố tỏ ra nghiêm túc. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "thu_ky_meo_xiem": "đẩy kính lên, rà lại danh mục tài liệu rồi mới lên tiếng. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "shot": {
-        "location_id": "hoi_truong_toa_dam",
-        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
-        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
-        "angle_asset": "assets/scenes/hoi_truong_toa_dam/medium.png",
-        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng màn hình cho bạn xem số dư"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đứng hơi khép vai, cố tỏ ra nghiêm túc. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, rà lại danh mục tài liệu rồi mới lên tiếng. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng màn hình cho bạn xem số dư. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "thu_ky_meo_xiem",
+      "text": "Đã khóa chậm nút rút tiền. Mọi vết tích xử lý gọn rồi.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "cau_vu",
-      "text": "App đang báo lãi tăng, nhưng nút rút tiền bắt đầu chậm. Cậu Hải vừa mở thêm quầy nhận cầm xe.",
+      "text": "Một bên dụ nạp, một bên chờ cầm xe. Vòng lặp khép rồi!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "chỉ vào mục điều khoản và nút rút tiền",
       "beat": null,
@@ -602,6 +291,17 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "thu_ky_meo_xiem",
+      "text": "Sáng mai hệ thống tự động báo bảo trì. Không sót dấu mô.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

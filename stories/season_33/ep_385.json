@@ -11,228 +11,131 @@
   ],
   "hook": [
     {
-      "character_id": "meo_muop",
-      "text": "Mèo Mướp, đừng ngồi nhìn cái điện thoại nữa. Ăn hết tô cơm rồi mai đi làm lại, nợ thì trả từng tháng.",
+      "character_id": "chuot_tui_cong_nhan",
+      "text": "Cất điện thoại ăn cơm đi Mướp! Ngó app hoài răng no?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đẩy tô cơm về phía Mèo Mướp",
       "beat": null,
-      "reactions": {
-        "chuot_tui_cong_nhan": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "tam_coi": "nhìn quanh, cố giữ bình tĩnh. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/side_left.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy tô cơm về phía Mèo Mướp"
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhìn quanh, cố giữ bình tĩnh. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy tô cơm về phía Mèo Mướp. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "chuot_tui_cong_nhan",
-      "text": "Tui cứ nghĩ nạp thêm một lần là gỡ được. Giờ tiền mất, xe cũng suýt mất, mở app lên là thấy muốn khóc.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đặt chiếc xe đạp cũ cạnh cửa quán",
-      "beat": null,
-      "reactions": {
-        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "tam_coi": "siết hai bàn tay, vẻ sốt ruột tăng lên. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/side_left.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt chiếc xe đạp cũ cạnh cửa quán"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "siết hai bàn tay, vẻ sốt ruột tăng lên. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt chiếc xe đạp cũ cạnh cửa quán. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "bay_lanh",
-      "text": "Thua một lần thì dừng. Lấy khoản vay mới để trả khoản vay cũ chỉ làm cái hố sâu thêm.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "ghi lịch trả nợ lên mặt sau tờ hóa đơn",
-      "beat": null,
-      "reactions": {
-        "chuot_tui_cong_nhan": "đổi chân trụ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "tam_coi": "nhíu mày, nhìn thẳng người đang giải thích. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/side_left.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ghi lịch trả nợ lên mặt sau tờ hóa đơn"
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi chân trụ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhíu mày, nhìn thẳng người đang giải thích. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ghi lịch trả nợ lên mặt sau tờ hóa đơn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "tam_coi",
-      "text": "Chị nói đúng. Tui sẽ xin làm thêm ca, có bao nhiêu trả bấy nhiêu, không chạy theo lời hứa lãi nhanh nữa.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa khăn giấy cho người đang cúi mặt",
-      "beat": null,
-      "reactions": {
-        "chuot_tui_cong_nhan": "đổi chân trụ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/side_left.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tam_coi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa khăn giấy cho người đang cúi mặt"
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi chân trụ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa khăn giấy cho người đang cúi mặt. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "side_left"
     }
   ],
   "banter": [
     {
       "character_id": "meo_muop",
-      "text": "Đừng ngại làm lại từ đầu. Người ta đánh giá mình bằng việc mình làm từ hôm nay, không phải cái app đã lừa mình hôm qua.",
+      "text": "Nuốt không trôi chú ơi. Tiền mất, xe suýt mất, muốn khóc.",
+      "pause_after_sec": 0.25,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": "đặt chiếc xe đạp cũ cạnh cửa quán",
+      "beat": null,
+      "reactions": {},
+      "angle": "side_left"
+    },
+    {
+      "character_id": "chuot_tui_cong_nhan",
+      "text": "Mất rồi ráng chịu mà cày, vay đầu đắp cuối trắng tay có ngày!",
+      "pause_after_sec": 0.25,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "ghi lịch trả nợ lên mặt sau tờ hóa đơn",
+      "beat": null,
+      "reactions": {},
+      "angle": "side_left"
+    },
+    {
+      "character_id": "tam_coi",
+      "text": "Y bài học tui hồi ở phố! Ham nhân đôi là bay sạch.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "đẩy tô cơm về phía Mèo Mướp",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Thua một cú thì dừng. Vay mới đắp cũ chỉ lún thêm.",
+      "pause_after_sec": 0.3,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "đặt chiếc xe đạp cũ cạnh cửa quán",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Chừ tui lấy chi trả nợ? Nhìn sổ nợ mà chóng mặt quá.",
+      "pause_after_sec": 0.3,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": "ghi lịch trả nợ lên mặt sau tờ hóa đơn",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "chuot_tui_cong_nhan",
+      "text": "Tui còn xe đạp cũ. Mai chở cô đi làm, khỏi vay nghen.",
+      "pause_after_sec": 0.3,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "đưa khăn giấy cho người đang cúi mặt",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Qua quán tui phụ bếp đi. Làm tháng mô trả nợ tháng nấy.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "tam_coi",
+      "text": "Có việc, có cơm nóng là vốn thật, hơn số ảo trên máy.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Tui ngại quá, bữa trước còn rủ mấy người trong xóm nạp tiền.",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Sai thì gọi họ xin lỗi, dặn đừng nạp thêm nữa.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    }
+  ],
+  "twist": [
+    {
+      "character_id": "meo_muop",
+      "text": "Tui nghe lời chị! Mai tui nhận ca phụ bếp, cày trả từng đồng.",
+      "pause_after_sec": 0.3,
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đẩy tô cơm về phía Mèo Mướp",
       "beat": null,
@@ -283,9 +186,9 @@
     },
     {
       "character_id": "chuot_tui_cong_nhan",
-      "text": "Tui còn chiếc xe đạp cũ. Mai tui chở bà đi làm, khỏi vay tiền mua xe mới.",
+      "text": "Rứa mới trả được món nợ lớn nhất: lòng tin hàng xóm!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đặt chiếc xe đạp cũ cạnh cửa quán",
       "beat": null,
@@ -330,278 +233,32 @@
           }
         ],
         "focus": "Thể hiện đúng hành động của người phát thoại: đặt chiếc xe đạp cũ cạnh cửa quán. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "bay_lanh",
-      "text": "Tui sẽ ghi lại lịch trả nợ và khoản nào cần thương lượng. Cứ minh bạch, đừng trốn tránh.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "ghi lịch trả nợ lên mặt sau tờ hóa đơn",
-      "beat": null,
-      "reactions": {
-        "chuot_tui_cong_nhan": "đổi chân trụ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "tam_coi": "nhíu mày, nhìn thẳng người đang giải thích. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/medium.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ghi lịch trả nợ lên mặt sau tờ hóa đơn"
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi chân trụ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhíu mày, nhìn thẳng người đang giải thích. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ghi lịch trả nợ lên mặt sau tờ hóa đơn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
     },
     {
       "character_id": "tam_coi",
-      "text": "Có công việc, có người thân, có bữa cơm nóng. Đó là vốn thật, không phải con số xanh đỏ trên màn hình.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "text": "Ăn lẹ đi Mướp, kẻo tui gắp mất miếng sườn của cô chừ!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
       "vocal_fx": null,
-      "action": "đưa khăn giấy cho người đang cúi mặt",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "chuot_tui_cong_nhan": "đổi chân trụ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/medium.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tam_coi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa khăn giấy cho người đang cúi mặt"
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi chân trụ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa khăn giấy cho người đang cúi mặt. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "twist": [
-    {
-      "character_id": "meo_muop",
-      "text": "Tôi xin lỗi vì đã rủ mấy người trong xóm nạp tiền. Tôi sẽ chủ động gọi từng người, nói rõ sự thật và cùng lập kế hoạch trả nợ.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đẩy tô cơm về phía Mèo Mướp",
-      "beat": null,
-      "reactions": {
-        "chuot_tui_cong_nhan": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "tam_coi": "nhìn quanh, cố giữ bình tĩnh. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-      },
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/medium.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy tô cơm về phía Mèo Mướp"
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhìn quanh, cố giữ bình tĩnh. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy tô cơm về phía Mèo Mướp. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "chuot_tui_cong_nhan",
-      "text": "Vậy mới là bắt đầu trả món nợ lớn nhất: món nợ với lòng tin của người khác.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đặt chiếc xe đạp cũ cạnh cửa quán",
-      "beat": null,
-      "reactions": {
-        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "tam_coi": "siết hai bàn tay, vẻ sốt ruột tăng lên. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/medium.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt chiếc xe đạp cũ cạnh cửa quán"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "siết hai bàn tay, vẻ sốt ruột tăng lên. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt chiếc xe đạp cũ cạnh cửa quán. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "chuot_tui_cong_nhan",
-      "text": "Mèo Mướp nhận ca phụ bếp ở quán Chị Bảy. Trong khi đó, Cậu Vũ và Ông Quân cùng nhận một tối hậu thư từ tài phiệt ngoài tỉnh.",
+      "character_id": "bay_lanh",
+      "text": "Nghe chi chưa? Tài phiệt ngoài tỉnh gửi tối hậu thư rồi!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "ghi lịch trả nợ lên mặt sau tờ hóa đơn",
       "beat": null,
-      "reactions": {
-        "bay_lanh": "reacts to the closing beat of Chú Chuột Túi Đọc Thơ \"Đừng Vay Gỡ Lỗ\"",
-        "tam_coi": "reacts to the closing beat of Chú Chuột Túi Đọc Thơ \"Đừng Vay Gỡ Lỗ\"",
-        "meo_muop": "reacts to the closing beat of Chú Chuột Túi Đọc Thơ \"Đừng Vay Gỡ Lỗ\""
-      },
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/medium.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ghi lịch trả nợ lên mặt sau tờ hóa đơn"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Chú Chuột Túi Đọc Thơ \"Đừng Vay Gỡ Lỗ\""
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Chú Chuột Túi Đọc Thơ \"Đừng Vay Gỡ Lỗ\""
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Chú Chuột Túi Đọc Thơ \"Đừng Vay Gỡ Lỗ\""
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ghi lịch trả nợ lên mặt sau tờ hóa đơn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     }
   ],
   "easter_eggs": [

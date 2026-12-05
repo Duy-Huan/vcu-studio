@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "ba_thanh_tra_cho_san",
-      "text": "Ông Vũ, tôi cần ông giải trình các giao dịch đất và hồ sơ liên quan tới bản đồ chữ S.",
+      "text": "Ông Vũ, mấy miếng đất sát đường chữ S từ mô ra?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn lần lượt từng người trước khi đặt câu hỏi",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "cau_vu",
-      "text": "Tôi đã chuẩn bị hợp đồng, chứng từ thuế và danh mục giao dịch. Phần nào thuộc tôi, tôi trả lời.",
+      "text": "Đất đứng yên thì mình mua bán đàng hoàng. Giấy thuế tui đủ cả.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "thu_ky_meo_xiem",
-      "text": "Tài liệu được sắp theo thời gian, có bản gốc và nguồn lưu trữ.",
+      "text": "Hợp đồng, hóa đơn thuế xếp theo ngày sẵn đây. Không thiếu tờ nào.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu đối chiếu bản gốc trước khi kết luận",
       "beat": null,
@@ -174,9 +176,9 @@
     },
     {
       "character_id": "ba_tam",
-      "text": "Tui chỉ mong chuyện này đừng làm dân mất đất, mất đường rồi mất luôn niềm tin.",
+      "text": "Giấy đẹp cỡ mô cũng đừng làm dân mất đất mất đường là được.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "chống nạnh, nhìn từng người một",
       "beat": null,
@@ -225,14 +227,12 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    }
-  ],
-  "banter": [
+    },
     {
       "character_id": "ba_thanh_tra_cho_san",
-      "text": "Một số giao dịch của ông có liên hệ với nhóm quy hoạch. Ông biết việc điều chỉnh bản đồ không?",
+      "text": "Ông hay tiệc tùng với Ông Cáo, vụ bẻ đường biết không?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn lần lượt từng người trước khi đặt câu hỏi",
       "beat": null,
@@ -283,9 +283,9 @@
     },
     {
       "character_id": "cau_vu",
-      "text": "Tôi biết có bản đồ dự thảo, nhưng không phê duyệt chỉnh sửa. Tôi cung cấp email và thời điểm nhận tài liệu.",
+      "text": "Tui có thấy bản vẽ nháp, nhưng tui có quyền chi mà sửa?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng",
       "beat": null,
@@ -336,9 +336,9 @@
     },
     {
       "character_id": "thu_ky_meo_xiem",
-      "text": "Đây là chứng từ nộp thuế và hồ sơ giao dịch đã kê khai.",
+      "text": "Mail nhận bản vẽ có ghi rõ ngày giờ, tụi tui không chỉnh sửa.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu đối chiếu bản gốc trước khi kết luận",
       "beat": null,
@@ -388,65 +388,44 @@
       }
     },
     {
-      "character_id": "ba_thanh_tra_cho_san",
-      "text": "Tài liệu sẽ được đối chiếu độc lập. Ông cần chấm dứt mọi tác động vào quy trình.",
+      "character_id": "ba_tam",
+      "text": "Cậu Vũ khôn ghê, miếng đất nào cũng né đúng chỗ không dính mực.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn lần lượt từng người trước khi đặt câu hỏi",
       "beat": null,
-      "reactions": {
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "thu_ky_meo_xiem": "đẩy kính lên, rà lại thông tin với vẻ tỉnh táo. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "ba_tam": "ngừng cử động để nghe cho rõ. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-      },
-      "shot": {
-        "location_id": "phong_thanh_tra_kin",
-        "location_name": "Phòng Hỏi Cung / Thanh Tra Kín",
-        "scene_master": "assets/scenes/phong_thanh_tra_kin.png",
-        "angle_asset": "assets/scenes/phong_thanh_tra_kin/medium.png",
-        "background": "Phòng họp thanh tra tối giản lạnh lẽo: một bóng đèn trần rọi thẳng xuống bàn kim loại, cặp hồ sơ niêm phong đỏ dày cộp, bóng đổ căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_thanh_tra_cho_san",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn lần lượt từng người trước khi đặt câu hỏi"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, rà lại thông tin với vẻ tỉnh táo. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng cử động để nghe cho rõ. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn lần lượt từng người trước khi đặt câu hỏi. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "ba_thanh_tra_cho_san",
+      "text": "Tui sẽ đối chiếu riêng. Từ chừ ông đừng thò tay vô quy hoạch.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Tui làm ăn theo luật, chị cần tờ chi cô Xiêm gửi liền.",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "ba_thanh_tra_cho_san",
-      "text": "Ông chưa bị xác định trách nhiệm trong phần chỉnh sửa bản đồ, nhưng được cảnh báo nghiêm về các giao dịch có nguy cơ xung đột lợi ích.",
+      "text": "Lần ni ông thoát vụ bản đồ, nhưng tui cảnh cáo đó!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn lần lượt từng người trước khi đặt câu hỏi",
       "beat": null,
@@ -497,9 +476,9 @@
     },
     {
       "character_id": "cau_vu",
-      "text": "Tôi hiểu. Tôi sẽ tuân thủ yêu cầu và cung cấp thêm nếu cần.",
+      "text": "Tui ghi nhận hết. Có dịp mời chị ghé quán uống ly trà nóng.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng",
       "beat": null,
@@ -547,61 +526,40 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "ba_thanh_tra_cho_san",
+      "text": "Trà quán bà Tám tui tự trả tiền. Khỏi cần ai mời nghen.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "ba_thanh_tra_cho_san",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Thanh Tra đối chất Vũ; anh trình giấy tờ thuế và giải thích phần sai phạm quy hoạch thuộc nhóm Ông Cáo, thoát xử lý trực tiếp nhưng bị cảnh cáo.",
+      "character_id": "thu_ky_meo_xiem",
+      "text": "Xong đợt ni rồi cậu Vũ. Sổ sách sạch bóng không vết gợn.",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "returns the story to the village tea stall for the closing beat",
       "beat": null,
-      "reactions": {
-        "cau_vu": "reacts to the closing beat of Cuộc Đối Chất Cân Não: Chó Săn vs Cậu Vũ",
-        "thu_ky_meo_xiem": "reacts to the closing beat of Cuộc Đối Chất Cân Não: Chó Săn vs Cậu Vũ",
-        "ba_tam": "reacts to the closing beat of Cuộc Đối Chất Cân Não: Chó Săn vs Cậu Vũ"
-      },
-      "shot": {
-        "location_id": "phong_thanh_tra_kin",
-        "location_name": "Phòng Hỏi Cung / Thanh Tra Kín",
-        "scene_master": "assets/scenes/phong_thanh_tra_kin.png",
-        "angle_asset": "assets/scenes/phong_thanh_tra_kin/medium.png",
-        "background": "Phòng họp thanh tra tối giản lạnh lẽo: một bóng đèn trần rọi thẳng xuống bàn kim loại, cặp hồ sơ niêm phong đỏ dày cộp, bóng đổ căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_thanh_tra_cho_san",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "returns the story to the village tea stall for the closing beat"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Cuộc Đối Chất Cân Não: Chó Săn vs Cậu Vũ"
-          },
-          {
-            "character_id": "thu_ky_meo_xiem",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Cuộc Đối Chất Cân Não: Chó Săn vs Cậu Vũ"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Cuộc Đối Chất Cân Não: Chó Săn vs Cậu Vũ"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: returns the story to the village tea stall for the closing beat. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Sạch trên giấy thôi, bà Chó Săn tinh lắm, coi chừng.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

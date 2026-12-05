@@ -12,7 +12,7 @@
   "hook": [
     {
       "character_id": "tam_coi",
-      "text": "Đây nè chị Dậu, thầy Hùng! Xấp giấy cọc công ty Sóng Vàng làm nhà tui trắng tay!",
+      "text": "Đây chị Dậu, thầy Hùng! Xấp giấy Sóng Vàng làm tui trắng tay.",
       "pause_after_sec": 0.3,
       "emotion": "sad",
       "vocal_fx": null,
@@ -68,62 +68,41 @@
   "banter": [
     {
       "character_id": "bay_lanh",
-      "text": "Hồi sáng thằng Đen buột miệng khoe Cậu Vũ từng làm lớn bên Sóng Vàng! Thầy Hùng ngó kỹ coi có chữ ký của cha nội Vũ trong ni không hỉ?",
-      "pause_after_sec": 0.35,
+      "text": "Sáng Đen khoe Vũ làm bên nớ. Thầy soi kỹ giùm tui!",
+      "pause_after_sec": 0.4,
       "emotion": "angry",
       "vocal_fx": null,
-      "action": "taps the yellowing contract sheets impatiently while glaring down at the signature block",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "thay_giao_hung": "turns two pages slowly squinting closely at the printed representative name",
-        "tam_coi": "rubs his tired eyes sighing softly as painful memories return",
-        "chi_dau": "frowns deeply comparing two separate pages side by side"
-      },
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/medium.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "taps the yellowing contract sheets impatiently while glaring down at the signature block"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "turns two pages slowly squinting closely at the printed representative name"
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rubs his tired eyes sighing softly as painful memories return"
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "frowns deeply comparing two separate pages side by side"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: taps the yellowing contract sheets impatiently while glaring down at the signature block. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "thay_giao_hung",
-      "text": "Lạ rứa chị Bảy! Người ký nhận tiền cọc toàn tên mấy ông cháu họ xa lắc, tuyệt nhiên không thấy nửa nét chữ của Vũ Mèo Rừng mô hết!",
-      "pause_after_sec": 0.35,
+      "text": "Để tui check từng trang. Giấy cũ mà mùi bẫy vẫn nồng.",
+      "pause_after_sec": 0.4,
       "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Lạ rứa chị Bảy! Người ký cọc toàn mấy ông cháu họ xa.",
+      "pause_after_sec": 0.35,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "taps the yellowing contract sheets impatiently while glaring down at the signature block",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Không có nửa nét chữ của Vũ Mèo Rừng mô hết hả thầy?",
+      "pause_after_sec": 0.35,
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "holds the faded receipt up toward the warm bulb light tracing the signature with his finger",
       "beat": {
@@ -131,218 +110,90 @@
         "seconds": 3,
         "angle": "low_angle"
       },
-      "reactions": {
-        "bay_lanh": "slaps the table in sudden fury realizing how slick Cau Vu really is",
-        "tam_coi": "nods heavily remembering how the real boss always stayed in the shadows",
-        "chi_dau": "narrows her eyes writing a serious warning note on her clipboard"
-      },
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/low_angle.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "low_angle",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "holds the faded receipt up toward the warm bulb light tracing the signature with his finger"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "slaps the table in sudden fury realizing how slick Cau Vu really is"
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nods heavily remembering how the real boss always stayed in the shadows"
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "narrows her eyes writing a serious warning note on her clipboard"
-          }
-        ],
-        "focus": "Close low-angle shot of the yellowed contract showing an unfamiliar proxy name stamped at the bottom while Tam Coi slumps his shoulders and Chi Dau's expression hardens in realization",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "tam_coi",
-      "text": "Hồi ở phố tui nghe y chang câu 'đất nhân đôi' rồi ký đại, tới khi bể kèo đi kiện mới biết người bày tiệc chẳng bao giờ chịu đứng tên giấy tờ!",
+      "character_id": "thay_giao_hung",
+      "text": "Trắng trơn! Đúng bài dùng người đứng tên hộ để né trách nhiệm pháp lý.",
       "pause_after_sec": 0.4,
-      "emotion": "sad",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "gently gathers the yellowed papers back into his worn leather briefcase with trembling paws",
       "beat": null,
-      "reactions": {
-        "bay_lanh": "places a firm, comforting hand over Tam Coi's shoulder",
-        "thay_giao_hung": "shakes his head grimly realizing Cau Vu is far more dangerous than Den",
-        "chi_dau": "stands up resolutely holding her clipboard tight"
-      },
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/medium.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tam_coi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gently gathers the yellowed papers back into his worn leather briefcase with trembling paws"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "places a firm, comforting hand over Tam Coi's shoulder"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "shakes his head grimly realizing Cau Vu is far more dangerous than Den"
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "stands up resolutely holding her clipboard tight"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gently gathers the yellowed papers back into his worn leather briefcase with trembling paws. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "chi_dau",
-      "text": "Điên máu thiệt! Giấu móng kỹ tới cỡ nớ thì tụi mình không được kết tội suông mô, phải canh chừng từng bước kẻo cả làng lại dính bẫy giấy!",
+      "character_id": "tam_coi",
+      "text": "Ở phố tui nghe đất nhân đôi nên ký đại. Bể kèo mới hay.",
       "pause_after_sec": 0.35,
-      "emotion": "angry",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "snaps her pen clickingly and looks squarely around the small table uniting the group",
       "beat": null,
-      "reactions": {
-        "bay_lanh": "nods sharply ready to keep watch over the village",
-        "thay_giao_hung": "agrees firmly promising to warn Cu Ti and Be Na",
-        "tam_coi": "lifts his chin slightly feeling less alone in Vườn Cừa"
-      },
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/medium.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chi_dau",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "snaps her pen clickingly and looks squarely around the small table uniting the group"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nods sharply ready to keep watch over the village"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "agrees firmly promising to warn Cu Ti and Be Na"
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lifts his chin slightly feeling less alone in Vườn Cừa"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: snaps her pen clickingly and looks squarely around the small table uniting the group. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Giấu móng kỹ thiệt! Thiếu chữ ký thì mình chưa kết tội được.",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Người bày tiệc thì cười, kẻ ký giấy cày trả nợ tới già.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "thay_giao_hung",
-      "text": "Bài học đắt giá nghen bà con: Giấy tờ mực cũ còn đây, người bày bàn tiệc, kẻ cày trả ngân. Cáo già giấu móng trong sân, khôn ngoan đổ hết lỗi phần người sau!",
+      "character_id": "chi_dau",
+      "text": "Chưa kết tội suông, nhưng phải canh kẻo cả làng dính bẫy giấy.",
       "pause_after_sec": 0.6,
-      "emotion": "normal",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "closes the folder quietly looking out past the gourd trellis toward the village lane",
       "beat": null,
-      "reactions": {
-        "tam_coi": "exhales deeply nodding at every word of the poem",
-        "bay_lanh": "folds her arms staring grimly toward the direction of Cau Vu's villa",
-        "chi_dau": "hears a motorbike horn outside and steps toward the doorway"
-      },
-      "angle": "medium",
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/medium.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium-wide, giữ rõ hành động kết và phản ứng của nhóm",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "closes the folder quietly looking out past the gourd trellis toward the village lane"
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "exhales deeply nodding at every word of the poem"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "folds her arms staring grimly toward the direction of Cau Vu's villa"
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "hears a motorbike horn outside and steps toward the doorway"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: closes the folder quietly looking out past the gourd trellis toward the village lane. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "medium"
+    },
+    {
+      "character_id": "tam_coi",
+      "text": "Tui giữ kỹ xấp hồ sơ ni. Mai mốt có biến còn lấy ra đối chứng.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Liên minh bốn người mình chốt kèo nghen! Không để bánh vẽ lừa xóm mình.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "chi_dau",
-      "text": "Khoan đã! Anh Ba Shiper mới nhắn tin báo hồi chiều ảnh chở ba thùng rượu ngoại vô Biệt phủ Cậu Vũ, thấy xe lạ đậu sau rặng tre kìa!",
+      "text": "Khoan! Anh Ba Shiper mới nhắn: chiều ảnh giao ba thùng rượu vô Biệt phủ.",
       "pause_after_sec": 0.6,
       "emotion": "shocked",
       "vocal_fx": null,
@@ -393,6 +244,17 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Ảnh thấy chiếc xe sang biển lạ đậu trốn sau rặng tre nhà Vũ!",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

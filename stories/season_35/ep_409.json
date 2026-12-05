@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "ba_lan",
-      "text": "Gian hàng rau sạch của Thầy Hùng ở đây, mắm nhà Bà Tám ở kia. Hôm nay ai cũng bán chung một chợ, đừng chia quầy theo làng trên làng dưới nữa.",
+      "text": "Bánh quê Hồng Lư mới ra lò! Ăn thử, dở cứ chê thẳng.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin",
       "beat": null,
@@ -60,168 +60,6 @@
           }
         ],
         "focus": "Thể hiện đúng hành động của người phát thoại: chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "ba_tam",
-      "text": "Bánh quê Hồng Lư mới ra lò đây. Ăn thử đi, không ngon thì cứ nói, đừng khen lấy lòng rồi về chê trên mạng.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa tay ra hiệu dừng lại",
-      "beat": null,
-      "reactions": {
-        "ba_lan": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử",
-        "thay_giao_hung": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch",
-        "be_na": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/side_left.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu dừng lại"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu dừng lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "thay_giao_hung",
-      "text": "Tui bán mắm bao năm, khách mua vì biết vị chớ không phải vì cái bảng tên khối phố. Bữa nay có thêm khách mới thì càng mừng.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đẩy kính lên, nhìn thẳng người đối diện",
-      "beat": null,
-      "reactions": {
-        "ba_lan": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử",
-        "ba_tam": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin",
-        "be_na": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/side_left.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy kính lên, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy kính lên, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "be_na",
-      "text": "Con làm bảng giá chung rồi. Mỗi gian hàng ghi nguồn gốc, giá và số điện thoại rõ ràng, ai mua cũng biết mình đang mua của ai.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ",
-      "beat": null,
-      "reactions": {
-        "ba_lan": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử",
-        "ba_tam": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin",
-        "thay_giao_hung": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch"
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/side_left.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
@@ -229,10 +67,236 @@
   ],
   "banter": [
     {
-      "character_id": "ba_lan",
-      "text": "Bà Lan, gian hàng hai bên để xen kẽ đi. Đừng để bên ni nhìn qua bên tê như đang canh địa giới.",
+      "character_id": "ba_tam",
+      "text": "Chợ ni bán chung, xếp gian xen kẽ đi. Đừng chia làng trên dưới.",
+      "pause_after_sec": 0.25,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "đưa tay ra hiệu dừng lại",
+      "beat": null,
+      "reactions": {
+        "ba_lan": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử",
+        "thay_giao_hung": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch",
+        "be_na": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
+      },
+      "angle": "side_left",
+      "shot": {
+        "location_id": "cho_sang_huong_tra",
+        "location_name": "Chợ Sáng Hương Trà",
+        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
+        "angle_asset": "assets/scenes/cho_sang_huong_tra/side_left.png",
+        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "side_left",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ba_tam",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đưa tay ra hiệu dừng lại"
+          },
+          {
+            "character_id": "ba_lan",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử"
+          },
+          {
+            "character_id": "thay_giao_hung",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch"
+          },
+          {
+            "character_id": "be_na",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu dừng lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Rau tui có sổ ngày hái rõ ràng. Khỏi cần quảng cáo bay bổng.",
+      "pause_after_sec": 0.25,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "đẩy kính lên, nhìn thẳng người đối diện",
+      "beat": null,
+      "reactions": {
+        "ba_lan": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử",
+        "ba_tam": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin",
+        "be_na": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
+      },
+      "angle": "side_left",
+      "shot": {
+        "location_id": "cho_sang_huong_tra",
+        "location_name": "Chợ Sáng Hương Trà",
+        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
+        "angle_asset": "assets/scenes/cho_sang_huong_tra/side_left.png",
+        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "side_left",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "thay_giao_hung",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đẩy kính lên, nhìn thẳng người đối diện"
+          },
+          {
+            "character_id": "ba_lan",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử"
+          },
+          {
+            "character_id": "ba_tam",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin"
+          },
+          {
+            "character_id": "be_na",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy kính lên, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
+    },
+    {
+      "character_id": "be_na",
+      "text": "Con treo bảng giá chung rồi! Đủ nguồn gốc với số từng nhà.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Mắm tui khách mua vì vị, đâu phải vì bảng tên khối phố.",
+      "pause_after_sec": 0.3,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "đưa tay ra hiệu dừng lại",
+      "beat": null,
+      "reactions": {
+        "ba_lan": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử",
+        "thay_giao_hung": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch",
+        "be_na": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
+      },
+      "shot": {
+        "location_id": "cho_sang_huong_tra",
+        "location_name": "Chợ Sáng Hương Trà",
+        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
+        "angle_asset": "assets/scenes/cho_sang_huong_tra/medium.png",
+        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ba_tam",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đưa tay ra hiệu dừng lại"
+          },
+          {
+            "character_id": "ba_lan",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử"
+          },
+          {
+            "character_id": "thay_giao_hung",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch"
+          },
+          {
+            "character_id": "be_na",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu dừng lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
+    },
+    {
+      "character_id": "ba_lan",
+      "text": "Xếp xen kẽ vậy đỡ cảnh bên ni ngó bên tê như canh ranh.",
+      "pause_after_sec": 0.3,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "đẩy kính lên, nhìn thẳng người đối diện",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Hết bánh thì làm thêm, cấm lấy mắm tui dán nhãn nhà bà nghen!",
+      "pause_after_sec": 0.3,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "ba_lan",
+      "text": "Trời ơi, nhà tui bán uy tín lắm, ai làm chuyện kỳ rứa!",
+      "pause_after_sec": 0.4,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Chợ giữ chữ tín thì khách quay lại hoài, khỏi chờ ngày khai trương.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_na",
+      "text": "Live nãy giờ nổ ba chục đơn! Khách hỏi có nhóm đặt chung không.",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    }
+  ],
+  "twist": [
+    {
+      "character_id": "ba_lan",
+      "text": "Lập luôn nhóm chung hai khối phố. Khách gom đơn, từng hộ tự giao.",
+      "pause_after_sec": 0.3,
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin",
       "beat": null,
@@ -283,9 +347,9 @@
     },
     {
       "character_id": "ba_tam",
-      "text": "Được. Nhưng món nào bán hết thì bổ sung, đừng lấy hàng gian bên cạnh gắn nhãn của mình nghen.",
+      "text": "Liên kết thiệt rồi hỉ! Chia đơn thì được, đừng chia lời nổ!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu dừng lại",
       "beat": null,
@@ -336,272 +400,26 @@
     },
     {
       "character_id": "thay_giao_hung",
-      "text": "Rau của tôi có sổ chăm sóc và ngày thu hoạch. Khách muốn xem thì tôi đưa, khỏi cần lời quảng cáo bay bổng.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "text": "Tui bán sạch hai sọt rau, bữa nay hết bị kêu kỹ sư giấy!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
       "vocal_fx": null,
-      "action": "đẩy kính lên, nhìn thẳng người đối diện",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "ba_lan": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử",
-        "ba_tam": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin",
-        "be_na": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-      },
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/medium.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy kính lên, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy kính lên, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "be_na",
-      "text": "Chợ quê mà làm được vậy thì tốt. Bán được hàng, giữ được chữ tín, mai mốt khách quay lại vì chất lượng chứ không vì khai trương.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ",
-      "beat": null,
-      "reactions": {
-        "ba_lan": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử",
-        "ba_tam": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin",
-        "thay_giao_hung": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch"
-      },
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/medium.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "twist": [
-    {
-      "character_id": "ba_lan",
-      "text": "Bà con vừa đề nghị lập nhóm đặt hàng chung cho hai khối phố. Người mua đặt một lần, từng hộ tự giao phần hàng của mình.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin",
-      "beat": null,
-      "reactions": {
-        "ba_tam": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin",
-        "thay_giao_hung": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch",
-        "be_na": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-      },
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/medium.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_lan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "ba_tam",
-      "text": "Rứa là liên kết thiệt rồi. Chia đơn thì được, chớ đừng chia nhau lời nói quá!",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa tay ra hiệu dừng lại",
-      "beat": null,
-      "reactions": {
-        "ba_lan": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử",
-        "thay_giao_hung": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch",
-        "be_na": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-      },
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/medium.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu dừng lại"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười, chỉnh lại gian hàng và nhường chỗ cho khách nếm thử"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu dừng lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "ba_lan",
-      "text": "Hội chợ đầu tiên kết thúc không ai hỏi làng nào đông hơn. Sáng mai Bé Bi với Mèo Munchkin hẹn nhau đi bộ qua cây cầu mới.",
+      "character_id": "be_na",
+      "text": "Chợ đầu tiên êm ru. Sáng mai Bé Bi với Munchkin đi bộ qua cầu mới.",
       "pause_after_sec": 0.3,
-      "emotion": "warm",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "returns the story to the village tea stall for the closing beat",
       "beat": null,
-      "reactions": {
-        "ba_tam": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin",
-        "thay_giao_hung": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch",
-        "be_na": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-      },
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/medium.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_lan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "returns the story to the village tea stall for the closing beat"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hũ mắm lên bàn, quan sát khách mua hàng bằng ánh mắt tự tin"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa sổ chăm sóc rau cho khách xem, chỉ rõ ngày thu hoạch"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "kiểm tra bảng giá trên điện thoại, sẵn sàng sửa nếu có sai sót"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: returns the story to the village tea stall for the closing beat. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     }
   ],
   "easter_eggs": [

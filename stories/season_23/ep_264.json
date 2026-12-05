@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "bay_lanh",
-      "text": "Tối nay ai chưa có tiền thì cứ ăn. Quán không đóng cửa vì người ta đang khó.",
+      "text": "Tối ni ai kẹt tiền cứ vô ăn, quán không đóng cửa lúc người khó.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "chống nạnh, nhìn thẳng người đang quanh co",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "cu_ti",
-      "text": "Xưởng tôi góp gạo và sửa lại bếp, để quán nấu được nhiều phần hơn.",
+      "text": "Xưởng tui chở hai bao gạo tới rồi, để tui hàn lại cái bếp.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "be_na",
-      "text": "Em sẽ đăng danh sách đóng góp tự nguyện, công khai số lượng và chi phí.",
+      "text": "Em mới đăng bài gom rau thịt, bà con đầu xóm gửi qua quá trời!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đưa bàn tay lên nhẹ như xin nói tiếp",
       "beat": null,
@@ -174,171 +176,29 @@
     },
     {
       "character_id": "chuot_tui_cong_nhan",
-      "text": "Anh em công nhân góp ngày công dọn quán và giao cơm ca đêm.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "ôm sát túi đồ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành",
-      "beat": null,
-      "reactions": {
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Ánh mắt chuyển sang người lao động vừa lên tiếng.",
-        "cu_ti": "lắc đầu cười khô. Ánh mắt chuyển sang người lao động vừa lên tiếng.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không ai vội cắt lời; phản ứng tập trung vào hoàn cảnh được kể."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/side_left.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ôm sát túi đồ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Ánh mắt chuyển sang người lao động vừa lên tiếng."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Ánh mắt chuyển sang người lao động vừa lên tiếng."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không ai vội cắt lời; phản ứng tập trung vào hoàn cảnh được kể."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ôm sát túi đồ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "bay_lanh",
-      "text": "Tôi không muốn ai phải mang ơn. Khi có lương, ai có thể thì góp lại cho người sau.",
+      "text": "Tụi tui chia ca phụ rửa chén với đi giao cơm cho anh em.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "chống nạnh, nhìn thẳng người đang quanh co",
       "beat": null,
-      "reactions": {
-        "cu_ti": "lắc đầu cười khô. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "chuot_tui_cong_nhan": "đổi chân trụ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-      },
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/medium.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chống nạnh, nhìn thẳng người đang quanh co"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi chân trụ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chống nạnh, nhìn thẳng người đang quanh co. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "cu_ti",
-      "text": "Tôi sẽ kiểm tra thiết bị bếp và bảo đảm an toàn trước khi tăng suất.",
+      "character_id": "bay_lanh",
+      "text": "Mà khoan Na ơi, em đừng chĩa máy quay vô mặt người ăn nghen.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình",
       "beat": null,
-      "reactions": {
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_na": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "chuot_tui_cong_nhan": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/medium.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu, nhìn thẳng người đang thuyết phục mình. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "be_na",
-      "text": "Không livestream cảnh người khóc. Em chỉ thông báo giờ ăn và cách nhận hỗ trợ.",
+      "text": "Em biết chớ, không quay cảnh khóc lóc câu view mô, chỉ báo giờ ăn.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đưa bàn tay lên nhẹ như xin nói tiếp",
       "beat": null,
@@ -388,65 +248,55 @@
       }
     },
     {
-      "character_id": "chuot_tui_cong_nhan",
-      "text": "Chúng tôi có thể chia ca phụ bếp, giữ quán sạch.",
+      "character_id": "cu_ti",
+      "text": "Bếp gas ni tui hàn chắc cứng rồi, nấu trăm suất cũng không rung.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "ôm sát túi đồ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành",
       "beat": null,
-      "reactions": {
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cu_ti": "lắc đầu cười khô. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/medium.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ôm sát túi đồ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ôm sát túi đồ, nhìn người đối diện với vẻ mệt mỏi nhưng chân thành. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "chuot_tui_cong_nhan",
+      "text": "Cu Tí nay nhiệt tình rứa, chắc thấy Bé Na qua phụ nên sung hỉ?",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Nói chi kỳ rứa chú! Tui thương anh em công nhân chớ bộ!",
+      "pause_after_sec": 0.4,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_na",
+      "text": "Thôi anh hàn xong qua bưng giùm em rổ rau, mặt đỏ hết rồi kìa.",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "bay_lanh",
-      "text": "Bữa cơm hôm nay không ai bị hỏi vì sao chưa trả tiền.",
+      "text": "Chừ ai có gạo góp gạo, ai có công góp công, đừng ai ngại nghen.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "chống nạnh, nhìn thẳng người đang quanh co",
       "beat": null,
@@ -496,112 +346,37 @@
       }
     },
     {
-      "character_id": "cu_ti",
-      "text": "Đoàn kết không xóa khó khăn, nhưng giúp người ta không phải đối mặt một mình.",
+      "character_id": "chuot_tui_cong_nhan",
+      "text": "Ở xóm ni không giàu, mà lúc ngặt nghèo không ai bỏ nhau một mình.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình",
       "beat": null,
-      "reactions": {
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_na": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "chuot_tui_cong_nhan": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/medium.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu, nhìn thẳng người đang thuyết phục mình"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ gật đầu, giữ tư thế thận trọng của người đang lo sinh kế. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu, nhìn thẳng người đang thuyết phục mình. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Cứ no bụng rồi mai tính, đừng đứa mô dại dột dính app vay nhanh.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "bay_lanh",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Cu Tí, Bé Na và nhóm lao động góp rau, gạo giữ quán cơm không để công nhân dính bẫy tín dụng đen.",
+      "character_id": "be_na",
+      "text": "Anh Tí ơi, anh hàn xong cái bếp mà quên mở van gas rồi kìa!",
       "pause_after_sec": 0.3,
       "emotion": "wry",
       "vocal_fx": null,
       "action": "returns the story to the village tea stall for the closing beat",
       "beat": null,
-      "reactions": {
-        "cu_ti": "reacts to the closing beat of Bữa Cơm 0 Đồng & Liên Minh Xưởng Hàn – Xóm Trọ",
-        "be_na": "reacts to the closing beat of Bữa Cơm 0 Đồng & Liên Minh Xưởng Hàn – Xóm Trọ",
-        "chuot_tui_cong_nhan": "reacts to the closing beat of Bữa Cơm 0 Đồng & Liên Minh Xưởng Hàn – Xóm Trọ"
-      },
-      "shot": {
-        "location_id": "quan_com_chi_bay",
-        "location_name": "Quán Cơm Bình Dân Chị Bảy",
-        "scene_master": "assets/scenes/quan_com_chi_bay.png",
-        "angle_asset": "assets/scenes/quan_com_chi_bay/medium.png",
-        "background": "Quán cơm bình dân ấm cúng rìa làng: khay inox đầy món kho, ghế nhựa thấp, khói canh nóng bốc nghi ngút dưới ánh đèn chiều. Nơi tụ họp của công nhân xóm trọ và dân lao động.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "returns the story to the village tea stall for the closing beat"
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Bữa Cơm 0 Đồng & Liên Minh Xưởng Hàn – Xóm Trọ"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Bữa Cơm 0 Đồng & Liên Minh Xưởng Hàn – Xóm Trọ"
-          },
-          {
-            "character_id": "chuot_tui_cong_nhan",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Bữa Cơm 0 Đồng & Liên Minh Xưởng Hàn – Xóm Trọ"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: returns the story to the village tea stall for the closing beat. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     }
   ],
   "easter_eggs": [

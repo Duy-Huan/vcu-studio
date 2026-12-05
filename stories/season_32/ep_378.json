@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "cau_hai",
-      "text": "Xe của hai đứa để đây, hợp đồng cầm cố đủ rồi. Không trả đúng hạn thì Quân Thị xử lý theo thỏa thuận.",
+      "text": "Giấy xe đủ rồi. Trễ hẹn thì Quân Thị thu xe nghen!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "xếp giấy cầm xe lên quầy kính",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "meo_muop",
-      "text": "Anh Hải, tụi em đem xe tới vì app của Vũ khóa rút tiền. Giờ anh giữ xe thì tụi em lấy gì đi làm?",
+      "text": "App Vũ khóa tiền tụi em mới bí. Giữ xe lấy chi đi làm?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "đẩy hợp đồng về phía người vay để họ đọc lại",
       "beat": null,
@@ -119,334 +121,96 @@
       }
     },
     {
-      "character_id": "bao_ngao",
-      "text": "Đừng đổ hết cho tôi. Người mở app là Vũ, người ký hợp đồng vay là các cậu.",
+      "character_id": "cau_hai",
+      "text": "Vũ mở app, còn ký giấy vay là tự tụi bây chớ!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "chỉ vào dãy xe máy đang chờ xử lý",
       "beat": null,
-      "reactions": {
-        "cau_hai": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "bay_lanh": "đưa tay ra hiệu người kia nói cho rõ. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "tiem_cam_do_quan_thi",
-        "location_name": "Tiệm Cầm Đồ \"Quân Thị 24/7\"",
-        "scene_master": "assets/scenes/tiem_cam_do_quan_thi.png",
-        "angle_asset": "assets/scenes/tiem_cam_do_quan_thi/side_left.png",
-        "background": "Mặt tiền tiệm cầm đồ tài chính nhanh ngay tuyến đường ranh giới rực đèn LED neon, quầy kính kiên cố. Nơi châm biếm bẫy nợ chéo giữa hai làng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ vào dãy xe máy đang chờ xử lý"
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu người kia nói cho rõ. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào dãy xe máy đang chờ xử lý. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "side_left"
     },
     {
       "character_id": "bay_lanh",
-      "text": "Một bên vẽ app ảo, một bên thu xe thật. Hai người đứng hai đầu mà dân hai xóm bị kẹp ở giữa.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa danh sách người bị ảnh hưởng cho Bà Lan",
-      "beat": null,
-      "reactions": {
-        "cau_hai": "ưỡn ngực, nhấc cằm đầy thách thức. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo.",
-        "bao_ngao": "đứng hơi khép vai, cố tỏ ra nghiêm túc. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "tiem_cam_do_quan_thi",
-        "location_name": "Tiệm Cầm Đồ \"Quân Thị 24/7\"",
-        "scene_master": "assets/scenes/tiem_cam_do_quan_thi.png",
-        "angle_asset": "assets/scenes/tiem_cam_do_quan_thi/side_left.png",
-        "background": "Mặt tiền tiệm cầm đồ tài chính nhanh ngay tuyến đường ranh giới rực đèn LED neon, quầy kính kiên cố. Nơi châm biếm bẫy nợ chéo giữa hai làng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa danh sách người bị ảnh hưởng cho Bà Lan"
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ưỡn ngực, nhấc cằm đầy thách thức. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đứng hơi khép vai, cố tỏ ra nghiêm túc. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa danh sách người bị ảnh hưởng cho Bà Lan. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "cau_hai",
-      "text": "Tôi sẽ rà lại hợp đồng, nhưng không thể trả xe vô điều kiện nếu khoản vay còn hiệu lực.",
+      "text": "Bên vẽ app ảo, bên thu xe thật! Dân hai xóm kẹt ở giữa!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "xếp giấy cầm xe lên quầy kính",
       "beat": null,
-      "reactions": {
-        "meo_muop": "nhướng một bên mày, đầy hoài nghi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "bao_ngao": "nhún vai, cười gượng trước câu hỏi khó. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "bay_lanh": "khoanh tay, nhếch môi chờ câu trả lời. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "shot": {
-        "location_id": "tiem_cam_do_quan_thi",
-        "location_name": "Tiệm Cầm Đồ \"Quân Thị 24/7\"",
-        "scene_master": "assets/scenes/tiem_cam_do_quan_thi.png",
-        "angle_asset": "assets/scenes/tiem_cam_do_quan_thi/medium.png",
-        "background": "Mặt tiền tiệm cầm đồ tài chính nhanh ngay tuyến đường ranh giới rực đèn LED neon, quầy kính kiên cố. Nơi châm biếm bẫy nợ chéo giữa hai làng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_hai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "xếp giấy cầm xe lên quầy kính"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng một bên mày, đầy hoài nghi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhún vai, cười gượng trước câu hỏi khó. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhếch môi chờ câu trả lời. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: xếp giấy cầm xe lên quầy kính. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "bay_lanh",
-      "text": "Hợp đồng nào cũng phải xem cách tư vấn và việc người vay có được giải thích rõ ràng không. Đừng dùng chữ ký để chặn mọi khiếu nại.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đẩy hợp đồng về phía người vay để họ đọc lại",
-      "beat": null,
-      "reactions": {
-        "cau_hai": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "bao_ngao": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-      },
-      "shot": {
-        "location_id": "tiem_cam_do_quan_thi",
-        "location_name": "Tiệm Cầm Đồ \"Quân Thị 24/7\"",
-        "scene_master": "assets/scenes/tiem_cam_do_quan_thi.png",
-        "angle_asset": "assets/scenes/tiem_cam_do_quan_thi/medium.png",
-        "background": "Mặt tiền tiệm cầm đồ tài chính nhanh ngay tuyến đường ranh giới rực đèn LED neon, quầy kính kiên cố. Nơi châm biếm bẫy nợ chéo giữa hai làng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy hợp đồng về phía người vay để họ đọc lại"
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, nở nụ cười khẩy. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy hợp đồng về phía người vay để họ đọc lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "meo_muop",
-      "text": "Nếu app không mở lại, tụi em mất tiền đầu tư rồi còn mất cả xe. Có ai chịu trách nhiệm không?",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "chỉ vào dãy xe máy đang chờ xử lý",
-      "beat": null,
-      "reactions": {
-        "cau_hai": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo.",
-        "bao_ngao": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình.",
-        "bay_lanh": "đưa tay ra hiệu người kia nói cho rõ. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-      },
-      "shot": {
-        "location_id": "tiem_cam_do_quan_thi",
-        "location_name": "Tiệm Cầm Đồ \"Quân Thị 24/7\"",
-        "scene_master": "assets/scenes/tiem_cam_do_quan_thi.png",
-        "angle_asset": "assets/scenes/tiem_cam_do_quan_thi/medium.png",
-        "background": "Mặt tiền tiệm cầm đồ tài chính nhanh ngay tuyến đường ranh giới rực đèn LED neon, quầy kính kiên cố. Nơi châm biếm bẫy nợ chéo giữa hai làng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ vào dãy xe máy đang chờ xử lý"
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu người kia nói cho rõ. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào dãy xe máy đang chờ xử lý. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "bao_ngao",
-      "text": "Tôi sẽ gửi danh sách người bị ảnh hưởng cho Bà Lan và đoàn thanh tra. Không để hai phe tự xử với nhau.",
+      "text": "App sập mất tiền nạp, chừ mất luôn chiếc xe hỉ?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": "đẩy hợp đồng về phía người vay để họ đọc lại",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_hai",
+      "text": "Có vay có trả. Chữ ký rõ ràng, tao đâu ép ai.",
+      "pause_after_sec": 0.3,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "chỉ vào dãy xe máy đang chờ xử lý",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Lúc cho vay có nói rõ lãi phạt không? Đừng bịt miệng dân!",
+      "pause_after_sec": 0.3,
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đưa danh sách người bị ảnh hưởng cho Bà Lan",
       "beat": null,
-      "reactions": {
-        "cau_hai": "ưỡn ngực, nhấc cằm đầy thách thức. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình.",
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo.",
-        "bay_lanh": "khoanh tay, nhếch môi chờ câu trả lời. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-      },
-      "shot": {
-        "location_id": "tiem_cam_do_quan_thi",
-        "location_name": "Tiệm Cầm Đồ \"Quân Thị 24/7\"",
-        "scene_master": "assets/scenes/tiem_cam_do_quan_thi.png",
-        "angle_asset": "assets/scenes/tiem_cam_do_quan_thi/medium.png",
-        "background": "Mặt tiền tiệm cầm đồ tài chính nhanh ngay tuyến đường ranh giới rực đèn LED neon, quầy kính kiên cố. Nơi châm biếm bẫy nợ chéo giữa hai làng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa danh sách người bị ảnh hưởng cho Bà Lan"
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ưỡn ngực, nhấc cằm đầy thách thức. Sự chú ý dồn vào điều khoản, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhếch môi chờ câu trả lời. Mọi người chờ câu trả lời có căn cứ thay vì lời quảng cáo."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa danh sách người bị ảnh hưởng cho Bà Lan. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Tụi em tưởng vay vài bữa, ai ngờ lãi nhảy nhanh rứa.",
+      "pause_after_sec": 0.4,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bao_ngao",
+      "text": "Đệ ruột mà sếp cũng thu xe luôn? Răng lạnh lùng quá!",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_hai",
+      "text": "Làm ăn chẳng kể quen lạ. Hồng Lư luật là tao!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "bay_lanh",
-      "text": "Tôi tạm dừng nhận hồ sơ mới liên quan tới app và giao Lão Lương rà soát các hợp đồng đang tranh chấp.",
+      "text": "Luật cậu hả? Tui vừa gửi danh sách cho Bà Lan rồi!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "xếp giấy cầm xe lên quầy kính",
       "beat": null,
@@ -497,9 +261,9 @@
     },
     {
       "character_id": "cau_hai",
-      "text": "Bảy Lanh đã gọi Bà Lan. Chuyện này không còn là lỗi của vài người ham lãi nữa, nó thành cái bẫy nợ chéo của cả hai khối phố.",
+      "text": "Bà gọi mẹ tao làm chi? Chuyện ni để tao tự xử!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đẩy hợp đồng về phía người vay để họ đọc lại",
       "beat": null,
@@ -547,14 +311,25 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Bẫy nợ chéo lớn quá rồi. Không để hai phe tự xử mô.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "cau_hai",
-      "text": "Cậu Hải nhìn dãy xe máy sau quầy kính, còn Bảy Lanh cầm danh sách người vay đi tìm Bà Lan. Mùa sau, vòng xoáy nợ chéo sẽ bị phơi ra.",
+      "text": "Tạm dừng nhận xe mới! Gọi Lão Lương rà hợp đồng liền!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "chỉ vào dãy xe máy đang chờ xử lý",
       "beat": null,
@@ -602,6 +377,17 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Nhìn dãy xe sau quầy kìa. Mùa sau, vòng xoáy nợ chéo sẽ lộ!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

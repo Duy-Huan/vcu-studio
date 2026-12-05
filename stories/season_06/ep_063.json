@@ -12,7 +12,7 @@
   "hook": [
     {
       "character_id": "bay_lanh",
-      "text": "Cụ ăn mì mà nghe cả làng đang sốt đất. Người ta chưa thấy mốc, đã thấy giá tăng; chưa thấy dự án, đã thấy môi giới mọc như nấm.",
+      "text": "Ngoài kia sốt đất rồi cụ ơi. Chưa thấy mốc đã tăng giá!",
       "pause_after_sec": 0.25,
       "emotion": "wry",
       "vocal_fx": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "cu_ho_gia",
-      "text": "Quy hoạch phải có hồ sơ, thẩm quyền, trình tự. Chưa có quyết định cắm mốc thì đừng ai nói như thể ngày mai máy xúc tới.",
+      "text": "Quy hoạch phải có văn bản. Chưa cắm mốc, đừng ai nói bừa!",
       "pause_after_sec": 0.25,
-      "emotion": "stern",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đặt đũa xuống",
       "beat": null,
@@ -119,9 +121,9 @@
     },
     {
       "character_id": "tam_coi",
-      "text": "Dân nghe một câu trên loa là hỏi vay tiền liền. Tới lúc đính chính, người cho vay đâu có đính chính lãi suất.",
+      "text": "Nghe loa cái là dân đi vay. Lúc đính chính, lãi có giảm mô!",
       "pause_after_sec": 0.25,
-      "emotion": "bitter",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "lau bàn",
       "beat": null,
@@ -172,331 +174,72 @@
     },
     {
       "character_id": "chi_dau",
-      "text": "Tôi sẽ rà văn bản công khai, ghi lại ngày tháng và nguồn phát tin. Ai nói có bản đồ thì mời đưa bản gốc.",
-      "pause_after_sec": 0.25,
-      "emotion": "decisive",
-      "vocal_fx": null,
-      "action": "mở sổ ghi chép",
-      "beat": null,
-      "reactions": {
-        "cu_ho_gia": "nheo mắt quan sát. Sự chú ý dồn vào người đang nắm thông tin.",
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Sự chú ý dồn vào người đang nắm thông tin.",
-        "tam_coi": "nhìn quanh, không tin mình lại phải chờ. Sự chú ý dồn vào người đang nắm thông tin."
-      },
-      "shot": {
-        "location_id": "quan_mi_quang_com_ga",
-        "location_name": "Quán Mì Quảng & Cơm Gà",
-        "scene_master": "assets/scenes/quan_mi_quang_com_ga.png",
-        "angle_asset": "assets/scenes/quan_mi_quang_com_ga/medium.png",
-        "background": "Quán ăn sáng đặc sản Tam Kỳ: tô mì Quảng vàng ươm, đĩa cơm gà xé phay, bánh tráng nướng, rổ rau sống trên bàn gỗ. Nơi gặp nhau đầu ngày và bắt đầu mọi phi vụ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chi_dau",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "mở sổ ghi chép"
-          },
-          {
-            "character_id": "cu_ho_gia",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt quan sát. Sự chú ý dồn vào người đang nắm thông tin."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Sự chú ý dồn vào người đang nắm thông tin."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhìn quanh, không tin mình lại phải chờ. Sự chú ý dồn vào người đang nắm thông tin."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: mở sổ ghi chép. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "bay_lanh",
-      "text": "Cụ nói vậy chớ tin đồn chạy nhanh lắm. Tui đi mua mớ hành mà nghe ba người hỏi giá đất, không ai hỏi giá hành.",
+      "text": "Tui rà văn bản rồi. Ai nói có bản đồ, đưa bản gốc coi.",
       "pause_after_sec": 0.3,
-      "emotion": "dry",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "cười nhạt",
       "beat": null,
-      "reactions": {
-        "cu_ho_gia": "giữ nguyên tư thế, ánh mắt già dặn không dao động. Sự chú ý dồn vào người đang nắm thông tin.",
-        "tam_coi": "nhìn quanh, không tin mình lại phải chờ. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân.",
-        "chi_dau": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Sự chú ý dồn vào người đang nắm thông tin."
-      },
-      "shot": {
-        "location_id": "quan_mi_quang_com_ga",
-        "location_name": "Quán Mì Quảng & Cơm Gà",
-        "scene_master": "assets/scenes/quan_mi_quang_com_ga.png",
-        "angle_asset": "assets/scenes/quan_mi_quang_com_ga/medium.png",
-        "background": "Quán ăn sáng đặc sản Tam Kỳ: tô mì Quảng vàng ươm, đĩa cơm gà xé phay, bánh tráng nướng, rổ rau sống trên bàn gỗ. Nơi gặp nhau đầu ngày và bắt đầu mọi phi vụ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "cười nhạt"
-          },
-          {
-            "character_id": "cu_ho_gia",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nguyên tư thế, ánh mắt già dặn không dao động. Sự chú ý dồn vào người đang nắm thông tin."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhìn quanh, không tin mình lại phải chờ. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Sự chú ý dồn vào người đang nắm thông tin."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: cười nhạt. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "cu_ho_gia",
-      "text": "Người ta có quyền kỳ vọng. Nhưng không ai có quyền biến kỳ vọng thành thông tin chính thức để kiếm lời.",
+      "character_id": "bay_lanh",
+      "text": "Tui mua mớ hành mà ba người hỏi giá đất, lạ rứa không biết!",
       "pause_after_sec": 0.3,
-      "emotion": "firm",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "nhìn quanh",
       "beat": null,
-      "reactions": {
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "tam_coi": "thở mạnh, cố giữ bình tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "chi_dau": "khoanh tay, chờ câu trả lời rõ ràng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "quan_mi_quang_com_ga",
-        "location_name": "Quán Mì Quảng & Cơm Gà",
-        "scene_master": "assets/scenes/quan_mi_quang_com_ga.png",
-        "angle_asset": "assets/scenes/quan_mi_quang_com_ga/medium.png",
-        "background": "Quán ăn sáng đặc sản Tam Kỳ: tô mì Quảng vàng ươm, đĩa cơm gà xé phay, bánh tráng nướng, rổ rau sống trên bàn gỗ. Nơi gặp nhau đầu ngày và bắt đầu mọi phi vụ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ho_gia",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhìn quanh"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "thở mạnh, cố giữ bình tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, chờ câu trả lời rõ ràng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhìn quanh. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "tam_coi",
-      "text": "Tui chỉ mong lần này dân hỏi trước khi vay. Nợ ngân hàng không biết nghe thơ chốt tập đâu cụ.",
-      "pause_after_sec": 0.3,
-      "emotion": "plain",
-      "vocal_fx": null,
-      "action": "gấp khăn",
-      "beat": null,
-      "reactions": {
-        "cu_ho_gia": "nheo mắt quan sát. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "chi_dau": "nhướng mày, siết xấp phiếu hẹn. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "shot": {
-        "location_id": "quan_mi_quang_com_ga",
-        "location_name": "Quán Mì Quảng & Cơm Gà",
-        "scene_master": "assets/scenes/quan_mi_quang_com_ga.png",
-        "angle_asset": "assets/scenes/quan_mi_quang_com_ga/medium.png",
-        "background": "Quán ăn sáng đặc sản Tam Kỳ: tô mì Quảng vàng ươm, đĩa cơm gà xé phay, bánh tráng nướng, rổ rau sống trên bàn gỗ. Nơi gặp nhau đầu ngày và bắt đầu mọi phi vụ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tam_coi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gấp khăn"
-          },
-          {
-            "character_id": "cu_ho_gia",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt quan sát. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết xấp phiếu hẹn. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gấp khăn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "chi_dau",
-      "text": "Tôi cần biết ai phát tán ảnh, ai ghi chú tuyến, ai xác nhận nguồn. Không truy người bằng lời đồn, truy nguồn bằng chứng.",
-      "pause_after_sec": 0.3,
-      "emotion": "focused",
-      "vocal_fx": null,
-      "action": "ghi ba đầu mục",
-      "beat": null,
-      "reactions": {
-        "cu_ho_gia": "nheo mắt quan sát. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "tam_coi": "nhìn quanh, không tin mình lại phải chờ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "quan_mi_quang_com_ga",
-        "location_name": "Quán Mì Quảng & Cơm Gà",
-        "scene_master": "assets/scenes/quan_mi_quang_com_ga.png",
-        "angle_asset": "assets/scenes/quan_mi_quang_com_ga/medium.png",
-        "background": "Quán ăn sáng đặc sản Tam Kỳ: tô mì Quảng vàng ươm, đĩa cơm gà xé phay, bánh tráng nướng, rổ rau sống trên bàn gỗ. Nơi gặp nhau đầu ngày và bắt đầu mọi phi vụ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chi_dau",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ghi ba đầu mục"
-          },
-          {
-            "character_id": "cu_ho_gia",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt quan sát. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhìn quanh, không tin mình lại phải chờ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ghi ba đầu mục. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "cu_ho_gia",
-      "text": "Làm cho rõ, đừng làm cho ồn. Dân cần sự thật có thể kiểm tra, không cần thêm một buổi họp có bánh ngọt.",
+      "text": "Dân có quyền mơ. Nhưng cấm ai lấy tin đồn đi kiếm lời!",
       "pause_after_sec": 0.3,
-      "emotion": "dry",
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "gấp khăn",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "tam_coi",
+      "text": "Mong bà con hỏi kỹ trước khi vay. Nợ ngân hàng nặng lắm.",
+      "pause_after_sec": 0.3,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": "ghi ba đầu mục",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Phải truy ai tung ảnh, ai vẽ tuyến. Có chứng cứ mới nói được.",
+      "pause_after_sec": 0.3,
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "đứng dậy",
       "beat": null,
-      "reactions": {
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "tam_coi": "thở mạnh, cố giữ bình tĩnh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "chi_dau": "khoanh tay, chờ câu trả lời rõ ràng. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-      },
-      "shot": {
-        "location_id": "quan_mi_quang_com_ga",
-        "location_name": "Quán Mì Quảng & Cơm Gà",
-        "scene_master": "assets/scenes/quan_mi_quang_com_ga.png",
-        "angle_asset": "assets/scenes/quan_mi_quang_com_ga/medium.png",
-        "background": "Quán ăn sáng đặc sản Tam Kỳ: tô mì Quảng vàng ươm, đĩa cơm gà xé phay, bánh tráng nướng, rổ rau sống trên bàn gỗ. Nơi gặp nhau đầu ngày và bắt đầu mọi phi vụ.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ho_gia",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng dậy"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "thở mạnh, cố giữ bình tĩnh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, chờ câu trả lời rõ ràng. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng dậy. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cu_ho_gia",
+      "text": "Làm gọn gàng thôi. Dân cần sự thật, không cần họp hành chi.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "bay_lanh",
-      "text": "Tôi vừa nhận tin nhóm cò đang hẹn nhau ở gốc đa. Họ nói có bản đồ rò rỉ.",
+      "text": "Tin nóng nè cụ! Đám cò đang tụ tập gốc đa khoe bản đồ!",
       "pause_after_sec": 0.3,
-      "emotion": "alert",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đưa điện thoại",
       "beat": null,
@@ -547,9 +290,9 @@
     },
     {
       "character_id": "cu_ho_gia",
-      "text": "Vậy hỏi Ông Béc-giê Nghiêm về việc tụ tập và nguồn tài liệu. Đừng để người dân phải trả học phí cho một tấm ảnh.",
+      "text": "Bản đồ mô ra? Tui hẹn Ông Béc-giê Nghiêm làm rõ vụ ni!",
       "pause_after_sec": 0.3,
-      "emotion": "resolute",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "gọi điện",
       "beat": null,
@@ -597,14 +340,25 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "tam_coi",
+      "text": "Cụ làm lẹ nghen, kẻo bà con lại trả học phí cho tấm ảnh.",
+      "pause_after_sec": 0.4,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "chi_dau",
-      "text": "Mai tôi đi cùng cụ. Nếu bản đồ là thật, phải có hồ sơ. Nếu là giả, phải có người chịu trách nhiệm phát tán.",
+      "text": "Mai tui đi với cụ. Bản đồ giả thì truy tới cùng kẻ tung tin.",
       "pause_after_sec": 0.3,
-      "emotion": "firm",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đóng sổ",
       "beat": null,
@@ -652,6 +406,17 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "cu_ho_gia",
+      "text": "Ừ, đi sớm nghen. Để chậm tụi nó bán luôn cái gốc đa!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

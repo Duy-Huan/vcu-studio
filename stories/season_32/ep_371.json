@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "ba_lan",
-      "text": "Hội chợ từ thiện bên này phát gạo, dầu ăn và thuốc men. Ai cần cứ đăng ký, không cần chụp hình nhận quà.",
+      "text": "Bên ni phát gạo, dầu ăn. Bà con cứ nhận, khỏi chụp hình.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đặt túi gạo lên bàn phát quà",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "cau_vu",
-      "text": "Bên Vũ mở hội thảo công nghệ, ai tải app được tặng voucher. Quà hai bên đều có, bà con cứ chọn.",
+      "text": "Bên tê hội thảo công nghệ, tải app tặng voucher liền nghen!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "giơ voucher app trước màn hình máy chiếu",
       "beat": null,
@@ -119,334 +121,96 @@
       }
     },
     {
-      "character_id": "ba_cong_do",
-      "text": "Tui đứng giữa hai cái loa từ sáng. Một bên nói giúp dân, một bên nói làm giàu. Không ai nói giá vật liệu giảm chưa.",
+      "character_id": "bay_lanh",
+      "text": "Hai loa đua nhau phát quà. Mà giá vật liệu giảm đồng mô chưa?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đứng giữa hai gian hàng, chỉ vào bảng giá vật liệu",
       "beat": null,
-      "reactions": {
-        "ba_lan": "chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "cau_vu": "vuốt nhẹ ve áo, quan sát phản ứng đối diện. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/side_left.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng giữa hai gian hàng, chỉ vào bảng giá vật liệu"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chỉnh lại tư thế, nhìn thẳng người đối diện đầy tự tin. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt nhẹ ve áo, quan sát phản ứng đối diện. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng giữa hai gian hàng, chỉ vào bảng giá vật liệu. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": "side_left"
     },
     {
-      "character_id": "bay_lanh",
-      "text": "Quà phát xong rồi thôi. Nhưng ai hứa lợi nhuận thì phải nói rõ rủi ro, đừng lấy voucher làm mồi.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đọc điều kiện voucher trên điện thoại",
-      "beat": null,
-      "reactions": {
-        "ba_lan": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cau_vu": "giữ nụ cười xã giao, ánh mắt tính toán. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "ba_cong_do": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/side_left.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đọc điều kiện voucher trên điện thoại"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười xã giao, ánh mắt tính toán. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đọc điều kiện voucher trên điện thoại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "ba_lan",
-      "text": "Bà Lan, phát quà có danh sách công khai không? Tui không muốn người cần thật lại bị bỏ sót.",
+      "character_id": "ba_cong_do",
+      "text": "Chỉnh góc sáng! Quay phát gạo chèn nhạc hào hùng mới đẹp!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đặt túi gạo lên bàn phát quà",
       "beat": null,
-      "reactions": {
-        "cau_vu": "giữ nụ cười xã giao, ánh mắt tính toán. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "ba_cong_do": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_lan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt túi gạo lên bàn phát quà"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ nụ cười xã giao, ánh mắt tính toán. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt túi gạo lên bàn phát quà. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "cau_vu",
-      "text": "Có. Mỗi hộ nhận một phần, ai không cần có thể nhường cho người khác. Không ai phải quay clip cảm ơn.",
+      "character_id": "ba_lan",
+      "text": "Phát đúng người cần thôi. Khỏi quay clip cảm ơn chi rứa.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "giơ voucher app trước màn hình máy chiếu",
       "beat": null,
-      "reactions": {
-        "ba_lan": "đưa tay ra hiệu mọi người chú ý. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "ba_cong_do": "giữ im lặng, quan sát phản ứng xung quanh. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giơ voucher app trước màn hình máy chiếu"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người chú ý. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giơ voucher app trước màn hình máy chiếu. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "bay_lanh",
-      "text": "Còn hội thảo bên tôi có hướng dẫn sử dụng app. Người tham gia tự quyết định có nạp tiền hay không.",
+      "character_id": "cau_vu",
+      "text": "Gạo ăn vài bữa hết. Voucher của tui giúp đổi đời hỉ!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đứng giữa hai gian hàng, chỉ vào bảng giá vật liệu",
       "beat": null,
-      "reactions": {
-        "ba_lan": "đưa tay ra hiệu mọi người chú ý. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "ba_cong_do": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng giữa hai gian hàng, chỉ vào bảng giá vật liệu"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người chú ý. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng giữa hai gian hàng, chỉ vào bảng giá vật liệu. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "ba_cong_do",
-      "text": "Tự quyết định thì phải được biết ai vận hành, tiền đi đâu và rút lúc nào. Đừng chỉ chiếu màn hình lãi xanh.",
+      "character_id": "bay_lanh",
+      "text": "Hứa lãi thì nói rõ rủi ro đi! Đừng vẽ bánh chừ!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đọc điều kiện voucher trên điện thoại",
       "beat": null,
-      "reactions": {
-        "ba_lan": "đưa tay ra hiệu mọi người chú ý. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đọc điều kiện voucher trên điện thoại"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người chú ý. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đọc điều kiện voucher trên điện thoại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "App chỉ hướng dẫn. Nạp tiền hay không do người ta tự chọn.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_cong_do",
+      "text": "Biểu đồ xanh rứa, tiền đi mô về mô cậu nói rõ coi?",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_lan",
+      "text": "Phát quà thì cho sạch. Đừng lấy voucher làm mồi nhử dân.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "bay_lanh",
-      "text": "Bảy Lanh phát hiện voucher app chỉ dùng được nếu người nhận nạp thêm tiền. Bà Lan yêu cầu dừng phát cho tới khi điều kiện được công khai.",
+      "text": "Ê! Voucher ni ghi chữ nhỏ: phải nạp tiền mới xài được!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đặt túi gạo lên bàn phát quà",
       "beat": null,
@@ -496,112 +260,48 @@
       }
     },
     {
-      "character_id": "cau_vu",
-      "text": "Vậy là quà có điều kiện. Dân nhận gạo ăn được liền, còn voucher muốn dùng phải bỏ tiền túi.",
+      "character_id": "ba_lan",
+      "text": "Rứa là quà có điều kiện! Dừng phát liền đi cậu Vũ.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "giơ voucher app trước màn hình máy chiếu",
       "beat": null,
-      "reactions": {
-        "ba_lan": "đưa tay ra hiệu mọi người chú ý. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "ba_cong_do": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giơ voucher app trước màn hình máy chiếu"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người chú ý. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giơ voucher app trước màn hình máy chiếu. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Miếng phô mai miễn phí chỉ nằm trên bẫy chuột thôi nha mấy cậu!",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "ba_lan",
-      "text": "Nhiều thanh niên bắt đầu nạp thử vào app của Vũ. Đen nhìn thấy và lo chuyện cũ sắp lặp lại.",
+      "character_id": "ba_cong_do",
+      "text": "Đám thanh niên đang xếp hàng nạp thử app bên tê kìa!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đứng giữa hai gian hàng, chỉ vào bảng giá vật liệu",
       "beat": null,
-      "reactions": {
-        "cau_vu": "reacts to the closing beat of Hội Chợ Từ Thiện Đối Đầu Hội Thảo Khởi Nghiệp",
-        "ba_cong_do": "reacts to the closing beat of Hội Chợ Từ Thiện Đối Đầu Hội Thảo Khởi Nghiệp",
-        "bay_lanh": "reacts to the closing beat of Hội Chợ Từ Thiện Đối Đầu Hội Thảo Khởi Nghiệp"
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_lan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng giữa hai gian hàng, chỉ vào bảng giá vật liệu"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Hội Chợ Từ Thiện Đối Đầu Hội Thảo Khởi Nghiệp"
-          },
-          {
-            "character_id": "ba_cong_do",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Hội Chợ Từ Thiện Đối Đầu Hội Thảo Khởi Nghiệp"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Hội Chợ Từ Thiện Đối Đầu Hội Thảo Khởi Nghiệp"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng giữa hai gian hàng, chỉ vào bảng giá vật liệu. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Tắt nhạc hào hùng đi bà. Chuyện cũ sắp lặp lại rồi đó.",
+      "pause_after_sec": 0.4,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

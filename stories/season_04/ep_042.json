@@ -12,7 +12,7 @@
   "hook": [
     {
       "character_id": "bac_truong_thon",
-      "text": "Theo tinh thần văn bản, xin tuyên dương Cậu Vũ — tấm gương doanh nhân của làng ta!",
+      "text": "Theo tinh thần văn bản, tuyên dương Cậu Vũ — gương doanh nhân làng ta!",
       "pause_after_sec": 0.3,
       "emotion": "happy",
       "vocal_fx": null,
@@ -68,9 +68,31 @@
   "banter": [
     {
       "character_id": "den_dat_dai",
-      "text": "Quá đỉnh bác ơi! Hôm ni tân gia biệt phủ tầm cỡ quốc tế, khách VIP Phố Biển sắp tới đông nghẹt chừ luôn nghen!",
+      "text": "Quá đỉnh bác Thôn! Tân gia biệt phủ ni tầm cỡ luôn nghen.",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Khoan chúc tụng bác! Xe nhà cậu Vũ đậu chắn nửa đường làng.",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Khách VIP đông quá, chị Dậu thông cảm xíu có sao mô!",
       "pause_after_sec": 0.3,
-      "emotion": "excited",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "spins around waving his smartphone toward the brightly lit driveway and carved gazebo",
       "beat": null,
@@ -121,7 +143,7 @@
     },
     {
       "character_id": "chi_dau",
-      "text": "Khoan chúc tụng đã bác Thôn! Răng xe hơi khách nhà cậu Vũ đậu chắn bít nửa đường làng rứa, tui lập biên bản nhắc nhở mô!",
+      "text": "Đường chung, VIP chi tui cũng lập biên bản nhắc nhở hết nghen!",
       "pause_after_sec": 0.35,
       "emotion": "angry",
       "vocal_fx": null,
@@ -174,9 +196,9 @@
     },
     {
       "character_id": "cau_vu",
-      "text": "Khỉ gió, lỗi tại Vũ chưa dặn tài xế! Đen ra đánh xe gọn vô sân cho chị Dậu liền nghen! Mà chị Dậu ở lại dùng chén trà với mấy anh lớn Phố Biển chút không?",
+      "text": "Lỗi Vũ chưa dặn tài xế. Đen ra đánh xe vô sân liền!",
       "pause_after_sec": 0.35,
-      "emotion": "smug",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "gestures gracefully toward the villa driveway just as gleaming headlights sweep across the bamboo trees",
       "beat": {
@@ -230,65 +252,44 @@
       }
     },
     {
-      "character_id": "bac_truong_thon",
-      "text": "Chèn ơi… mấy sếp bên Cục Bản Đồ với Phòng Cân Đong trên Phố Biển cũng về tận làng mình dự tiệc luôn rứa hỉ?",
+      "character_id": "cau_vu",
+      "text": "Chị Dậu vô uống trà với mấy anh lớn Phố Biển chút không?",
       "pause_after_sec": 0.35,
-      "emotion": "shocked",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "leans forward squinting through his reading glasses as tall silhouettes in tailored suits step out",
       "beat": null,
-      "reactions": {
-        "cau_vu": "smiles with triumphant calm adjusting his agarwood beads",
-        "den_dat_dai": "bows deeply ushering the mysterious big-city guests toward the gazebo",
-        "chi_dau": "folds her arms watching the scene with unwavering vigilance"
-      },
-      "shot": {
-        "location_id": "biet_phu_cau_vu",
-        "location_name": "Biệt Phủ Vườn Cậu Vũ",
-        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
-        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
-        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
-        "framing": "medium shot, ưu tiên người phát thoại và giữ đủ phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "leans forward squinting through his reading glasses as tall silhouettes in tailored suits step out"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "smiles with triumphant calm adjusting his agarwood beads"
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "bows deeply ushering the mysterious big-city guests toward the gazebo"
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "folds her arms watching the scene with unwavering vigilance"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: leans forward squinting through his reading glasses as tall silhouettes in tailored suits step out. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "bac_truong_thon",
+      "text": "Ủa... mấy sếp Cục Bản Đồ với Phòng Cân Đong về tận đây hỉ?",
+      "pause_after_sec": 0.4,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Hai xe biển xanh mới vô cổng kìa! Đỉnh chưa chị Dậu?",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "chi_dau",
-      "text": "Tui xin phép về trước kẻo chướng mắt! Tân gia đèn sáng rực trời, khách sang Phố Biển ghé chơi tận làng. Đừng mừng cổng mới khang trang, bàn cờ quy hoạch mở màn từ đây!",
+      "text": "Tui về trước kẻo chướng mắt. Bác Thôn ngồi đó nhớ giữ chừng mực!",
       "pause_after_sec": 0.6,
-      "emotion": "normal",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "tucks her clipboard firmly under her arm and steps out into the quiet village night with resolute dignity",
       "beat": null,
@@ -337,12 +338,34 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "bac_truong_thon",
+      "text": "Tiệc lớn rứa, cổng làng mới sắp khang trang rồi chớ chi!",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Đừng vội mừng cổng mới. Bàn cờ quy hoạch mở màn từ tối ni.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "cau_vu",
-      "text": "Khép Mùa Bốn gọn ghẽ! Đen ơi, mời Ông Cáo Quy Hoạch với Ông Trâu Mộng vô Phòng VIP Hương Biển — Mùa Năm mình bắt đầu vẽ bàn cờ lớn nghen!",
+      "text": "Đen ơi! Mời Ông Cáo Quy Hoạch với Ông Trâu Mộng tới Hương Biển.",
       "pause_after_sec": 0.6,
       "emotion": "smug",
       "vocal_fx": null,
@@ -393,6 +416,17 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Đặt sẵn Phòng VIP nghen. Bàn cờ lớn của mình bắt đầu từ đây!",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

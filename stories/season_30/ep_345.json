@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "ba_lan",
-      "text": "Bà Lan, quà thì quý, nhưng dân hai khối phố cần con đường sạch và an toàn hơn. Đừng để hội chợ thành buổi vận động ủng hộ phe nào.",
+      "text": "Tui mang ít quà thăm bà con hai xóm. Nhận cho vui nghen.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đặt giỏ quà xuống bàn, nhìn thẳng người dân",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "ba_tam",
-      "text": "Tôi mang quà xuống không phải để mua lòng dân. Tôi muốn nghe họ cần gì trước khi dự án bắt đầu.",
+      "text": "Quà thì quý, nhưng dân cần đường sạch, khỏi lấy lòng phe mô.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đưa danh sách nhu cầu của hộ dân cho Bà Tám",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "bay_lanh",
-      "text": "Tui cần đường đi không bụi, xe tải không chạy giờ trẻ con tan học. Nếu làm được thì ai tài trợ tui cũng cảm ơn.",
+      "text": "Phô mai miễn phí chỉ nằm trên bẫy chuột thôi nha mấy chị!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "chỉ vào đoạn đường có xe tải chạy giờ tan học",
       "beat": null,
@@ -173,66 +175,10 @@
       }
     },
     {
-      "character_id": "be_na",
-      "text": "Và phải giữ quán nhỏ, cây đa, xưởng hàn. Đừng lấy chữ phát triển để dời hết người đang sống ở đây.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "ghi kiến nghị vào sổ rồi gập lại",
-      "beat": null,
-      "reactions": {
-        "ba_lan": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "bay_lanh": "đưa tay ra hiệu người kia nói cho rõ. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/side_left.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ghi kiến nghị vào sổ rồi gập lại"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu người kia nói cho rõ. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ghi kiến nghị vào sổ rồi gập lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
       "character_id": "ba_lan",
-      "text": "Tôi sẽ chuyển các kiến nghị tới Ông Quân, nhưng không hứa thay cho ông ấy.",
+      "text": "Tôi đâu mua lòng dân. Chỉ muốn nghe bà con cần chi.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đặt giỏ quà xuống bàn, nhìn thẳng người dân",
       "beat": null,
@@ -282,63 +228,20 @@
       }
     },
     {
-      "character_id": "ba_tam",
-      "text": "Tôi cũng sẽ gửi yêu cầu kỹ thuật cho Cậu Vũ. Đường phải phục vụ người dân chứ không phục vụ cuộc đua của hai tập đoàn.",
+      "character_id": "be_na",
+      "text": "Tụi em cần giữ quán nhỏ, cây đa, xưởng hàn. Đừng dời dân!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đưa danh sách nhu cầu của hộ dân cho Bà Tám",
       "beat": null,
-      "reactions": {
-        "ba_lan": "đưa tay ra hiệu mọi người chú ý. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "bay_lanh": "khoanh tay, nhếch môi chờ câu trả lời. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_na": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa danh sách nhu cầu của hộ dân cho Bà Tám"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người chú ý. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhếch môi chờ câu trả lời. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa danh sách nhu cầu của hộ dân cho Bà Tám. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "bay_lanh",
-      "text": "Bà Lan, nói chuyện với hai ông nhớ nhắc luôn Cậu Hải. Nó đang kéo người ra cầu, không chờ ai đồng ý.",
+      "text": "Cần đường hết bụi, xe tải né giờ tan học là mừng.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "chỉ vào đoạn đường có xe tải chạy giờ tan học",
       "beat": null,
@@ -388,65 +291,66 @@
       }
     },
     {
-      "character_id": "be_na",
-      "text": "Tôi sẽ nói chuyện với Hải. Nhưng nếu nó không nghe, tôi không thể lấy quà ra che hậu quả.",
+      "character_id": "ba_tam",
+      "text": "Đường cho dân đi, không phải sân khấu hai ông lớn đấu đá.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "ghi kiến nghị vào sổ rồi gập lại",
       "beat": null,
-      "reactions": {
-        "ba_lan": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
-        "bay_lanh": "đưa tay ra hiệu người kia nói cho rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ghi kiến nghị vào sổ rồi gập lại"
-          },
-          {
-            "character_id": "ba_lan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mỉm cười xã giao nhưng ánh mắt vẫn tỉnh táo. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu người kia nói cho rõ. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ghi kiến nghị vào sổ rồi gập lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "ba_lan",
+      "text": "Để tôi nói lại với Ông Quân, không hứa thay ổng được.",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Tui cũng nhắn Cậu Vũ. Ai làm bậy tui ghi sổ hết.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_na",
+      "text": "Em bật livestream rồi! Bà con vô góp ý con đường ni hỉ!",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Bà Lan nhắc luôn Cậu Hải đi. Nó kéo người ra cầu rứa.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "ba_lan",
-      "text": "Tôi sẽ yêu cầu Ông Quân tạm dừng mọi hành động gây cản trở thi công. Bà Tám, chị giữ giúp danh sách kiến nghị.",
+      "text": "Thằng Hải lại làm bậy! Tôi không lấy quà che cho nó mô.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đặt giỏ quà xuống bàn, nhìn thẳng người dân",
       "beat": null,
@@ -497,9 +401,9 @@
     },
     {
       "character_id": "ba_tam",
-      "text": "Tôi giữ. Nhưng hai bà nói trước, ai làm dân khổ thì đừng mong quà bánh đổi được tiếng nói.",
+      "text": "Bà kêu Ông Quân đừng chặn đường. Giấy kiến nghị tui giữ cho.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đưa danh sách nhu cầu của hộ dân cho Bà Tám",
       "beat": null,
@@ -547,61 +451,29 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "ba_lan",
+      "text": "Tôi về nói thẳng với ổng ngay chừ. Nói là làm.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "ba_lan",
-      "text": "Bà Lan trở về Hồng Lư để nói chuyện với Ông Quân. Cậu Hải đã kéo người ra cây cầu nối.",
+      "character_id": "bay_lanh",
+      "text": "Bà Lan mới quay lưng, Cậu Hải đã kéo quân ra cầu rồi kìa!",
       "pause_after_sec": 0.3,
       "emotion": "wry",
       "vocal_fx": null,
       "action": "chỉ vào đoạn đường có xe tải chạy giờ tan học",
       "beat": null,
-      "reactions": {
-        "ba_tam": "reacts to the closing beat of Bà Lan & Bà Tám: Cuộc Gặp Của Hai Nóc Nhà",
-        "bay_lanh": "reacts to the closing beat of Bà Lan & Bà Tám: Cuộc Gặp Của Hai Nóc Nhà",
-        "be_na": "reacts to the closing beat of Bà Lan & Bà Tám: Cuộc Gặp Của Hai Nóc Nhà"
-      },
-      "shot": {
-        "location_id": "san_khau_tu_thien_lang_tren",
-        "location_name": "Sân Khấu Từ Thiện & Hội Chợ Làng Trên",
-        "scene_master": "assets/scenes/san_khau_tu_thien_lang_tren.png",
-        "angle_asset": "assets/scenes/san_khau_tu_thien_lang_tren/medium.png",
-        "background": "Sân khấu ngoài trời giăng băng-rôn từ thiện rực rỡ, chồng hộp quà cao ngất, máy ảnh nháy liên tục. Nơi châm biếm văn hóa làm màu từ thiện để tẩy trắng hình ảnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_lan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chỉ vào đoạn đường có xe tải chạy giờ tan học"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Bà Lan & Bà Tám: Cuộc Gặp Của Hai Nóc Nhà"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Bà Lan & Bà Tám: Cuộc Gặp Của Hai Nóc Nhà"
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Bà Lan & Bà Tám: Cuộc Gặp Của Hai Nóc Nhà"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào đoạn đường có xe tải chạy giờ tan học. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     }
   ],
   "easter_eggs": [

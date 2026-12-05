@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "cau_hai",
-      "text": "Đất Hồng Lư này, luật là tao! Bến cát phải giao cho tao quản.",
+      "text": "Đất Hồng Lư ni, luật là tao! Bến cát phải giao cho tao!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "ưỡn ngực, nhấc cằm đầy thách thức",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "ong_quan",
-      "text": "Con muốn điều hành thì phải chứng minh năng lực, không phải đập capo xe ben.",
+      "text": "Muốn cầm bến thì chứng minh năng lực, đừng đập nắp xe ben.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "nhìn lần lượt từng người rồi mới lên tiếng",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "lao_luong",
-      "text": "Theo điều lệ, phải gọi là tối ưu chuỗi cung ứng vật liệu mới đúng ngôn ngữ quản trị.",
+      "text": "Hải ơi, đừng nói làm luật. Phải gọi là tối ưu chuỗi cung ứng.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "gật nhẹ, rồi nhìn thẳng người đang phát biểu",
       "beat": null,
@@ -174,118 +176,19 @@
     },
     {
       "character_id": "bao_ngao",
-      "text": "Vậy ai không nghe thì mình tối ưu bằng cách chặn xe hả anh?",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng",
-      "beat": null,
-      "reactions": {
-        "cau_hai": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ong_quan": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "lao_luong": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/side_left.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng"
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "cau_hai",
-      "text": "Con có đội xe, có người, có quan hệ. Còn thiếu cái ghế thôi.",
+      "text": "Rứa ai không nghe thì mình tối ưu bằng cách chặn xe hả?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "ưỡn ngực, nhấc cằm đầy thách thức",
       "beat": null,
-      "reactions": {
-        "ong_quan": "nhìn lần lượt từng người rồi mới lên tiếng. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành.",
-        "lao_luong": "gật nhẹ, rồi nhìn thẳng người đang phát biểu. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành.",
-        "bao_ngao": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_hai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ưỡn ngực, nhấc cằm đầy thách thức"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhìn lần lượt từng người rồi mới lên tiếng. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ, rồi nhìn thẳng người đang phát biểu. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ưỡn ngực, nhấc cằm đầy thách thức. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "lao_luong",
-      "text": "Cần giấy phép, hợp đồng, an toàn bến bãi và kiểm soát tải trọng.",
+      "text": "Trời đất! Tắt ngay cái điện thoại livestream đi Bảo, lộ hết chừ!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình",
       "beat": null,
@@ -335,118 +238,65 @@
       }
     },
     {
-      "character_id": "ong_quan",
-      "text": "Bố giao việc không giao quyền vô hạn. Mọi quyết định phải có hồ sơ.",
+      "character_id": "bao_ngao",
+      "text": "Cả nhà thả tim cho đội bến bãi Hồng Lư đang họp nghen!",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "nhíu mày, giữ giọng điềm tĩnh nhưng không nhượng bộ",
       "beat": null,
-      "reactions": {
-        "cau_hai": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa.",
-        "lao_luong": "gật nhẹ, rồi nhìn thẳng người đang phát biểu. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình.",
-        "bao_ngao": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_quan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhíu mày, giữ giọng điềm tĩnh nhưng không nhượng bộ"
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ, rồi nhìn thẳng người đang phát biểu. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhíu mày, giữ giọng điềm tĩnh nhưng không nhượng bộ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "bao_ngao",
-      "text": "Em sẽ học quy trình. Nhưng có ai dạy đọc hợp đồng nhanh không?",
+      "character_id": "cau_hai",
+      "text": "Tắt máy mau! Con có xe, có người, thiếu mỗi cái ghế.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng",
       "beat": null,
-      "reactions": {
-        "cau_hai": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới.",
-        "ong_quan": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới.",
-        "lao_luong": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới."
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gãi đầu, liếc sang Tuấn Sẹo dò phản ứng"
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới."
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gãi đầu, liếc sang Tuấn Sẹo dò phản ứng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "lao_luong",
+      "text": "Thiếu giấy phép, hợp đồng, thiếu luôn cân tải trọng cậu ơi.",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ong_quan",
+      "text": "Bố giao việc chớ không giao quyền bậy. Chi cũng cần hồ sơ.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bao_ngao",
+      "text": "Em học quy trình liền. Mà có ai dạy đọc hợp đồng lẹ không?",
+      "pause_after_sec": 0.4,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "lao_luong",
-      "text": "Tôi sẽ lập kế hoạch vận hành và phân quyền rõ ràng.",
+      "text": "Để tui viết kế hoạch phân quyền rõ ràng, khỏi ai cãi nhau nữa.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đẩy kính lên, rà soát lập luận trước khi đáp",
       "beat": null,
@@ -497,9 +347,9 @@
     },
     {
       "character_id": "cau_hai",
-      "text": "Được. Nhưng đừng để ai dưới Vườn Cừa coi thường Hồng Lư.",
+      "text": "Chốt rứa đi. Đừng để tụi Vườn Cừa cười vô mặt Hồng Lư.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "chống tay lên hông, nhìn quanh tìm sự ủng hộ",
       "beat": null,
@@ -547,61 +397,40 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "ong_quan",
+      "text": "Mày bớt đập bàn lại thì tụi nó hết chuyện để cười thôi.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "cau_hai",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Cậu Hải đòi làm luật ở bến cát; Lão Lương nhắc phải gọi là tối ưu chuỗi cung ứng vật liệu.",
+      "character_id": "bao_ngao",
+      "text": "Chết rồi! Nãy giờ quên tắt livestream, bốn trăm người nghe hết!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "returns the story to the village tea stall for the closing beat",
       "beat": null,
-      "reactions": {
-        "ong_quan": "reacts to the closing beat of Cậu Hải Đòi Ghế Tổng Giám Đốc Bến Cát",
-        "lao_luong": "reacts to the closing beat of Cậu Hải Đòi Ghế Tổng Giám Đốc Bến Cát",
-        "bao_ngao": "reacts to the closing beat of Cậu Hải Đòi Ghế Tổng Giám Đốc Bến Cát"
-      },
-      "shot": {
-        "location_id": "ben_cat_ven_song",
-        "location_name": "Bến Cát & Bãi Vật Liệu Ven Sông Tam Kỳ",
-        "scene_master": "assets/scenes/ben_cat_ven_song.png",
-        "angle_asset": "assets/scenes/ben_cat_ven_song/medium.png",
-        "background": "Bãi cát và vật liệu xây dựng bụi mù ven sông Tam Kỳ: xe ben, cần cẩu, văn phòng tôn tạm. Địa bàn làm ăn gốc và nơi tranh chấp gói thầu vật liệu giữa hai khối phố.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_hai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "returns the story to the village tea stall for the closing beat"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Cậu Hải Đòi Ghế Tổng Giám Đốc Bến Cát"
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Cậu Hải Đòi Ghế Tổng Giám Đốc Bến Cát"
-          },
-          {
-            "character_id": "bao_ngao",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Cậu Hải Đòi Ghế Tổng Giám Đốc Bến Cát"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: returns the story to the village tea stall for the closing beat. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_hai",
+      "text": "Bảo đứng lại đó, tao tối ưu luôn cái điện thoại mày chừ!",
+      "pause_after_sec": 0.4,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

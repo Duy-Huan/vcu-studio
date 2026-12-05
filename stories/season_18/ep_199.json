@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "mr_meo_anh",
-      "text": "Fintech, sandbox, smart money. We build a future-ready investment ecosystem.",
+      "text": "Quỹ Vườn Cừa ni chơi Fintech, sandbox, smart money chuẩn Wall Street.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "vuốt ve cổ tay áo, giữ nụ cười tự tin kiểu nhà đầu tư",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "cau_vang",
-      "text": "Chuẩn vĩ mô quá anh Tây! Tôi đồng ý… mà sandbox là cái hộp cát hả?",
+      "text": "Quá vĩ mô anh Tây! Nghe là thấy mùi tiền tỷ nghen.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "xòe hai tay, nói với vẻ khoe khoang",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "den_dat_dai",
-      "text": "Anh nói chậm lại. Tiền bỏ vào quỹ là tiền thật hay điểm trong game?",
+      "text": "Khoan, sandbox là cái hộp cát cho mèo hay chi rứa?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "đưa một tay ra để nhấn mạnh ý kiến",
       "beat": null,
@@ -173,66 +175,96 @@
       }
     },
     {
+      "character_id": "cau_vang",
+      "text": "Im coi Đen! Đừng hỏi quê quá. Cứ gật cho sang!",
+      "pause_after_sec": 0.3,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "vuốt ve cổ tay áo, giữ nụ cười tự tin kiểu nhà đầu tư",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "mr_meo_anh",
+      "text": "Chuẩn! Góp vốn vô ni, uống nước khoáng có ga chờ lãi.",
+      "pause_after_sec": 0.3,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "xòe hai tay, nói với vẻ khoe khoang",
+      "beat": null,
+      "reactions": {}
+    },
+    {
       "character_id": "cau_vu",
-      "text": "Không ai ký hay chuyển tiền khi chưa hiểu mô hình, quyền lợi và rủi ro.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "text": "Đất đứng yên thì mình đổi sang bán giấc mơ, dễ hiểu.",
+      "pause_after_sec": 0.3,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "đưa một tay ra để nhấn mạnh ý kiến",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Nhưng bỏ tiền thiệt vô, chừ tui muốn rút thì lấy mô?",
+      "pause_after_sec": 0.3,
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc",
       "beat": null,
-      "reactions": {
-        "mr_meo_anh": "vuốt ve cổ tay áo, giữ nụ cười tự tin kiểu nhà đầu tư. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "trung_tam_tai_chinh",
-        "location_name": "Sảnh Trung Tâm Tài Chính Quốc Tế",
-        "scene_master": "assets/scenes/trung_tam_tai_chinh.png",
-        "angle_asset": "assets/scenes/trung_tam_tai_chinh/side_left.png",
-        "background": "Sảnh tòa tháp kính tương lai nhìn ra biển, bảng điện tử chứng khoán chạy liên tục, nội thất tối giản đối lập cực đại với làng quê Vườn Cừa.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc"
-          },
-          {
-            "character_id": "mr_meo_anh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt ve cổ tay áo, giữ nụ cười tự tin kiểu nhà đầu tư. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
+      "reactions": {}
+    },
     {
       "character_id": "mr_meo_anh",
-      "text": "Sandbox là môi trường thử nghiệm có giới hạn, không phải lời hứa lợi nhuận.",
+      "text": "No problem! Tiền nằm trên mây, lời theo biểu đồ tương lai.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Đỉnh quá! Tao góp năm trăm nghìn, nhớ ghi tên cổ đông.",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Năm trăm nghìn chưa đủ tiền nước khoáng có ga của ảnh đâu.",
+      "pause_after_sec": 0.4,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Nước chi mà đắt rứa? Quán Bà Tám bán có năm nghìn!",
+      "pause_after_sec": 0.4,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    }
+  ],
+  "twist": [
+    {
+      "character_id": "mr_meo_anh",
+      "text": "Sandbox là thử nghiệm. Lỡ bay sạch vốn thì coi như học phí.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "vuốt ve cổ tay áo, giữ nụ cười tự tin kiểu nhà đầu tư",
       "beat": null,
@@ -283,9 +315,9 @@
     },
     {
       "character_id": "cau_vang",
-      "text": "Vậy thử nghiệm xong có trả lại tiền không?",
+      "text": "Cái chi? Bay sạch hả? Răng nãy anh nói tiền tự đẻ?",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "xòe hai tay, nói với vẻ khoe khoang",
       "beat": null,
@@ -336,223 +368,20 @@
     },
     {
       "character_id": "den_dat_dai",
-      "text": "Tôi muốn xem giấy phép, đơn vị quản lý, phí và cách rút vốn.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "text": "Nãy ai gật lia lịa sợ quê? Chừ xanh mặt rồi hỉ!",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
       "vocal_fx": null,
-      "action": "đưa một tay ra để nhấn mạnh ý kiến",
+      "action": null,
       "beat": null,
-      "reactions": {
-        "mr_meo_anh": "nghiêng đầu, chuyển ánh mắt giữa những người đang chất vấn. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-      },
-      "shot": {
-        "location_id": "trung_tam_tai_chinh",
-        "location_name": "Sảnh Trung Tâm Tài Chính Quốc Tế",
-        "scene_master": "assets/scenes/trung_tam_tai_chinh.png",
-        "angle_asset": "assets/scenes/trung_tam_tai_chinh/medium.png",
-        "background": "Sảnh tòa tháp kính tương lai nhìn ra biển, bảng điện tử chứng khoán chạy liên tục, nội thất tối giản đối lập cực đại với làng quê Vườn Cừa.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa một tay ra để nhấn mạnh ý kiến"
-          },
-          {
-            "character_id": "mr_meo_anh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, chuyển ánh mắt giữa những người đang chất vấn. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa một tay ra để nhấn mạnh ý kiến. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "cau_vu",
-      "text": "Đừng để thuật ngữ làm người ta tưởng mọi thứ đã được bảo chứng.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc",
-      "beat": null,
-      "reactions": {
-        "mr_meo_anh": "vuốt ve cổ tay áo, giữ nụ cười tự tin kiểu nhà đầu tư. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "trung_tam_tai_chinh",
-        "location_name": "Sảnh Trung Tâm Tài Chính Quốc Tế",
-        "scene_master": "assets/scenes/trung_tam_tai_chinh.png",
-        "angle_asset": "assets/scenes/trung_tam_tai_chinh/medium.png",
-        "background": "Sảnh tòa tháp kính tương lai nhìn ra biển, bảng điện tử chứng khoán chạy liên tục, nội thất tối giản đối lập cực đại với làng quê Vườn Cừa.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc"
-          },
-          {
-            "character_id": "mr_meo_anh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt ve cổ tay áo, giữ nụ cười tự tin kiểu nhà đầu tư. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "twist": [
-    {
-      "character_id": "mr_meo_anh",
-      "text": "Tôi sẽ gửi bộ tài liệu và điều kiện thử nghiệm để mọi người xem xét.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "vuốt ve cổ tay áo, giữ nụ cười tự tin kiểu nhà đầu tư",
-      "beat": null,
-      "reactions": {
-        "cau_vu": "vuốt nhẹ ve áo, quan sát phản ứng đối diện. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cau_vang": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "den_dat_dai": "chống tay, chờ câu trả lời cụ thể. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "trung_tam_tai_chinh",
-        "location_name": "Sảnh Trung Tâm Tài Chính Quốc Tế",
-        "scene_master": "assets/scenes/trung_tam_tai_chinh.png",
-        "angle_asset": "assets/scenes/trung_tam_tai_chinh/medium.png",
-        "background": "Sảnh tòa tháp kính tương lai nhìn ra biển, bảng điện tử chứng khoán chạy liên tục, nội thất tối giản đối lập cực đại với làng quê Vườn Cừa.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "mr_meo_anh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "vuốt ve cổ tay áo, giữ nụ cười tự tin kiểu nhà đầu tư"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt nhẹ ve áo, quan sát phản ứng đối diện. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay, chờ câu trả lời cụ thể. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: vuốt ve cổ tay áo, giữ nụ cười tự tin kiểu nhà đầu tư. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "cau_vang",
-      "text": "Tôi về học tiếng Anh trước. Chứ gật nữa là mất tiền thiệt.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "xòe hai tay, nói với vẻ khoe khoang",
-      "beat": null,
-      "reactions": {
-        "mr_meo_anh": "vuốt ve cổ tay áo, giữ nụ cười tự tin kiểu nhà đầu tư. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cau_vu": "vuốt nhẹ ve áo, quan sát phản ứng đối diện. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện.",
-        "den_dat_dai": "khoanh tay, giữ tư thế thách thức. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "shot": {
-        "location_id": "trung_tam_tai_chinh",
-        "location_name": "Sảnh Trung Tâm Tài Chính Quốc Tế",
-        "scene_master": "assets/scenes/trung_tam_tai_chinh.png",
-        "angle_asset": "assets/scenes/trung_tam_tai_chinh/medium.png",
-        "background": "Sảnh tòa tháp kính tương lai nhìn ra biển, bảng điện tử chứng khoán chạy liên tục, nội thất tối giản đối lập cực đại với làng quê Vườn Cừa.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "xòe hai tay, nói với vẻ khoe khoang"
-          },
-          {
-            "character_id": "mr_meo_anh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt ve cổ tay áo, giữ nụ cười tự tin kiểu nhà đầu tư. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt nhẹ ve áo, quan sát phản ứng đối diện. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, giữ tư thế thách thức. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: xòe hai tay, nói với vẻ khoe khoang. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "mr_meo_anh",
-      "text": "Mr. Mèo Anh nói tiếng Việt lơ lớ pha Wall Street, rủ Vàng và Đen bỏ vốn vào Quỹ Vườn Cừa; Vàng gật lia lịa vì sợ quê.",
+      "text": "Ký sớm nghen mấy bạn. À, cho mình mượn hai chục trả ly nước khoáng.",
       "pause_after_sec": 0.3,
       "emotion": "wry",
       "vocal_fx": null,

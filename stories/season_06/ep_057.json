@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "cau_am_poodle",
-      "text": "Deal này tín. Chú tao lo hết. Tao chỉ cần check vibe, check-in và một cái story cho nó có tầm.",
+      "text": "Deal ni tín lắm! Chú tao lo hết, tao chỉ tới check-in lấy vibe.",
       "pause_after_sec": 0.25,
-      "emotion": "cocky",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "đặt kính râm lên bàn",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "den_dat_dai",
-      "text": "Anh Poodle nói câu nào cũng có mùi thành công. Em xin làm trợ lý chiến lược, lương trả bằng cơ hội cũng được.",
+      "text": "Anh Poodle nói câu mô cũng ra tiền! Cho tui làm trợ lý nghen.",
       "pause_after_sec": 0.25,
-      "emotion": "eager",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "kéo ghế",
       "beat": null,
@@ -119,9 +121,9 @@
     },
     {
       "character_id": "ong_cao_quy_hoach",
-      "text": "Chú không lo hết. Chú đang làm hồ sơ nghiên cứu, còn cháu đang làm chú đau đầu.",
+      "text": "Chú lo chi mà lo! Cháu đang làm chú nhức đầu thêm thì có.",
       "pause_after_sec": 0.25,
-      "emotion": "annoyed",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "tháo kính",
       "beat": null,
@@ -172,331 +174,72 @@
     },
     {
       "character_id": "cau_vu",
-      "text": "Cậu cứ để cậu ấy nói. Người ta có thể không hiểu bản đồ, nhưng hiểu rất nhanh ai là con ai.",
-      "pause_after_sec": 0.25,
-      "emotion": "smooth",
-      "vocal_fx": null,
-      "action": "quan sát hai người",
-      "beat": null,
-      "reactions": {
-        "cau_am_poodle": "cười khẩy, không giấu vẻ coi thường. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin.",
-        "ong_cao_quy_hoach": "cười mỏng, khép tập hồ sơ lại. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân.",
-        "den_dat_dai": "chống tay, chờ câu trả lời cụ thể. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin."
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "quan sát hai người"
-          },
-          {
-            "character_id": "cau_am_poodle",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "cười khẩy, không giấu vẻ coi thường. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin."
-          },
-          {
-            "character_id": "ong_cao_quy_hoach",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "cười mỏng, khép tập hồ sơ lại. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay, chờ câu trả lời cụ thể. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: quan sát hai người. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    }
-  ],
-  "banter": [
-    {
-      "character_id": "cau_am_poodle",
-      "text": "Tao có network. Mấy ông lớn gọi tao là 'cháu'. Đó là một dạng quan hệ cấp cao.",
+      "text": "Cứ để cậu Ấm nói. Dân không rành bản đồ, nhưng rành ai con ai.",
       "pause_after_sec": 0.3,
-      "emotion": "proud",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "khoe danh bạ",
       "beat": null,
-      "reactions": {
-        "ong_cao_quy_hoach": "gom tài liệu sát về phía mình. Dáng ngồi trở nên dè chừng trước chuyện quan hệ và vị trí.",
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Dáng ngồi trở nên dè chừng trước chuyện quan hệ và vị trí.",
-        "den_dat_dai": "nhếch mép cười khô, không rời mắt khỏi đối phương. Dáng ngồi trở nên dè chừng trước chuyện quan hệ và vị trí."
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_am_poodle",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "khoe danh bạ"
-          },
-          {
-            "character_id": "ong_cao_quy_hoach",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gom tài liệu sát về phía mình. Dáng ngồi trở nên dè chừng trước chuyện quan hệ và vị trí."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Dáng ngồi trở nên dè chừng trước chuyện quan hệ và vị trí."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép cười khô, không rời mắt khỏi đối phương. Dáng ngồi trở nên dè chừng trước chuyện quan hệ và vị trí."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: khoe danh bạ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "ong_cao_quy_hoach",
-      "text": "Đúng, người ta gọi cháu là cháu. Không ai gọi cháu là chuyên gia cả.",
-      "pause_after_sec": 0.3,
-      "emotion": "dry",
-      "vocal_fx": null,
-      "action": "nhấp nước",
-      "beat": null,
-      "reactions": {
-        "cau_am_poodle": "nhếch môi, vuốt lại ve áo. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "den_dat_dai": "nhếch mép cười khô, không rời mắt khỏi đối phương. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_cao_quy_hoach",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhấp nước"
-          },
-          {
-            "character_id": "cau_am_poodle",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi, vuốt lại ve áo. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép cười khô, không rời mắt khỏi đối phương. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhấp nước. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "den_dat_dai",
-      "text": "Em có thể giới thiệu anh với dân làng là người nhà quy hoạch. Còn giấy phép thì mình bổ sung sau được không?",
-      "pause_after_sec": 0.3,
-      "emotion": "scheming",
-      "vocal_fx": null,
-      "action": "ghé sát",
-      "beat": null,
-      "reactions": {
-        "cau_am_poodle": "đưa mắt tìm người có thể chống lưng cho mình. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin.",
-        "ong_cao_quy_hoach": "chỉnh cà vạt, tránh nhìn lâu vào người chất vấn. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân.",
-        "cau_vu": "vuốt ve áo, quan sát phản ứng đối diện. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ghé sát"
-          },
-          {
-            "character_id": "cau_am_poodle",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa mắt tìm người có thể chống lưng cho mình. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin."
-          },
-          {
-            "character_id": "ong_cao_quy_hoach",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chỉnh cà vạt, tránh nhìn lâu vào người chất vấn. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt ve áo, quan sát phản ứng đối diện. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ghé sát. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "cau_vu",
-      "text": "Đừng gắn chức danh cho cậu ấy. Cứ để cái họ tự làm việc. Danh tiếng gia đình đôi khi là con dấu không cần mực.",
-      "pause_after_sec": 0.3,
-      "emotion": "calculating",
-      "vocal_fx": null,
-      "action": "xoay nhẫn",
-      "beat": null,
-      "reactions": {
-        "cau_am_poodle": "cười khẩy, không giấu vẻ coi thường. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "ong_cao_quy_hoach": "cười mỏng, khép tập hồ sơ lại. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "den_dat_dai": "chống tay, chờ câu trả lời cụ thể. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "xoay nhẫn"
-          },
-          {
-            "character_id": "cau_am_poodle",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "cười khẩy, không giấu vẻ coi thường. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "ong_cao_quy_hoach",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "cười mỏng, khép tập hồ sơ lại. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay, chờ câu trả lời cụ thể. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: xoay nhẫn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "cau_am_poodle",
-      "text": "Tao không đọc bản đồ, tao đọc người. Nhìn mặt là biết lô nào sắp lên giá.",
+      "text": "Tao có quan hệ cấp cao. Mấy ông lớn gặp tao toàn kêu bằng cháu.",
       "pause_after_sec": 0.3,
-      "emotion": "boastful",
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "nhấp nước",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "ong_cao_quy_hoach",
+      "text": "Người ta kêu cháu là đúng rồi. Có ai kêu cháu là chuyên gia mô!",
+      "pause_after_sec": 0.3,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "ghé sát",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "den_dat_dai",
+      "text": "Tui giới thiệu anh là người nhà quy hoạch hỉ? Giấy phép để sau tính.",
+      "pause_after_sec": 0.3,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": "xoay nhẫn",
+      "beat": null,
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Khỏi gắn chức danh chi cho rườm rà. Cứ xưng tên chú là đủ tín.",
+      "pause_after_sec": 0.3,
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "nháy mắt",
       "beat": null,
-      "reactions": {
-        "ong_cao_quy_hoach": "gom tài liệu sát về phía mình. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin.",
-        "cau_vu": "ngả lưng nửa nhịp, không vội đáp. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin.",
-        "den_dat_dai": "nhếch mép cười khô, không rời mắt khỏi đối phương. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin."
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_am_poodle",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nháy mắt"
-          },
-          {
-            "character_id": "ong_cao_quy_hoach",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gom tài liệu sát về phía mình. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin."
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngả lưng nửa nhịp, không vội đáp. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép cười khô, không rời mắt khỏi đối phương. Không ai vội lên tiếng; sự chú ý dồn vào người đang nắm thông tin."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nháy mắt. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_am_poodle",
+      "text": "Tao không thèm coi bản đồ. Nhìn mặt đất là biết lô mô sắp giàu!",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "ong_cao_quy_hoach",
-      "text": "Đây là bản đồ hiện trạng, không phải bản đồ dự án. Cháu vừa chỉ nhầm bãi đỗ xe thành nhà ga rồi.",
+      "text": "Bản đồ hiện trạng đó cha nội! Cháu vừa chỉ bãi giữ xe thành nhà ga!",
       "pause_after_sec": 0.3,
-      "emotion": "stern",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "giật bản đồ lại",
       "beat": null,
@@ -547,9 +290,9 @@
     },
     {
       "character_id": "cau_am_poodle",
-      "text": "Thì nhà ga tương lai phải có chỗ đỗ xe chứ chú. Con nhìn xa hơn bản đồ một chút.",
+      "text": "Thì nhà ga tương lai phải có chỗ đậu xe chứ chú! Con nhìn xa.",
       "pause_after_sec": 0.3,
-      "emotion": "embarrassed",
+      "emotion": "shocked",
       "vocal_fx": null,
       "action": "cười gượng",
       "beat": null,
@@ -597,61 +340,40 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Không biết đường vẫn bán được vé, miễn khách tin chú nó có xe.",
+      "pause_after_sec": 0.4,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "cau_vu",
-      "text": "Một người không biết đường vẫn có thể bán được chuyến đi, miễn là người mua tin chú của người đó có xe.",
+      "character_id": "den_dat_dai",
+      "text": "Chừ mình dẫn khách đi coi miếng mô trước đây anh Poodle?",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "nhìn Poodle rời bàn",
       "beat": null,
-      "reactions": {
-        "cau_am_poodle": "đưa mắt tìm người có thể chống lưng cho mình. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "ong_cao_quy_hoach": "chỉnh cà vạt, tránh nhìn lâu vào người chất vấn. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "den_dat_dai": "nheo mắt, vẻ nghi ngờ không giấu. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-      },
-      "shot": {
-        "location_id": "phong_vip_huong_bien",
-        "location_name": "Phòng VIP Quán Nhậu \"Hương Biển\"",
-        "scene_master": "assets/scenes/phong_vip_huong_bien.png",
-        "angle_asset": "assets/scenes/phong_vip_huong_bien/medium.png",
-        "background": "Phòng VIP ánh đèn mờ sang trọng: bàn tròn mâm xoay đầy hải sản và rượu ngoại, rèm nhung kéo kín. Nơi diễn ra các bàn tiệc ngoại giao và thương vụ ngầm với quan chức Phố Biển.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhìn Poodle rời bàn"
-          },
-          {
-            "character_id": "cau_am_poodle",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa mắt tìm người có thể chống lưng cho mình. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "ong_cao_quy_hoach",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chỉnh cà vạt, tránh nhìn lâu vào người chất vấn. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "den_dat_dai",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, vẻ nghi ngờ không giấu. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhìn Poodle rời bàn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
+    },
+    {
+      "character_id": "cau_am_poodle",
+      "text": "Quất thẳng vườn rau ông Thầy Hùng! Gần đường lớn, dễ chốt đơn.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

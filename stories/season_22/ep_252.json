@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "chuyen_vien_lua",
-      "text": "Tôi giữ bản gốc từ đầu. Nhiều lần tôi bị yêu cầu sửa ngày, sửa tọa độ và bỏ phần ghi chú.",
+      "text": "Tui mệt rồi. Lần mô sếp sửa bậy cũng bắt tui ký chịu thay.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "mím môi, giữ bình tĩnh rồi trình bày rõ phần việc của mình",
       "beat": null,
@@ -63,12 +63,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
+    }
+  ],
+  "banter": [
     {
       "character_id": "ong_bec_gie_nghiem",
-      "text": "Anh hãy trình bày đúng những gì mình biết, cung cấp tài liệu theo quy trình và không suy diễn.",
+      "text": "Anh giữ bản gốc từ đầu không? Nếu giữ, răng còn chần chừ?",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "thinking",
       "vocal_fx": null,
       "action": "nghiêng đầu, quan sát phản ứng của mọi người",
       "beat": null,
@@ -120,9 +122,9 @@
     },
     {
       "character_id": "ba_thanh_tra_cho_san",
-      "text": "Tôi cần file gốc, lịch sử chỉnh sửa và nguồn giao việc.",
+      "text": "Tui cần file gốc, lịch sử sửa và người giao việc. Nói thẳng đi.",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "đưa tay ra hiệu tạm dừng trao đổi để ghi nhận thông tin",
       "beat": null,
@@ -174,9 +176,9 @@
     },
     {
       "character_id": "chi_dau",
-      "text": "Người làm chứng cần được bảo vệ, hồ sơ cần được bảo toàn.",
+      "text": "Không thể để một người hiền lành gánh tội thay cả đám rứa được!",
       "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "emotion": "angry",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn thẳng người đối diện",
       "beat": null,
@@ -225,14 +227,12 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    }
-  ],
-  "banter": [
+    },
     {
       "character_id": "chuyen_vien_lua",
-      "text": "Tôi đã im lặng vì sợ mất việc. Nhưng mỗi lần sửa, tôi lại bị yêu cầu ký xác nhận.",
+      "text": "Trước tui im vì sợ mất việc. Cứ sửa ngày rồi bắt tui ký.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "sad",
       "vocal_fx": null,
       "action": "mím môi, giữ bình tĩnh rồi trình bày rõ phần việc của mình",
       "beat": null,
@@ -282,116 +282,30 @@
       }
     },
     {
-      "character_id": "ba_thanh_tra_cho_san",
-      "text": "Anh không cần tự kết luận. Hãy giao nộp tài liệu và nói rõ phần việc của mình.",
+      "character_id": "ong_bec_gie_nghiem",
+      "text": "Nhấp ngụm trà đi. Anh cứ nộp đúng giấy tờ, đừng đoán mò chi.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "normal",
       "vocal_fx": null,
       "action": "nghiêng người về phía hồ sơ, yêu cầu đối chiếu từng phiên bản",
       "beat": null,
-      "reactions": {
-        "chuyen_vien_lua": "mím môi, nhìn xuống tài liệu rồi mới ngẩng lên. Không khí chùng xuống khi chuyện hồ sơ được nói thẳng.",
-        "ong_bec_gie_nghiem": "tháo kính, quan sát người vừa nói kỹ hơn. Không khí chùng xuống khi chuyện hồ sơ được nói thẳng.",
-        "chi_dau": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Không khí chùng xuống khi chuyện hồ sơ được nói thẳng."
-      },
-      "shot": {
-        "location_id": "phong_thanh_tra_kin",
-        "location_name": "Phòng Hỏi Cung / Thanh Tra Kín",
-        "scene_master": "assets/scenes/phong_thanh_tra_kin.png",
-        "angle_asset": "assets/scenes/phong_thanh_tra_kin/medium.png",
-        "background": "Phòng họp thanh tra tối giản lạnh lẽo: một bóng đèn trần rọi thẳng xuống bàn kim loại, cặp hồ sơ niêm phong đỏ dày cộp, bóng đổ căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_thanh_tra_cho_san",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng người về phía hồ sơ, yêu cầu đối chiếu từng phiên bản"
-          },
-          {
-            "character_id": "chuyen_vien_lua",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mím môi, nhìn xuống tài liệu rồi mới ngẩng lên. Không khí chùng xuống khi chuyện hồ sơ được nói thẳng."
-          },
-          {
-            "character_id": "ong_bec_gie_nghiem",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "tháo kính, quan sát người vừa nói kỹ hơn. Không khí chùng xuống khi chuyện hồ sơ được nói thẳng."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Không khí chùng xuống khi chuyện hồ sơ được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng người về phía hồ sơ, yêu cầu đối chiếu từng phiên bản. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
-      "character_id": "ong_bec_gie_nghiem",
-      "text": "Trung thực không xóa trách nhiệm cá nhân, nhưng giúp xác định đúng ai đã làm gì.",
+      "character_id": "ba_thanh_tra_cho_san",
+      "text": "Tui không bắt anh đổ tội ai. Cứ đưa chứng cứ, hồ sơ tự nói.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "đưa một tay ra để nhấn mạnh ý kiến",
       "beat": null,
-      "reactions": {
-        "chuyen_vien_lua": "liếc nhanh sang người giao việc, sau đó nhìn thẳng đoàn kiểm tra. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "ba_thanh_tra_cho_san": "giữ ánh mắt sắc và bình tĩnh, quan sát người trả lời. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "chi_dau": "nhướng mày, siết bàn tay. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-      },
-      "shot": {
-        "location_id": "phong_thanh_tra_kin",
-        "location_name": "Phòng Hỏi Cung / Thanh Tra Kín",
-        "scene_master": "assets/scenes/phong_thanh_tra_kin.png",
-        "angle_asset": "assets/scenes/phong_thanh_tra_kin/medium.png",
-        "background": "Phòng họp thanh tra tối giản lạnh lẽo: một bóng đèn trần rọi thẳng xuống bàn kim loại, cặp hồ sơ niêm phong đỏ dày cộp, bóng đổ căng thẳng.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_bec_gie_nghiem",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa một tay ra để nhấn mạnh ý kiến"
-          },
-          {
-            "character_id": "chuyen_vien_lua",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "liếc nhanh sang người giao việc, sau đó nhìn thẳng đoàn kiểm tra. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "ba_thanh_tra_cho_san",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ ánh mắt sắc và bình tĩnh, quan sát người trả lời. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa một tay ra để nhấn mạnh ý kiến. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {}
     },
     {
       "character_id": "chi_dau",
-      "text": "Đừng để một người gánh cả hệ thống.",
+      "text": "Anh cứ mạnh dạn lên, cả xóm đứng sau bảo vệ người nói thiệt.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "đứng thẳng, nhìn thẳng người đối diện",
       "beat": null,
@@ -439,14 +353,36 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "chuyen_vien_lua",
+      "text": "Lỡ mấy sếp biết tui nộp bản gốc, sau ni tui làm ăn mô?",
+      "pause_after_sec": 0.4,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ong_bec_gie_nghiem",
+      "text": "Anh im tiếp thì chừ anh đi gánh án thay mấy ổng đó, chọn đi.",
+      "pause_after_sec": 0.4,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "chuyen_vien_lua",
-      "text": "Đây là tệp gốc, kèm bản sao lưu và email giao việc. Tôi sẵn sàng giải trình.",
+      "text": "Thôi, tui quyết rồi! Đây là file gốc với toàn bộ mail giao việc.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "happy",
       "vocal_fx": null,
       "action": "mím môi, giữ bình tĩnh rồi trình bày rõ phần việc của mình",
       "beat": null,
@@ -497,9 +433,9 @@
     },
     {
       "character_id": "ba_thanh_tra_cho_san",
-      "text": "Tài liệu đã được tiếp nhận và lập biên bản.",
+      "text": "Đủ hết rồi. Tui lập biên bản niêm phong, anh ký vô góc ni.",
       "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "emotion": "smug",
       "vocal_fx": null,
       "action": "nghiêng người về phía hồ sơ, yêu cầu đối chiếu từng phiên bản",
       "beat": null,
@@ -547,14 +483,25 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Ngẩng mặt lên đi anh Lừa, từ nay khỏi mang tiếng lỗi đánh máy!",
+      "pause_after_sec": 0.4,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": null,
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "chuyen_vien_lua",
-      "text": "Điểm tụ tại Quán Trà Đá đầu ngõ: Chuyên Viên Lừa mệt mỏi vì gánh tội thay sếp, được Béc-giê Nghiêm động viên và nộp file gốc chưa chỉnh sửa cho Thanh Tra.",
+      "text": "Nhẹ cả người! Bữa ni tui dám ra quán bà Tám uống trà đá rồi!",
       "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "emotion": "laughing",
       "vocal_fx": null,
       "action": "returns the story to the village tea stall for the closing beat",
       "beat": null,
