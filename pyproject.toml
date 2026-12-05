@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-gpu = ["torch", "torchaudio", "edge-tts", "faster-whisper", "pynvml", "playwright", "tiktok-uploader", "duckduckgo-search"]
+gpu = ["torch", "torchaudio", "edge-tts>=7.4.2", "faster-whisper", "pynvml", "playwright", "tiktok-uploader", "duckduckgo-search"]
 dev = ["hatchling", "pytest", "pytest-cov", "pytest-asyncio", "ruff", "mypy", "types-PyYAML", "types-beautifulsoup4"]
 
 [project.scripts]
