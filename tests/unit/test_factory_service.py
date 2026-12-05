@@ -207,3 +207,15 @@ def test_job_logs_list_and_read_only_known_names(svc: FactoryService, root: Path
     for bad in ("notes.txt", "../../etc/passwd", "board_001_gpu.log"):
         with pytest.raises(ServiceError):
             svc.job_log(bad)
+
+
+def test_set_action_is_audited_and_refused_without_a_script(svc: FactoryService, root: Path) -> None:
+    with pytest.raises(ServiceError, match="no script"):
+        svc.set_action("mcp", 13, 0, "waves")
+    folder = ep.episode_dir(root, 13)
+    folder.mkdir(parents=True)
+    (folder / "script.json").write_text(
+        json.dumps({"hook": [{"character_id": "a", "text": "t"}], "banter": [], "twist": [], "post_credit": []})
+    )
+    assert svc.set_action("mcp", 13, 0, "waves")["action"] == "waves"
+    assert svc.audit_log(5)[-1]["action"] == "set_action"

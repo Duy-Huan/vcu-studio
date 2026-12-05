@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import importlib
 import inspect
+import json
+import urllib.request
 from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -125,6 +127,81 @@ class TiktokUploaderLib:
         module.upload_video(**{k: v for k, v in candidates.items() if k in params})
 
 
+API_BASE = "https://open.tiktokapis.com/v2/post/publish"
+CHUNK = 10_000_000
+PRIVACY = {"private": "SELF_ONLY", "public": "PUBLIC_TO_EVERYONE"}
+
+
+def http_json(url: str, method: str, headers: dict[str, str], body: bytes | None) -> dict[str, Any]:
+    request = urllib.request.Request(url, data=body, headers=headers, method=method)
+    with urllib.request.urlopen(request, timeout=120) as reply:
+        raw = reply.read()
+    return dict(json.loads(raw)) if raw else {}
+
+
+class TiktokApiBackend:
+    """The official Content Posting API (direct post of a file). `data/tiktok_api.json` holds {"access_token": "..."}: the token of an
+    app with the video.publish scope. An app TikTok has not audited can only post privately (SELF_ONLY), which is also this studio's default."""
+
+    needs_cookies = False
+
+    def __init__(
+        self, root: Path, http: Callable[[str, str, dict[str, str], bytes | None], dict[str, Any]] = http_json
+    ) -> None:
+        self.root, self.http = root, http
+
+    def token(self) -> str:
+        file = self.root / "data" / "tiktok_api.json"
+        if not file.exists():
+            raise UploadError(f'TikTok API token missing: put {{"access_token": "..."}} in {file}')
+        token = str(json.loads(file.read_text(encoding="utf-8")).get("access_token", ""))
+        if not token:
+            raise UploadError(f"no access_token in {file}")
+        return token
+
+    def upload(self, job: UploadJob) -> None:
+        headers = {"Authorization": f"Bearer {self.token()}", "Content-Type": "application/json; charset=UTF-8"}
+        data = job.video.read_bytes()
+        chunk = min(CHUNK, len(data))
+        chunks = max(1, len(data) // chunk)
+        init = self.http(
+            f"{API_BASE}/video/init/",
+            "POST",
+            headers,
+            json.dumps(
+                {
+                    "post_info": {
+                        "title": job.description[:2200],
+                        "privacy_level": PRIVACY[job.visibility],
+                        "is_aigc": job.ai_generated,
+                    },
+                    "source_info": {
+                        "source": "FILE_UPLOAD",
+                        "video_size": len(data),
+                        "chunk_size": chunk,
+                        "total_chunk_count": chunks,
+                    },
+                }
+            ).encode(),
+        )
+        if init.get("error", {}).get("code", "ok") != "ok":
+            raise UploadError(f"TikTok refused the post: {init['error'].get('message', init['error'])}")
+        url = init["data"]["upload_url"]
+        for index in range(chunks):
+            start = index * chunk
+            end = len(data) if index == chunks - 1 else start + chunk  # the last chunk takes the remainder
+            self.http(
+                url,
+                "PUT",
+                {
+                    "Content-Type": "video/mp4",
+                    "Content-Range": f"bytes {start}-{end - 1}/{len(data)}",
+                    "Content-Length": str(end - start),
+                },
+                data[start:end],
+            )
+
+
 def upload_to_tiktok(
     req: UploadRequest,
     *,
@@ -159,9 +236,10 @@ def upload_to_tiktok(
     if dry_run:
         return UploadResult(ok=True, dry_run=True, message="dry-run: validated, nothing uploaded", **common)
     cookies = root / "data" / "tiktok_cookies.txt"
-    status = auth_check(cookies, now)
-    if not status.ok:
-        raise UploadError(status.reason)
+    if getattr(backend, "needs_cookies", True):
+        status = auth_check(cookies, now)
+        if not status.ok:
+            raise UploadError(status.reason)
     try:
         backend.upload(
             UploadJob(

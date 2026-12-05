@@ -1,5 +1,11 @@
 # Changelog
 ## [Chưa phát hành]
+
+## [1.12.1] - 2026-12-05
+- **TikTok API chính thức:** `tiktok_backend: api` trong `config.yaml` dùng Content Posting API (`data/tiktok_api.json` chứa `access_token`; ứng dụng chưa được TikTok duyệt chỉ đăng riêng tư). Vẫn mặc định riêng tư, nhãn AI, cổng > 61s, `--dry-run`; backend cookie không đổi.
+- **Reviewer AI:** `factory_retake` nhận thêm `staging` (sửa cách dàn cảnh khi vẽ lại); công cụ MCP `factory_set_action` đổi hành động của một dòng trước khi vẽ (không đổi thoại; nhật ký ghi lại).
+- **Poster mùa:** hết mùa mà chưa có poster thì nhà máy báo (nêu cần viết `data/posters/season_NN.json` hay chỉ cần chạy `vcu poster`).
+- **Dữ liệu `stories`:** sửa máy móc 72 tập preflight báo lỗi (id nhân vật/địa điểm, `beat` sai kiểu, cast thiếu, hook tách sang banter); không viết lại thoại; preflight về 0 lỗi.
 - **Colab:** phiên cũ hơn `colab_max_session_hours` (22 giờ) được đóng giữa hai job và thuê lại, trước giới hạn 24 giờ của Colab. Đã chạy thật `scripts/drive-sync.sh` (Drive tới tập 34/34, ghi `data/drive_sync.json`).
 ## [1.12.0] - 2026-12-05
 - **Kiểm tra trước kịch bản (P1):** `vcu factory preflight` và công cụ MCP `factory_preflight` đưa từng tập qua đúng các luật sản xuất không tốn GPU (dựng shot, validate, người nói, nhân vật/địa điểm, hook, `beat`, cảnh báo `action` lệch); nhà máy tự chạy khi nhánh `stories` đổi và giữ tập lỗi gần tới lượt; thẻ "Sức khỏe kịch bản" trên dashboard. Nhà máy tự lấy `origin/stories` mỗi 5 phút và dựng lại kịch bản chưa vẽ khi có commit mới.

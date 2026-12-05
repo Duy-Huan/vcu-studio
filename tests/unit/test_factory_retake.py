@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from vcu_studio.factory import episodes as ep
-from vcu_studio.factory.retake import MAX_TAKE, RetakeError, retake
+from vcu_studio.factory.retake import MAX_TAKE, RetakeError, retake, set_action
 
 
 def _script(root: Path, n: int = 13) -> Path:
@@ -36,7 +36,7 @@ def _script(root: Path, n: int = 13) -> Path:
 
 def test_a_retake_raises_the_take_of_one_shot_and_resets_the_episode(root: Path) -> None:
     script = _script(root)
-    assert retake(root, 13, 1) == {"episode": 13, "line": 1, "part": "line", "take": 3}
+    assert retake(root, 13, 1) == {"episode": 13, "line": 1, "part": "line", "take": 3, "staging_changed": False}
     assert retake(root, 13, 1, "beat")["take"] == 2
     assert retake(root, 13, 3)["take"] == 2  # a shot without a take counts as take 1
     data = json.loads(script.read_text())
@@ -67,3 +67,37 @@ def test_retakes_are_refused_when_they_make_no_sense(root: Path) -> None:
     (ep.episode_dir(root, 13) / ".render.claim").write_text("1")
     with pytest.raises(RetakeError, match="job is running"):
         retake(root, 13, 1)
+
+
+def test_a_retake_can_restage_the_shot(root: Path) -> None:
+    path = _script(root)
+    done = retake(root, 13, 0, "line", "  only the cat, at the counter ")
+    assert done["staging_changed"] is True
+    assert json.loads(path.read_text())["hook"][0]["shot"]["staging"] == "only the cat, at the counter"
+    assert retake(root, 13, 3, "line", "   ")["staging_changed"] is False  # blank text changes nothing
+
+
+def test_set_action_changes_the_action_and_the_shot_and_resets_the_drawing(root: Path) -> None:
+    path = _script(root)
+    done = set_action(root, 13, 0, " pours tea with a small smile ")
+    script = json.loads(path.read_text())
+    assert done == {"episode": 13, "line": 0, "action": "pours tea with a small smile"}
+    assert (
+        script["hook"][0]["action"] == "pours tea with a small smile"
+        and script["hook"][0]["shot"]["staging"] == done["action"]
+    )
+    assert script["hook"][0]["shot"]["take"] == 2  # drawn again
+    assert not (ep.episode_dir(root, 13) / "storyboard" / "storyboard.png").exists()
+    set_action(root, 13, 2, "shrugs")  # a line without a shot only gets its action
+    assert json.loads(path.read_text())["banter"][1]["action"] == "shrugs"
+    with pytest.raises(RetakeError, match="line must be"):
+        set_action(root, 13, 9, "x")
+    with pytest.raises(RetakeError, match="empty"):
+        set_action(root, 13, 0, "  ")
+    with pytest.raises(RetakeError, match="already committed"):
+        set_action(root, 12, 0, "x")
+    with pytest.raises(RetakeError, match="no script"):
+        set_action(root, 14, 0, "x")
+    (ep.episode_dir(root, 13) / ".render.claim").write_text("1")
+    with pytest.raises(RetakeError, match="job is running"):
+        set_action(root, 13, 0, "x")

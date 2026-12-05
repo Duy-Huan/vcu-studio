@@ -214,12 +214,22 @@ class FactoryService:
         self.audit(by, "release", episode=episode, released=released)
         return released
 
-    def retake(self, by: str, episode: int, line: int, part: str = "line") -> dict[str, Any]:
+    def retake(
+        self, by: str, episode: int, line: int, part: str = "line", staging: str | None = None
+    ) -> dict[str, Any]:
         try:
-            done = retake.retake(self.root, episode, line, part)
+            done = retake.retake(self.root, episode, line, part, staging)
         except retake.RetakeError as exc:
             raise ServiceError(str(exc)) from exc
         self.audit(by, "retake", **done)
+        return done
+
+    def set_action(self, by: str, episode: int, line: int, action: str) -> dict[str, Any]:
+        try:
+            done = retake.set_action(self.root, episode, line, action)
+        except retake.RetakeError as exc:
+            raise ServiceError(str(exc)) from exc
+        self.audit(by, "set_action", episode=done["episode"], line=done["line"], text=done["action"])
         return done
 
     def set_setting(self, by: str, key: str, value: Any) -> dict[str, Any]:

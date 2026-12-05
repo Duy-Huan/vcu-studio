@@ -672,3 +672,28 @@ def test_a_colab_session_near_its_24_hour_limit_is_renewed_between_jobs(root: Pa
     assert any("could not renew" in e for e in factory.events)
     factory.cfg.colab_max_session_hours = 0  # never
     factory.renew_old_session()
+
+
+def test_a_finished_season_without_posters_raises_one_alert(root: Path) -> None:
+    from vcu_studio.factory.alerts import Alerts, recent
+
+    factory, _, _ = _factory(root, last=15, local=False, colab=False)
+    factory.alerts = Alerts(root, now=lambda: 1.0)
+    (root / "data" / "universe_state.json").write_text(json.dumps({"episode_count": 10}))  # season 1 just ended
+    factory.tick()
+    assert "write data/posters/season_01.json" in recent(root)[-1]["text"]
+    (root / "data" / "posters").mkdir()
+    (root / "data" / "posters" / "season_01.json").write_text("{}")
+    factory.alerts.last.clear()
+    factory.tick()
+    assert "run `vcu poster --season season_01`" in recent(root)[-1]["text"]
+    (root / "output" / "posters" / "season_01").mkdir(parents=True)
+    count = len(recent(root, 99))
+    factory.alerts.last.clear()
+    factory.tick()
+    assert len(recent(root, 99)) == count  # the posters exist: nothing to say
+    (root / "data" / "universe_state.json").write_text(json.dumps({"episode_count": 5}))  # mid-season: nothing either
+    factory.tick()
+    assert len(recent(root, 99)) == count
+    (root / "data" / "universe_state.json").write_text(json.dumps({"episode_count": 0}))
+    factory.tick()

@@ -24,9 +24,10 @@ TOOLS = ["factory_storyboard", "factory_storyboard_map", "factory_retake", "fact
 PROMPT = """You review the storyboard of episode {n} of an animated animal-village comedy before it is rendered (GPU time is expensive).
 1. Call factory_storyboard(episode={n}) and LOOK at the contact sheet. Every character must be an anthropomorphic ANIMAL. Defects:
    a human person, a duplicated character in one picture, a wrong species or clothes, fire, text or watermark, a broken body.
-2. If a picture is defective, call factory_storyboard_map(episode={n}) to get its script line and part, then factory_retake(episode={n}, line=..., part=...).
+2. If a picture is defective, call factory_storyboard_map(episode={n}) to get its script line and part, then factory_retake(episode={n}, line=..., part=..., staging=<one English sentence that states the picture correctly, e.g. which animals are in it and where>).
    Retake at most 4 pictures. Do not retake a picture only because the background repeats.
-3. If the sheet is fine (or you already retook the worst ones), call factory_approve(episode={n}).
+3. If you retook any picture, do NOT approve: the sheet is drawn again and you will be asked to look at it again (unless a picture already has take 3 or more: then approve).
+   If the sheet is fine, call factory_approve(episode={n}).
 Finish with two short lines: what you saw, what you did."""
 
 

@@ -517,6 +517,23 @@ class Factory:
             except CommandError as exc:
                 self.say(f"could not renew the old colab session: {exc}")
 
+    def check_posters(self) -> None:
+        """A finished season wants its intro posters (`vcu poster`, GPU): tell a person once, and what is missing."""
+        done = committed_count(self.root)
+        season = season_of(done)
+        if done == 0 or season_of(done + 1) == season:
+            return  # no season has just ended
+        name = f"season_{season:02d}"
+        if (self.root / "output" / "posters" / name).exists():
+            return
+        config = self.root / "data" / "posters" / f"{name}.json"
+        todo = (
+            f"run `vcu poster --season {name}` when the GPU is free"
+            if config.exists()
+            else f"write data/posters/{name}.json, then `vcu poster --season {name}`"
+        )
+        self.alert("poster", f"Season {season} is finished: its posters are not made yet: {todo}", name)
+
     def check_drive(self) -> None:
         """Tell a person when the Drive copy (a host script) is late or an episode did not copy."""
         status = drive_status(self.root, self.now())
@@ -570,6 +587,7 @@ class Factory:
         self.close_idle_colab(self.cfg.colab and self.jobs["colab"] is None)
         self.renew_old_session()
         self.check_drive()
+        self.check_posters()
         self.save()
 
     def save(self) -> None:
