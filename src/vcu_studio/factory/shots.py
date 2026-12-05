@@ -17,7 +17,8 @@ from vcu_studio.factory.cast_data import DESCRIPTIONS, LOCATIONS, NAMES, SAME
 from vcu_studio.factory.stories import StoryCatalog, StoryError
 
 SECTIONS = ("hook", "banter", "twist", "post_credit")
-DEFAULT_ACTION = "speaks to the others, gesturing naturally and reacting to what was just said"  # lines added by a rewrite have no action
+# Lines added by a rewrite have no action. Never mention "others": the image model then draws extra people (a human child in ep33).
+DEFAULT_ACTION = "talks with an expressive face and one small natural hand gesture"
 SOFTEN = (("scorching", "sunny"), ("blazing", "sunny"), ("fiery", "stern"), ("explod", "burst"))  # these drew fire
 FALLBACK = (
     "the animal character of Picture {n} (an anthropomorphic animal, species: %s, with a furry animal head, animal ears, "
@@ -41,16 +42,33 @@ def strip_shots(node: Any) -> None:
             strip_shots(value)
 
 
+HONORIFICS = re.compile(
+    r"^(anh|chị|ông|bà|cụ|cô|chú|bác|gã|lão|cậu|bé|cán bộ trẻ|chuyên viên|tiến sĩ|thầy|mr\.?)\s+", re.IGNORECASE
+)
+
+
+def call_names(name: str) -> list[str]:
+    """Every way the stories call a character: the full name, what is in quotes or brackets (Vũ Mèo Rừng ("Cậu Vũ")), the name without
+    its honorific (Anh Tám Còi -> Tám Còi) and the last two words, all without accents (the actions are written in English)."""
+    inner = re.findall(r'"([^"]+)"|\(([^)]+)\)', name)
+    parts = [re.sub(r'\(.*?\)|".*?"', "", name).strip(), *(a or b for a, b in inner)]
+    found: set[str] = set()
+    for part in parts:
+        text = plain(re.sub(r'["()]', "", part).strip())
+        bare = HONORIFICS.sub("", text).strip()
+        for candidate in (text, bare, " ".join(text.split()[-2:])):
+            if len(candidate) >= 2:
+                found.add(candidate)
+    return sorted(found, key=len, reverse=True)
+
+
 class ShotBuilder:
     def __init__(self, characters: list[dict[str, Any]]) -> None:
         self.bible = {c["id"]: c for c in characters}
         self.names = {cid: list(alts) for cid, alts in NAMES.items()}
         for cid, c in self.bible.items():
-            if cid in self.names:
-                continue
-            full = plain(re.sub(r'\(.*?\)|".*?"', "", c["name"]).strip())
-            alts = {full, *([" ".join(full.split()[-2:])] if len(full.split()) >= 2 else [])}
-            self.names[cid] = sorted(alts, key=len, reverse=True)
+            if cid not in self.names:
+                self.names[cid] = call_names(c["name"])
         self.old_locations: dict[str, tuple[str, str]] = {}
 
     def describe(self, cid: str) -> tuple[str, str]:
@@ -105,6 +123,14 @@ class ShotBuilder:
             "take": 1,
         }
 
+    def fresh_action(self, line: dict[str, Any]) -> str:
+        """The action of a line, unless it is missing or stale: a rewrite keeps the action of the old line at the same place, so an
+        action that names the speaker himself ("inviting Cau Vu to sit", said by Cau Vu) belongs to somebody else's old line."""
+        action = str(line.get("action") or "")
+        if not action or line["character_id"] in self.mentioned(action, None):
+            return DEFAULT_ACTION
+        return action
+
     def build(self, story: dict[str, Any], episode: int) -> dict[str, Any]:
         for section in SECTIONS:
             for line in story[section]:
@@ -122,7 +148,7 @@ class ShotBuilder:
                 line["shot"] = self.shot(
                     loc,
                     line["character_id"],
-                    line.get("action") or DEFAULT_ACTION,
+                    self.fresh_action(line),
                     "close_up" if section == "post_credit" else None,
                 )
                 beat = line.get("beat")

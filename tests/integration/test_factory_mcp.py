@@ -133,6 +133,9 @@ def test_an_ai_can_run_the_factory_but_not_upload_or_lock(app: Any, root: Path) 
             ("qc", {"episode": 13}),
             ("events", {}),
             ("audit", {}),
+            ("preflight", {}),
+            ("storyboard_map", {"episode": 13}),
+            ("alerts", {}),
             ("colab_status", {}),
             ("colab_usage", {}),
             ("colab_connect", {"gpu": "T4"}),
@@ -148,7 +151,7 @@ def test_an_ai_can_run_the_factory_but_not_upload_or_lock(app: Any, root: Path) 
         return out
 
     got = _call(app, token, work)
-    assert len(got["tools"]) == 21 and not [t for t in got["tools"] if any(word in t for word in FORBIDDEN)]
+    assert len(got["tools"]) == 24 and not [t for t in got["tools"] if any(word in t for word in FORBIDDEN)]
     assert got["status"]["committed"] == 12 and got["status"]["settings"]["colab_gpu"] == "A100"
     assert got["produce"]["order"]["episodes"] == [13, 14] and got["produce"]["order"]["by"].startswith("mcp")
     assert got["too_many"]["ok"] is False
@@ -166,6 +169,8 @@ def test_an_ai_can_run_the_factory_but_not_upload_or_lock(app: Any, root: Path) 
         "vcu://factory/status",
         "vcu://factory/queue",
     }
+    assert got["storyboard_map"] == {"ok": True, "pictures": []}
+    assert got["preflight"]["ok"] is True and got["alerts"]["ok"] is True
     assert got["colab_usage"]["available"] is False and got["colab_status"]["state"] == "idle"
     assert got["colab_connect"]["ok"] is True and got["colab_connect"]["colab"]["state"] == "requesting"
     assert got["status_resource"]["committed"] == 12 and got["queue_resource"][0]["number"] == 13

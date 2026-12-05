@@ -9,7 +9,9 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
+from vcu_studio.factory import alerts, colab, preflight
 from vcu_studio.factory.config import FactoryConfig
+from vcu_studio.factory.drive import drive_status
 from vcu_studio.factory.engine import PAUSE_FILE, STATE_FILE
 from vcu_studio.factory.episodes import committed_count, episode_dir, final_video, scan, season_of
 from vcu_studio.factory.stories import StoryCatalog
@@ -88,6 +90,46 @@ def snapshot(root: Path, cfg: FactoryConfig, now: Callable[[], float] | None = N
         "queue": queue,
         "held": [q["number"] for q in queue if q["stage"] == "held"],
         "review_boards": cfg.review_boards,
+        "preflight": preflight_summary(root),
+        "alerts": alerts.recent(root, 6),
+        "drive": drive_status(root, now()),
+        "throughput": throughput(root, committed, cfg.last_episode, now()),
+    }
+
+
+def throughput(root: Path, committed: int, last: int, now: float) -> dict[str, Any]:
+    """How fast episodes are committed (from the last 24 hours of the ledger) and when the next season and the last episode are due."""
+    rows = colab.samples(root, now - 86400)
+    made = int(rows[-1]["committed"] - rows[0]["committed"]) if len(rows) > 1 else 0
+    span = rows[-1]["time"] - rows[0]["time"] if len(rows) > 1 else 0.0
+    per_day = made / (span / 86400) if made > 0 and span > 3600 else 0.0
+    season = season_of(committed + 1)
+    first_of_next = next(n for n in range(committed + 1, last + 2) if season_of(n) != season or n == last + 1)
+    to_season = first_of_next - 1 - committed
+    return {
+        "episodes_24h": made,
+        "per_day": round(per_day, 1),
+        "season": season,
+        "to_end_of_season": to_season,
+        "hours_to_end_of_season": round(to_season / per_day * 24, 1) if per_day else None,
+        "days_to_last": round((last - committed) / per_day, 1) if per_day else None,
+    }
+
+
+def preflight_summary(root: Path, show: int = 12) -> dict[str, Any]:
+    """The last preflight in short: how many episodes have errors or warnings, and the first few errors."""
+    found = preflight.load(root)
+    if not found:
+        return {}
+    errors = found.get("errors", {})
+    first = sorted(errors, key=int)[:show]
+    return {
+        "updated": found.get("updated"),
+        "from": found.get("from"),
+        "to": found.get("to"),
+        "error_episodes": len(errors),
+        "warning_episodes": len(found.get("warnings", {})),
+        "errors": {n: errors[n] for n in first},
     }
 
 

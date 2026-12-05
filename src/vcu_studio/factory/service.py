@@ -8,6 +8,7 @@ masters and never writes the stories branch."""
 from __future__ import annotations
 
 import json
+import re
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -15,13 +16,17 @@ from typing import Any
 
 from vcu_studio.config import load_config
 from vcu_studio.core.runner import CommandError, Runner
+from vcu_studio.core.script_models import EpisodeScript
 from vcu_studio.engines.colab_client import BINARY
-from vcu_studio.factory import colab, control, orders, retake, settings
+from vcu_studio.engines.talk_video import plan_segments
+from vcu_studio.engines.tts_engine import TimelineEntry
+from vcu_studio.factory import colab, control, orders, preflight, retake, settings
 from vcu_studio.factory.config import FactoryConfig
 from vcu_studio.factory.episodes import committed_count, episode_dir, final_video, scan
 from vcu_studio.factory.stories import StoryCatalog, StoryError
 
 AUDIT_FILE = "factory_audit.jsonl"
+JOB_LOG = re.compile(r"^(board|render)_\d{3}_(gpu|colab)\.log$")
 
 
 class ServiceError(Exception):
@@ -88,6 +93,66 @@ class FactoryService:
 
     def story(self, number: int) -> dict[str, Any]:
         return control.story_preview(self.root, number, self.catalog)
+
+    def preflight_report(self, episode: int | None = None) -> dict[str, Any]:
+        """The last preflight (the factory runs it every 30 minutes and when the stories branch moves): all findings, or one episode's."""
+        found = preflight.load(self.root)
+        if episode is None or not found:
+            return found
+        key = str(episode)
+        return {
+            "episode": episode,
+            "errors": found.get("errors", {}).get(key, []),
+            "warnings": found.get("warnings", {}).get(key, []),
+        }
+
+    def storyboard_map(self, number: int) -> list[dict[str, Any]]:
+        """What each picture of the contact sheet is: its number on the sheet, the script line and part ('line' or 'beat') to give to
+        `retake` to draw it again, and who speaks. Empty until the storyboard has been drawn."""
+        folder = episode_dir(self.root, number)
+        script_file, timeline_file = folder / "script.json", folder / "tmp" / "tts.json"
+        if not (script_file.exists() and timeline_file.exists()):
+            return []
+        script = EpisodeScript.model_validate_json(script_file.read_text(encoding="utf-8"))
+        timeline = [TimelineEntry(**e) for e in json.loads(timeline_file.read_text(encoding="utf-8"))["timeline"]]
+        plan = plan_segments(script, timeline, load_config(self.root).duration)
+        owner: dict[int, tuple[int, str]] = {}
+        for index, (_, line) in enumerate(script.ordered_lines()):
+            if line.shot:
+                owner[id(line.shot)] = (index, "line")
+            if line.beat and line.beat.shot:
+                owner[id(line.beat.shot)] = (index, "beat")
+        return [
+            {
+                "picture": seg.index,
+                "line": owner[id(seg.shot)][0],
+                "part": owner[id(seg.shot)][1],
+                "speaker": seg.speaker,
+            }
+            for seg in plan.segments
+            if seg.shot is not None and id(seg.shot) in owner
+        ]
+
+    def job_logs(self) -> list[str]:
+        """Names of the job logs (newest first): output/factory_logs/<board|render>_<episode>_<gpu|colab>.log."""
+        folder = self.root / "output" / "factory_logs"
+        files = (
+            sorted(
+                (p for p in folder.glob("*.log") if JOB_LOG.match(p.name)),
+                key=lambda p: p.stat().st_mtime,
+                reverse=True,
+            )
+            if folder.exists()
+            else []
+        )
+        return [p.name for p in files[:40]]
+
+    def job_log(self, name: str, lines: int = 80) -> str:
+        """The last lines of one job log; only the names above are readable (no path can be given)."""
+        file = self.root / "output" / "factory_logs" / name
+        if not JOB_LOG.match(name) or not file.exists():
+            raise ServiceError(f"no such job log: {name}")
+        return "\n".join(file.read_text(encoding="utf-8", errors="replace").splitlines()[-lines:])
 
     def storyboard_path(self, number: int) -> Path | None:
         path = episode_dir(self.root, number) / "storyboard" / "storyboard.png"

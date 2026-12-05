@@ -36,7 +36,7 @@ def pick(
         key=lambda e: (rank.get(e.number, len(rank)), e.number),
     )
     boarded = [e for e in free if e.stage == "boarded"]
-    ready = [e for e in boarded if e.approved or not cfg.review_boards]
+    ready = [e for e in boarded if e.approved or not cfg.review_boards or e.board_age > cfg.review_wait_sec]
     todo = [e for e in free if e.stage in ("queued", "scripted") and "board" not in e.claims]
     can_board = bool(todo) and len(boarded) < cfg.board_ahead
     if device == "colab" and ready:

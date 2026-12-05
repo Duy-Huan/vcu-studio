@@ -140,6 +140,9 @@ def test_usage_parsing_and_the_ledger(root: Path) -> None:
     colab.record(root, 376.0, 9.6, 13, NOW - 10)
     got = colab.analyse(root, 376.0, 9.6, NOW, 40.0)
     assert got["spent_24h"] == 24.0 and got["units_per_episode"] == 8.0  # 24 units for 3 episodes
+    assert (
+        got["reach_episode"] == 13 + 42 and got["reach_season"] == 6
+    )  # 13 committed + 42 more episodes: season 6 (episodes 55-66)
     assert got["hours_left"] == 35.0 and got["episodes_left"] == 42 and len(got["history"]) == 2
     assert [r["balance"] for r in colab.samples(root, NOW - 100)] == [376.0]
     (root / "data" / "colab_usage.jsonl").write_text(

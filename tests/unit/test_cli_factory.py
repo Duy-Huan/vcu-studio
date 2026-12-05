@@ -125,3 +125,31 @@ def test_retake_and_token(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     rotated = runner.invoke(app, ["factory", "token", "--rotate"]).output
     assert token not in rotated and (root / "data" / "mcp_token").read_text().strip() in rotated
     assert "rotate_token" in runner.invoke(app, ["factory", "audit"]).output
+
+
+def test_preflight_command_lists_the_episodes_with_findings(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from vcu_studio.factory import preflight
+
+    seen: dict[str, object] = {}
+
+    def fake(root_: Path, catalog: object, cfg: object, start: int | None, count: int) -> dict[str, object]:
+        seen["args"] = (start, count)
+        return {
+            "from": 80,
+            "to": 82,
+            "errors": {"81": [{"code": "BAD_SETUP", "message": "setup-080 is not open"}]},
+            "warnings": {"80": []},
+        }
+
+    monkeypatch.setattr(preflight, "run", fake)
+    r = runner.invoke(app, ["factory", "preflight", "--from", "80", "--count", "3"])
+    assert r.exit_code == 0 and seen["args"] == (80, 3)
+    assert (
+        "checked episodes 80-82: 1 with errors, 1 with warnings" in r.output
+        and "ep081 BAD_SETUP (setup-080 is not open)" in r.output
+    )
+
+
+def test_preflight_command_runs_on_a_project_without_stories(lore: object, root: Path) -> None:
+    r = runner.invoke(app, ["factory", "preflight", "--count", "2"])
+    assert r.exit_code == 0 and "0 with errors" in r.output

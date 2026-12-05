@@ -53,6 +53,9 @@ Adapter phần cứng/ngoài (CUDA, FFmpeg, Playwright, RSS, ComfyUI) đi qua Pr
 4. `review_script_craft` (≥ 70) → `save_and_validate_script` → `vcu storyboard` (**xem và duyệt contact sheet trước khi tốn GPU**; shot sai thì sửa `staging`, tăng `take`) → `produce_episode_video` + `get_job_status` (không chạy 2 job GPU cùng lúc). Trong lúc render và sau khi xong chạy `vcu qc --out-dir <thư mục tập>`; chỉ mở dải khung của clip bị gắn cờ, rồi xem lướt cả video trước khi phát hành.
 5. `commit_episode_lore` (từ chối ≤ 60s) → `upload_to_tiktok` (mặc định `private`, luôn có `--dry-run`, bật nhãn AI) → commit tiến độ lên nhánh `stories`.
 
+### Quy ước sửa nhánh `stories` (ai viết/sửa kịch bản: người, Gemini, Antigravity)
+Trước khi đẩy lên `origin/stories` phải chạy `scripts/vcu-container.sh exec vcu factory preflight --from <tập đầu> --count <số tập>` (hoặc công cụ MCP `factory_preflight`) và sửa hết `errors`. Nhà máy cũng tự kiểm tra 40 tập tới và **giữ** tập lỗi gần tới lượt trước khi tốn GPU. `action` cũ lệch sau khi viết lại thoại sẽ bị thay bằng hành động mặc định an toàn (cảnh báo `ACTION_REPLACED`): nên viết lại `action` cho khớp thoại mới.
+
 ## 5. Vũ trụ Vườn Cừa
 Kênh TikTok: **Anh em Vườn Cừa**. Mỗi tập độc lập nhưng phải: trả 1 `open_setup` cũ, cài 1 setup mới ở Post-Credit,
 nhắc ≥1 Easter Egg (sổ nợ/sự kiện cũ). Tập 12/24/36 là crossover đủ 10 nhân vật.

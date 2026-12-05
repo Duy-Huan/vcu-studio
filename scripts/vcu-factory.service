@@ -7,11 +7,11 @@ Description=VCU Studio film factory
 After=network-online.target
 
 [Service]
-Type=oneshot
-RemainAfterExit=yes
+Type=simple
 WorkingDirectory=/mnt/sda1/tiktok/anhemvuoncua/tool/vcu-studio
-ExecStart=/mnt/sda1/tiktok/anhemvuoncua/tool/vcu-studio/scripts/factory-up.sh --web
-Restart=no
+ExecStart=/mnt/sda1/tiktok/anhemvuoncua/tool/vcu-studio/scripts/factory-watch.sh
+Restart=always
+RestartSec=30
 
 [Install]
 WantedBy=default.target
