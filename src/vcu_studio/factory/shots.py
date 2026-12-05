@@ -17,7 +17,8 @@ from vcu_studio.factory.cast_data import DESCRIPTIONS, LOCATIONS, NAMES, SAME
 from vcu_studio.factory.stories import StoryCatalog, StoryError
 
 SECTIONS = ("hook", "banter", "twist", "post_credit")
-DEFAULT_ACTION = "speaks to the others, gesturing naturally and reacting to what was just said"  # lines added by a rewrite have no action
+# Lines added by a rewrite have no action. Never mention "others": the image model then draws extra people (a human child in ep33).
+DEFAULT_ACTION = "talks with an expressive face and one small natural hand gesture"
 SOFTEN = (("scorching", "sunny"), ("blazing", "sunny"), ("fiery", "stern"), ("explod", "burst"))  # these drew fire
 FALLBACK = (
     "the animal character of Picture {n} (an anthropomorphic animal, species: %s, with a furry animal head, animal ears, "
@@ -105,6 +106,14 @@ class ShotBuilder:
             "take": 1,
         }
 
+    def fresh_action(self, line: dict[str, Any]) -> str:
+        """The action of a line, unless it is missing or stale: a rewrite keeps the action of the old line at the same place, so an
+        action that names the speaker himself ("inviting Cau Vu to sit", said by Cau Vu) belongs to somebody else's old line."""
+        action = str(line.get("action") or "")
+        if not action or line["character_id"] in self.mentioned(action, None):
+            return DEFAULT_ACTION
+        return action
+
     def build(self, story: dict[str, Any], episode: int) -> dict[str, Any]:
         for section in SECTIONS:
             for line in story[section]:
@@ -122,7 +131,7 @@ class ShotBuilder:
                 line["shot"] = self.shot(
                     loc,
                     line["character_id"],
-                    line.get("action") or DEFAULT_ACTION,
+                    self.fresh_action(line),
                     "close_up" if section == "post_credit" else None,
                 )
                 beat = line.get("beat")

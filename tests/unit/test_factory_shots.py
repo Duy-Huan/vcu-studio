@@ -23,17 +23,17 @@ def _story() -> dict:  # type: ignore[type-arg]
         "hook": [
             line(
                 "be_na",
-                "Be Na looks at Ba Tam's phone in the scorching sun",
+                "looks at Ba Tam's phone in the scorching sun",
                 shot={"location_id": "xuong_moi", "location_name": "A workshop", "background": "tools"},
             )
         ],
         "banter": [
-            line("ba_tam", "Ba Tam talks to Ong Vit and Bo", beat={"description": "Ong Vit's hat falls"}),
-            line("be_na", "Be Na nods", beat={"description": "A bell rings"}),
-            line("ba_tam", "Ba Tam waves", beat={"description": "Be Na and Ba Tam laugh"}),
+            line("ba_tam", "talks to Ong Vit and Bo", beat={"description": "Ong Vit's hat falls"}),
+            line("be_na", "nods", beat={"description": "A bell rings"}),
+            line("ba_tam", "waves", beat={"description": "Be Na and Ba Tam laugh"}),
         ],
-        "twist": [line("ong_vit", "Ong Vit smiles", shot={"location_id": "xuong_moi"})],
-        "post_credit": [line("be_na", "Be Na grins")],
+        "twist": [line("ong_vit", "smiles", shot={"location_id": "xuong_moi"})],
+        "post_credit": [line("be_na", "grins")],
         "new_setup": "s",
         "location_id_x": 1,
     }
@@ -134,4 +134,20 @@ def test_a_line_added_by_a_rewrite_has_no_action_and_still_gets_a_shot() -> None
     story["banter"].append({"character_id": "ba_tam", "text": "Câu thêm vào.", "action": None})
     built = ShotBuilder(BIBLE).build(story, 40)
     added = built["banter"][-1]["shot"]
-    assert added["characters"] == ["ba_tam"] and "gesturing naturally" in added["staging"]
+    assert (
+        added["characters"] == ["ba_tam"] and "expressive face" in added["staging"] and "others" not in added["staging"]
+    )
+
+
+def test_an_action_that_names_the_speaker_himself_is_stale_and_replaced() -> None:
+    story = _story()
+    story["banter"][0]["action"] = (
+        "wipes a small table hurriedly, inviting Ba Tam to sit"  # said by ba_tam: somebody else's old action
+    )
+    story["banter"][1]["action"] = "nods slowly and folds his arms"  # fine: kept
+    built = ShotBuilder(BIBLE).build(story, 40)
+    assert (
+        "expressive face" in built["banter"][0]["shot"]["staging"]
+        and "inviting" not in built["banter"][0]["shot"]["staging"]
+    )
+    assert "nods slowly and folds his arms" in built["banter"][1]["shot"]["staging"]
