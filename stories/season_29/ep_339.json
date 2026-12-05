@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "ba_cong_do",
-      "text": "Chỉnh góc sáng! Đường ven sông sắp nối Hồng Lư với Hương Trà!",
+      "text": "Bản tin đặc biệt: dự án mở rộng trục đường ven sông Tam Kỳ sẽ kết nối Khối phố Hồng Lư với Khối phố Hương Trà, tạo hành lang giao thông mới.",
       "pause_after_sec": 0.25,
-      "emotion": "happy",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "đọc bản tin trước micro Đài Loa Phường",
       "beat": null,
@@ -63,14 +63,12 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    }
-  ],
-  "banter": [
+    },
     {
       "character_id": "ong_cao_quy_hoach",
-      "text": "Tầm nhìn thập kỷ, tối ưu quỹ đất cả hai bờ sông.",
+      "text": "Đường nối hai bên thì tốt, nhưng ai quản lý giải phóng mặt bằng, ai cung cấp vật liệu, ai giám sát tiến độ?",
       "pause_after_sec": 0.25,
-      "emotion": "smug",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "đặt bản đồ tuyến đường lên bàn",
       "beat": null,
@@ -122,9 +120,9 @@
     },
     {
       "character_id": "cau_vu",
-      "text": "Tầm nhìn thì hay đó, nhưng bản đồ nét chì ông vẽ xong chưa?",
+      "text": "Tôi đề nghị công khai phạm vi dự án và bản đồ dự kiến trước khi bất kỳ ai nhận đặt cọc hay gom đất.",
       "pause_after_sec": 0.25,
-      "emotion": "thinking",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "chỉ vào khu vực giải phóng mặt bằng dự kiến",
       "beat": null,
@@ -176,19 +174,118 @@
     },
     {
       "character_id": "ong_quan",
-      "text": "Đừng để nét chì dịch chuyển sau mấy bữa tiệc nghen Ông Cáo!",
+      "text": "Tôi nghe tin này mà thấy hai đại gia sắp có thêm một lý do để cãi nhau. Dân thì chỉ mong đường đừng ngập.",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "giơ ghế nhựa đỏ lên như chuẩn bị ra cầu",
+      "beat": null,
+      "reactions": {
+        "ba_cong_do": "siết hai bàn tay, vẻ sốt ruột tăng lên. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
+        "ong_cao_quy_hoach": "chỉnh cà vạt, giữ vẻ ngoại giao. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp.",
+        "cau_vu": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
+      },
+      "angle": "side_right",
+      "shot": {
+        "location_id": "dai_loa_phuong",
+        "location_name": "Trường Quay \"Đài Loa Phường\"",
+        "scene_master": "assets/scenes/dai_loa_phuong.png",
+        "angle_asset": "assets/scenes/dai_loa_phuong/side_right.png",
+        "background": "Trường quay truyền hình rực rỡ, phông nền LED sáng rực dòng chữ 'Tin Nóng Hạ Tầng', bàn phát thanh viên bóng loáng và dàn máy quay.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "side_right",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ong_quan",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "giơ ghế nhựa đỏ lên như chuẩn bị ra cầu"
+          },
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "siết hai bàn tay, vẻ sốt ruột tăng lên. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
+          },
+          {
+            "character_id": "ong_cao_quy_hoach",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chỉnh cà vạt, giữ vẻ ngoại giao. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "vuốt nhẹ ve áo rồi nhìn quanh dò phản ứng. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giơ ghế nhựa đỏ lên như chuẩn bị ra cầu. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
+    }
+  ],
+  "banter": [
+    {
+      "character_id": "ba_cong_do",
+      "text": "Dự án có thể tạo cơ hội phát triển, nhưng chưa có hồ sơ mời thầu thì không ai được tự nhận phần.",
       "pause_after_sec": 0.35,
-      "emotion": "wry",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "đọc bản tin trước micro Đài Loa Phường",
       "beat": null,
-      "reactions": {}
+      "reactions": {
+        "ong_cao_quy_hoach": "gom hai tay trước người, né ánh mắt chất vấn. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
+        "cau_vu": "ngả vai thư thả, nhấc cằm đầy tự tin. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm.",
+        "ong_quan": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
+      },
+      "shot": {
+        "location_id": "dai_loa_phuong",
+        "location_name": "Trường Quay \"Đài Loa Phường\"",
+        "scene_master": "assets/scenes/dai_loa_phuong.png",
+        "angle_asset": "assets/scenes/dai_loa_phuong/medium.png",
+        "background": "Trường quay truyền hình rực rỡ, phông nền LED sáng rực dòng chữ 'Tin Nóng Hạ Tầng', bàn phát thanh viên bóng loáng và dàn máy quay.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đọc bản tin trước micro Đài Loa Phường"
+          },
+          {
+            "character_id": "ong_cao_quy_hoach",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "gom hai tay trước người, né ánh mắt chất vấn. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ngả vai thư thả, nhấc cằm đầy tự tin. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
+          },
+          {
+            "character_id": "ong_quan",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đọc bản tin trước micro Đài Loa Phường. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     },
     {
       "character_id": "ong_cao_quy_hoach",
-      "text": "Quy trình chặt lắm, đang lấy ý kiến, chưa chốt chi hết.",
+      "text": "Tôi sẽ yêu cầu Ông Cáo công bố quy trình và lịch lấy ý kiến. Đừng để bản tin đi trước văn bản.",
       "pause_after_sec": 0.35,
-      "emotion": "normal",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "đặt bản đồ tuyến đường lên bàn",
       "beat": null,
@@ -239,9 +336,9 @@
     },
     {
       "character_id": "cau_vu",
-      "text": "Chưa chốt thì phải công khai bản đồ, kẻo có người đi gom đất trước.",
+      "text": "Tôi có thể cung cấp vật liệu, nhưng phải đấu thầu minh bạch. Không có chuyện lấy quan hệ để đặt hàng trước.",
       "pause_after_sec": 0.35,
-      "emotion": "smug",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "chỉ vào khu vực giải phóng mặt bằng dự kiến",
       "beat": null,
@@ -292,9 +389,9 @@
     },
     {
       "character_id": "ong_quan",
-      "text": "Ông nói ai rứa? Quân Thị chỉ quan tâm gói cát đá!",
+      "text": "Còn tui sẽ hỏi đường có chừa lối cho xe giao hàng không. Đừng làm cầu xong mà xe máy không qua được.",
       "pause_after_sec": 0.35,
-      "emotion": "angry",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "giơ ghế nhựa đỏ lên như chuẩn bị ra cầu",
       "beat": null,
@@ -342,95 +439,169 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
-    {
-      "character_id": "ba_cong_do",
-      "text": "Chèn nhạc hào hùng lên! Hai đại gia sắp chung tay làm đường!",
-      "pause_after_sec": 0.4,
-      "emotion": "happy",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
-    },
-    {
-      "character_id": "cau_vu",
-      "text": "Đấu thầu rõ ràng thì làm, lấy quan hệ đặt trước sao được.",
-      "pause_after_sec": 0.4,
-      "emotion": "wry",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
-    },
-    {
-      "character_id": "ong_quan",
-      "text": "Đất Hồng Lư ni tui rành từng tấc, khỏi cần ai dạy luật chơi.",
-      "pause_after_sec": 0.4,
-      "emotion": "smug",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "ong_cao_quy_hoach",
-      "text": "Hai vị đừng căng. Lễ công bố sẽ làm trên Cây Cầu Nối.",
+      "character_id": "ba_cong_do",
+      "text": "Ban tổ chức gửi giấy mời cả Quân Thị và hệ sinh thái Vũ tới lễ công bố trên Cây Cầu Nối.",
       "pause_after_sec": 0.35,
-      "emotion": "happy",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "đọc bản tin trước micro Đài Loa Phường",
       "beat": null,
-      "reactions": {}
+      "reactions": {
+        "ong_cao_quy_hoach": "gom hai tay trước người, né ánh mắt chất vấn. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
+        "cau_vu": "ngả vai thư thả, nhấc cằm đầy tự tin. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
+        "ong_quan": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
+      },
+      "shot": {
+        "location_id": "dai_loa_phuong",
+        "location_name": "Trường Quay \"Đài Loa Phường\"",
+        "scene_master": "assets/scenes/dai_loa_phuong.png",
+        "angle_asset": "assets/scenes/dai_loa_phuong/medium.png",
+        "background": "Trường quay truyền hình rực rỡ, phông nền LED sáng rực dòng chữ 'Tin Nóng Hạ Tầng', bàn phát thanh viên bóng loáng và dàn máy quay.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đọc bản tin trước micro Đài Loa Phường"
+          },
+          {
+            "character_id": "ong_cao_quy_hoach",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "gom hai tay trước người, né ánh mắt chất vấn. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ngả vai thư thả, nhấc cằm đầy tự tin. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
+          },
+          {
+            "character_id": "ong_quan",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đọc bản tin trước micro Đài Loa Phường. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     },
     {
-      "character_id": "ba_cong_do",
-      "text": "Giấy mời phát rồi nghen! Sáng mai hai bên gặp nhau trên cầu!",
+      "character_id": "ong_quan",
+      "text": "Hai phe nhận cùng một giấy mời. Lần này ai cũng phải xuất hiện trước mặt nhau.",
       "pause_after_sec": 0.35,
-      "emotion": "happy",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "đặt bản đồ tuyến đường lên bàn",
       "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "cau_vu",
-      "text": "Cùng một giấy mời, cùng một cây cầu. Coi bộ chừ mới vui hỉ!",
-      "pause_after_sec": 0.4,
-      "emotion": "normal",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
+      "reactions": {
+        "ba_cong_do": "hạ cằm, liếc nhanh về phía máy quay. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
+        "ong_cao_quy_hoach": "gom hai tay trước người, né ánh mắt chất vấn. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
+        "cau_vu": "ngả vai thư thả, nhấc cằm đầy tự tin. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
+      },
+      "shot": {
+        "location_id": "dai_loa_phuong",
+        "location_name": "Trường Quay \"Đài Loa Phường\"",
+        "scene_master": "assets/scenes/dai_loa_phuong.png",
+        "angle_asset": "assets/scenes/dai_loa_phuong/medium.png",
+        "background": "Trường quay truyền hình rực rỡ, phông nền LED sáng rực dòng chữ 'Tin Nóng Hạ Tầng', bàn phát thanh viên bóng loáng và dàn máy quay.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ong_quan",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đặt bản đồ tuyến đường lên bàn"
+          },
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "hạ cằm, liếc nhanh về phía máy quay. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
+          },
+          {
+            "character_id": "ong_cao_quy_hoach",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "gom hai tay trước người, né ánh mắt chất vấn. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ngả vai thư thả, nhấc cằm đầy tự tin. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đặt bản đồ tuyến đường lên bàn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "post_credit": [
     {
-      "character_id": "ong_quan",
-      "text": "Cây cầu nối hai bờ, để coi ngày mai ai đứng đầu gió.",
+      "character_id": "ba_cong_do",
+      "text": "Lễ công bố sẽ diễn ra trên Cây Cầu Nối. Cậu Vàng đã chuẩn bị ghế đỏ để ngồi xem hai đại gia bắt tay.",
       "pause_after_sec": 0.6,
       "emotion": "wry",
       "vocal_fx": null,
       "action": "chỉ vào khu vực giải phóng mặt bằng dự kiến",
       "beat": "closing_poem",
-      "reactions": {}
-    },
-    {
-      "character_id": "ba_cong_do",
-      "text": "Chuẩn bị máy quay! Mai hai ông lườm nhau là đài tui nổ view!",
-      "pause_after_sec": 0.4,
-      "emotion": "happy",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
+      "reactions": {
+        "ong_cao_quy_hoach": "gom hai tay trước người, né ánh mắt chất vấn. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
+        "cau_vu": "ngả vai thư thả, nhấc cằm đầy tự tin. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
+        "ong_quan": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
+      },
+      "shot": {
+        "location_id": "dai_loa_phuong",
+        "location_name": "Trường Quay \"Đài Loa Phường\"",
+        "scene_master": "assets/scenes/dai_loa_phuong.png",
+        "angle_asset": "assets/scenes/dai_loa_phuong/medium.png",
+        "background": "Trường quay truyền hình rực rỡ, phông nền LED sáng rực dòng chữ 'Tin Nóng Hạ Tầng', bàn phát thanh viên bóng loáng và dàn máy quay.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ba_cong_do",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "chỉ vào khu vực giải phóng mặt bằng dự kiến"
+          },
+          {
+            "character_id": "ong_cao_quy_hoach",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "gom hai tay trước người, né ánh mắt chất vấn. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ngả vai thư thả, nhấc cằm đầy tự tin. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
+          },
+          {
+            "character_id": "ong_quan",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa. Ánh mắt hướng về những người dân chịu ảnh hưởng trực tiếp."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: chỉ vào khu vực giải phóng mặt bằng dự kiến. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "easter_eggs": [

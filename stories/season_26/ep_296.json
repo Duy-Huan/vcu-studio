@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "cau_vang",
-      "text": "Hội thảo tặng mỗi cụ ký gạo. Tui đi ké kiếm trà đá.",
+      "text": "Hội thảo miễn phí, mỗi cụ một ký gạo. Tui đi theo để coi có tặng thêm trà đá không.",
       "pause_after_sec": 0.25,
-      "emotion": "happy",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -63,14 +63,12 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    }
-  ],
-  "banter": [
+    },
     {
       "character_id": "ba_tam",
-      "text": "Gạo đâu chưa thấy, hộp bột ni họ chém tới ba triệu bạc!",
+      "text": "Sao hộp bột này ba triệu? Thành phần ghi đậu nành, mè, yến mạch.",
       "pause_after_sec": 0.25,
-      "emotion": "shocked",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -122,9 +120,9 @@
     },
     {
       "character_id": "bac_truong_thon",
-      "text": "Họ quảng cáo uống thay thuốc, chữa tiểu đường, huyết áp lẫn đau khớp.",
+      "text": "Ban tổ chức nói uống thay thuốc, chữa tiểu đường, huyết áp và đau khớp.",
       "pause_after_sec": 0.25,
-      "emotion": "thinking",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -176,84 +174,171 @@
     },
     {
       "character_id": "bay_lanh",
-      "text": "Làm chi có đồ ăn mô chữa bách bệnh? Nghe là thấy mùi bẫy rồi!",
-      "pause_after_sec": 0.35,
-      "emotion": "angry",
+      "text": "Không thực phẩm nào được quảng cáo chữa tất cả bệnh. Mình cần kiểm tra giấy tờ và nội dung công bố.",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "ba_tam",
-      "text": "Tui nếm thử rồi. Bột đậu nành rang tiệm tui bán ba lăm nghìn.",
-      "pause_after_sec": 0.35,
-      "emotion": "smug",
-      "vocal_fx": null,
-      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "cau_vang",
-      "text": "Ký gạo làm mồi câu ba triệu tiền bột. Lời hơn buôn đất!",
-      "pause_after_sec": 0.35,
-      "emotion": "laughing",
-      "vocal_fx": null,
-      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "bac_truong_thon",
-      "text": "Để tui hỏi ban tổ chức giấy phép với nguồn gốc hộp bột ni coi.",
-      "pause_after_sec": 0.35,
-      "emotion": "normal",
-      "vocal_fx": null,
-      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "bay_lanh",
-      "text": "Bà con đừng ham ký gạo mà đưa tiền hay căn cước cho họ nghen.",
-      "pause_after_sec": 0.4,
-      "emotion": "wry",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
-    },
-    {
-      "character_id": "ba_tam",
-      "text": "Chị Bảy nói cấm sai: quà miễn phí toàn nằm trên bẫy chuột.",
-      "pause_after_sec": 0.4,
-      "emotion": "normal",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
-    },
-    {
-      "character_id": "cau_vang",
-      "text": "Kìa bác Thôn hỏi giấy tờ, ông bán hàng lủi ra cửa sau rồi!",
-      "pause_after_sec": 0.4,
-      "emotion": "shocked",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
+      "reactions": {
+        "ba_tam": "reacts visibly and in character to bay_lanh's line",
+        "bac_truong_thon": "reacts visibly and in character to bay_lanh's line",
+        "cau_vang": "reacts visibly and in character to bay_lanh's line"
+      },
+      "angle": "side_right",
+      "shot": {
+        "location_id": "hoi_truong_toa_dam",
+        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
+        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
+        "angle_asset": "assets/scenes/hoi_truong_toa_dam/side_right.png",
+        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "side_right",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "ba_tam",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bay_lanh's line"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bay_lanh's line"
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bay_lanh's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
-  "twist": [
+  "banter": [
+    {
+      "character_id": "ba_tam",
+      "text": "Tui nếm thử rồi. Bột đậu rang tiệm tui bán ba mươi lăm nghìn một ký, không có phép màu kèm theo.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
+      "beat": null,
+      "reactions": {
+        "bac_truong_thon": "reacts visibly and in character to ba_tam's line",
+        "cau_vang": "reacts visibly and in character to ba_tam's line",
+        "bay_lanh": "reacts visibly and in character to ba_tam's line"
+      },
+      "shot": {
+        "location_id": "hoi_truong_toa_dam",
+        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
+        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
+        "angle_asset": "assets/scenes/hoi_truong_toa_dam/medium.png",
+        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ba_tam",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to ba_tam's line"
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to ba_tam's line"
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to ba_tam's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Một ký gạo làm mồi, ba triệu tiền bột. Tính ra gạo này có chiến lược bán hàng ghê.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
+      "beat": null,
+      "reactions": {
+        "ba_tam": "reacts visibly and in character to cau_vang's line",
+        "bac_truong_thon": "reacts visibly and in character to cau_vang's line",
+        "bay_lanh": "reacts visibly and in character to cau_vang's line"
+      },
+      "shot": {
+        "location_id": "hoi_truong_toa_dam",
+        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
+        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
+        "angle_asset": "assets/scenes/hoi_truong_toa_dam/medium.png",
+        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cau_vang",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "ba_tam",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to cau_vang's line"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to cau_vang's line"
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to cau_vang's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
+    },
     {
       "character_id": "bac_truong_thon",
-      "text": "Tui yêu cầu dừng ngay buổi bán hàng ni, báo trên xã xuống kiểm tra!",
+      "text": "Tôi sẽ đề nghị ban tổ chức cung cấp giấy phép, hồ sơ sản phẩm và nội dung quảng cáo.",
       "pause_after_sec": 0.35,
-      "emotion": "angry",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -304,36 +389,219 @@
     },
     {
       "character_id": "bay_lanh",
-      "text": "Rứa mới được chứ. Không để họ gạt tiền dưỡng già của mấy cụ.",
+      "text": "Các cụ đừng đưa tiền hay giấy tờ cá nhân chỉ vì được tặng quà.",
       "pause_after_sec": 0.35,
-      "emotion": "happy",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
-      "reactions": {}
+      "reactions": {
+        "ba_tam": "reacts visibly and in character to bay_lanh's line",
+        "bac_truong_thon": "reacts visibly and in character to bay_lanh's line",
+        "cau_vang": "reacts visibly and in character to bay_lanh's line"
+      },
+      "shot": {
+        "location_id": "hoi_truong_toa_dam",
+        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
+        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
+        "angle_asset": "assets/scenes/hoi_truong_toa_dam/medium.png",
+        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "ba_tam",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bay_lanh's line"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bay_lanh's line"
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bay_lanh's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
+    }
+  ],
+  "twist": [
+    {
+      "character_id": "bac_truong_thon",
+      "text": "Tôi đã yêu cầu dừng phần tư vấn có dấu hiệu gây hiểu lầm và chuyển thông tin tới cơ quan chức năng.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
+      "beat": null,
+      "reactions": {
+        "ba_tam": "reacts visibly and in character to bac_truong_thon's line",
+        "cau_vang": "reacts visibly and in character to bac_truong_thon's line",
+        "bay_lanh": "reacts visibly and in character to bac_truong_thon's line"
+      },
+      "shot": {
+        "location_id": "hoi_truong_toa_dam",
+        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
+        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
+        "angle_asset": "assets/scenes/hoi_truong_toa_dam/medium.png",
+        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "ba_tam",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bac_truong_thon's line"
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bac_truong_thon's line"
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bac_truong_thon's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     },
     {
       "character_id": "ba_tam",
-      "text": "Gạo thì cứ nhận, còn thần dược để người bán tự uống trước.",
-      "pause_after_sec": 0.4,
-      "emotion": "smug",
+      "text": "Gạo cứ nhận theo chương trình rõ ràng, còn thần dược thì để người bán tự uống thử trước.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
       "vocal_fx": null,
-      "action": null,
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
-      "reactions": {},
-      "angle": null
+      "reactions": {
+        "bac_truong_thon": "reacts visibly and in character to ba_tam's line",
+        "cau_vang": "reacts visibly and in character to ba_tam's line",
+        "bay_lanh": "reacts visibly and in character to ba_tam's line"
+      },
+      "shot": {
+        "location_id": "hoi_truong_toa_dam",
+        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
+        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
+        "angle_asset": "assets/scenes/hoi_truong_toa_dam/medium.png",
+        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ba_tam",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to ba_tam's line"
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to ba_tam's line"
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to ba_tam's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "post_credit": [
     {
-      "character_id": "cau_vang",
-      "text": "Bà Tám, gói tui ký bột đậu ba lăm nghìn... mà cho ghi sổ hỉ!",
+      "character_id": "ba_tam",
+      "text": "Tặng ký gạo rẻ đầu giờ,\nBán hộp bột đậu mập mờ ba chai.\nBà Tám nếm thử biết ngay,\nThần dược chi lạ, rang xay đầu làng!",
       "pause_after_sec": 0.6,
-      "emotion": "wry",
+      "emotion": "warm_wry",
       "vocal_fx": null,
       "action": "recites the closing verse at the tea stall as the others react",
       "beat": "closing_poem",
-      "reactions": {}
+      "reactions": {
+        "bac_truong_thon": "đổi tư thế, nhìn thẳng người vừa phát biểu. Mọi người chờ xác nhận trước khi có thêm thao tác.",
+        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Mọi người chờ xác nhận trước khi có thêm thao tác.",
+        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Sự chú ý chuyển về màn hình và người đang kiểm tra hệ thống."
+      },
+      "shot": {
+        "location_id": "hoi_truong_toa_dam",
+        "location_name": "Hội Trường Tọa Đàm Doanh Nhân",
+        "scene_master": "assets/scenes/hoi_truong_toa_dam.png",
+        "angle_asset": "assets/scenes/hoi_truong_toa_dam/medium.png",
+        "background": "Hội trường lớn rực ánh đèn sân khấu, phông nền truyền động lực làm giàu, bục diễn giả sang trọng. Nơi châm biếm văn hóa lùa gà bán khóa học.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "ba_tam",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "recites the closing verse at the tea stall as the others react"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Mọi người chờ xác nhận trước khi có thêm thao tác."
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Mọi người chờ xác nhận trước khi có thêm thao tác."
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Sự chú ý chuyển về màn hình và người đang kiểm tra hệ thống."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: recites the closing verse at the tea stall as the others react. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "easter_eggs": [

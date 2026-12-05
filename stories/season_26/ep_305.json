@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "thu_ky_meo_xiem",
-      "text": "Thiệp đen viền vàng. Tập đoàn Quân Thị mời dự lễ kỷ niệm ở Hồng Lư.",
+      "text": "Thiệp mời màu đen viền vàng. Lễ kỷ niệm thành lập Tập đoàn Quân Thị, tổ chức tại Khối phố Hồng Lư.",
       "pause_after_sec": 0.25,
-      "emotion": "normal",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -63,14 +63,12 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    }
-  ],
-  "banter": [
+    },
     {
       "character_id": "den_dat_dai",
-      "text": "Logo xe ben ven sông kìa! Của Ông Quân bên Hồng Lư đó.",
+      "text": "Logo này xuất hiện trên đoàn xe ben ven sông. Người gửi là Ông Quân, biệt danh Người Phán Xử Hồng Lư.",
       "pause_after_sec": 0.25,
-      "emotion": "shocked",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -122,9 +120,9 @@
     },
     {
       "character_id": "cau_vang",
-      "text": "Thiệp chi nhìn như giấy triệu tập rứa? Đi ăn tiệc hay ký hòa ước?",
+      "text": "Thiệp mời nhìn như giấy triệu tập của hoàng gia. Đi ăn tiệc hay đi ký hòa ước vậy?",
       "pause_after_sec": 0.25,
-      "emotion": "wry",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -176,84 +174,279 @@
     },
     {
       "character_id": "cau_vu",
-      "text": "Ông Quân cuối cùng cũng lộ mặt. Lời mời đẹp cỡ ni chắc chắn có giá.",
-      "pause_after_sec": 0.35,
-      "emotion": "thinking",
+      "text": "Ông Quân cuối cùng cũng chịu xuất đầu lộ diện. Một lời mời đẹp thường có cái giá phía sau.",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
-      "reactions": {}
-    },
+      "reactions": {
+        "thu_ky_meo_xiem": "reacts visibly and in character to cau_vu's line",
+        "den_dat_dai": "reacts visibly and in character to cau_vu's line",
+        "cau_vang": "reacts visibly and in character to cau_vu's line"
+      },
+      "angle": "side_right",
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/side_right.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "side_right",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cau_vu",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "thu_ky_meo_xiem",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to cau_vu's line"
+          },
+          {
+            "character_id": "den_dat_dai",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to cau_vu's line"
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to cau_vu's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
+    }
+  ],
+  "banter": [
     {
       "character_id": "thu_ky_meo_xiem",
-      "text": "Thiệp không ghi chuyện hợp tác, chỉ yêu cầu báo trước và mang danh thiếp.",
+      "text": "Thiệp không ghi nội dung hợp tác, chỉ yêu cầu xác nhận tham dự và mang theo danh thiếp.",
       "pause_after_sec": 0.35,
-      "emotion": "normal",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
-      "reactions": {}
+      "reactions": {
+        "cau_vu": "reacts visibly and in character to thu_ky_meo_xiem's line",
+        "den_dat_dai": "reacts visibly and in character to thu_ky_meo_xiem's line",
+        "cau_vang": "reacts visibly and in character to thu_ky_meo_xiem's line"
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "thu_ky_meo_xiem",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to thu_ky_meo_xiem's line"
+          },
+          {
+            "character_id": "den_dat_dai",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to thu_ky_meo_xiem's line"
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to thu_ky_meo_xiem's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     },
     {
       "character_id": "den_dat_dai",
-      "text": "Họ đang ôm cả vận tải, đất đai ven sông. Bắt tay được là lên hương!",
+      "text": "Tập đoàn đang mở rộng logistics, bất động sản và dịch vụ ven sông. Quan hệ với họ sẽ ảnh hưởng nhiều bên.",
       "pause_after_sec": 0.35,
-      "emotion": "smug",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
-      "reactions": {}
+      "reactions": {
+        "cau_vu": "reacts visibly and in character to den_dat_dai's line",
+        "thu_ky_meo_xiem": "reacts visibly and in character to den_dat_dai's line",
+        "cau_vang": "reacts visibly and in character to den_dat_dai's line"
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "den_dat_dai",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to den_dat_dai's line"
+          },
+          {
+            "character_id": "thu_ky_meo_xiem",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to den_dat_dai's line"
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to den_dat_dai's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     },
     {
       "character_id": "cau_vu",
-      "text": "Tôi không tới vì tò mò. Cô rà hết dự án với đối tác họ trước.",
+      "text": "Tôi không nhận lời chỉ vì tò mò. Hãy rà soát đối tác, dự án và những giao dịch liên quan trước.",
       "pause_after_sec": 0.35,
-      "emotion": "normal",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
-      "reactions": {}
+      "reactions": {
+        "thu_ky_meo_xiem": "reacts visibly and in character to cau_vu's line",
+        "den_dat_dai": "reacts visibly and in character to cau_vu's line",
+        "cau_vang": "reacts visibly and in character to cau_vu's line"
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cau_vu",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "thu_ky_meo_xiem",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to cau_vu's line"
+          },
+          {
+            "character_id": "den_dat_dai",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to cau_vu's line"
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to cau_vu's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     },
     {
       "character_id": "cau_vang",
-      "text": "Nhớ ăn no ở nhà nghen Vũ! Đừng để đói bụng rồi ký nhầm giấy.",
-      "pause_after_sec": 0.4,
-      "emotion": "laughing",
+      "text": "Đi tiệc nhớ ăn trước ở nhà. Đừng để bụng đói ký nhầm thứ không đọc.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
       "vocal_fx": null,
-      "action": null,
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
-      "reactions": {},
-      "angle": null
-    },
-    {
-      "character_id": "den_dat_dai",
-      "text": "Người ta mời VIP rứa, cậu không chốt kèo chi à?",
-      "pause_after_sec": 0.4,
-      "emotion": "thinking",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
-    },
-    {
-      "character_id": "cau_vu",
-      "text": "Mình bán giấc mơ được, nhưng đừng dại mua giấc mơ người khác.",
-      "pause_after_sec": 0.4,
-      "emotion": "wry",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
+      "reactions": {
+        "cau_vu": "reacts visibly and in character to cau_vang's line",
+        "thu_ky_meo_xiem": "reacts visibly and in character to cau_vang's line",
+        "den_dat_dai": "reacts visibly and in character to cau_vang's line"
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cau_vang",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "cau_vu",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to cau_vang's line"
+          },
+          {
+            "character_id": "thu_ky_meo_xiem",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to cau_vang's line"
+          },
+          {
+            "character_id": "den_dat_dai",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to cau_vang's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "twist": [
     {
       "character_id": "cau_vu",
-      "text": "Báo họ tôi chỉ đi dự khách mời, muốn tận mắt coi bàn cờ.",
+      "text": "Xác nhận tham dự với tư cách khách mời, không cam kết hợp tác. Tôi muốn nhìn tận mắt bàn cờ Hồng Lư.",
       "pause_after_sec": 0.35,
-      "emotion": "smug",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -304,9 +497,9 @@
     },
     {
       "character_id": "thu_ky_meo_xiem",
-      "text": "Tôi chuẩn bị đủ hồ sơ đối tác với lịch trình rồi, Cậu yên tâm.",
+      "text": "Tôi sẽ chuẩn bị hồ sơ thẩm tra đối tác và lịch trình.",
       "pause_after_sec": 0.35,
-      "emotion": "normal",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -354,29 +547,61 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
-    {
-      "character_id": "cau_vang",
-      "text": "Nghe căng thẳng dữ. Đi tiệc mà chuẩn bị như sắp ra trận chừ!",
-      "pause_after_sec": 0.4,
-      "emotion": "wry",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "den_dat_dai",
-      "text": "Cho em đi ké với! Em mới in danh thiếp mạ vàng nè!",
+      "character_id": "cau_vu",
+      "text": "Thiệp đen viền ánh kim vàng,\nQuân Thị mở tiệc gọi sang làng này.\nCậu Vũ khẽ siết bàn tay,\nVương triều Hồng Lư từ nay lộ hình!",
       "pause_after_sec": 0.6,
-      "emotion": "happy",
+      "emotion": "warm_wry",
       "vocal_fx": null,
       "action": "recites the closing verse at the tea stall as the others react",
       "beat": "closing_poem",
-      "reactions": {}
+      "reactions": {
+        "thu_ky_meo_xiem": "đẩy kính lên, rà lại thông tin với vẻ tỉnh táo. Phản ứng cho thấy mọi người đang cân nhắc lợi ích chung.",
+        "den_dat_dai": "nheo mắt, vẻ nghi ngờ không giấu. Ánh mắt hướng về người dân đang chịu ảnh hưởng trực tiếp.",
+        "cau_vang": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Ánh mắt hướng về người dân đang chịu ảnh hưởng trực tiếp."
+      },
+      "shot": {
+        "location_id": "biet_phu_cau_vu",
+        "location_name": "Biệt Phủ Vườn Cậu Vũ",
+        "scene_master": "assets/scenes/biet_phu_cau_vu.png",
+        "angle_asset": "assets/scenes/biet_phu_cau_vu/medium.png",
+        "background": "Biệt phủ vườn sang trọng ngay rìa làng Vườn Cừa: hồ cá koi, nhà chòi gỗ chạm khắc, xe hơi đen bóng loáng, tường rào cao. Nơi Cậu Vũ tiếp đãi và thu phục đàn em.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cau_vu",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "recites the closing verse at the tea stall as the others react"
+          },
+          {
+            "character_id": "thu_ky_meo_xiem",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "đẩy kính lên, rà lại thông tin với vẻ tỉnh táo. Phản ứng cho thấy mọi người đang cân nhắc lợi ích chung."
+          },
+          {
+            "character_id": "den_dat_dai",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nheo mắt, vẻ nghi ngờ không giấu. Ánh mắt hướng về người dân đang chịu ảnh hưởng trực tiếp."
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Ánh mắt hướng về người dân đang chịu ảnh hưởng trực tiếp."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: recites the closing verse at the tea stall as the others react. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "easter_eggs": [

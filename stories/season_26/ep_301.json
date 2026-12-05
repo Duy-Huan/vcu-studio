@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "bac_truong_thon",
-      "text": "Năm giờ sáng tui ra cổng bệnh viện, ai dè đặt lịch trên máy được!",
+      "text": "Năm giờ sáng tui đã ra cổng bệnh viện, ai dè lịch khám có thể đặt trước trên ứng dụng.",
       "pause_after_sec": 0.25,
-      "emotion": "shocked",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -63,14 +63,12 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    }
-  ],
-  "banter": [
+    },
     {
       "character_id": "sao_may_40",
-      "text": "Hệ thống cho đặt lịch trước, chỉ cần xác thực đúng tên với bệnh viện.",
+      "text": "Hệ thống hỗ trợ đặt lịch, nhưng người dùng cần xác thực thông tin và chọn đúng cơ sở.",
       "pause_after_sec": 0.25,
-      "emotion": "normal",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -122,9 +120,9 @@
     },
     {
       "character_id": "tam_coi",
-      "text": "Bác giữ kỹ mã hẹn nghen, đừng chụp quăng vô nhóm xóm trăm người.",
+      "text": "Bác nhớ giữ mã hẹn. Đừng chụp màn hình rồi gửi vào nhóm có cả trăm người.",
       "pause_after_sec": 0.25,
-      "emotion": "wry",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -175,10 +173,66 @@
       }
     },
     {
+      "character_id": "bay_lanh",
+      "text": "Ai không dùng điện thoại được thì vẫn cần quầy hỗ trợ. Công nghệ phải mở thêm cửa, không đóng cửa cũ.",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
+      "beat": null,
+      "reactions": {
+        "tam_coi": "reacts visibly and in character to bay_lanh's line",
+        "bac_truong_thon": "reacts visibly and in character to bay_lanh's line",
+        "sao_may_40": "reacts visibly and in character to bay_lanh's line"
+      },
+      "angle": "side_right",
+      "shot": {
+        "location_id": "quan_tra_da_dau_ngo",
+        "location_name": "Quán Trà Đá Đầu Ngõ",
+        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
+        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/side_right.png",
+        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "side_right",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "tam_coi",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bay_lanh's line"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bay_lanh's line"
+          },
+          {
+            "character_id": "sao_may_40",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bay_lanh's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
+    }
+  ],
+  "banter": [
+    {
       "character_id": "bac_truong_thon",
-      "text": "Chừ đặt được rồi, tới đúng giờ khám, khỏi ngồi ngáp từ tờ mờ sáng.",
+      "text": "Tui đặt được lịch rồi, tới đúng giờ, khỏi ngồi chờ từ lúc trời còn tối.",
       "pause_after_sec": 0.35,
-      "emotion": "happy",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -228,75 +282,171 @@
       }
     },
     {
-      "character_id": "bay_lanh",
-      "text": "Nhưng mấy cụ không rành điện thoại thì răng? Phải có quầy hỗ trợ trực tiếp.",
-      "pause_after_sec": 0.35,
-      "emotion": "normal",
-      "vocal_fx": null,
-      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
-      "beat": null,
-      "reactions": {}
-    },
-    {
       "character_id": "sao_may_40",
-      "text": "Ghi nhận. Lưu ý lịch hẹn không thay cấp cứu, chuyện gấp phải tới ngay.",
+      "text": "Lưu ý: lịch hẹn không thay thế quy trình cấp cứu. Trường hợp khẩn cấp cần đến cơ sở y tế ngay.",
       "pause_after_sec": 0.35,
-      "emotion": "normal",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
-      "reactions": {}
+      "reactions": {
+        "tam_coi": "reacts visibly and in character to sao_may_40's line",
+        "bay_lanh": "reacts visibly and in character to sao_may_40's line",
+        "bac_truong_thon": "reacts visibly and in character to sao_may_40's line"
+      },
+      "shot": {
+        "location_id": "quan_tra_da_dau_ngo",
+        "location_name": "Quán Trà Đá Đầu Ngõ",
+        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
+        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
+        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "sao_may_40",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "tam_coi",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to sao_may_40's line"
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to sao_may_40's line"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to sao_may_40's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     },
     {
       "character_id": "tam_coi",
-      "text": "Công nghệ kiểu ni tui ưng. Đỡ mất buổi sáng, khỏi nhớ chục cái mật khẩu.",
+      "text": "Tui thích công nghệ kiểu ni. Đỡ tốn một buổi, không bắt người già học mười cái mật khẩu.",
       "pause_after_sec": 0.35,
-      "emotion": "happy",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
-      "reactions": {}
+      "reactions": {
+        "bay_lanh": "reacts visibly and in character to tam_coi's line",
+        "bac_truong_thon": "reacts visibly and in character to tam_coi's line",
+        "sao_may_40": "reacts visibly and in character to tam_coi's line"
+      },
+      "shot": {
+        "location_id": "quan_tra_da_dau_ngo",
+        "location_name": "Quán Trà Đá Đầu Ngõ",
+        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
+        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
+        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "tam_coi",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to tam_coi's line"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to tam_coi's line"
+          },
+          {
+            "character_id": "sao_may_40",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to tam_coi's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     },
     {
       "character_id": "bay_lanh",
-      "text": "Đúng rứa! Dịch vụ tốt là bớt hành dân, chứ không bắt dân tự bơi.",
-      "pause_after_sec": 0.4,
-      "emotion": "smug",
+      "text": "Đúng. Làm dịch vụ công tốt là bớt phiền cho dân, không phải thêm một cái app để dân tự xoay.",
+      "pause_after_sec": 0.35,
+      "emotion": "expressive",
       "vocal_fx": null,
-      "action": null,
+      "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
-      "reactions": {},
-      "angle": null
-    },
-    {
-      "character_id": "bac_truong_thon",
-      "text": "Hồi xưa mỗi lần đi khám bảo hiểm là tui mang theo cả bình trà.",
-      "pause_after_sec": 0.4,
-      "emotion": "thinking",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
-    },
-    {
-      "character_id": "sao_may_40",
-      "text": "Cảnh báo: mang bình trà vẫn được, nhưng nhớ bấm đúng nút xác nhận.",
-      "pause_after_sec": 0.4,
-      "emotion": "wry",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
+      "reactions": {
+        "tam_coi": "reacts visibly and in character to bay_lanh's line",
+        "bac_truong_thon": "reacts visibly and in character to bay_lanh's line",
+        "sao_may_40": "reacts visibly and in character to bay_lanh's line"
+      },
+      "shot": {
+        "location_id": "quan_tra_da_dau_ngo",
+        "location_name": "Quán Trà Đá Đầu Ngõ",
+        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
+        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
+        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "tam_coi",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bay_lanh's line"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bay_lanh's line"
+          },
+          {
+            "character_id": "sao_may_40",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to bay_lanh's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "twist": [
     {
       "character_id": "bac_truong_thon",
-      "text": "Chiều nay tui ra nhà văn hóa chỉ mấy cụ cách bấm, ai bí tui phụ.",
+      "text": "Tôi sẽ hướng dẫn thêm cho các cụ trong xóm, ai cần thì tới nhà văn hóa để được hỗ trợ.",
       "pause_after_sec": 0.35,
-      "emotion": "happy",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
@@ -346,37 +496,112 @@
       }
     },
     {
-      "character_id": "bay_lanh",
-      "text": "Có cả quầy trực tiếp lẫn đặt trên máy mới gọi là tiện thiệt.",
+      "character_id": "sao_may_40",
+      "text": "Ghi nhận phản hồi: trải nghiệm tốt hơn khi có lựa chọn trực tuyến và trực tiếp.",
       "pause_after_sec": 0.35,
-      "emotion": "happy",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "speaks directly to the group, using the relevant prop or evidence in the scene",
       "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "tam_coi",
-      "text": "Bác Thôn chừ thành chuyên gia công nghệ rồi, oai hơn cả Sáo Máy!",
-      "pause_after_sec": 0.4,
-      "emotion": "laughing",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
+      "reactions": {
+        "tam_coi": "reacts visibly and in character to sao_may_40's line",
+        "bay_lanh": "reacts visibly and in character to sao_may_40's line",
+        "bac_truong_thon": "reacts visibly and in character to sao_may_40's line"
+      },
+      "shot": {
+        "location_id": "quan_tra_da_dau_ngo",
+        "location_name": "Quán Trà Đá Đầu Ngõ",
+        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
+        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
+        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "sao_may_40",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "speaks directly to the group, using the relevant prop or evidence in the scene"
+          },
+          {
+            "character_id": "tam_coi",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to sao_may_40's line"
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to sao_may_40's line"
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "reacts visibly and in character to sao_may_40's line"
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: speaks directly to the group, using the relevant prop or evidence in the scene. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "post_credit": [
     {
-      "character_id": "bac_truong_thon",
-      "text": "Ấy chết, nãy tui bấm đặt lịch khám răng hay khám mắt rứa Sáo ơi?",
+      "character_id": "tam_coi",
+      "text": "Đặt lịch trước khỏi chờ lâu,\nBác Thôn cười tít chẳng sầu xếp hàng.\nCông nghệ dùng đúng gọn gàng,\nSức khỏe giữ trọn, xóm làng bình yên!",
       "pause_after_sec": 0.6,
-      "emotion": "wry",
+      "emotion": "warm_wry",
       "vocal_fx": null,
       "action": "recites the closing verse at the tea stall as the others react",
       "beat": "closing_poem",
-      "reactions": {}
+      "reactions": {
+        "bay_lanh": "chống nạnh, chờ câu trả lời. Ánh mắt chuyển sang người đang nói về sức khỏe, giữ vẻ quan tâm nhưng không phán xét.",
+        "bac_truong_thon": "đưa tay ra hiệu mọi người bình tĩnh. Ánh mắt chuyển sang người đang nói về sức khỏe, giữ vẻ quan tâm nhưng không phán xét.",
+        "sao_may_40": "giữ tư thế thẳng, phản hồi bằng giọng đều và rõ. Ánh mắt chuyển sang người đang nói về sức khỏe, giữ vẻ quan tâm nhưng không phán xét."
+      },
+      "shot": {
+        "location_id": "quan_tra_da_dau_ngo",
+        "location_name": "Quán Trà Đá Đầu Ngõ",
+        "scene_master": "assets/scenes/quan_tra_da_dau_ngo.png",
+        "angle_asset": "assets/scenes/quan_tra_da_dau_ngo/medium.png",
+        "background": "Bàn inox thấp, ghế nhựa đỏ xanh, ấm trà nhôm, đĩa hạt hướng dương, tường nhà cấp 4 rêu phong dưới tán cây xanh. Nơi khai sinh mọi triết lý vỉa hè của Cậu Vàng & Mèo Mướp.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "tam_coi",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "recites the closing verse at the tea stall as the others react"
+          },
+          {
+            "character_id": "bay_lanh",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chống nạnh, chờ câu trả lời. Ánh mắt chuyển sang người đang nói về sức khỏe, giữ vẻ quan tâm nhưng không phán xét."
+          },
+          {
+            "character_id": "bac_truong_thon",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "đưa tay ra hiệu mọi người bình tĩnh. Ánh mắt chuyển sang người đang nói về sức khỏe, giữ vẻ quan tâm nhưng không phán xét."
+          },
+          {
+            "character_id": "sao_may_40",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "giữ tư thế thẳng, phản hồi bằng giọng đều và rõ. Ánh mắt chuyển sang người đang nói về sức khỏe, giữ vẻ quan tâm nhưng không phán xét."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: recites the closing verse at the tea stall as the others react. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "easter_eggs": [

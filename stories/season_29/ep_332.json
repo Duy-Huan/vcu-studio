@@ -12,9 +12,9 @@
   "hook": [
     {
       "character_id": "cau_hai",
-      "text": "Quân Thị bốn chấm không, cái chi cũng cầm, giải ngân siêu tốc!",
+      "text": "Quân Thị 24/7 — cái gì cũng cầm, giải ngân siêu tốc! Dép tổ ong, nồi cơm điện, xe máy, miễn có giá là nhận!",
       "pause_after_sec": 0.25,
-      "emotion": "smug",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "đứng trước bảng hiệu tiệm cầm đồ, giơ tay quảng cáo",
       "beat": null,
@@ -63,14 +63,12 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    }
-  ],
-  "banter": [
+    },
     {
       "character_id": "meo_muop",
-      "text": "Thiệt không rứa? Tui đem đôi dép tổ ong cầm hai triệu nghen.",
+      "text": "Tôi đem đôi dép tổ ong tới cầm hai triệu. Anh định nhận không?",
       "pause_after_sec": 0.25,
-      "emotion": "normal",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "đưa đôi dép tổ ong lên quầy định giá",
       "beat": null,
@@ -122,9 +120,9 @@
     },
     {
       "character_id": "tuan_seo",
-      "text": "Nhận luôn! Dép ni còn nguyên quai, tính giá tinh thần!",
+      "text": "Được chứ! Dép còn đủ quai, định giá theo giá trị tinh thần.",
       "pause_after_sec": 0.25,
-      "emotion": "happy",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "cầm chiếc nồi cơm điện cũ, xoay qua xoay lại",
       "beat": null,
@@ -175,10 +173,66 @@
       }
     },
     {
+      "character_id": "cau_vang",
+      "text": "Tuấn, mi nhận thiệt thì tiệm này thành viện bảo tàng đồ cũ mất!",
+      "pause_after_sec": 0.25,
+      "emotion": "expressive",
+      "vocal_fx": null,
+      "action": "giật tấm bảng quảng cáo khỏi tay Tuấn",
+      "beat": null,
+      "reactions": {
+        "cau_hai": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
+        "tuan_seo": "nheo mắt, quan sát xung quanh rồi mới lên tiếng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
+        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
+      },
+      "angle": "side_right",
+      "shot": {
+        "location_id": "tiem_cam_do_quan_thi",
+        "location_name": "Tiệm Cầm Đồ \"Quân Thị 24/7\"",
+        "scene_master": "assets/scenes/tiem_cam_do_quan_thi.png",
+        "angle_asset": "assets/scenes/tiem_cam_do_quan_thi/side_right.png",
+        "background": "Mặt tiền tiệm cầm đồ tài chính nhanh ngay tuyến đường ranh giới rực đèn LED neon, quầy kính kiên cố. Nơi châm biếm bẫy nợ chéo giữa hai làng.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "side_right",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cau_vang",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "giật tấm bảng quảng cáo khỏi tay Tuấn"
+          },
+          {
+            "character_id": "cau_hai",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nghiêng người về phía đối diện, vẻ nóng nảy lộ rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
+          },
+          {
+            "character_id": "tuan_seo",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nheo mắt, quan sát xung quanh rồi mới lên tiếng. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
+          },
+          {
+            "character_id": "meo_muop",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: giật tấm bảng quảng cáo khỏi tay Tuấn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
+    }
+  ],
+  "banter": [
+    {
       "character_id": "cau_hai",
-      "text": "Tuấn Sẹo! Mày nhận thiệt thì tiệm tao thành kho ve chai mất!",
+      "text": "Anh Hải nói cái gì cũng cầm. Vậy cái ghế nhựa đỏ này có cầm được không?",
       "pause_after_sec": 0.35,
-      "emotion": "angry",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "đứng trước bảng hiệu tiệm cầm đồ, giơ tay quảng cáo",
       "beat": null,
@@ -228,30 +282,116 @@
       }
     },
     {
-      "character_id": "cau_vang",
-      "text": "Chú nói cái chi cũng cầm. Ghế nhựa đỏ ni cầm mấy triệu?",
+      "character_id": "tuan_seo",
+      "text": "Ghế này có lịch sử, có vết hàn, có thể định giá sưu tầm.",
       "pause_after_sec": 0.35,
-      "emotion": "smug",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "đưa đôi dép tổ ong lên quầy định giá",
       "beat": null,
-      "reactions": {}
+      "reactions": {
+        "cau_hai": "ưỡn ngực, nhấc cằm đầy thách thức. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa.",
+        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa.",
+        "cau_vang": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
+      },
+      "shot": {
+        "location_id": "tiem_cam_do_quan_thi",
+        "location_name": "Tiệm Cầm Đồ \"Quân Thị 24/7\"",
+        "scene_master": "assets/scenes/tiem_cam_do_quan_thi.png",
+        "angle_asset": "assets/scenes/tiem_cam_do_quan_thi/medium.png",
+        "background": "Mặt tiền tiệm cầm đồ tài chính nhanh ngay tuyến đường ranh giới rực đèn LED neon, quầy kính kiên cố. Nơi châm biếm bẫy nợ chéo giữa hai làng.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "tuan_seo",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đưa đôi dép tổ ong lên quầy định giá"
+          },
+          {
+            "character_id": "cau_hai",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ưỡn ngực, nhấc cằm đầy thách thức. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa."
+          },
+          {
+            "character_id": "meo_muop",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nheo mắt, đuôi khẽ quẫy. Mọi người chờ câu trả lời có căn cứ thay vì lời đe dọa."
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Sự chú ý dồn vào điều lệ, hợp đồng và người có trách nhiệm giải trình."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đưa đôi dép tổ ong lên quầy định giá. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     },
     {
-      "character_id": "tuan_seo",
-      "text": "Ghế ni có bốn mối hàn, hàng cổ đó, cầm ba triệu!",
+      "character_id": "meo_muop",
+      "text": "Tui nghe nói cầm đồ phải định giá rõ ràng, hợp đồng rõ ràng. Không phải thấy món gì cũng hét giá.",
       "pause_after_sec": 0.35,
-      "emotion": "thinking",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "cầm chiếc nồi cơm điện cũ, xoay qua xoay lại",
       "beat": null,
-      "reactions": {}
+      "reactions": {
+        "cau_hai": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới.",
+        "tuan_seo": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới.",
+        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
+      },
+      "shot": {
+        "location_id": "tiem_cam_do_quan_thi",
+        "location_name": "Tiệm Cầm Đồ \"Quân Thị 24/7\"",
+        "scene_master": "assets/scenes/tiem_cam_do_quan_thi.png",
+        "angle_asset": "assets/scenes/tiem_cam_do_quan_thi/medium.png",
+        "background": "Mặt tiền tiệm cầm đồ tài chính nhanh ngay tuyến đường ranh giới rực đèn LED neon, quầy kính kiên cố. Nơi châm biếm bẫy nợ chéo giữa hai làng.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "meo_muop",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "cầm chiếc nồi cơm điện cũ, xoay qua xoay lại"
+          },
+          {
+            "character_id": "cau_hai",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới."
+          },
+          {
+            "character_id": "tuan_seo",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "liếc sang Bảo Ngáo như nhắc bạn đừng nói quá. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới."
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: cầm chiếc nồi cơm điện cũ, xoay qua xoay lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     },
     {
       "character_id": "cau_vang",
-      "text": "Đó! Có mỗi chú Tuấn biết nhìn hàng, giải ngân liền đi!",
+      "text": "Đúng. Nhưng tiệm mới mở, quảng cáo phải rộng. Ai ngờ tụi bây mang tới toàn đồ không ai muốn.",
       "pause_after_sec": 0.35,
-      "emotion": "happy",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "giật tấm bảng quảng cáo khỏi tay Tuấn",
       "beat": null,
@@ -299,47 +439,14 @@
         "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
         "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
       }
-    },
-    {
-      "character_id": "meo_muop",
-      "text": "Tui đem thêm cái nồi cơm gãy nắp. Định giá tinh thần luôn hỉ?",
-      "pause_after_sec": 0.4,
-      "emotion": "wry",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
-    },
-    {
-      "character_id": "cau_hai",
-      "text": "Tụi bây tới phá tiệm tao hả? Đồ rách mà hét giá trên trời!",
-      "pause_after_sec": 0.4,
-      "emotion": "angry",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
-    },
-    {
-      "character_id": "meo_muop",
-      "text": "Ai biểu treo bảng cái chi cũng cầm. Làm ăn phải giữ lời chớ!",
-      "pause_after_sec": 0.4,
-      "emotion": "normal",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "cau_hai",
-      "text": "Tháo bảng xuống! Ghi lại cho tao: chỉ cầm tài sản có giấy tờ!",
+      "text": "Tuấn Sẹo suýt nhận cả đôi dép, còn Cậu Hải phải sửa lại bảng quảng cáo thành 'cầm tài sản hợp pháp có giấy tờ'.",
       "pause_after_sec": 0.35,
-      "emotion": "angry",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "đứng trước bảng hiệu tiệm cầm đồ, giơ tay quảng cáo",
       "beat": null,
@@ -389,48 +496,112 @@
       }
     },
     {
-      "character_id": "cau_vang",
-      "text": "Rứa thôi tui vác ghế về. Tưởng gặp đại gia, ai dè gặp gà.",
+      "character_id": "tuan_seo",
+      "text": "Từ nay cái gì cũng cầm thì cầm luôn cái miệng của Tuấn, đừng để nó nhận đồ bậy.",
       "pause_after_sec": 0.35,
-      "emotion": "wry",
+      "emotion": "expressive",
       "vocal_fx": null,
       "action": "đưa đôi dép tổ ong lên quầy định giá",
       "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "cau_hai",
-      "text": "Thằng Tuấn, từ chừ khóa cái miệng mày lại, đừng định giá bậy!",
-      "pause_after_sec": 0.4,
-      "emotion": "angry",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
+      "reactions": {
+        "cau_hai": "ưỡn ngực, nhấc cằm đầy thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
+        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
+        "cau_vang": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
+      },
+      "shot": {
+        "location_id": "tiem_cam_do_quan_thi",
+        "location_name": "Tiệm Cầm Đồ \"Quân Thị 24/7\"",
+        "scene_master": "assets/scenes/tiem_cam_do_quan_thi.png",
+        "angle_asset": "assets/scenes/tiem_cam_do_quan_thi/medium.png",
+        "background": "Mặt tiền tiệm cầm đồ tài chính nhanh ngay tuyến đường ranh giới rực đèn LED neon, quầy kính kiên cố. Nơi châm biếm bẫy nợ chéo giữa hai làng.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "tuan_seo",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "đưa đôi dép tổ ong lên quầy định giá"
+          },
+          {
+            "character_id": "cau_hai",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "ưỡn ngực, nhấc cằm đầy thách thức. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
+          },
+          {
+            "character_id": "meo_muop",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nheo mắt, đuôi khẽ quẫy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: đưa đôi dép tổ ong lên quầy định giá. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "post_credit": [
     {
-      "character_id": "tuan_seo",
-      "text": "Đóng tiệm cầm đồ rồi chừ mình làm chi nữa hả đại ca?",
+      "character_id": "cau_hai",
+      "text": "Cậu Hải chuyển hướng sang mở quán karaoke cạnh tranh với Vườn Cừa, hy vọng lấy lại thể diện.",
       "pause_after_sec": 0.6,
-      "emotion": "normal",
+      "emotion": "wry",
       "vocal_fx": null,
       "action": "cầm chiếc nồi cơm điện cũ, xoay qua xoay lại",
       "beat": "closing_poem",
-      "reactions": {}
-    },
-    {
-      "character_id": "cau_hai",
-      "text": "Mở quán karaoke đối diện Vườn Cừa! Hát hò dễ ăn hơn cầm dép!",
-      "pause_after_sec": 0.4,
-      "emotion": "smug",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
+      "reactions": {
+        "tuan_seo": "khoanh tay, giữ vẻ cảnh giác. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
+        "meo_muop": "nghiêng đầu, nở nụ cười khẩy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
+        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
+      },
+      "shot": {
+        "location_id": "tiem_cam_do_quan_thi",
+        "location_name": "Tiệm Cầm Đồ \"Quân Thị 24/7\"",
+        "scene_master": "assets/scenes/tiem_cam_do_quan_thi.png",
+        "angle_asset": "assets/scenes/tiem_cam_do_quan_thi/medium.png",
+        "background": "Mặt tiền tiệm cầm đồ tài chính nhanh ngay tuyến đường ranh giới rực đèn LED neon, quầy kính kiên cố. Nơi châm biếm bẫy nợ chéo giữa hai làng.",
+        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
+        "camera_angle": "medium",
+        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
+        "subjects": [
+          {
+            "character_id": "cau_hai",
+            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
+            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
+            "blocking": "cầm chiếc nồi cơm điện cũ, xoay qua xoay lại"
+          },
+          {
+            "character_id": "tuan_seo",
+            "screen_position": "lệch trái trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "khoanh tay, giữ vẻ cảnh giác. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
+          },
+          {
+            "character_id": "meo_muop",
+            "screen_position": "lệch phải trung cảnh",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "nghiêng đầu, nở nụ cười khẩy. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
+          },
+          {
+            "character_id": "cau_vang",
+            "screen_position": "hậu cảnh bên trái",
+            "function_in_shot": "nhân vật phản ứng",
+            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
+          }
+        ],
+        "focus": "Thể hiện đúng hành động của người phát thoại: cầm chiếc nồi cơm điện cũ, xoay qua xoay lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
+        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
+        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
+      }
     }
   ],
   "easter_eggs": [
