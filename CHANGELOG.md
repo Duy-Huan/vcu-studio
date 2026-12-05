@@ -1,6 +1,12 @@
 # Changelog
 ## [Chưa phát hành]
 
+## [1.11.3] - 2026-12-05- **Giọng đọc:** `edge-tts>=7.4.2` (bản 7.3.1 nhận "không có âm thanh" từ dịch vụ cho nhiều tổ hợp giọng/câu); bộ tạo giọng hạ cao độ rồi tốc độ khi giọng bị từ chối.
+- **Lore:** nhân vật có trong bible tự vào trạng thái vũ trụ khi tập đầu tiên dùng đến (nhân vật mới từ mùa 4).
+- **Nhà máy:** dòng thoại không có `action` (do bản viết lại thêm vào) có hành động mặc định; lỗi khi dựng kịch bản chỉ là một lần thử thất bại, không làm sập nhà máy.
+- **MCP:** kiểm chứng thật với Antigravity (`agy -p`): đọc trạng thái, tạm dừng và chạy lại nhà máy (nhật ký ghi `mcp`); cần quy tắc `mcp(vcu-factory/<công cụ>)` khi chạy không tương tác.
+- **Kết nối Colab:** thử thật với Google (T4 ra phiên sau 16 giây và kiểm tra GPU; G4 treo hơn 5 phút trạng thái chờ hiện đúng); test cho nhánh 503 dùng đúng chữ lỗi thật của Google.
+
 ## [1.11.2] - 2026-12-05
 - **Nhà máy tự chữa lỗi gặp khi chạy thật:**
   - ComfyUI cục bộ không trả lời 3 lần liên tiếp thì được khởi động lại (tối đa 5 phút một lần) và làn GPU giữ việc cho tới khi nó chạy;

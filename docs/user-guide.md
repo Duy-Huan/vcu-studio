@@ -266,7 +266,9 @@ làm được bao nhiêu tập (chi phí mỗi tập được đo từ số tậ
 và đòi `Authorization: Bearer <token>`. Mục *Kết nối AI* trên dashboard (hoặc `vcu factory token`) hiện token và lệnh dán sẵn:
 Claude Code `claude mcp add --transport http vcu-factory <url> --header "Authorization: Bearer <token>"`; Antigravity thêm
 `serverUrl` + `headers` vào `~/.gemini/config/mcp_config.json`; Codex thêm `[mcp_servers.vcu-factory]` với `url` và
-`bearer_token_env_var` vào `~/.codex/config.toml`. Rồi bảo AI dùng prompt `vcu_run_factory`. AI có 21 công cụ: xem trạng thái, **kết nối Colab và đọc đơn vị**,
+`bearer_token_env_var` vào `~/.codex/config.toml`. Rồi bảo AI dùng prompt `vcu_run_factory`. Đã kiểm chứng thật với cả Claude Code và Antigravity (`agy mcp add --header "Authorization: Bearer <token>" vcu-factory http://127.0.0.1:8765/mcp`).
+Khi chạy không tương tác (`agy -p ...`), Antigravity tự từ chối công cụ MCP vì không hỏi được quyền: thêm quy tắc cho từng công cụ cần dùng vào `permissions.allow`, ví dụ
+`--settings '{"permissions":{"allow":["mcp(vcu-factory/factory_status)","mcp(vcu-factory/factory_produce)"]}}'` (dạng `mcp(<máy chủ>/<công cụ>)`; `mcp(vcu-factory)` hay `mcp(vcu-factory:*)` không đủ). AI có 21 công cụ: xem trạng thái, **kết nối Colab và đọc đơn vị**,
 kịch bản, **ảnh storyboard và khung QC** (để tự soi chất lượng), dựng tập/mùa, duyệt, giữ/thả, vẽ lại shot, đổi cài đặt, đóng phiên
 Colab. AI **không có** công cụ đăng TikTok, khóa/mở khóa nhân vật, sửa nhánh `stories` hay xóa dữ liệu. Mọi thao tác ghi ở
 `data/factory_audit.jsonl` (hiện ở dashboard, `vcu factory audit`). *Đổi token* một nút khi nghi bị lộ.

@@ -127,3 +127,11 @@ def test_the_catalog_can_read_another_repository(tmp_path: Path) -> None:
     git = GitFake("a/ep_001.json", "{}")
     StoryCatalog(git, repo=tmp_path).load(1)
     assert git.calls[0][:3] == ["git", "-C", str(tmp_path)]
+
+
+def test_a_line_added_by_a_rewrite_has_no_action_and_still_gets_a_shot() -> None:
+    story = _story()
+    story["banter"].append({"character_id": "ba_tam", "text": "Câu thêm vào.", "action": None})
+    built = ShotBuilder(BIBLE).build(story, 40)
+    added = built["banter"][-1]["shot"]
+    assert added["characters"] == ["ba_tam"] and "gesturing naturally" in added["staging"]

@@ -11,6 +11,7 @@ from vcu_studio.core.duration_policy import DurationPolicy
 from vcu_studio.core.html_parser import parse_proposal
 from vcu_studio.core.models import (
     CanonEvent,
+    CharState,
     DebtEntry,
     EpisodeCommit,
     EpisodeSummary,
@@ -94,7 +95,6 @@ class LoreManager:
         self.policy.check(commit.duration_sec)
         bible = self.load_bible()
         state = self.load_state()
-        known = set(state.characters)
         if commit.location_id not in {loc.id for loc in bible.locations}:
             raise LoreError(f"unknown location '{commit.location_id}'")
         referenced = [
@@ -103,8 +103,13 @@ class LoreManager:
             *(d.character_id for d in commit.debt_changes),
             *commit.status_updates,
         ]
+        in_bible = {c.id: c for c in bible.characters}
         for cid in referenced:
-            if cid not in known:
+            if (
+                cid not in state.characters and cid in in_bible
+            ):  # a character of the bible meets the universe for the first time
+                state.characters[cid] = CharState(faction=in_bible[cid].faction, debt_to_ba_tam=0)
+            if cid not in state.characters:
                 raise LoreError(f"unknown character '{cid}'")
         if commit.pays_off_setup_id is not None:
             target = next(

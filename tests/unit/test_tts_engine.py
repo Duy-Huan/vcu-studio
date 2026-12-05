@@ -155,3 +155,35 @@ def test_edge_backend_gives_up_with_a_clear_error(tmp_path: Path) -> None:
     with pytest.raises(TtsError, match="no audio after 6 attempts.*xin chào"):
         backend.synthesize("xin chào", VOICE, tmp_path / "o.wav")
     assert len(calls) == 6 and len(waits) == 5
+
+
+def test_edge_backend_relaxes_pitch_then_rate_when_the_service_keeps_refusing_them(tmp_path: Path) -> None:
+    asked: list[tuple[str, str]] = []
+
+    class Comm:
+        def __init__(self, text: str, voice: str, rate: str, pitch: str) -> None:
+            self.settings = (rate, pitch)
+
+        async def save(self, path: str) -> None:
+            asked.append(self.settings)
+            if self.settings[1] != "+0Hz":  # this voice is refused at any other pitch
+                raise RuntimeError("No audio was received")
+            Path(path).write_bytes(b"mp3")
+
+    backend = EdgeTtsBackend(FakeRunner(), loader=lambda n: SimpleNamespace(Communicate=Comm), sleep=lambda s: None)
+    backend.synthesize("xin chào", VOICE, tmp_path / "o.wav")
+    assert asked == [("+8%", "+4Hz")] * 3 + [("+8%", "+0Hz")]  # the fourth try, with the plain pitch, gets audio
+    asked.clear()
+    plain = Voice(edge_voice="vi-VN-NamMinhNeural", pitch="-5Hz", rate="-4%", ref_wav="x.wav")
+
+    class Strict(Comm):
+        async def save(self, path: str) -> None:
+            asked.append(self.settings)
+            if self.settings != ("+0%", "+0Hz"):
+                raise RuntimeError("No audio was received")
+            Path(path).write_bytes(b"mp3")
+
+    EdgeTtsBackend(FakeRunner(), loader=lambda n: SimpleNamespace(Communicate=Strict), sleep=lambda s: None).synthesize(
+        "a", plain, tmp_path / "p.wav"
+    )
+    assert asked[-1] == ("+0%", "+0Hz") and asked[3] == ("-4%", "+0Hz")

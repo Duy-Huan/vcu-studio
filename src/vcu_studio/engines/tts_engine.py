@@ -119,6 +119,14 @@ class EdgeTtsBackend:
     ) -> None:
         self.runner, self.loader, self.sleep = runner, loader, sleep
 
+    @staticmethod
+    def settings(voice: Voice, failed: int) -> tuple[str, str]:
+        """The service refuses some pitch (then rate) values for some voices, always, whatever the text (seen 2026-12-05 with
+        NamMinh at -5Hz): after three failures with the voice's own settings, ask for the plain pitch, then the plain voice."""
+        if failed < 3:
+            return voice.rate, voice.pitch
+        return (voice.rate, "+0Hz") if failed < 4 else ("+0%", "+0Hz")
+
     def synthesize(self, text: str, voice: Voice, out: Path) -> None:
         try:
             edge = self.loader("edge_tts")
@@ -129,7 +137,8 @@ class EdgeTtsBackend:
         failed = 0
         while True:
             try:
-                asyncio.run(edge.Communicate(text, voice.edge_voice, rate=voice.rate, pitch=voice.pitch).save(str(mp3)))
+                rate, pitch = self.settings(voice, failed)
+                asyncio.run(edge.Communicate(text, voice.edge_voice, rate=rate, pitch=pitch).save(str(mp3)))
                 break
             except Exception as exc:  # edge-tts raises several unrelated types, network errors included
                 failed += 1
