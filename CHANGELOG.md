@@ -1,5 +1,9 @@
 # Changelog
 ## [Chưa phát hành]
+- **Giọng đọc:** `edge-tts>=7.4.2` (bản 7.3.1 nhận "không có âm thanh" từ dịch vụ cho nhiều tổ hợp giọng/câu); bộ tạo giọng hạ cao độ rồi tốc độ khi giọng bị từ chối.
+- **Lore:** nhân vật có trong bible tự vào trạng thái vũ trụ khi tập đầu tiên dùng đến (nhân vật mới từ mùa 4).
+- **Nhà máy:** dòng thoại không có `action` (do bản viết lại thêm vào) có hành động mặc định; lỗi khi dựng kịch bản chỉ là một lần thử thất bại, không làm sập nhà máy.
+- **MCP:** kiểm chứng thật với Antigravity (`agy -p`), cần quy tắc `mcp(vcu-factory/<công cụ>)` khi chạy không tương tác.
 
 ## [1.11.2] - 2026-12-05
 - **Nhà máy tự chữa lỗi gặp khi chạy thật:**
