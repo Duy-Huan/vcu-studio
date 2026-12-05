@@ -120,6 +120,7 @@ class FakeRunner:
     def __init__(self, root: Path) -> None:
         self.root, self.calls, self.fail = root, [], set()
         self.pgrep = ""
+        self.head = "aaaaaaa1\n"
         self.sessions = "[vcu-a100] gpu\n"
         self.usage = "Current balance: 375.39 compute units\nUsage rate: 9.59/hr\n"
         self.duration = "80.5\n"
@@ -128,6 +129,10 @@ class FakeRunner:
         self.calls.append(cmd)
         if cmd[0] in self.fail or " ".join(cmd[:2]) in self.fail:
             raise CommandError("nope")
+        if cmd[0] == "git":
+            if "rev-parse" in cmd:
+                return self.head
+            return ""
         if cmd[0] == "pgrep":
             if not self.pgrep:
                 raise CommandError("no match")
@@ -487,3 +492,31 @@ def test_a_crash_while_building_a_script_is_a_failed_try_not_a_dead_factory(root
     factory.clock["t"] += 200  # type: ignore[attr-defined]
     factory.tick()
     assert (ep.episode_dir(root, 12) / ".hold").exists()  # held after the tries, the factory keeps running
+
+
+def test_a_new_commit_on_the_stories_branch_rebuilds_the_scripts_not_yet_drawn(root: Path) -> None:
+    factory, _, runner = _factory(root, last=14, local=False, colab=False, story_refresh_sec=60)
+    for n, board in ((12, False), (13, True)):
+        _touch(ep.episode_dir(root, n) / "script.json", "{}")
+        if board:
+            _touch(ep.episode_dir(root, n) / "storyboard" / "storyboard.png")
+    factory.tick()  # first fetch: just remembers the head
+    assert factory.stories_head == "aaaaaaa1" and (ep.episode_dir(root, 12) / "script.json").exists()
+    factory.clock["t"] += 30  # type: ignore[attr-defined]
+    runner.head = "bbbbbbb2\n"
+    factory.tick()  # too early to fetch again
+    assert factory.stories_head == "aaaaaaa1"
+    factory.clock["t"] += 60  # type: ignore[attr-defined]
+    factory.tick()  # the branch moved
+    assert (
+        not (ep.episode_dir(root, 12) / "script.json").exists() and (ep.episode_dir(root, 13) / "script.json").exists()
+    )
+    assert any("stories branch updated (bbbbbbb)" in e and "1 built script" in e for e in factory.events)
+    updates = sum("stories branch updated" in e for e in factory.events)
+    factory.clock["t"] += 100  # type: ignore[attr-defined]
+    factory.tick()  # unchanged head: nothing is dropped
+    assert sum("stories branch updated" in e for e in factory.events) == updates
+    runner.fail = {"git"}
+    factory.clock["t"] += 100  # type: ignore[attr-defined]
+    factory.tick()  # a failing fetch is ignored
+    assert factory.stories_head == "bbbbbbb2"

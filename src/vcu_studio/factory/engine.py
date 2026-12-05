@@ -97,6 +97,8 @@ class Factory:
     comfy_spawn: Callable[[list[str], Path], None] = comfy_memory._spawn
     comfy_started: float = -1e9
     comfy_misses: int = 0
+    last_fetch: float = -1e9
+    stories_head: str | None = None
     colab_paused: bool = False
     last_keepalive: float = 0.0
 
@@ -327,6 +329,26 @@ class Factory:
             self.say("ComfyUI was not answering: started it again")
         return False
 
+    # ------------------------------------------------------------------ the stories branch
+    def refresh_stories(self) -> None:
+        """Fetch the stories branch now and then. When it moved (somebody pushed new dialogue), the scripts built from the old text
+        and not yet drawn are dropped, so they are built again from the new one. Episodes already drawn are left alone."""
+        if self.now() - self.last_fetch < self.cfg.story_refresh_sec:
+            return
+        self.last_fetch = self.now()
+        git = ["git", "-C", str(self.root)]
+        try:
+            self.runner.run([*git, "fetch", "origin", "stories"])
+            head = self.runner.run([*git, "rev-parse", "origin/stories"]).strip()
+        except CommandError:
+            return
+        if self.stories_head is not None and head != self.stories_head:
+            stale = [e.number for e in self.statuses() if e.stage == "scripted"]
+            for number in stale:
+                (episode_dir(self.root, number) / "script.json").unlink(missing_ok=True)
+            self.say(f"stories branch updated ({head[:7]}): {len(stale)} built script(s) will be built again from it")
+        self.stories_head = head
+
     # ------------------------------------------------------------------ taking over running work
     def live_jobs(self) -> set[tuple[str, int, Device]]:
         """(kind, episode, device) of every `vcu farm|storyboard output/ep_N` process that is running now."""
@@ -398,6 +420,7 @@ class Factory:
         self.reap()
         self.finish()
         self.keepalive()
+        self.refresh_stories()
         self.guard_balance()
         orders.forget_committed(self.root, committed_count(self.root))
         if not self.paused():
