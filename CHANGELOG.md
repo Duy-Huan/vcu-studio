@@ -1,6 +1,16 @@
 # Changelog
 ## [Chưa phát hành]
 
+## [1.11.2] - 2026-12-05
+- **Nhà máy tự chữa lỗi gặp khi chạy thật:**
+  - ComfyUI cục bộ không trả lời 3 lần liên tiếp thì được khởi động lại (tối đa 5 phút một lần) và làn GPU giữ việc cho tới khi nó chạy;
+  - GPU máy render tập *muộn nhất* đã sẵn sàng, để tập sớm nhất (tập lore đang chờ) về làn Colab nhanh hơn;
+  - tập đã được người hoặc AI xem rồi cho chạy tiếp (`release`) không bị cổng chất lượng giữ lại vì cùng các clip đó (vẫn bị giữ nếu sai thời lượng);
+  - kịch bản sao thô từ `stories` chưa có `shot` được dựng shot trước khi vẽ storyboard.
+- **Cấu hình `finale_full_cast`** (mặc định bật cho soạn kịch bản): tập cuối giai đoạn (12, 24, 36...) phải có mọi nhân vật của bible; dây chuyền
+  sản xuất tắt vì bible có 40 nhân vật và kịch bản trên `stories` dùng 4.
+- **Kiểm chứng thật:** Claude Code nối vào cổng MCP `/mcp` bằng token, đọc trạng thái, đơn vị Colab và tạm dừng nhà máy; nhật ký ghi `mcp`.
+
 ## [1.11.1] - 2026-12-05
 - **Sửa CI:** `opentelemetry-api` ghim `<1.46` (bản 1.46.0 đổi chữ ký `_logs.get_logger`, `fastapi.telemetry` gọi bằng chữ ký cũ nên
   mọi request của dashboard và cổng MCP đều lỗi trên máy cài mới; FastAPI chỉ đòi `>=1.44`); test `poster` không còn cần ComfyUI thật. Không đổi chức năng.
