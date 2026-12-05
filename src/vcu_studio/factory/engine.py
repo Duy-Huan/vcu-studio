@@ -13,14 +13,16 @@ from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
 from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.duration_policy import DurationPolicy
 from vcu_studio.core.runner import CommandError, Runner
 from vcu_studio.engines import comfy_memory
-from vcu_studio.factory import colab, orders, quality, settings
+from vcu_studio.factory import colab, orders, preflight, quality, settings
+from vcu_studio.factory.alerts import Alerts
 from vcu_studio.factory.config import FactoryConfig
+from vcu_studio.factory.drive import drive_status
 from vcu_studio.factory.episodes import (
     EpisodeStatus,
     committed_count,
@@ -98,6 +100,14 @@ class Factory:
     comfy_started: float = -1e9
     comfy_misses: int = 0
     last_fetch: float = -1e9
+    check: Callable[[int, int], dict[str, Any]] | None = None  # preflight over (first episode, how many)
+    last_check: float = -1e9
+    check_due: bool = True
+    alerts: Alerts | None = None
+    colab_idle_since: float | None = None
+    colab_level: int = 0
+    colab_level_since: float = 0.0
+    over_budget: bool = False
     stories_head: str | None = None
     colab_paused: bool = False
     last_keepalive: float = 0.0
@@ -107,6 +117,10 @@ class Factory:
         line = f"{time.strftime('%m-%d %H:%M', time.localtime(self.now()))} {text}"
         self.events.append(line)
         print(line, flush=True)
+
+    def alert(self, kind: str, text: str, key: str = "") -> None:
+        if self.alerts is not None:
+            self.alerts.send(kind, text, key)
 
     def paused(self) -> bool:
         return (self.root / "data" / PAUSE_FILE).exists()
@@ -134,15 +148,23 @@ class Factory:
         folder.mkdir(parents=True, exist_ok=True)
         (folder / ".hold").write_text(json.dumps(reasons, ensure_ascii=False), encoding="utf-8")
         self.say(f"HOLD ep{episode}: {'; '.join(reasons)}")
+        self.alert("hold", f"episode {episode} is held: {'; '.join(reasons)[:200]}", str(episode))
 
     # ------------------------------------------------------------------ jobs
+    def colab_gpu_now(self) -> str:
+        """The GPU to ask Colab for: colab_gpu, or the next of colab_fallback after 503s (the first is tried again after 30 minutes)."""
+        if self.colab_level and self.now() - self.colab_level_since > 1800:
+            self.colab_level = 0
+        chain = [self.cfg.colab_gpu, *self.cfg.colab_fallback]
+        return chain[min(self.colab_level, len(chain) - 1)]
+
     def command(self, task: Task, device: Device) -> tuple[list[str], dict[str, str]]:
         script = f"output/ep_{task.episode:03d}/script.json"
         out = f"output/ep_{task.episode:03d}"
         env = {"VCU_COLAB_KEEP": self.cfg.colab_session} if device == "colab" else {}
         if task.kind == "board":
             cmd = ["vcu", "storyboard", "--script", script, "--out-dir", out]
-            return (cmd + ["--colab-gpu", self.cfg.colab_gpu], env) if device == "colab" else (cmd, env)
+            return (cmd + ["--colab-gpu", self.colab_gpu_now()], env) if device == "colab" else (cmd, env)
         if device == "colab":
             return [
                 "vcu",
@@ -153,7 +175,7 @@ class Factory:
                 "--colab-workers",
                 "1",
                 "--colab-gpu",
-                self.cfg.colab_gpu,
+                self.colab_gpu_now(),
             ], env
         return ["vcu", "farm", out, "--mode", "gpu"], env
 
@@ -173,10 +195,18 @@ class Factory:
         self.jobs[device] = Job(task, device, self.launcher.start(cmd, env, log), log, self.now())
         self.say(f"[{device}] {task.kind} ep{task.episode} started")
 
-    def fail(self, task: Task, why: str) -> None:
+    def fail(self, task: Task, why: str, device: Device | None = None) -> None:
         key = f"{task.kind}:{task.episode}"
         self.tries[key] = self.tries.get(key, 0) + 1
         self.say(f"{task.kind} ep{task.episode} failed ({self.tries[key]}/{self.cfg.max_tries}): {why}")
+        if (
+            device == "colab"
+            and self.cfg.colab_fallback
+            and any(word in why for word in ("503", "Unavailable", "Allocation"))
+        ):
+            self.colab_level, self.colab_level_since = self.colab_level + 1, self.now()
+            self.say(f"Google has no {self.colab_gpu_now()} now: the next Colab try asks for another GPU")
+            self.alert("colab", f"No free GPU of the preferred kind: asking for {self.colab_gpu_now()}", "fallback")
         if self.tries[key] >= self.cfg.max_tries:
             self.hold(task.episode, [f"{task.kind} failed {self.tries[key]} times: {why}"])
         else:
@@ -208,7 +238,7 @@ class Factory:
                 self.say(f"[{device}] {task.kind} ep{task.episode} finished")
             else:
                 self.claim(task, False)
-                self.fail(task, self.tail(job.log))
+                self.fail(task, self.tail(job.log), job.device)
 
     # ------------------------------------------------------------------ finishing
     def duration(self, video: Path) -> float | None:
@@ -327,6 +357,7 @@ class Factory:
             self.comfy_spawn(argv, home)
             self.comfy_started = self.now()
             self.say("ComfyUI was not answering: started it again")
+            self.alert("comfyui", "ComfyUI did not answer three checks in a row and was started again", "restart")
         return False
 
     # ------------------------------------------------------------------ the stories branch
@@ -347,7 +378,38 @@ class Factory:
             for number in stale:
                 (episode_dir(self.root, number) / "script.json").unlink(missing_ok=True)
             self.say(f"stories branch updated ({head[:7]}): {len(stale)} built script(s) will be built again from it")
+            self.check_due = True  # new dialogue: look at the next episodes again
         self.stories_head = head
+
+    def run_preflight(self) -> None:
+        """Check the next episodes from their stories alone. A finding on an episode close to its turn holds it (no GPU is spent
+        on a story that will fail); when the story is fixed the hold this check made is lifted again."""
+        if self.check is None or not (self.check_due or self.now() - self.last_check >= self.cfg.preflight_every_sec):
+            return
+        self.last_check, self.check_due = self.now(), False
+        committed = committed_count(self.root)
+        try:
+            found = self.check(committed + 1, self.cfg.preflight_ahead).get("errors", {})
+        except Exception as exc:  # noqa: BLE001 - a failing check must not stop the factory
+            self.say(f"preflight could not run: {type(exc).__name__}: {exc}")
+            return
+        for n in range(committed + 1, committed + 1 + self.cfg.preflight_hold_ahead):
+            folder, hold, errors = episode_dir(self.root, n), read_hold(self.root, n), found.get(str(n))
+            untouched = not (folder / "storyboard" / "storyboard.png").exists() and not list(folder.glob(".*.claim"))
+            if errors and not hold and untouched:
+                self.hold(n, [preflight.HOLD_PREFIX + "; ".join(f"{e['code']}: {e['message']}" for e in errors)[:300]])
+            elif not errors and hold and hold[0].startswith(preflight.HOLD_PREFIX):
+                (folder / ".hold").unlink()
+                self.say(f"ep{n} released: its story passes the preflight now")
+
+    def restore(self) -> None:
+        """After a restart, take back the failed-try counters and retry pauses that were saved (so a crash does not erase them)."""
+        file = self.root / "data" / STATE_FILE
+        if not file.exists():
+            return
+        saved = json.loads(file.read_text(encoding="utf-8"))
+        self.tries = {str(k): int(v) for k, v in saved.get("tries", {}).items()}
+        self.retry_at = {int(n): float(t) for n, t in saved.get("retry_at", {}).items() if float(t) > self.now()}
 
     # ------------------------------------------------------------------ taking over running work
     def live_jobs(self) -> set[tuple[str, int, Device]]:
@@ -398,21 +460,73 @@ class Factory:
         self.base = self.base or self.cfg
         self.cfg = settings.effective(self.root, self.base)
 
+    def spent_today(self) -> float:
+        """Compute units used since local midnight (from the ledger of balance samples)."""
+        local = time.localtime(self.now())
+        midnight = time.mktime((local.tm_year, local.tm_mon, local.tm_mday, 0, 0, 0, 0, 0, -1))
+        rows = colab.samples(self.root, midnight)
+        return max(0.0, rows[0]["balance"] - rows[-1]["balance"]) if len(rows) > 1 else 0.0
+
     def guard_balance(self) -> None:
-        """Stop spending compute units under the minimum: no new Colab jobs, and the idle session is closed."""
+        """Stop spending compute units under the minimum balance or over the daily budget: no new Colab jobs, and the idle session is closed."""
         low = bool(self.colab_units) and self.colab_units.get("balance", 0.0) < self.cfg.colab_min_balance
+        over = bool(self.cfg.colab_daily_budget) and self.spent_today() >= self.cfg.colab_daily_budget
         if low and not self.colab_paused:
             self.say(
                 f"colab balance {self.colab_units.get('balance')} is under the minimum {self.cfg.colab_min_balance}: Colab lane stopped"
             )
-        self.colab_paused = low
-        if low and self.jobs["colab"] is None and self.colab_up:
+            self.alert(
+                "units",
+                f"Colab balance {self.colab_units.get('balance')} is under {self.cfg.colab_min_balance}: the Colab lane stopped",
+            )
+        if over and not self.over_budget:
+            self.say(
+                f"the daily Colab budget of {self.cfg.colab_daily_budget} units is used: Colab lane stopped until tomorrow"
+            )
+            self.alert(
+                "units",
+                f"The daily Colab budget of {self.cfg.colab_daily_budget} units is used up: the Colab lane stops until tomorrow",
+                "budget",
+            )
+        self.over_budget = over
+        stopped = low or over
+        self.colab_paused = stopped
+        if stopped and self.jobs["colab"] is None and self.colab_up:
             try:
                 self.runner.run(["vcu-colab", "stop", "-s", self.cfg.colab_session])
                 self.colab_up = False
                 self.say(f"colab session {self.cfg.colab_session} closed to keep the remaining units")
             except CommandError as exc:
                 self.say(f"could not close colab session: {exc}")
+
+    def check_drive(self) -> None:
+        """Tell a person when the Drive copy (a host script) is late or an episode did not copy."""
+        status = drive_status(self.root, self.now())
+        if status["known"] and status["late"]:
+            self.alert(
+                "drive",
+                f"Drive is behind: on Drive up to episode {status['delivered_to']} of {status['committed']} committed; not copied: {status['missing']}; report {status['age_sec'] // 60} min old",
+                "drive",
+            )
+
+    def close_idle_colab(self, idle: bool) -> None:
+        """An open Colab session costs units every hour, working or not: close it when the lane has had nothing to do for a while."""
+        if not (idle and self.cfg.colab_idle_close_sec):
+            self.colab_idle_since = None
+            return
+        self.colab_idle_since = self.colab_idle_since if self.colab_idle_since is not None else self.now()
+        if self.colab_up and self.now() - self.colab_idle_since > self.cfg.colab_idle_close_sec:
+            try:
+                self.runner.run(["vcu-colab", "stop", "-s", self.cfg.colab_session])
+                self.colab_up = False
+                self.say(
+                    f"colab session {self.cfg.colab_session} closed: nothing to do on it for {self.cfg.colab_idle_close_sec / 60:.0f} minutes"
+                )
+                self.alert(
+                    "colab", "The Colab session was closed because it was idle (it is rented again when needed)", "idle"
+                )
+            except CommandError as exc:
+                self.say(f"could not close the idle colab session: {exc}")
 
     def tick(self) -> None:
         self.refresh_config()
@@ -421,6 +535,7 @@ class Factory:
         self.finish()
         self.keepalive()
         self.refresh_stories()
+        self.run_preflight()
         self.guard_balance()
         orders.forget_committed(self.root, committed_count(self.root))
         if not self.paused():
@@ -434,6 +549,8 @@ class Factory:
                     if task:
                         self.start(device, task)
                         episodes = self.statuses()
+        self.close_idle_colab(self.cfg.colab and self.jobs["colab"] is None)
+        self.check_drive()
         self.save()
 
     def save(self) -> None:
@@ -450,12 +567,15 @@ class Factory:
                 for d, j in self.jobs.items()
             },
             "events": list(self.events)[-80:],
+            "tries": self.tries,
+            "retry_at": {str(n): t for n, t in self.retry_at.items()},
         }
         atomic_write_text(self.root / "data" / STATE_FILE, json.dumps(state, ensure_ascii=False, indent=1))
 
     def run(self, rounds: int | None = None, sleep: Callable[[float], None] = time.sleep) -> None:
         """Tick for ever (or `rounds` times, for tests)."""
         done = 0
+        self.restore()
         self.adopt()
         while rounds is None or done < rounds:
             self.tick()

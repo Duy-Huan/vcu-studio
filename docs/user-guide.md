@@ -232,6 +232,9 @@ scripts/vcu-container.sh exec vcu tiktok upload --video output/ep_001/ep_001_fin
 
 ### Nhà máy phim: chạy tự động và theo dõi (`vcu factory`)
 
+> **Bản 1.12:** `vcu factory preflight` (kiểm tra kịch bản trước khi tốn GPU), cảnh báo (`data/factory_alerts.jsonl`, webhook `alert_webhook` trong cấu hình nhà máy), `scripts/factory-watch.sh` tự dựng lại nhà máy khi chết, `scripts/factory-reviewer.py` (AI xem storyboard qua MCP; bật `review_boards`), đóng phiên Colab rảnh (`colab_idle_close_sec`), dự phòng GPU (`colab_fallback`), ngân sách ngày (`colab_daily_budget`), trạng thái Drive từ `scripts/drive-sync.sh --watch`.
+
+
 Nhà máy (`factory/`) thay cho việc ngồi chat từng bước: nó tự **vẽ storyboard → render → kiểm tra chất lượng → chép Drive → ghi
 lore**, theo đúng thứ tự tập, trên **GPU máy và một phiên Colab chạy song song** (GPU máy vẽ storyboard liên tục, Colab render
 tập đã sẵn sàng và vẽ storyboard khi rảnh). Kịch bản lấy từ nhánh `origin/stories`, mỗi shot được dựng sẵn từ lời và hành động.

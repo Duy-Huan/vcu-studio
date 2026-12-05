@@ -742,8 +742,18 @@ def factory_run(
     cfg = config.factory.model_copy(update={k: v for k, v in wanted.items() if v is not None})
     runner = make_runner()
     catalog = StoryCatalog(runner, repo=root)
+    from vcu_studio.factory import preflight
+    from vcu_studio.factory.alerts import Alerts
+
     factory = Factory(
-        root, cfg, PopenLauncher(), runner, config.duration, prepare=lambda n: build_script(root, n, catalog)
+        root,
+        cfg,
+        PopenLauncher(),
+        runner,
+        config.duration,
+        prepare=lambda n: build_script(root, n, catalog),
+        check=lambda first, count: preflight.run(root, catalog, config, first, count),
+        alerts=Alerts(root, cfg.alert_webhook),
     )
     typer.echo(
         f"factory: episodes up to {cfg.last_episode}, local={cfg.local}, colab={cfg.colab} ({cfg.colab_gpu}); Ctrl+C stops"
@@ -793,6 +803,27 @@ def _refused(action: Callable[[], Any]) -> Any:
     except ServiceError as exc:
         typer.echo(f"ERROR: {exc}")
         raise typer.Exit(1) from exc
+
+
+@factory_app.command("preflight")
+def factory_preflight_cmd(
+    start: int | None = typer.Option(None, "--from", help="first episode (default: the first not committed)"),
+    count: int = typer.Option(40, help="how many episodes to check"),
+) -> None:
+    """Check the stories of the next episodes as production would (no GPU): lists every episode with an error or a warning."""
+    from vcu_studio.factory import preflight
+    from vcu_studio.factory.stories import StoryCatalog
+
+    root = project_root()
+    result = preflight.run(root, StoryCatalog(make_runner(), repo=root), load_config(root), start, count)
+    typer.echo(
+        f"checked episodes {result['from']}-{result['to']}: {len(result['errors'])} with errors, {len(result['warnings'])} with warnings"
+    )
+    for number in sorted(result["errors"], key=int):
+        typer.echo(
+            f"  ep{int(number):03d} "
+            + "; ".join(f"{e['code']} ({e['message'][:40]})" for e in result["errors"][number])
+        )
 
 
 @factory_app.command("pause")

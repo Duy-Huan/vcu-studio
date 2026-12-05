@@ -2,6 +2,7 @@ import json
 import os
 import time
 from pathlib import Path
+from typing import Any
 
 from vcu_studio.core.duration_policy import DurationPolicy
 from vcu_studio.core.runner import CommandError
@@ -520,3 +521,134 @@ def test_a_new_commit_on_the_stories_branch_rebuilds_the_scripts_not_yet_drawn(r
     factory.clock["t"] += 100  # type: ignore[attr-defined]
     factory.tick()  # a failing fetch is ignored
     assert factory.stories_head == "bbbbbbb2"
+
+
+def test_preflight_holds_an_episode_close_to_its_turn_and_lifts_its_own_hold_when_the_story_is_fixed(
+    root: Path,
+) -> None:
+    factory, _, _ = _factory(root, last=14, local=False, colab=False, preflight_every_sec=600, preflight_hold_ahead=3)
+    finding = [{"code": "SPEAKER_NOT_IN_CAST", "message": "ghost"}]
+    answers: dict[str, Any] = {"errors": {"12": finding, "13": finding, "14": finding}}
+    calls: list[tuple[int, int]] = []
+    factory.check = lambda first, count: (calls.append((first, count)), answers)[1]
+    _touch(ep.episode_dir(root, 13) / "storyboard" / "storyboard.png")  # already drawn: left alone
+    ep.episode_dir(root, 14).mkdir(parents=True)
+    (ep.episode_dir(root, 14) / ".hold").write_text('["by a person"]')  # a person's hold stays
+    factory.tick()
+    assert calls == [(12, 40)] and ep.read_hold(root, 12) == ["preflight: SPEAKER_NOT_IN_CAST: ghost"]
+    assert ep.read_hold(root, 13) == [] and ep.read_hold(root, 14) == ["by a person"]
+    answers["errors"] = {}
+    factory.tick()  # the next check is not due yet
+    assert ep.read_hold(root, 12) and len(calls) == 1
+    factory.clock["t"] += 700  # type: ignore[attr-defined]
+    factory.tick()
+    assert ep.read_hold(root, 12) == [] and ep.read_hold(root, 14) == ["by a person"] and len(calls) == 2
+    assert any("ep12 released" in e for e in factory.events)
+    factory.check = lambda first, count: 1 / 0  # type: ignore[assignment,return-value]
+    factory.clock["t"] += 700  # type: ignore[attr-defined]
+    factory.tick()  # a failing check is reported, not fatal
+    assert any("preflight could not run: ZeroDivisionError" in e for e in factory.events)
+
+
+def test_holds_low_units_and_comfyui_restarts_raise_alerts(root: Path) -> None:
+    from vcu_studio.factory.alerts import Alerts, recent
+
+    factory, _, _ = _factory(root, last=12, local=True, colab=True, colab_min_balance=400)
+    factory.alerts = Alerts(root, now=lambda: 1.0)
+    factory.hold(12, ["looks wrong"])
+    factory.tick()  # the balance (375) is under the 400 minimum
+    factory.comfy_alive = lambda url: False
+    factory.comfy_spawn = lambda argv, cwd: None
+    for _ in range(3):
+        factory.tick()
+    kinds = {row["kind"] for row in recent(root)}
+    assert {"hold", "units", "comfyui"} <= kinds
+
+
+def test_a_storyboard_nobody_reviewed_is_rendered_after_the_wait(root: Path) -> None:
+    cfg = FactoryConfig(review_boards=True, review_wait_sec=900)
+    fresh = _status(1, "boarded")
+    old = _status(2, "boarded")
+    old.board_age = 1000.0
+    assert pick("colab", [fresh], cfg, set()) is None  # still waiting for its review
+    assert pick("colab", [fresh, old], cfg, set()) == Task("render", 2)  # the unreviewed one went through
+    folder = ep.episode_dir(root, 5)
+    _touch(folder / "storyboard" / "storyboard.png", age=300)
+    assert (
+        ep.scan(root, 5, 4, 120, lambda: NOW).board_age == 300
+        and ep.scan(root, 6, 4, 120, lambda: NOW).board_age == 0.0
+    )
+
+
+def test_an_idle_colab_session_is_closed_and_a_503_asks_for_the_next_gpu(root: Path) -> None:
+    factory, launcher, runner = _factory(
+        root, last=11, local=False, colab=True, colab_idle_close_sec=600, colab_fallback=["L4", "T4"]
+    )
+    factory.tick()  # the session is up and nothing is left to make
+    assert ["vcu-colab", "stop", "-s", "vcu-a100"] not in runner.calls and factory.colab_idle_since is not None
+    factory.clock["t"] += 700  # type: ignore[attr-defined]
+    factory.tick()
+    assert ["vcu-colab", "stop", "-s", "vcu-a100"] in runner.calls and factory.colab_up is False
+    assert any("closed: nothing to do on it for 10 minutes" in e for e in factory.events)
+    runner.fail = {"vcu-colab stop"}
+    factory.colab_up = True
+    factory.clock["t"] += 700  # type: ignore[attr-defined]
+    factory.tick()  # a failing stop is reported
+    assert any("could not close the idle colab session" in e for e in factory.events)
+    # a 503 on the Colab lane moves to the next GPU of the chain, and the first one is tried again after 30 minutes
+    work, _, _ = _factory(root, last=12, local=False, colab=True, colab_fallback=["L4", "T4"])
+    task = Task("render", 12)
+    assert "A100" in work.command(task, "colab")[0]
+    work.fail(task, "colab new failed: Service Unavailable", "colab")
+    assert "L4" in work.command(task, "colab")[0] and any("another GPU" in e for e in work.events)
+    work.fail(task, "colab new failed: Allocation refused", "colab")
+    work.fail(task, "colab new failed: Allocation refused", "colab")
+    assert "T4" in work.command(Task("board", 12), "colab")[0]  # the last of the chain stays
+    work.clock["t"] += 1900  # type: ignore[attr-defined]
+    assert "A100" in work.command(task, "colab")[0]
+    work.fail(task, "the render crashed", "colab")  # another kind of failure: the GPU is kept
+    assert "A100" in work.command(task, "colab")[0]
+
+
+def test_the_daily_budget_stops_the_colab_lane_until_tomorrow(root: Path) -> None:
+    from vcu_studio.factory import colab as colab_ledger
+
+    factory, _, runner = _factory(root, last=12, local=False, colab=True, colab_daily_budget=10, colab_idle_close_sec=0)
+    colab_ledger.record(root, 400.0, 9.6, 11, NOW - 100)
+    colab_ledger.record(root, 385.0, 9.6, 11, NOW - 50)  # 15 units today
+    factory.tick()
+    assert (
+        factory.colab_paused is True
+        and factory.over_budget is True
+        and ["vcu-colab", "stop", "-s", "vcu-a100"] in runner.calls
+    )
+    assert any("daily Colab budget of 10" in e for e in factory.events)
+    assert factory.spent_today() == 15.0 or factory.spent_today() >= 15.0
+
+
+def test_failed_tries_and_retry_pauses_survive_a_restart(root: Path) -> None:
+    factory, _, _ = _factory(root, last=12, local=False, colab=False)
+    assert factory.tries == {}
+    factory.tries, factory.retry_at = {"board:12": 2}, {12: NOW + 500, 13: NOW - 5}
+    factory.save()
+    again, _, _ = _factory(root, last=12, local=False, colab=False)
+    again.restore()
+    assert again.tries == {"board:12": 2} and again.retry_at == {12: NOW + 500}  # the pause that ended is dropped
+    (root / "data" / "factory_state.json").unlink()
+    fresh, _, _ = _factory(root, last=12, local=False, colab=False)
+    fresh.restore()
+    assert fresh.tries == {}
+
+
+def test_a_late_drive_copy_raises_an_alert(root: Path) -> None:
+    from vcu_studio.factory.alerts import Alerts, recent
+
+    factory, _, _ = _factory(root, last=12, local=False, colab=False)
+    factory.alerts = Alerts(root, now=lambda: 1.0)
+    factory.tick()
+    assert recent(root) == []  # no report yet: nothing to say
+    (root / "data" / "drive_sync.json").write_text(
+        json.dumps({"updated": NOW, "delivered_to": 9, "missing": [10], "committed": 11})
+    )
+    factory.tick()
+    assert "Drive is behind" in recent(root)[-1]["text"]

@@ -14,6 +14,7 @@ from typing import Any
 from mcp.server.fastmcp import Context, FastMCP, Image
 from mcp.types import ImageContent, TextContent
 
+from vcu_studio.factory import alerts
 from vcu_studio.factory.service import FactoryService, ServiceError
 from vcu_studio.factory.settings import parse_value
 from vcu_studio.factory.stories import StoryError
@@ -24,7 +25,7 @@ INSTRUCTIONS = (
     "lock characters or edit stories. Tell the owner about anything strange you cannot fix with these tools."
 )
 FRAME_LIMIT = 6
-FACTORY_TOOLS = 21
+FACTORY_TOOLS = 24
 
 
 def _j(data: Any) -> str:
@@ -98,12 +99,27 @@ def register_factory_tools(mcp: FastMCP, svc: FactoryService) -> None:
         return [_text({"ok": True, "episode": episode}), _picture(path)]
 
     @mcp.tool()
+    def factory_storyboard_map(episode: int) -> str:
+        """For each numbered picture of the storyboard sheet: the script `line` and `part` (line/beat) to pass to factory_retake to draw that picture again, and who speaks."""
+        return _j({"ok": True, "pictures": svc.storyboard_map(episode)})
+
+    @mcp.tool()
     def factory_frames(episode: int, clip: str | None = None) -> list[TextContent | ImageContent]:
         """Sampled frames the QC kept for the clips of an episode (up to 6), to look at a clip the QC flagged. `clip` is a name from factory_qc."""
         frames = svc.frames(episode, clip)[:FRAME_LIMIT]
         if not frames:
             return [_text({"ok": False, "error": "no QC frames yet"})]
         return [_text({"ok": True, "frames": [f.name for f in frames]}), *(_picture(f) for f in frames)]
+
+    @mcp.tool()
+    def factory_preflight(episode: int | None = None) -> str:
+        """Problems found in the stories of the next episodes before any GPU is spent (unknown speaker, hook too long, bad beat, bad setup...). Give an episode for its own findings."""
+        return _j({"ok": True, **svc.preflight_report(episode)})
+
+    @mcp.tool()
+    def factory_alerts(limit: int = 20) -> str:
+        """What the factory flagged for a person: held episodes, low Colab units, ComfyUI restarts. Newest last."""
+        return _j({"ok": True, "alerts": alerts.recent(svc.root, max(1, min(limit, 100)))})
 
     @mcp.tool()
     def factory_qc(episode: int) -> str:

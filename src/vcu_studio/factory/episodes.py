@@ -46,6 +46,7 @@ class EpisodeStatus:
     approved: bool = False
     hold: list[str] = field(default_factory=list)
     claims: list[str] = field(default_factory=list)
+    board_age: float = 0.0  # seconds since the storyboard picture was made (0 when there is none)
 
 
 def finished_video(root: Path, episode: int, settle_sec: float, now: Callable[[], float] = time.time) -> bool:
@@ -73,6 +74,8 @@ def scan(
     status.approved = (folder / ".approved").exists()
     status.hold = read_hold(root, episode)
     status.claims = [kind for kind in ("board", "render") if (folder / f".{kind}.claim").exists()]
+    sheet = folder / "storyboard" / "storyboard.png"
+    status.board_age = max(0.0, now() - sheet.stat().st_mtime) if sheet.exists() else 0.0
     if status.stage == "committed":
         return status
     if status.hold:

@@ -17,6 +17,7 @@ from typing import Any
 
 from vcu_studio.core.runner import CommandError, Runner
 from vcu_studio.engines.colab_client import BINARY, WALL_SEC
+from vcu_studio.factory.episodes import season_of
 from vcu_studio.factory.settings import GPUS
 
 USAGE_FILE = "colab_usage.jsonl"
@@ -212,6 +213,8 @@ def analyse(root: Path, balance: float, rate: float, now: float, min_balance: fl
     if made > 0 and spent > 0:
         per_episode = round(spent / made, 2)
     usable = max(0.0, balance - min_balance)
+    committed = int(day[-1]["committed"]) if day else 0
+    reach = committed + int(usable / per_episode) if per_episode else committed
     return {
         "balance": balance,
         "rate": rate,
@@ -220,5 +223,7 @@ def analyse(root: Path, balance: float, rate: float, now: float, min_balance: fl
         "units_per_episode": per_episode,
         "episodes_left": int(usable / per_episode) if per_episode else 0,
         "min_balance": min_balance,
+        "reach_episode": reach,
+        "reach_season": season_of(reach) if reach else None,
         "history": [{"t": r["time"], "balance": r["balance"]} for r in day[-240:]],
     }

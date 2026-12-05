@@ -1,5 +1,12 @@
 # Changelog
 ## [Chưa phát hành]
+## [1.12.0] - 2026-12-05
+- **Kiểm tra trước kịch bản (P1):** `vcu factory preflight` và công cụ MCP `factory_preflight` đưa từng tập qua đúng các luật sản xuất không tốn GPU (dựng shot, validate, người nói, nhân vật/địa điểm, hook, `beat`, cảnh báo `action` lệch); nhà máy tự chạy khi nhánh `stories` đổi và giữ tập lỗi gần tới lượt; thẻ "Sức khỏe kịch bản" trên dashboard. Nhà máy tự lấy `origin/stories` mỗi 5 phút và dựng lại kịch bản chưa vẽ khi có commit mới.
+- **Soát hình bằng AI (P2):** `scripts/factory-reviewer.py` (Claude Code hoặc Antigravity qua MCP) xem storyboard, `retake` shot lỗi hoặc duyệt; `review_boards` kèm `review_wait_sec` (không ai duyệt thì vẫn render sau thời hạn); công cụ MCP `factory_storyboard_map` cho biết ảnh nào của contact sheet ứng với dòng thoại nào.
+- **Colab tự chủ (P3):** `colab_idle_close_sec` đóng phiên rảnh; `colab_fallback` (vd. L4, T4) khi 503; `colab_daily_budget`; ETA tới mùa/tập cuối; `tries`/`retry_at` lưu qua lần khởi động lại.
+- **Giám sát (P4):** `scripts/factory-watch.sh` (và `vcu-factory.service` `Restart=always`) dựng lại nhà máy khi chết hoặc treo; cảnh báo `data/factory_alerts.jsonl` + webhook `alert_webhook` (tập bị giữ, số dư thấp, ngân sách, ComfyUI, Drive trễ); công cụ MCP `factory_alerts`; dashboard có thẻ cảnh báo, tốc độ tập/ngày và xem log từng job.
+- **Giao hàng (P5):** `scripts/drive-sync.sh` ghi `data/drive_sync.json`; dashboard hiện Drive đã chép tới tập nào và cảnh báo khi trễ. Đăng TikTok qua API chính thức chưa làm (chờ người dùng quyết).
+- **Quy trình kịch bản (P6):** AGENT.md quy ước chạy preflight trước khi đẩy `stories`.
 
 ## [1.11.3] - 2026-12-05- **Giọng đọc:** `edge-tts>=7.4.2` (bản 7.3.1 nhận "không có âm thanh" từ dịch vụ cho nhiều tổ hợp giọng/câu); bộ tạo giọng hạ cao độ rồi tốc độ khi giọng bị từ chối.
 - **Lore:** nhân vật có trong bible tự vào trạng thái vũ trụ khi tập đầu tiên dùng đến (nhân vật mới từ mùa 4).

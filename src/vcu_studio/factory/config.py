@@ -20,6 +20,22 @@ class FactoryConfig(BaseModel):
     story_refresh_sec: float = (
         300.0  # fetch the stories branch this often; a new commit rebuilds the scripts not yet drawn
     )
+    preflight_ahead: int = Field(40, ge=1)  # check this many episodes ahead, from the first not committed
+    preflight_every_sec: float = 1800.0
+    preflight_hold_ahead: int = Field(
+        6, ge=0
+    )  # an episode this close to its turn with a finding is held, no GPU is spent on it
+    alert_webhook: str = ""  # POST {text, kind} here for every alert (empty: alerts stay in data/factory_alerts.jsonl)
+    review_wait_sec: float = Field(
+        900.0, ge=0
+    )  # with review_boards on, a storyboard nobody reviewed for this long is rendered anyway
+    colab_idle_close_sec: float = Field(
+        900.0, ge=0
+    )  # close an unused Colab session after this long (0 = keep it); it is rented again when needed
+    colab_fallback: list[str] = Field(
+        default_factory=list
+    )  # GPUs to try, in order, when colab_gpu cannot be had (503): e.g. ["L4", "T4"]
+    colab_daily_budget: float = Field(0.0, ge=0)  # compute units the Colab lane may spend per day (0 = no limit)
     tick_sec: float = 15.0
     settle_sec: float = 120.0  # a video counts as finished once untouched for this long
     retry_sec: float = 300.0

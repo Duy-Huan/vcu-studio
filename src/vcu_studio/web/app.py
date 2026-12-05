@@ -239,6 +239,10 @@ def create_app(
             raise HTTPException(404, "no storyboard yet")
         return FileResponse(path, media_type="image/png")
 
+    @app.get("/api/factory/ep/{episode}/pictures")
+    def factory_pictures(episode: int) -> list[dict[str, Any]]:
+        return factory.storyboard_map(episode)
+
     @app.get("/factory/ep/{episode}/frames")
     def factory_frames(episode: int) -> list[str]:
         return [p.name for p in factory.frames(episode)]
@@ -253,6 +257,21 @@ def create_app(
     @app.get("/api/factory/ep/{episode}/qc")
     def factory_qc(episode: int) -> dict[str, Any]:
         return factory.episode(episode)["qc"] or {}
+
+    @app.get("/api/factory/preflight")
+    def factory_preflight(episode: int | None = None) -> dict[str, Any]:
+        return factory.preflight_report(episode)
+
+    @app.get("/api/factory/logs")
+    def factory_logs() -> list[str]:
+        return factory.job_logs()
+
+    @app.get("/api/factory/log/{name}")
+    def factory_log(name: str) -> dict[str, str]:
+        try:
+            return {"name": name, "text": factory.job_log(name)}
+        except ServiceError as exc:
+            raise HTTPException(404, str(exc)) from exc
 
     @app.get("/api/factory/audit")
     def factory_audit(limit: int = 50) -> list[dict[str, Any]]:

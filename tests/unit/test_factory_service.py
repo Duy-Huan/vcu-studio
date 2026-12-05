@@ -126,3 +126,84 @@ def test_reading_an_episode(svc: FactoryService, root: Path) -> None:
     assert svc.storyboard_path(13) == folder / "storyboard" / "storyboard.png"
     assert svc.story(13)["title"] == "Story 13" and svc.status()["committed"] == 12
     assert svc.episode(14)["qc"] is None
+
+
+def test_the_preflight_report_is_all_of_it_or_one_episode(svc: FactoryService, root: Path) -> None:
+    assert svc.preflight_report() == {} and svc.preflight_report(13) == {}
+    (root / "data" / "factory_preflight.json").write_text(
+        json.dumps(
+            {
+                "errors": {"13": [{"code": "BAD_SETUP", "message": "m"}]},
+                "warnings": {"14": [{"code": "ACTION_REPLACED", "message": "w"}]},
+            }
+        )
+    )
+    assert "errors" in svc.preflight_report()
+    assert svc.preflight_report(13) == {
+        "episode": 13,
+        "errors": [{"code": "BAD_SETUP", "message": "m"}],
+        "warnings": [],
+    }
+    assert (
+        svc.preflight_report(14)["warnings"][0]["code"] == "ACTION_REPLACED"
+        and svc.preflight_report(15)["errors"] == []
+    )
+
+
+def test_the_storyboard_map_tells_which_line_draws_which_picture(svc: FactoryService, root: Path) -> None:
+    from vcu_studio.engines.tts_engine import TimelineEntry  # noqa: F401
+
+    assert svc.storyboard_map(13) == []  # nothing drawn yet
+    folder = ep.episode_dir(root, 13)
+    shot = {"characters": ["cau_vang"], "staging": "x", "framing": "medium"}
+    lines = [{"character_id": "cau_vang", "text": "một hai ba", "shot": dict(shot)} for _ in range(8)]
+    lines[2]["beat"] = {"description": "a chair breaks", "seconds": 3.0, "shot": dict(shot)}
+    del lines[6]["shot"]  # a line without a shot has no picture
+    script = {
+        "title": "t",
+        "topic": "t",
+        "summary": "s",
+        "location_id": "quan_tra_da_dau_ngo",
+        "characters": ["cau_vang"],
+        "hook": lines[:1],
+        "banter": lines[1:5],
+        "twist": lines[5:7],
+        "post_credit": lines[7:],
+        "new_setup": "n",
+    }
+    folder.mkdir(parents=True)
+    (folder / "script.json").write_text(json.dumps(script))
+    timeline = [
+        {
+            "index": i,
+            "layer": ("hook" if i == 0 else "banter" if i < 5 else "twist" if i < 7 else "post_credit"),
+            "character_id": "cau_vang",
+            "text": "x",
+            "start": i * 8.0,
+            "end": i * 8.0 + 7.0,
+            "wav": "w.wav",
+        }
+        for i in range(8)
+    ]
+    (folder / "tmp").mkdir()
+    (folder / "tmp" / "tts.json").write_text(
+        json.dumps({"timeline": timeline, "dialogue_wav": "d.wav", "total_sec": 64.0})
+    )
+    pictures = svc.storyboard_map(13)
+    assert [p["line"] for p in pictures][:5] == [0, 1, 2, 2, 3] and pictures[3][
+        "part"
+    ] == "beat"  # the beat of line 2 is its own picture
+    assert {p["speaker"] for p in pictures} <= {"cau_vang", None} and pictures[0]["picture"] == 0
+
+
+def test_job_logs_list_and_read_only_known_names(svc: FactoryService, root: Path) -> None:
+    assert svc.job_logs() == []
+    folder = root / "output" / "factory_logs"
+    folder.mkdir(parents=True)
+    (folder / "render_012_colab.log").write_text("\n".join(f"line {i}" for i in range(200)))
+    (folder / "notes.txt").write_text("x")
+    assert svc.job_logs() == ["render_012_colab.log"]
+    assert svc.job_log("render_012_colab.log", 3) == "line 197\nline 198\nline 199"
+    for bad in ("notes.txt", "../../etc/passwd", "board_001_gpu.log"):
+        with pytest.raises(ServiceError):
+            svc.job_log(bad)

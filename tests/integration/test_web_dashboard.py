@@ -228,6 +228,13 @@ def test_factory_dashboard_status_story_media_and_controls(root: Path, svc: Stud
     assert web.get("/factory/ep/11/frame/seg_000_ab_f1.png").content == b"frame"
     assert web.get("/factory/ep/11/frame/nope.png").status_code == 404
     assert web.get("/api/factory/ep/11").json()["stage"] == "boarded"
+    assert web.get("/api/factory/preflight").json() == {} and web.get("/api/factory/preflight?episode=11").json() == {}
+    assert (
+        "preflight" in status
+        and web.get("/api/factory/ep/11/pictures").json() == []
+        and web.get("/api/factory/logs").json() == []
+        and web.get("/api/factory/log/render_011_gpu.log").status_code == 404
+    )
     assert (
         web.post("/api/factory/pause").json() == {"paused": True} and web.get("/api/factory").json()["paused"] is True
     )
