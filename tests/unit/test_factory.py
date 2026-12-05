@@ -473,3 +473,17 @@ def test_a_raw_story_copy_without_shots_is_built_before_its_storyboard(root: Pat
     assert ep.has_shots(root, 99) is False
     _touch(ep.episode_dir(root, 13) / "script.json", "{}")
     assert ep.has_shots(root, 13) is False  # an empty script is not a built one
+
+
+def test_a_crash_while_building_a_script_is_a_failed_try_not_a_dead_factory(root: Path) -> None:
+    factory, launcher, _ = _factory(root, last=12, local=True, colab=False)
+
+    def boom(n: int) -> bool:
+        raise AttributeError("'NoneType' object has no attribute 'replace'")
+
+    factory.prepare = boom
+    factory.tick()
+    assert "building the script crashed: AttributeError" in factory.events[-1] and launcher.started == []
+    factory.clock["t"] += 200  # type: ignore[attr-defined]
+    factory.tick()
+    assert (ep.episode_dir(root, 12) / ".hold").exists()  # held after the tries, the factory keeps running

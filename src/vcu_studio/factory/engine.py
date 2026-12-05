@@ -157,7 +157,12 @@ class Factory:
 
     def start(self, device: Device, task: Task) -> None:
         if task.kind == "board" and not has_shots(self.root, task.episode):
-            if not self.prepare(task.episode):
+            try:
+                built = self.prepare(task.episode)
+            except Exception as exc:  # noqa: BLE001 - one bad story must never stop the factory
+                self.fail(task, f"building the script crashed: {type(exc).__name__}: {exc}")
+                return
+            if not built:
                 self.fail(task, "the script could not be built from the story")
                 return
         self.claim(task, True)
