@@ -68,7 +68,7 @@ def load_episodes(root: Path, out_dirs: list[Path], require_storyboard: bool = T
             problems.append(f"{folder}: missing script.json")
             continue
         script = EpisodeScript.model_validate_json(file.read_text(encoding="utf-8"))
-        errors = validate_script(script, bible, state, cfg.duration).errors
+        errors = validate_script(script, bible, state, cfg.duration, cfg.finale_full_cast).errors
         if number <= committed:
             errors = [e for e in errors if e.code not in _CANON_ONLY]
         else:

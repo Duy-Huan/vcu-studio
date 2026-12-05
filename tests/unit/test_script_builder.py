@@ -227,6 +227,12 @@ def test_finale_requires_full_cast(lore: LoreManager, sample_script: dict[str, A
     s.episode_count = 11
     lore.save_state(s)
     assert "FINALE_CAST_INCOMPLETE" in codes(val(lore, sample_script))
+    relaxed = validate_script(
+        EpisodeScript.model_validate(sample_script), lore.load_bible(), lore.load_state(), P, finale_full_cast=False
+    )
+    assert "FINALE_CAST_INCOMPLETE" not in codes(
+        relaxed
+    )  # the production line turns the rule off (config finale_full_cast)
 
 
 def test_sensitive_content(lore: LoreManager, sample_script: dict[str, Any]) -> None:

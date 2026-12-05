@@ -52,5 +52,6 @@ def retake(root: Path, episode: int, line: int, part: str = "line") -> dict[str,
     )  # the storyboard is drawn again (only this shot is new)
     final_video(root, episode).unlink(missing_ok=True)
     (folder / ".hold").unlink(missing_ok=True)
+    (folder / ".reviewed").unlink(missing_ok=True)  # new pictures: look again
     shutil.rmtree(folder / "qc", ignore_errors=True)
     return {"episode": episode, "line": line, "part": part, "take": shot["take"]}

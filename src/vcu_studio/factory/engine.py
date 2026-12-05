@@ -18,6 +18,7 @@ from typing import Protocol
 from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.duration_policy import DurationPolicy
 from vcu_studio.core.runner import CommandError, Runner
+from vcu_studio.engines import comfy_memory
 from vcu_studio.factory import colab, orders, quality, settings
 from vcu_studio.factory.config import FactoryConfig
 from vcu_studio.factory.episodes import (
@@ -26,6 +27,7 @@ from vcu_studio.factory.episodes import (
     episode_dir,
     final_video,
     finished_video,
+    has_shots,
     read_hold,
     scan,
     season_of,
@@ -91,6 +93,10 @@ class Factory:
     colab_up: bool | None = None
     colab_units: dict[str, float] = field(default_factory=dict)
     base: FactoryConfig | None = None
+    comfy_alive: Callable[[str], bool] = comfy_memory._alive
+    comfy_spawn: Callable[[list[str], Path], None] = comfy_memory._spawn
+    comfy_started: float = -1e9
+    comfy_misses: int = 0
     colab_paused: bool = False
     last_keepalive: float = 0.0
 
@@ -150,7 +156,7 @@ class Factory:
         return ["vcu", "farm", out, "--mode", "gpu"], env
 
     def start(self, device: Device, task: Task) -> None:
-        if task.kind == "board" and not (episode_dir(self.root, task.episode) / "script.json").exists():
+        if task.kind == "board" and not has_shots(self.root, task.episode):
             if not self.prepare(task.episode):
                 self.fail(task, "the script could not be built from the story")
                 return
@@ -215,7 +221,11 @@ class Factory:
         except CommandError as exc:
             self.say(f"qc ep{episode} could not run: {exc}")
         reasons = quality.judge(
-            episode_dir(self.root, episode) / "qc" / "qc_report.json", self.duration(video), self.policy, self.cfg
+            episode_dir(self.root, episode) / "qc" / "qc_report.json",
+            self.duration(video),
+            self.policy,
+            self.cfg,
+            reviewed=(episode_dir(self.root, episode) / ".reviewed").exists(),
         )
         if reasons:
             self.hold(episode, reasons)
@@ -291,6 +301,26 @@ class Factory:
         for key in [k for k, n in self.tries.items() if n >= self.cfg.max_tries]:
             if not read_hold(self.root, int(key.split(":")[1])):
                 del self.tries[key]
+
+    # ------------------------------------------------------------------ the local ComfyUI
+    def comfy_ready(self) -> bool:
+        """Is the local ComfyUI answering? If it died (it did, mid-episode), start it again (at most every 5 minutes) and
+        hold the GPU lane's next job until it answers."""
+        url = self.cfg.comfyui_url
+        if self.comfy_alive(url):
+            self.comfy_misses = 0
+            return True
+        self.comfy_misses += 1  # a busy server can miss one answer: restart only after three in a row
+        host, _, port = url.split("://", 1)[-1].partition(":")
+        if self.comfy_misses >= 3 and host in comfy_memory.LOCAL_HOSTS and self.now() - self.comfy_started > 300:
+            home = Path("/opt/third_party/ComfyUI")
+            argv = ["python", "main.py", "--listen", "0.0.0.0", "--port", port.split("/")[0] or "8188"]
+            for extra in (home / "extra_model_paths.yaml", self.root / "scripts" / "comfy_video_paths.yaml"):
+                argv += ["--extra-model-paths-config", str(extra)]
+            self.comfy_spawn(argv, home)
+            self.comfy_started = self.now()
+            self.say("ComfyUI was not answering: started it again")
+        return False
 
     # ------------------------------------------------------------------ taking over running work
     def live_jobs(self) -> set[tuple[str, int, Device]]:
@@ -370,8 +400,9 @@ class Factory:
             order, pins = orders.priority(self.root)
             blocked = {n for n, t in self.retry_at.items() if t > self.now()}
             for device in self.devices():
-                if self.jobs[device] is None:
-                    task = pick(device, episodes, self.cfg, blocked, order, pins)
+                if self.jobs[device] is None and not (device == "gpu" and not self.comfy_ready()):
+                    free_colab = "colab" in self.devices() and self.jobs["colab"] is None
+                    task = pick(device, episodes, self.cfg, blocked, order, pins, free_colab)
                     if task:
                         self.start(device, task)
                         episodes = self.statuses()

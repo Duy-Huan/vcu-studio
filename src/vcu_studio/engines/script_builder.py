@@ -326,7 +326,11 @@ def render_brief_prompt(brief: DirectorBrief) -> str:
 
 # ------------------------------------------------------------------- validation
 def validate_script(
-    script: EpisodeScript, bible: WorldBible, state: UniverseState, policy: DurationPolicy
+    script: EpisodeScript,
+    bible: WorldBible,
+    state: UniverseState,
+    policy: DurationPolicy,
+    finale_full_cast: bool = True,
 ) -> ValidationReport:
     errors: list[Issue] = []
     known = {c.id for c in bible.characters}
@@ -357,7 +361,7 @@ def validate_script(
             errors.append(Issue(code="BAD_SETUP", message=f"setup {script.pays_off_setup_id} is not open"))
     elif LoreManager.oldest_open_setup(state) is not None:
         errors.append(Issue(code="MUST_PAY_OFF_SETUP", message="an open setup exists and must be paid off"))
-    if is_phase_finale(state.episode_count + 1) and not known <= set(script.characters):
+    if finale_full_cast and is_phase_finale(state.episode_count + 1) and not known <= set(script.characters):
         errors.append(Issue(code="FINALE_CAST_INCOMPLETE", message="phase finale needs all characters"))
     if any(is_sensitive(t) for t in [script.title, script.caption, *(x.text for _, x in script.ordered_lines())]):
         errors.append(Issue(code="SENSITIVE_CONTENT", message="script contains TikTok-sensitive topics"))

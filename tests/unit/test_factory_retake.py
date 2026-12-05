@@ -13,6 +13,7 @@ def _script(root: Path, n: int = 13) -> Path:
     (folder / "storyboard" / "storyboard.png").write_text("png")
     (folder / "qc").mkdir()
     (folder / ".hold").write_text('["x"]')
+    (folder / ".reviewed").write_text("")
     ep.final_video(root, n).write_text("video")
 
     def line(shot: dict, beat: dict | None = None) -> dict:  # type: ignore[type-arg]
@@ -42,7 +43,7 @@ def test_a_retake_raises_the_take_of_one_shot_and_resets_the_episode(root: Path)
     assert data["banter"][0]["shot"]["take"] == 3 and data["hook"][0]["shot"]["take"] == 1
     folder = ep.episode_dir(root, 13)
     assert not (folder / "storyboard" / "storyboard.png").exists() and not ep.final_video(root, 13).exists()
-    assert not (folder / ".hold").exists() and not (folder / "qc").exists()
+    assert not (folder / ".hold").exists() and not (folder / "qc").exists() and not (folder / ".reviewed").exists()
 
 
 def test_retakes_are_refused_when_they_make_no_sense(root: Path) -> None:

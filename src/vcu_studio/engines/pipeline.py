@@ -263,7 +263,7 @@ def prepare_render(
     script = EpisodeScript.model_validate_json(script_file.read_text(encoding="utf-8"))
     if out_dir:
         preview_predecessors(state, out_dir)
-    report = validate_script(script, bible, state, cfg.duration)
+    report = validate_script(script, bible, state, cfg.duration, cfg.finale_full_cast)
     if not report.ok:
         raise PipelineError("; ".join(f"{i.code}: {i.message}" for i in report.errors))
     match = re.search(r"ep_(\d+)", out_dir.name) if out_dir else None

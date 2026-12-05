@@ -24,9 +24,11 @@ def pick(
     blocked: set[int],
     order: list[int] | None = None,
     pins: dict[int, str] | None = None,
+    colab_free: bool = False,
 ) -> Task | None:
     """Storyboards are drawn ahead (at most `board_ahead` wait for a render). The Colab GPU renders first and only draws
-    a storyboard when nothing is ready (it is the faster card); the local GPU keeps the storyboards coming."""
+    a storyboard when nothing is ready (it is the faster card); the local GPU keeps the storyboards coming and, when it must
+    render, takes the LATEST ready episode, so the earliest (the one the lore commit is waiting for) goes to the fast card."""
     rank = {n: i for i, n in enumerate(order or [])}  # ordered episodes first, in the order they were asked for
     pinned = pins or {}
     free = sorted(
@@ -41,4 +43,10 @@ def pick(
         return Task("render", ready[0].number)
     if can_board:
         return Task("board", todo[0].number)
-    return Task("render", ready[0].number) if ready else None
+    if not ready:
+        return None
+    if device == "gpu" and len(ready) > 1:
+        return Task("render", ready[-1].number)
+    return (
+        None if (device == "gpu" and colab_free) else Task("render", ready[0].number)
+    )  # the one ready episode is the Colab's

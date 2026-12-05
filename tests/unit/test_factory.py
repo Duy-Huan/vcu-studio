@@ -73,6 +73,9 @@ def test_quality_gate(tmp_path: Path) -> None:
     assert "1 broken clip(s): b" in quality.judge(_report(tmp_path / "r.json", bad), 80.0, policy, cfg)[0]
     odd = [{"clip": "x", "problems": [], "warnings": ["w"]}, {"clip": "y", "problems": [], "warnings": ["w"]}]
     assert "2 clips to look at" in quality.judge(_report(tmp_path / "r.json", odd), 80.0, policy, cfg)[0]
+    assert quality.judge(_report(tmp_path / "r.json", odd), 80.0, policy, cfg, reviewed=True) == []  # somebody looked
+    assert quality.judge(tmp_path / "none.json", 80.0, policy, cfg, reviewed=True) == []
+    assert "outside" in quality.judge(_report(tmp_path / "r.json", odd), 30.0, policy, cfg, reviewed=True)[0]
 
 
 def test_scheduler_prefers_by_device() -> None:
@@ -81,7 +84,7 @@ def test_scheduler_prefers_by_device() -> None:
     assert pick("colab", eps, cfg, set()) == Task("render", 1)  # the fast card renders first
     assert pick("gpu", eps, cfg, set()) == Task("board", 2)  # the local card keeps storyboards coming
     full = [_status(1, "boarded"), _status(2, "boarded"), _status(3, "queued")]
-    assert pick("gpu", full, cfg, set()) == Task("render", 1)  # enough boards wait
+    assert pick("gpu", full, cfg, set()) == Task("render", 2)  # enough boards wait: the local card takes the later one
     assert pick("gpu", full, cfg, {1}) == Task("board", 3)  # ep1 is in its retry pause, so a board is missing
     assert pick("colab", [_status(1, "queued", ["board"])], cfg, set()) is None
     assert pick("colab", [_status(1, "queued")], cfg, set()) == Task("board", 1)
@@ -141,9 +144,8 @@ class FakeRunner:
         if cmd[:2] == ["vcu", "qc"]:
             folder = self.root / cmd[3]
             (folder / "qc").mkdir(parents=True, exist_ok=True)
-            (folder / "qc" / "qc_report.json").write_text(
-                json.dumps({"clips": [{"clip": "a", "problems": [], "warnings": []}]})
-            )
+            report = getattr(self, "qc_report", {"clips": [{"clip": "a", "problems": [], "warnings": []}]})
+            (folder / "qc" / "qc_report.json").write_text(json.dumps(report))
         return ""
 
 
@@ -162,6 +164,7 @@ def _factory(root: Path, last: int = 14, **cfg: object) -> tuple[Factory, FakeLa
         DurationPolicy(),
         prepare=lambda n: _make_script(root, n),
         now=lambda: clock["t"],
+        comfy_alive=lambda url: True,  # CI has no ComfyUI; the tests that care replace this
     )
     factory.clock = clock  # type: ignore[attr-defined]
     return factory, launcher, runner
@@ -395,3 +398,78 @@ def test_a_session_that_cannot_be_closed_is_reported(root: Path) -> None:
     runner.fail = {"vcu-colab stop"}
     factory.tick()
     assert any("could not close colab session" in e for e in factory.events)
+
+
+def test_a_dead_comfyui_is_started_again_and_holds_the_gpu_lane(root: Path) -> None:
+    factory, launcher, _ = _factory(root, last=12, local=True, colab=False)
+    spawned: list[tuple[list[str], Path]] = []
+    up = {"yes": False}
+    factory.comfy_alive = lambda url: up["yes"]
+    factory.comfy_spawn = lambda argv, cwd: spawned.append((argv, cwd))
+    factory.tick()
+    factory.tick()
+    assert launcher.started == [] and spawned == []  # a busy server can miss an answer: wait for the third miss
+    factory.tick()
+    assert launcher.started == [] and len(spawned) == 1  # nothing is started while ComfyUI is down
+    assert spawned[0][0][:5] == ["python", "main.py", "--listen", "0.0.0.0", "--port"] and "8188" in spawned[0][0]
+    assert any("started it again" in e for e in factory.events)
+    factory.clock["t"] += 60  # type: ignore[attr-defined]
+    factory.tick()
+    assert len(spawned) == 1  # not again within 5 minutes
+    up["yes"] = True
+    factory.tick()
+    assert len(launcher.started) == 1  # answering again: the GPU job goes
+
+
+def test_a_remote_comfyui_is_never_restarted(root: Path) -> None:
+    factory, launcher, _ = _factory(root, last=12, local=True, colab=False, comfyui_url="http://gpu-box:8188")
+    spawned: list[Path] = []
+    factory.comfy_alive = lambda url: False
+    factory.comfy_spawn = lambda argv, cwd: spawned.append(cwd)
+    factory.tick()
+    assert spawned == [] and launcher.started == []
+
+
+def test_the_local_card_takes_the_latest_ready_episode_and_leaves_the_earliest_to_colab() -> None:
+    cfg = FactoryConfig(board_ahead=1)
+    ready = [_status(1, "boarded"), _status(2, "boarded"), _status(3, "boarded")]
+    assert pick("gpu", ready, cfg, set()) == Task("render", 3)
+    assert pick("colab", ready, cfg, set()) == Task("render", 1)
+    one = [_status(5, "boarded")]
+    assert pick("gpu", one, cfg, set(), colab_free=True) is None  # the free Colab takes it
+    assert pick("gpu", one, cfg, set(), colab_free=False) == Task("render", 5)
+
+
+def test_a_released_episode_is_not_held_again_for_the_clips_somebody_looked_at(root: Path) -> None:
+    from vcu_studio.factory import control
+
+    factory, _, runner = _factory(root, last=12, local=False, colab=False, qc_max_warning_clips=0)
+    folder = ep.episode_dir(root, 12)
+    _touch(ep.final_video(root, 12), age=500)
+    runner.qc_report = {"clips": [{"clip": "a", "problems": [], "warnings": ["hard jump"]}]}
+    factory.tick()
+    assert ep.read_hold(root, 12) and "1 clips to look at" in ep.read_hold(root, 12)[0]
+    assert control.release(root, 12) is True and (folder / ".reviewed").exists()
+    factory.tick()
+    assert (
+        not ep.read_hold(root, 12)
+        and json.loads((root / "data" / "universe_state.json").read_text())["episode_count"] == 12
+    )
+    control.put_hold(root, 12, "again")
+    assert not (folder / ".reviewed").exists()
+
+
+def test_a_raw_story_copy_without_shots_is_built_before_its_storyboard(root: Path) -> None:
+    factory, launcher, _ = _factory(root, last=12, local=True, colab=False)
+    folder = ep.episode_dir(root, 12)
+    built: list[int] = []
+    factory.prepare = lambda n: built.append(n) or True
+    _touch(folder / "script.json", json.dumps({"hook": [{"text": "t"}], "banter": [], "twist": [], "post_credit": []}))
+    assert ep.has_shots(root, 12) is False
+    factory.tick()
+    assert built == [12] and len(launcher.started) == 1  # no shots yet: built first, then drawn
+    _touch(folder / "script.json", json.dumps({"hook": [{"text": "t", "shot": {"take": 2}}]}))
+    assert ep.has_shots(root, 12) is True
+    assert ep.has_shots(root, 99) is False
+    _touch(ep.episode_dir(root, 13) / "script.json", "{}")
+    assert ep.has_shots(root, 13) is False  # an empty script is not a built one
