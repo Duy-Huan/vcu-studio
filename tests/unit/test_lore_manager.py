@@ -150,3 +150,26 @@ def test_reset_state(lm: LoreManager) -> None:
     lm.commit_episode(commit())
     s = lm.reset_state()
     assert s.episode_count == 0 and lm.load_state().episode_count == 0
+
+
+def test_a_bible_character_meets_the_universe_when_an_episode_first_uses_it(lm: LoreManager) -> None:
+    import json
+
+    bible = lm.load_bible()
+    bible.characters.append(
+        bible.characters[0].model_copy(update={"id": "tam_coi", "name": "Anh Tám Còi", "faction": "nhap_cu"})
+    )
+    (lm.root / "data" / "world_bible.json").write_text(
+        json.dumps(bible.model_dump(), ensure_ascii=False), encoding="utf-8"
+    )
+    assert "tam_coi" not in lm.load_state().characters  # the state only knows the first ten
+    state = lm.commit_episode(
+        commit(
+            characters=["cau_vang", "tam_coi"],
+            status_updates={"tam_coi": "vừa dọn về làng"},
+            debt_changes=[DebtChange(character_id="tam_coi", delta=5000, note="mượn mì")],
+        )
+    )
+    newcomer = state.characters["tam_coi"]
+    assert (newcomer.faction, newcomer.status, newcomer.debt_to_ba_tam) == ("nhap_cu", "vừa dọn về làng", 5000)
+    assert lm.load_state().character_appearances["tam_coi"] == 1
