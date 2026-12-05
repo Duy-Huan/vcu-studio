@@ -146,3 +146,22 @@ def test_usage_parsing_and_the_ledger(root: Path) -> None:
         json.dumps({"time": NOW, "balance": 1, "rate": 0, "committed": 0}) + "\n"
     )
     assert colab.analyse(root, 1.0, 0.0, NOW, 0.0)["units_per_episode"] == 7.0
+
+
+REAL_503 = (
+    "timeout failed: ColabRequestError: Failed to issue request POST "
+    "https://colab.research.google.com/tun/m/assign?nbh=e2775644_1777_473d_b1d0_4b9b626cd2b7........&variant=GPU&accelerator=L4: "
+    "Service Unavailable"
+)  # the text `colab new` really returned for L4 on 2026-12-04 (kept as it came from Google)
+
+
+def test_the_real_google_503_text_is_recognised_as_no_free_gpu_and_retried(root: Path) -> None:
+    cli = Cli([REAL_503, REAL_503, "ok"])
+    box = _connector(root, cli, retry_sec=5)
+    messages: list[str] = []
+    original = box.set
+    box.set = lambda **kw: (messages.append(kw.get("message", "")), original(**kw))[1]  # type: ignore[method-assign]
+    box.start("L4")
+    assert box.status()["state"] == "ready" and box.status()["attempt"] == 3
+    waiting = [m for m in messages if "Google chưa có L4 rảnh (503)" in m]
+    assert len(waiting) == 2 and "thử lại sau 5 giây (lần 1/40)" in waiting[0]
