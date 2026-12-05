@@ -42,16 +42,33 @@ def strip_shots(node: Any) -> None:
             strip_shots(value)
 
 
+HONORIFICS = re.compile(
+    r"^(anh|chị|ông|bà|cụ|cô|chú|bác|gã|lão|cậu|bé|cán bộ trẻ|chuyên viên|tiến sĩ|thầy|mr\.?)\s+", re.IGNORECASE
+)
+
+
+def call_names(name: str) -> list[str]:
+    """Every way the stories call a character: the full name, what is in quotes or brackets (Vũ Mèo Rừng ("Cậu Vũ")), the name without
+    its honorific (Anh Tám Còi -> Tám Còi) and the last two words, all without accents (the actions are written in English)."""
+    inner = re.findall(r'"([^"]+)"|\(([^)]+)\)', name)
+    parts = [re.sub(r'\(.*?\)|".*?"', "", name).strip(), *(a or b for a, b in inner)]
+    found: set[str] = set()
+    for part in parts:
+        text = plain(re.sub(r'["()]', "", part).strip())
+        bare = HONORIFICS.sub("", text).strip()
+        for candidate in (text, bare, " ".join(text.split()[-2:])):
+            if len(candidate) >= 2:
+                found.add(candidate)
+    return sorted(found, key=len, reverse=True)
+
+
 class ShotBuilder:
     def __init__(self, characters: list[dict[str, Any]]) -> None:
         self.bible = {c["id"]: c for c in characters}
         self.names = {cid: list(alts) for cid, alts in NAMES.items()}
         for cid, c in self.bible.items():
-            if cid in self.names:
-                continue
-            full = plain(re.sub(r'\(.*?\)|".*?"', "", c["name"]).strip())
-            alts = {full, *([" ".join(full.split()[-2:])] if len(full.split()) >= 2 else [])}
-            self.names[cid] = sorted(alts, key=len, reverse=True)
+            if cid not in self.names:
+                self.names[cid] = call_names(c["name"])
         self.old_locations: dict[str, tuple[str, str]] = {}
 
     def describe(self, cid: str) -> tuple[str, str]:

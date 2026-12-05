@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from vcu_studio.core.runner import CommandError
-from vcu_studio.factory.shots import ShotBuilder, build_script, plain, strip_shots
+from vcu_studio.factory.shots import ShotBuilder, build_script, call_names, plain, strip_shots
 from vcu_studio.factory.stories import StoryCatalog, StoryError
 
 BIBLE = [
@@ -151,3 +151,20 @@ def test_an_action_that_names_the_speaker_himself_is_stale_and_replaced() -> Non
         and "inviting" not in built["banter"][0]["shot"]["staging"]
     )
     assert "nods slowly and folds his arms" in built["banter"][1]["shot"]["staging"]
+
+
+def test_call_names_cover_how_the_stories_name_a_character() -> None:
+    assert {"Cau Vu", "Vu Meo Rung"} <= set(call_names('Vũ Mèo Rừng ("Cậu Vũ")'))
+    assert {"Tam Coi", "Anh Tam Coi"} <= set(call_names("Anh Tám Còi"))
+    assert call_names("A") == []  # too short to be a name
+    assert "Bay Lanh" in call_names("Chị Bảy Lanh") and "Be Bi" in call_names("Bé Bi")
+    builder = ShotBuilder(
+        [
+            {"id": "cau_vu", "name": 'Vũ Mèo Rừng ("Cậu Vũ")', "species": "bobcat"},
+            {"id": "bay_lanh", "name": "Chị Bảy Lanh", "species": "cat"},
+        ]
+    )
+    assert builder.mentioned("Bay Lanh stands while Cau Vu's eyes flash", None) == ["bay_lanh", "cau_vu"]
+    assert builder.fresh_action(
+        {"character_id": "cau_vu", "action": "wipes a table inviting Cau Vu to sit"}
+    ).startswith("talks with")
