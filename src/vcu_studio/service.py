@@ -25,7 +25,13 @@ from vcu_studio.engines.script_builder import (
     script_to_commit,
     validate_and_save_script,
 )
-from vcu_studio.engines.tiktok_uploader import TiktokUploaderLib, UploaderBackend, UploadRequest, upload_to_tiktok
+from vcu_studio.engines.tiktok_uploader import (
+    TiktokApiBackend,
+    TiktokUploaderLib,
+    UploaderBackend,
+    UploadRequest,
+    upload_to_tiktok,
+)
 from vcu_studio.engines.video_editor import probe_duration
 
 P = ParamSpec("P")
@@ -63,7 +69,9 @@ class StudioService:
     ) -> None:
         self.root = root or project_root()
         self.runner = runner or SubprocessRunner()
-        self.uploader = uploader or TiktokUploaderLib()
+        self.uploader = uploader or (
+            TiktokApiBackend(self.root) if load_config(self.root).tiktok_backend == "api" else TiktokUploaderLib()
+        )
         self.fetcher = fetcher or news_scraper.default_fetcher()
         self.now = now
 

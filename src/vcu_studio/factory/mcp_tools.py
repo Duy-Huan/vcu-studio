@@ -25,7 +25,7 @@ INSTRUCTIONS = (
     "lock characters or edit stories. Tell the owner about anything strange you cannot fix with these tools."
 )
 FRAME_LIMIT = 6
-FACTORY_TOOLS = 24
+FACTORY_TOOLS = 25
 
 
 def _j(data: Any) -> str:
@@ -183,9 +183,17 @@ def register_factory_tools(mcp: FastMCP, svc: FactoryService) -> None:
         return _j({"ok": True, "released": svc.release(_who(ctx), episode)})
 
     @mcp.tool()
-    def factory_retake(ctx: Context[Any, Any, Any], episode: int, line: int, part: str = "line") -> str:
-        """Draw one shot again: `line` is the line number from factory_story, `part` is 'line' or 'beat'. At most 3 retakes per shot."""
-        return _safe(lambda: {"retake": svc.retake(_who(ctx), episode, line, part)})
+    def factory_retake(
+        ctx: Context[Any, Any, Any], episode: int, line: int, part: str = "line", staging: str = ""
+    ) -> str:
+        """Draw one shot again: `line` is the line number from factory_story, `part` is 'line' or 'beat'. At most 3 retakes per shot.
+        `staging` (optional, English) replaces how the shot is staged, to correct what was wrong in the picture (e.g. 'only the cat, standing at the counter')."""
+        return _safe(lambda: {"retake": svc.retake(_who(ctx), episode, line, part, staging or None)})
+
+    @mcp.tool()
+    def factory_set_action(ctx: Context[Any, Any, Any], episode: int, line: int, action: str) -> str:
+        """Change what the speaker of `line` does (one short English sentence that matches the dialogue) in the built script, before it is drawn. The dialogue itself is never changed here."""
+        return _safe(lambda: {"set_action": svc.set_action(_who(ctx), episode, line, action)})
 
     @mcp.tool()
     def factory_set(ctx: Context[Any, Any, Any], key: str, value: str) -> str:

@@ -1,3 +1,4 @@
+import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
@@ -8,6 +9,7 @@ import pytest
 from vcu_studio.config import StudioConfig
 from vcu_studio.core.runner import CommandError
 from vcu_studio.engines.tiktok_uploader import (
+    TiktokApiBackend,
     TiktokUploaderLib,
     UploadError,
     UploadJob,
@@ -200,3 +202,106 @@ def test_lib_backend_filters_kwargs(tmp_path: Path) -> None:
                 video=tmp_path, description="", cookies=tmp_path, visibility="private", schedule=None, ai_generated=True
             )
         )
+
+
+class Http:
+    def __init__(self, init: dict[str, Any] | None = None) -> None:
+        self.calls: list[tuple[str, str, dict[str, str], bytes | None]] = []
+        self.init = init or {"data": {"upload_url": "https://up.example/x"}, "error": {"code": "ok"}}
+
+    def __call__(self, url: str, method: str, headers: dict[str, str], body: bytes | None) -> dict[str, Any]:
+        self.calls.append((url, method, headers, body))
+        return self.init if url.endswith("/video/init/") else {}
+
+
+def api_job(video: Path, visibility: str = "private") -> UploadJob:
+    return UploadJob(
+        video=video,
+        description="Giá vàng #AIgenerated",
+        cookies=Path("-"),
+        visibility=visibility,
+        schedule=None,
+        ai_generated=True,
+    )
+
+
+def test_api_backend_posts_privately_with_the_ai_label_and_uploads_the_file(root: Path, video: Path) -> None:
+    (root / "data").mkdir(exist_ok=True)
+    (root / "data" / "tiktok_api.json").write_text('{"access_token": "tok"}')
+    http = Http()
+    TiktokApiBackend(root, http).upload(api_job(video))
+    init, put = http.calls
+    sent = json.loads(init[3] or b"")
+    assert init[2]["Authorization"] == "Bearer tok" and sent["post_info"]["privacy_level"] == "SELF_ONLY"
+    assert sent["post_info"]["is_aigc"] is True and sent["source_info"]["video_size"] == video.stat().st_size
+    assert put[0] == "https://up.example/x" and put[1] == "PUT" and put[3] == video.read_bytes()
+    assert put[2]["Content-Range"] == f"bytes 0-{video.stat().st_size - 1}/{video.stat().st_size}"
+    TiktokApiBackend(root, http).upload(api_job(video, "public"))
+    assert json.loads(http.calls[2][3] or b"")["post_info"]["privacy_level"] == "PUBLIC_TO_EVERYONE"
+
+
+def test_api_backend_sends_a_big_file_in_chunks(root: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from vcu_studio.engines import tiktok_uploader
+
+    monkeypatch.setattr(tiktok_uploader, "CHUNK", 4)
+    (root / "data").mkdir(exist_ok=True)
+    (root / "data" / "tiktok_api.json").write_text('{"access_token": "tok"}')
+    big = tmp_path / "big.mp4"
+    big.write_bytes(b"0123456789")  # 10 bytes in chunks of 4: 4 + 6 (the last takes the remainder)
+    http = Http()
+    TiktokApiBackend(root, http).upload(api_job(big))
+    puts = [c for c in http.calls if c[1] == "PUT"]
+    assert [p[3] for p in puts] == [b"0123", b"456789"] and puts[1][2]["Content-Range"] == "bytes 4-9/10"
+
+
+def test_api_backend_reports_a_missing_token_and_a_refusal(root: Path, video: Path) -> None:
+    with pytest.raises(UploadError, match="token missing"):
+        TiktokApiBackend(root, Http()).upload(api_job(video))
+    (root / "data").mkdir(exist_ok=True)
+    (root / "data" / "tiktok_api.json").write_text("{}")
+    with pytest.raises(UploadError, match="no access_token"):
+        TiktokApiBackend(root, Http()).upload(api_job(video))
+    (root / "data" / "tiktok_api.json").write_text('{"access_token": "tok"}')
+    refused = Http({"error": {"code": "spam_risk", "message": "not allowed"}})
+    with pytest.raises(UploadError, match="not allowed"):
+        TiktokApiBackend(root, refused).upload(api_job(video))
+
+
+def test_the_api_backend_needs_no_cookie_file(root: Path, video: Path) -> None:
+    (root / "data").mkdir(exist_ok=True)
+    (root / "data" / "tiktok_api.json").write_text('{"access_token": "tok"}')
+    res = go(root, req(video), TiktokApiBackend(root, Http()))  # no data/tiktok_cookies.txt: the API uses its token
+    assert res.ok and res.message == "uploaded"
+
+
+def test_http_json_talks_to_a_real_server_and_reads_an_empty_reply() -> None:
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    from vcu_studio.engines.tiktok_uploader import http_json
+
+    class Handler(BaseHTTPRequestHandler):
+        def _reply(self, body: bytes) -> None:
+            self.rfile.read(int(self.headers.get("Content-Length", 0)))
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_POST(self) -> None:  # noqa: N802
+            self._reply(b'{"data": {"upload_url": "u"}}')
+
+        def do_PUT(self) -> None:  # noqa: N802
+            self._reply(b"")
+
+        def log_message(self, *args: object) -> None:
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=lambda: [server.handle_request() for _ in range(2)])
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    assert http_json(base, "POST", {"X": "1"}, b"{}") == {"data": {"upload_url": "u"}}
+    assert http_json(base, "PUT", {}, b"x") == {}
+    thread.join(5)
+    server.server_close()

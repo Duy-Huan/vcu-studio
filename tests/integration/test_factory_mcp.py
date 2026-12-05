@@ -128,7 +128,8 @@ def test_an_ai_can_run_the_factory_but_not_upload_or_lock(app: Any, root: Path) 
             ("cancel", {"episode": 14}),
             ("colab_stop", {}),
             ("set", {"key": "colab_min_balance", "value": "60"}),
-            ("retake", {"episode": 13, "line": 0}),
+            ("retake", {"episode": 13, "line": 0, "staging": "only the cat"}),
+            ("set_action", {"episode": 13, "line": 0, "action": "waves"}),
             ("episode", {"episode": 13}),
             ("qc", {"episode": 13}),
             ("events", {}),
@@ -151,7 +152,7 @@ def test_an_ai_can_run_the_factory_but_not_upload_or_lock(app: Any, root: Path) 
         return out
 
     got = _call(app, token, work)
-    assert len(got["tools"]) == 24 and not [t for t in got["tools"] if any(word in t for word in FORBIDDEN)]
+    assert len(got["tools"]) == 25 and not [t for t in got["tools"] if any(word in t for word in FORBIDDEN)]
     assert got["status"]["committed"] == 12 and got["status"]["settings"]["colab_gpu"] == "A100"
     assert got["produce"]["order"]["episodes"] == [13, 14] and got["produce"]["order"]["by"].startswith("mcp")
     assert got["too_many"]["ok"] is False
@@ -160,6 +161,7 @@ def test_an_ai_can_run_the_factory_but_not_upload_or_lock(app: Any, root: Path) 
     assert [c.type for c in got["board"].content] == ["text", "image"]
     assert [c.type for c in got["frames"].content] == ["text", "image"]
     assert got["retake"]["ok"] is False and "no script" in got["retake"]["error"]
+    assert got["set_action"]["ok"] is False and "no script" in got["set_action"]["error"]
     assert got["set"]["set"] == {"colab_min_balance": 60.0} and got["bad_set"]["ok"] is False
     assert (
         got["release"]["released"] is True and got["colab_stop"]["stopped"] is True and got["pause"]["paused"] is True

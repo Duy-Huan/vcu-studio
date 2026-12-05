@@ -222,3 +222,11 @@ def test_review_and_actions(svc: StudioService, sample_script: dict[str, Any]) -
     acts = svc.shot_actions(json.dumps(sample_script))
     assert acts["ok"] and acts["actions"][0]["camera"] == "wide"
     assert not svc.review_script("{not json")["ok"]
+
+
+def test_the_tiktok_backend_follows_the_config(root: Path) -> None:
+    from vcu_studio.engines.tiktok_uploader import TiktokApiBackend, TiktokUploaderLib
+
+    assert isinstance(StudioService(root).uploader, TiktokUploaderLib)
+    (root / "config.yaml").write_text("tiktok_backend: api\n", encoding="utf-8")
+    assert isinstance(StudioService(root).uploader, TiktokApiBackend)

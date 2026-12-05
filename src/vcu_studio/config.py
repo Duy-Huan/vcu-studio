@@ -42,6 +42,9 @@ class StudioConfig(BaseModel):
     comfyui_t5: str = "t5xxl_fp8_e4m3fn.safetensors"
     comfyui_vae: str = "ae.safetensors"
     tiktok_visibility: Literal["private", "public"] = "private"
+    tiktok_backend: Literal["cookies", "api"] = (
+        "cookies"  # api = the official Content Posting API (data/tiktok_api.json holds the access token)
+    )
     web_port: int = 8765
     # Phase finales (every 12th episode) must cast every character of the bible. The bible grew to 40 characters and the stories
     # scripts of episodes 12 and 24 use four, so the production line turns this check off (config.yaml); authoring keeps it.
