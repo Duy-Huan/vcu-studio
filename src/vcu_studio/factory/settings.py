@@ -15,7 +15,19 @@ from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.factory.config import FactoryConfig
 
 SETTINGS_FILE = "factory_settings.json"
-EDITABLE = ("last_episode", "local", "colab", "colab_gpu", "review_boards", "board_ahead", "colab_min_balance")
+EDITABLE = (
+    "last_episode",
+    "local",
+    "colab",
+    "colab_gpu",
+    "review_boards",
+    "board_ahead",
+    "colab_min_balance",
+    "tiktok_auto",
+    "tiktok_public",
+    "tiktok_from",
+    "tiktok_daily_max",
+)
 GPUS = ("T4", "L4", "G4", "A100", "H100")
 
 

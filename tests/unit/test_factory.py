@@ -697,3 +697,64 @@ def test_a_finished_season_without_posters_raises_one_alert(root: Path) -> None:
     assert len(recent(root, 99)) == count
     (root / "data" / "universe_state.json").write_text(json.dumps({"episode_count": 0}))
     factory.tick()
+
+
+# ---------------------------------------------------------------- TikTok posting
+def _post_ready(root: Path, **cfg: object) -> tuple[Factory, FakeRunner]:
+    factory, _, runner = _factory(root, local=False, colab=False, tiktok_auto=True, **cfg)
+    state = root / "data" / "universe_state.json"
+    state.write_text(json.dumps({"episode_count": 13}))
+    for n in (12, 13):
+        _touch(ep.final_video(root, n), age=500)
+        _touch(ep.episode_dir(root, n) / "script.json", json.dumps({"title": f"t{n}", "caption": f"cap{n}"}))
+    return factory, runner
+
+
+def test_committed_episodes_are_posted_in_story_order_privately(root: Path) -> None:
+    factory, runner = _post_ready(root, tiktok_from=12, tiktok_daily_max=5)
+    factory.post_pending()
+    uploads = [c for c in runner.calls if c[:3] == ["vcu", "tiktok", "upload"]]
+    assert [c[c.index("--caption") + 1] for c in uploads] == ["cap12", "cap13"]
+    assert all("--public" not in c for c in uploads)  # never public by itself
+    assert any("posted ep12" in e for e in factory.events)
+    runner.calls.clear()
+    factory.post_pending()
+    assert runner.calls == []  # nothing is posted twice
+
+
+def test_public_posting_only_when_switched_on(root: Path) -> None:
+    factory, runner = _post_ready(root, tiktok_from=12, tiktok_public=True)
+    factory.post_pending()
+    uploads = [c for c in runner.calls if c[:3] == ["vcu", "tiktok", "upload"]]
+    assert uploads and all("--public" in c for c in uploads)
+    assert any("(public)" in e for e in factory.events)
+
+
+def test_posting_is_off_by_default_and_respects_the_daily_limit(root: Path) -> None:
+    factory, _, runner = _factory(root, local=False, colab=False)
+    factory.post_pending()
+    assert runner.calls == []
+    factory, runner = _post_ready(root, tiktok_from=12, tiktok_daily_max=1)
+    factory.post_pending()
+    assert len([c for c in runner.calls if c[:3] == ["vcu", "tiktok", "upload"]]) == 1
+
+
+def test_a_failed_post_is_alerted_and_retried_later(root: Path) -> None:
+    factory, runner = _post_ready(root, tiktok_from=12, tiktok_daily_max=5)
+    runner.fail = {"vcu tiktok"}
+    factory.post_pending()
+    assert any("post ep12 failed" in e for e in factory.events)
+    runner.calls.clear()
+    factory.post_pending()
+    assert runner.calls == []  # waits before trying again
+    runner.fail = set()
+    factory.clock["t"] += 4000  # type: ignore[attr-defined]
+    factory.post_pending()
+    assert [c[:3] for c in runner.calls] == [["vcu", "tiktok", "upload"]] * 2
+
+
+def test_an_episode_without_a_video_is_not_posted(root: Path) -> None:
+    factory, runner = _post_ready(root, tiktok_from=12, tiktok_daily_max=5)
+    ep.final_video(root, 12).unlink()
+    factory.post_pending()
+    assert [c[c.index("--caption") + 1] for c in runner.calls if c[:3] == ["vcu", "tiktok", "upload"]] == ["cap13"]

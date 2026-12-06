@@ -1,5 +1,6 @@
 # Changelog
 ## [Chưa phát hành]
+- **Tự đăng TikTok:** nhà máy đăng tập đã chốt theo thứ tự (`tiktok_auto`, từ `tiktok_from`, tối đa `tiktok_daily_max` mỗi 24 giờ), caption/hashtag lấy từ kịch bản (không có thì dùng tiêu đề + hashtag kênh), luôn bật nhãn AI; chỉ đăng công khai khi `tiktok_public` bật rõ ràng; đăng lỗi thì cảnh báo và thử lại sau 1 giờ. Mặc định tắt.
 
 ## [1.12.1] - 2026-12-05
 - **TikTok API chính thức:** `tiktok_backend: api` trong `config.yaml` dùng Content Posting API (`data/tiktok_api.json` chứa `access_token`; ứng dụng chưa được TikTok duyệt chỉ đăng riêng tư). Vẫn mặc định riêng tư, nhãn AI, cổng > 61s, `--dry-run`; backend cookie không đổi.
