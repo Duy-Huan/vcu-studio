@@ -713,6 +713,7 @@ def _post_ready(root: Path, **cfg: object) -> tuple[Factory, FakeRunner]:
 def test_committed_episodes_are_posted_in_story_order_privately(root: Path) -> None:
     factory, runner = _post_ready(root, tiktok_from=12, tiktok_daily_max=5)
     factory.post_pending()
+    factory.post_pending()  # one episode per tick
     uploads = [c for c in runner.calls if c[:3] == ["vcu", "tiktok", "upload"]]
     assert [c[c.index("--caption") + 1] for c in uploads] == ["cap12", "cap13"]
     assert all("--public" not in c for c in uploads)  # never public by itself
@@ -736,6 +737,7 @@ def test_posting_is_off_by_default_and_respects_the_daily_limit(root: Path) -> N
     assert runner.calls == []
     factory, runner = _post_ready(root, tiktok_from=12, tiktok_daily_max=1)
     factory.post_pending()
+    factory.post_pending()
     assert len([c for c in runner.calls if c[:3] == ["vcu", "tiktok", "upload"]]) == 1
 
 
@@ -749,6 +751,7 @@ def test_a_failed_post_is_alerted_and_retried_later(root: Path) -> None:
     assert runner.calls == []  # waits before trying again
     runner.fail = set()
     factory.clock["t"] += 4000  # type: ignore[attr-defined]
+    factory.post_pending()
     factory.post_pending()
     assert [c[:3] for c in runner.calls] == [["vcu", "tiktok", "upload"]] * 2
 

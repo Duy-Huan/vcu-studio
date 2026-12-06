@@ -545,6 +545,7 @@ class Factory:
                 return
             publish.record(self.root, episode, self.now())
             self.say(f"posted ep{episode} to TikTok ({'public' if cfg.tiktok_public else 'private'})")
+            return  # one post per tick: an upload takes about half a minute and must not stall the lanes
 
     def check_posters(self) -> None:
         """A finished season wants its intro posters (`vcu poster`, GPU): tell a person once, and what is missing."""
