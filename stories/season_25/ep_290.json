@@ -7,662 +7,235 @@
     "tien_si_bach_tuoc",
     "ba_tam",
     "cau_vang",
-    "be_bi",
-    "sao_may_40"
+    "be_bi"
   ],
   "hook": [
     {
-      "character_id": "tien_si_bach_tuoc",
-      "text": "Tôi cần một sổ cái giao dịch minh bạch. Không thể có hệ thống nào đáng tin nếu dữ liệu không chuẩn hóa.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "character_id": "ba_tam",
+      "text": "Siêu máy tính mà sợ sổ nợ?",
+      "pause_after_sec": 0.8,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "nhiều tay thao tác đồng thời trên bảng điều khiển, mắt dõi theo cảnh báo",
+      "action": "slams a grease-stained red notebook onto the glowing quantum console",
       "beat": null,
-      "reactions": {
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "be_bi": "nghiêng đầu, vẻ ngây thơ nhưng câu hỏi rất thẳng. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "trung_tam_du_lieu_ngam",
-        "location_name": "Trung Tâm Dữ Liệu Ngầm (Server Room)",
-        "scene_master": "assets/scenes/trung_tam_du_lieu_ngam.png",
-        "angle_asset": "assets/scenes/trung_tam_du_lieu_ngam/side_left.png",
-        "background": "Phòng máy chủ tương lai sáng ánh đèn xanh lam, siêu máy tính chạy rì rầm và bản đồ hologram 3D toàn bộ siêu đô thị.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tien_si_bach_tuoc",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhiều tay thao tác đồng thời trên bảng điều khiển, mắt dõi theo cảnh báo"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, vẻ ngây thơ nhưng câu hỏi rất thẳng. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhiều tay thao tác đồng thời trên bảng điều khiển, mắt dõi theo cảnh báo. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "banter": [
     {
-      "character_id": "ba_tam",
-      "text": "Đây. Sổ nợ của tui. Ghi ai uống, ai trả hộ, ai quét cổng trừ nợ, có ngày có tháng.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "character_id": "tien_si_bach_tuoc",
+      "text": "Bỏ ra! Dữ liệu phải chuẩn hóa!",
+      "pause_after_sec": 0.7,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "đưa tay ra hiệu dừng lại",
+      "action": "flails eight tentacles to shield the holographic keyboard",
       "beat": null,
-      "reactions": {
-        "tien_si_bach_tuoc": "nghiêng đầu quan sát các chỉ số rồi mới kết luận. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế.",
-        "cau_vang": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế.",
-        "be_bi": "ngước mắt nhìn người lớn, chờ câu trả lời thật. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-      },
-      "angle": "side_right",
-      "shot": {
-        "location_id": "trung_tam_du_lieu_ngam",
-        "location_name": "Trung Tâm Dữ Liệu Ngầm (Server Room)",
-        "scene_master": "assets/scenes/trung_tam_du_lieu_ngam.png",
-        "angle_asset": "assets/scenes/trung_tam_du_lieu_ngam/side_right.png",
-        "background": "Phòng máy chủ tương lai sáng ánh đèn xanh lam, siêu máy tính chạy rì rầm và bản đồ hologram 3D toàn bộ siêu đô thị.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_right",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu dừng lại"
-          },
-          {
-            "character_id": "tien_si_bach_tuoc",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu quan sát các chỉ số rồi mới kết luận. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngước mắt nhìn người lớn, chờ câu trả lời thật. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu dừng lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "cau_vang",
-      "text": "Bà đưa nguyên cuốn đó xuống đây? Có trang ghi tui nợ từ mùa một đó!",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "text": "Chết cha! Trang nợ mùa một kìa!",
+      "pause_after_sec": 0.7,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới",
+      "action": "lunges to cover the giant projector screen with both paws",
       "beat": null,
-      "reactions": {
-        "tien_si_bach_tuoc": "nghiêng đầu quan sát các chỉ số rồi mới kết luận. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế.",
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế.",
-        "be_bi": "ngước mắt nhìn người lớn, chờ câu trả lời thật. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "trung_tam_du_lieu_ngam",
-        "location_name": "Trung Tâm Dữ Liệu Ngầm (Server Room)",
-        "scene_master": "assets/scenes/trung_tam_du_lieu_ngam.png",
-        "angle_asset": "assets/scenes/trung_tam_du_lieu_ngam/side_left.png",
-        "background": "Phòng máy chủ tương lai sáng ánh đèn xanh lam, siêu máy tính chạy rì rầm và bản đồ hologram 3D toàn bộ siêu đô thị.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới"
-          },
-          {
-            "character_id": "tien_si_bach_tuoc",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu quan sát các chỉ số rồi mới kết luận. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngước mắt nhìn người lớn, chờ câu trả lời thật. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "be_bi",
-      "text": "Chính vì nó có lịch sử và người xác nhận nên mới đáng đối chiếu.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "text": "Ủa chú Vàng nợ từ năm mô?",
+      "pause_after_sec": 0.7,
+      "emotion": "wry",
       "vocal_fx": null,
-      "action": "ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò",
+      "action": "zooms a smartphone camera straight onto the projected notebook page",
       "beat": null,
-      "reactions": {
-        "tien_si_bach_tuoc": "giơ một xúc tu ra hiệu tạm dừng khi phát hiện bất thường. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_right",
-      "shot": {
-        "location_id": "trung_tam_du_lieu_ngam",
-        "location_name": "Trung Tâm Dữ Liệu Ngầm (Server Room)",
-        "scene_master": "assets/scenes/trung_tam_du_lieu_ngam.png",
-        "angle_asset": "assets/scenes/trung_tam_du_lieu_ngam/side_right.png",
-        "background": "Phòng máy chủ tương lai sáng ánh đèn xanh lam, siêu máy tính chạy rì rầm và bản đồ hologram 3D toàn bộ siêu đô thị.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_right",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò"
-          },
-          {
-            "character_id": "tien_si_bach_tuoc",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giơ một xúc tu ra hiệu tạm dừng khi phát hiện bất thường. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Quét đi! Tui ghi đủ ngày tháng.",
+      "pause_after_sec": 0.8,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "flips open a dog-eared page smeared with fish sauce stains",
+      "beat": null,
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "tien_si_bach_tuoc",
-      "text": "Dữ liệu này không theo cấu trúc. Một khoản nợ được trừ bằng công quét cổng, rồi lại có người ứng tiền cho người khác.",
-      "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "text": "Quét liền! AI phân tích một giây.",
+      "pause_after_sec": 0.7,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "nhiều tay thao tác đồng thời trên bảng điều khiển, mắt dõi theo cảnh báo",
+      "action": "taps a glowing blue glass panel with two tentacles",
       "beat": null,
-      "reactions": {
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế.",
-        "be_bi": "nghiêng đầu, vẻ ngây thơ nhưng câu hỏi rất thẳng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-      },
-      "shot": {
-        "location_id": "trung_tam_du_lieu_ngam",
-        "location_name": "Trung Tâm Dữ Liệu Ngầm (Server Room)",
-        "scene_master": "assets/scenes/trung_tam_du_lieu_ngam.png",
-        "angle_asset": "assets/scenes/trung_tam_du_lieu_ngam/medium.png",
-        "background": "Phòng máy chủ tương lai sáng ánh đèn xanh lam, siêu máy tính chạy rì rầm và bản đồ hologram 3D toàn bộ siêu đô thị.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tien_si_bach_tuoc",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhiều tay thao tác đồng thời trên bảng điều khiển, mắt dõi theo cảnh báo"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, vẻ ngây thơ nhưng câu hỏi rất thẳng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhiều tay thao tác đồng thời trên bảng điều khiển, mắt dõi theo cảnh báo. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
-      "character_id": "ba_tam",
-      "text": "Đời sống đâu phải bảng tính của ông. Có người chưa trả vì thất nghiệp, có người trả giùm vì thương. Tui ghi rõ hết.",
-      "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "character_id": "tien_si_bach_tuoc",
+      "text": "Lỗi rồi! Răng trừ nợ bằng quét cổng?",
+      "pause_after_sec": 0.8,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "đưa tay ra hiệu dừng lại",
-      "beat": null,
-      "reactions": {
-        "tien_si_bach_tuoc": "nghiêng đầu quan sát các chỉ số rồi mới kết luận. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_bi": "ngước mắt nhìn người lớn, chờ câu trả lời thật. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
+      "action": "stares at red error popups flashing across four pairs of glasses",
+      "beat": {
+        "description": "The massive server tower hisses white steam as giant holographic equations tangle with hand-drawn broom and iced tea icons, spinning wildly until a cooling fan pops off",
+        "seconds": 3.8,
+        "angle": "wide_dolly"
       },
-      "shot": {
-        "location_id": "trung_tam_du_lieu_ngam",
-        "location_name": "Trung Tâm Dữ Liệu Ngầm (Server Room)",
-        "scene_master": "assets/scenes/trung_tam_du_lieu_ngam.png",
-        "angle_asset": "assets/scenes/trung_tam_du_lieu_ngam/medium.png",
-        "background": "Phòng máy chủ tương lai sáng ánh đèn xanh lam, siêu máy tính chạy rì rầm và bản đồ hologram 3D toàn bộ siêu đô thị.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu dừng lại"
-          },
-          {
-            "character_id": "tien_si_bach_tuoc",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu quan sát các chỉ số rồi mới kết luận. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gãi đầu, vẻ hí hửng chuyển thành ngơ ngác. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngước mắt nhìn người lớn, chờ câu trả lời thật. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu dừng lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "cau_vang",
-      "text": "Trang ni ghi: Vàng nợ mười lăm nghìn, trừ năm nghìn công quét cổng. Bà tính công tui rẻ quá!",
-      "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "text": "Năm nghìn công quét, bà tính rẻ rứa!",
+      "pause_after_sec": 0.8,
+      "emotion": "angry",
       "vocal_fx": null,
-      "action": "nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới",
+      "action": "waves a tiny broom receipt while hopping on a server cable",
       "beat": null,
-      "reactions": {
-        "tien_si_bach_tuoc": "nghiêng đầu quan sát các chỉ số rồi mới kết luận. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế.",
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế.",
-        "be_bi": "ngước mắt nhìn người lớn, chờ câu trả lời thật. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-      },
-      "shot": {
-        "location_id": "trung_tam_du_lieu_ngam",
-        "location_name": "Trung Tâm Dữ Liệu Ngầm (Server Room)",
-        "scene_master": "assets/scenes/trung_tam_du_lieu_ngam.png",
-        "angle_asset": "assets/scenes/trung_tam_du_lieu_ngam/medium.png",
-        "background": "Phòng máy chủ tương lai sáng ánh đèn xanh lam, siêu máy tính chạy rì rầm và bản đồ hologram 3D toàn bộ siêu đô thị.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới"
-          },
-          {
-            "character_id": "tien_si_bach_tuoc",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu quan sát các chỉ số rồi mới kết luận. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngước mắt nhìn người lớn, chờ câu trả lời thật. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu, nhướng mày như vừa nghĩ ra trò mới. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Quét sạch mô mà đòi mười nghìn?",
+      "pause_after_sec": 0.7,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "taps a chewed ballpoint pen sharply on the ledger margin",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "tien_si_bach_tuoc",
+      "text": "Chưa hết! Ai trả hộ tiền mì ni?",
+      "pause_after_sec": 0.8,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "tangles four tentacles in red fiber-optic cables while sweating",
+      "beat": null,
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "be_bi",
-      "text": "Sổ có dấu vết, bối cảnh và trách nhiệm. Không thể chỉ nhìn con số cuối.",
-      "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "text": "Mất việc thì hàng xóm ứng, AI hiểu chi!",
+      "pause_after_sec": 0.7,
+      "emotion": "wry",
       "vocal_fx": null,
-      "action": "ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò",
+      "action": "points a thumb at the smoking server rack",
       "beat": null,
-      "reactions": {
-        "tien_si_bach_tuoc": "giơ một xúc tu ra hiệu tạm dừng khi phát hiện bất thường. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-      },
-      "shot": {
-        "location_id": "trung_tam_du_lieu_ngam",
-        "location_name": "Trung Tâm Dữ Liệu Ngầm (Server Room)",
-        "scene_master": "assets/scenes/trung_tam_du_lieu_ngam.png",
-        "angle_asset": "assets/scenes/trung_tam_du_lieu_ngam/medium.png",
-        "background": "Phòng máy chủ tương lai sáng ánh đèn xanh lam, siêu máy tính chạy rì rầm và bản đồ hologram 3D toàn bộ siêu đô thị.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò"
-          },
-          {
-            "character_id": "tien_si_bach_tuoc",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giơ một xúc tu ra hiệu tạm dừng khi phát hiện bất thường. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "tien_si_bach_tuoc",
+      "text": "Biến 'tình làng' không có trong code!",
+      "pause_after_sec": 0.8,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "hammers an emergency reset button as sparks fly from the console",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Sập nguồn rồi! Xóa nợ cho tui nghen!",
+      "pause_after_sec": 0.8,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "dances near the flickering server rack with arms raised",
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "tien_si_bach_tuoc",
-      "text": "Phát hiện dữ liệu tình người phi tuyến tính. Hệ thống không thể xác định quan hệ nghĩa vụ bằng số tiền đơn thuần.",
-      "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "text": "Tê kìa! Lệnh khóa tự hủy hết!",
+      "pause_after_sec": 0.8,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "nhiều tay thao tác đồng thời trên bảng điều khiển, mắt dõi theo cảnh báo",
+      "action": "points at green unlock bars flooding the main data center wall",
       "beat": null,
-      "reactions": {
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cau_vang": "rụt cổ, mắt đảo nhanh theo câu chuyện. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế.",
-        "be_bi": "nghiêng đầu, vẻ ngây thơ nhưng câu hỏi rất thẳng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-      },
-      "shot": {
-        "location_id": "trung_tam_du_lieu_ngam",
-        "location_name": "Trung Tâm Dữ Liệu Ngầm (Server Room)",
-        "scene_master": "assets/scenes/trung_tam_du_lieu_ngam.png",
-        "angle_asset": "assets/scenes/trung_tam_du_lieu_ngam/medium.png",
-        "background": "Phòng máy chủ tương lai sáng ánh đèn xanh lam, siêu máy tính chạy rì rầm và bản đồ hologram 3D toàn bộ siêu đô thị.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tien_si_bach_tuoc",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhiều tay thao tác đồng thời trên bảng điều khiển, mắt dõi theo cảnh báo"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "rụt cổ, mắt đảo nhanh theo câu chuyện. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, vẻ ngây thơ nhưng câu hỏi rất thẳng. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí thực tế."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhiều tay thao tác đồng thời trên bảng điều khiển, mắt dõi theo cảnh báo. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
-      "character_id": "sao_may_40",
-      "text": "Lệnh khóa bị hủy. Các dịch vụ đang được khôi phục an toàn.",
-      "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "character_id": "be_bi",
+      "text": "Siêu máy tính thua cuốn sổ năm nghìn.",
+      "pause_after_sec": 0.8,
+      "emotion": "laughing",
       "vocal_fx": null,
-      "action": "xoay nhẹ cụm cảm biến về phía người dùng",
+      "action": "holds up a tablet showing the AI crash report next to the notebook",
       "beat": null,
-      "reactions": {
-        "tien_si_bach_tuoc": "giơ một xúc tu ra hiệu tạm dừng khi phát hiện bất thường. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_bi": "chớp mắt ngạc nhiên trước lời giải thích. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "trung_tam_du_lieu_ngam",
-        "location_name": "Trung Tâm Dữ Liệu Ngầm (Server Room)",
-        "scene_master": "assets/scenes/trung_tam_du_lieu_ngam.png",
-        "angle_asset": "assets/scenes/trung_tam_du_lieu_ngam/medium.png",
-        "background": "Phòng máy chủ tương lai sáng ánh đèn xanh lam, siêu máy tính chạy rì rầm và bản đồ hologram 3D toàn bộ siêu đô thị.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "sao_may_40",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "xoay nhẹ cụm cảm biến về phía người dùng"
-          },
-          {
-            "character_id": "tien_si_bach_tuoc",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giơ một xúc tu ra hiệu tạm dừng khi phát hiện bất thường. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chớp mắt ngạc nhiên trước lời giải thích. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: xoay nhẹ cụm cảm biến về phía người dùng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "ba_tam",
-      "text": "Máy giỏi thì học thêm cách ghi nợ. Đừng học cách làm người ta mất đường sống.",
-      "pause_after_sec": 0.35,
-      "emotion": "expressive",
+      "text": "Sập máy chứ sổ tui còn nguyên.",
+      "pause_after_sec": 0.8,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "khoanh tay, giữ vẻ cứng rắn",
-      "beat": null,
-      "reactions": {
-        "tien_si_bach_tuoc": "nheo mắt tập trung, nhiều tay thao tác nhịp nhàng trên bảng điều khiển. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cau_vang": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "be_bi": "chớp mắt ngạc nhiên trước lời giải thích. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
+      "action": "snaps the rubber band tightly around the battered debt ledger",
+      "beat": {
+        "description": "A red notification banner flashes SYSTEM OVERRIDE: DEBT LEDGER ACCEPTED while the server room lights dim to a single flickering bulb above the battered paper notebook",
+        "seconds": 3.6,
+        "angle": "close_detail"
       },
-      "shot": {
-        "location_id": "trung_tam_du_lieu_ngam",
-        "location_name": "Trung Tâm Dữ Liệu Ngầm (Server Room)",
-        "scene_master": "assets/scenes/trung_tam_du_lieu_ngam.png",
-        "angle_asset": "assets/scenes/trung_tam_du_lieu_ngam/medium.png",
-        "background": "Phòng máy chủ tương lai sáng ánh đèn xanh lam, siêu máy tính chạy rì rầm và bản đồ hologram 3D toàn bộ siêu đô thị.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "khoanh tay, giữ vẻ cứng rắn"
-          },
-          {
-            "character_id": "tien_si_bach_tuoc",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt tập trung, nhiều tay thao tác nhịp nhàng trên bảng điều khiển. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chồm tới hóng chuyện, hai tai dựng lên. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chớp mắt ngạc nhiên trước lời giải thích. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: khoanh tay, giữ vẻ cứng rắn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vang",
+      "text": "Ủa alo? Vậy nợ tui vẫn tính hỉ?",
+      "pause_after_sec": 0.8,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": "drops to his knees staring at his name highlighted in bright red",
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "tien_si_bach_tuoc",
-      "text": "Siêu máy tính chạy vù vù,\nGặp trang sổ nợ ngẩn ngơ dừng liền.\nTình người đâu tính bằng tiền,\nVượt qua thuật toán, mở miền tự do!",
-      "pause_after_sec": 0.6,
-      "emotion": "warm_wry",
+      "text": "Tui tải bản scan về học tiếp.",
+      "pause_after_sec": 0.8,
+      "emotion": "thinking",
       "vocal_fx": null,
-      "action": "delivers the episode's closing verse at the tea stall; the group listens, then reacts with a small shared laugh",
+      "action": "carefully photographs the fish-sauce-stained page with a high-tech scanner",
       "beat": null,
-      "reactions": {
-        "ba_tam": "listens, then gives a small in-character reaction to the closing verse",
-        "cau_vang": "listens, then gives a small in-character reaction to the closing verse",
-        "be_bi": "listens, then gives a small in-character reaction to the closing verse"
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Chụp một trang, trả năm nghìn nghen!",
+      "pause_after_sec": 0.9,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "slaps a laminated QR code stand right over the scanner lens",
+      "beat": {
+        "description": "The smart speaker chimes a loud ting-ting payment sound while four pairs of glasses fog up completely in shock",
+        "seconds": 3.6,
+        "angle": "reverse"
       },
-      "shot": {
-        "location_id": "trung_tam_du_lieu_ngam",
-        "location_name": "Trung Tâm Dữ Liệu Ngầm (Server Room)",
-        "scene_master": "assets/scenes/trung_tam_du_lieu_ngam.png",
-        "angle_asset": "assets/scenes/trung_tam_du_lieu_ngam/medium.png",
-        "background": "Phòng máy chủ tương lai sáng ánh đèn xanh lam, siêu máy tính chạy rì rầm và bản đồ hologram 3D toàn bộ siêu đô thị.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tien_si_bach_tuoc",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "delivers the episode's closing verse at the tea stall; the group listens, then reacts with a small shared laugh"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "listens, then gives a small in-character reaction to the closing verse"
-          },
-          {
-            "character_id": "cau_vang",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "listens, then gives a small in-character reaction to the closing verse"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "listens, then gives a small in-character reaction to the closing verse"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: delivers the episode's closing verse at the tea stall; the group listens, then reacts with a small shared laugh. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

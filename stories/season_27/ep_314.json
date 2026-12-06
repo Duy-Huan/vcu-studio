@@ -12,194 +12,149 @@
   "hook": [
     {
       "character_id": "cau_hai",
-      "text": "Cổ đông kia đòi rút vốn. Mời vô phòng phán xử!",
-      "pause_after_sec": 0.25,
+      "text": "Rút vốn? Khóa cửa, nghe đạo lý!",
+      "pause_after_sec": 1.0,
       "emotion": "angry",
       "vocal_fx": null,
-      "action": "ưỡn ngực, nhấc cằm đầy thách thức",
+      "action": "slams the heavy wooden door shut and clicks the brass lock",
       "beat": null,
-      "reactions": {
-        "ong_quan": "nhìn lần lượt từng người rồi mới lên tiếng. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành.",
-        "lao_luong": "gật nhẹ, rồi nhìn thẳng người đang phát biểu. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành.",
-        "anh_ba_shiper": "đổi chân trụ, nhìn người nói với vẻ chân thành. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "biet_phu_hong_lu",
-        "location_name": "Biệt Phủ Hồng Lư (Phòng Phán Xử)",
-        "scene_master": "assets/scenes/biet_phu_hong_lu.png",
-        "angle_asset": "assets/scenes/biet_phu_hong_lu/side_left.png",
-        "background": "Nội thất biệt phủ Hồng Lư kết hợp gỗ lim cổ điển và kiến trúc hiện đại: bàn trà gỗ dài chạm khắc uy nghi, cửa kính nhìn ra hồ cá koi, không khí trang nghiêm. Nơi Ông Quân họp gia tộc và phân xử.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_hai",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ưỡn ngực, nhấc cằm đầy thách thức"
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhìn lần lượt từng người rồi mới lên tiếng. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ, rồi nhìn thẳng người đang phát biểu. Ánh mắt chuyển sang người đang nắm quyền quyết định và trách nhiệm vận hành."
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi chân trụ, nhìn người nói với vẻ chân thành. Không khí trong phòng chùng xuống khi chuyện chức danh và quyền hạn được nhắc tới."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ưỡn ngực, nhấc cằm đầy thách thức. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "banter": [
     {
       "character_id": "ong_quan",
-      "text": "Ngồi xuống. Nghe bàn nghĩa tình hai tiếng rồi tính nghen.",
-      "pause_after_sec": 0.25,
-      "emotion": "normal",
+      "text": "Ngồi xuống. Nghe nghĩa tình hai tiếng nghen.",
+      "pause_after_sec": 1.0,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "nhìn lần lượt từng người rồi mới lên tiếng",
+      "action": "taps wooden prayer beads and flips a giant hourglass on the table",
       "beat": null,
-      "reactions": {
-        "lao_luong": "đẩy kính lên, rà soát lập luận trước khi đáp. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cau_hai": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại.",
-        "anh_ba_shiper": "mở bàn tay như muốn hỏi cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "biet_phu_hong_lu",
-        "location_name": "Biệt Phủ Hồng Lư (Phòng Phán Xử)",
-        "scene_master": "assets/scenes/biet_phu_hong_lu.png",
-        "angle_asset": "assets/scenes/biet_phu_hong_lu/side_left.png",
-        "background": "Nội thất biệt phủ Hồng Lư kết hợp gỗ lim cổ điển và kiến trúc hiện đại: bàn trà gỗ dài chạm khắc uy nghi, cửa kính nhìn ra hồ cá koi, không khí trang nghiêm. Nơi Ông Quân họp gia tộc và phân xử.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_quan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nhìn lần lượt từng người rồi mới lên tiếng"
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, rà soát lập luận trước khi đáp. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cau_hai",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống tay lên hông, nhìn quanh tìm sự ủng hộ. Người đó im lặng một nhịp, quan sát phản ứng của những người còn lại."
-          },
-          {
-            "character_id": "anh_ba_shiper",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "mở bàn tay như muốn hỏi cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nhìn lần lượt từng người rồi mới lên tiếng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "anh_ba_shiper",
-      "text": "Trà sữa tới rồi! Ủa, phòng họp chi mà nhìn lạnh sống lưng rứa?",
-      "pause_after_sec": 0.25,
+      "text": "Ủa alo? Trà sữa tới, sao khóa cửa?",
+      "pause_after_sec": 0.9,
       "emotion": "shocked",
       "vocal_fx": null,
-      "action": "gật nhẹ, rồi nhìn thẳng người đang phát biểu",
+      "action": "freezes at the doorway holding two sweating milk tea cups",
       "beat": null,
       "reactions": {},
-      "angle": "side_left"
-    },
-    {
-      "character_id": "lao_luong",
-      "text": "Họ có quyền rút theo hợp đồng, giữ lại khó coi.",
-      "pause_after_sec": 0.3,
-      "emotion": "thinking",
-      "vocal_fx": null,
-      "action": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "ong_quan",
-      "text": "Tui có giữ mô, chỉ nhắc chuyện nghĩa tình chút thôi.",
-      "pause_after_sec": 0.3,
-      "emotion": "smug",
-      "vocal_fx": null,
-      "action": "chống tay lên hông, nhìn quanh tìm sự ủng hộ",
-      "beat": null,
-      "reactions": {}
+      "angle": null
     },
     {
       "character_id": "cau_hai",
-      "text": "Giữa chừng mà rút thì mất mặt lắm, phải nói cho ảnh hiểu chớ!",
-      "pause_after_sec": 0.3,
+      "text": "Giao trà hay rút vốn? Ngồi luôn!",
+      "pause_after_sec": 0.9,
       "emotion": "angry",
       "vocal_fx": null,
-      "action": "gật nhẹ, rồi nhìn thẳng người đang phát biểu",
+      "action": "points sharply at an empty wooden chair beside the pale guest",
       "beat": null,
-      "reactions": {}
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "lao_luong",
-      "text": "Không ai lấy đạo lý thay chữ ký hợp đồng được đâu cậu Hải.",
-      "pause_after_sec": 0.3,
+      "text": "Hợp đồng cho rút. Giữ người coi chừng...",
+      "pause_after_sec": 1.0,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "đưa bàn tay mở ra yêu cầu làm rõ",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "anh_ba_shiper",
-      "text": "Tui để trà ngoài cửa nghen! Giao lộn vị sợ bị giảng lắm.",
-      "pause_after_sec": 0.4,
-      "emotion": "shocked",
-      "vocal_fx": null,
-      "action": null,
+      "action": "slides a stamped contract folder across the glossy mahogany table",
       "beat": null,
       "reactions": {},
       "angle": null
     },
     {
       "character_id": "ong_quan",
-      "text": "Cậu Ba đứng lại, uống ly trà rồi hẵng về, chạy chi lẹ rứa?",
-      "pause_after_sec": 0.4,
-      "emotion": "wry",
+      "text": "Giữ chi mô? Mời uống trà thôi!",
+      "pause_after_sec": 1.0,
+      "emotion": "normal",
       "vocal_fx": null,
-      "action": null,
+      "action": "pours pitch-black tea into a tiny porcelain cup with a calm smile",
       "beat": null,
       "reactions": {},
       "angle": null
     },
     {
       "character_id": "anh_ba_shiper",
-      "text": "Thôi khỏi, chuông đơn kêu rồi! Tui sợ phòng ni hơn sợ bom hàng!",
-      "pause_after_sec": 0.4,
+      "text": "Trà đen như nhớt xe rứa?!",
+      "pause_after_sec": 0.9,
       "emotion": "shocked",
       "vocal_fx": null,
-      "action": null,
+      "action": "squints down at the steaming black tea and steps backward",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_hai",
+      "text": "Uống cạn mới thấm tình anh em!",
+      "pause_after_sec": 1.0,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "pushes the overflowing teacup closer until dark drops spill",
+      "beat": {
+        "description": "Close-up of the giant hourglass trickling sand while two sweating milk tea cups sit beside a pitch-black teacup and a trembling hand reaches for the doorknob",
+        "seconds": 4.0,
+        "angle": "close_detail"
+      },
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "lao_luong",
+      "text": "Cổ đông đang bật ghi âm kìa.",
+      "pause_after_sec": 1.1,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": "taps a tiny blinking red light on a phone near the teapot",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ong_quan",
+      "text": "Tắt máy! Tình nghĩa ai lại ghi âm?",
+      "pause_after_sec": 1.0,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "slams the prayer beads onto the table beside the glowing phone",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "anh_ba_shiper",
+      "text": "Phòng ni lạnh sống lưng hơn kho đông!",
+      "pause_after_sec": 0.9,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "shivers violently and hugs the insulated delivery bag to his chest",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_hai",
+      "text": "Bố, còn bài giảng hai tiếng chừ răng?",
+      "pause_after_sec": 1.0,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": "flips open a thick binder titled 'Gia Quy' with highlighted pages",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "anh_ba_shiper",
+      "text": "Thôi tui để trà đây! Chuông đơn kêu!",
+      "pause_after_sec": 1.0,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "drops the milk tea carrier on the floor and fumbles with the door latch",
       "beat": null,
       "reactions": {},
       "angle": null
@@ -208,31 +163,37 @@
   "twist": [
     {
       "character_id": "lao_luong",
-      "text": "Chủ tịch trả đúng hẹn cho êm, mất uy tín mệt lắm.",
-      "pause_after_sec": 0.3,
-      "emotion": "normal",
+      "text": "Ký trả vốn lẹ. Lên mạng là toang.",
+      "pause_after_sec": 1.1,
+      "emotion": "wry",
       "vocal_fx": null,
-      "action": "ngồi thẳng lưng, hai tay đặt gọn trước người, giữ vẻ chủ tọa",
+      "action": "clicks a fountain pen and places it directly over the signature line",
       "beat": null,
-      "reactions": {}
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "ong_quan",
-      "text": "Được rồi, làm theo hợp đồng đi. Không giữ ai bằng lời nói nữa.",
-      "pause_after_sec": 0.3,
-      "emotion": "normal",
+      "text": "Ký liền! Gia đình ưu tiên… chuyển khoản.",
+      "pause_after_sec": 1.0,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "đặt hai tay ngay ngắn, giữ vẻ điềm đạm của người làm quy trình",
-      "beat": null,
-      "reactions": {}
+      "action": "scribbles a fast signature and waves a hand toward the exit",
+      "beat": {
+        "description": "The thick 'Gia Quy' binder snaps shut as the shareholder grabs the signed paper and sprints out the unlocked door, knocking over a stack of paper cups",
+        "seconds": 4.0,
+        "angle": "wide_dolly"
+      },
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "cau_hai",
-      "text": "Rứa là mất mối rồi hả bố? Uổng công con pha bình trà đậm.",
-      "pause_after_sec": 0.4,
+      "text": "Ủa? Uổng công con nấu trà đậm rứa!",
+      "pause_after_sec": 1.0,
       "emotion": "sad",
       "vocal_fx": null,
-      "action": null,
+      "action": "stares glumly into the steaming teapot as the room empties",
       "beat": null,
       "reactions": {},
       "angle": null
@@ -241,22 +202,27 @@
   "post_credit": [
     {
       "character_id": "anh_ba_shiper",
-      "text": "Khách bom hàng dưới nắng bốn chục độ còn đỡ hơn ngồi phòng ni.",
-      "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "text": "Bom hàng nắng bốn chục độ còn sướng!",
+      "pause_after_sec": 0.9,
+      "emotion": "laughing",
       "vocal_fx": null,
-      "action": "returns the story to the village tea stall for the closing beat",
+      "action": "sprints down the stone steps clutching his helmet without looking back",
       "beat": null,
-      "reactions": {}
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "lao_luong",
-      "text": "Quên lấy tiền trà kìa Ba, hay muốn vô nghe đạo lý?",
-      "pause_after_sec": 0.4,
-      "emotion": "laughing",
+      "text": "Quên lấy tiền trà kìa! Quay lại nghe giảng?",
+      "pause_after_sec": 1.0,
+      "emotion": "wry",
       "vocal_fx": null,
-      "action": null,
-      "beat": null,
+      "action": "waves a fifty-thousand note at the empty gate with a dry smirk",
+      "beat": {
+        "description": "Far down the alley, the delivery motorbike revs loudly and shoots off in a cloud of dust, leaving two milk teas untouched on the marble floor",
+        "seconds": 4.0,
+        "angle": "low_angle"
+      },
       "reactions": {},
       "angle": null
     }
