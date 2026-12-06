@@ -11,281 +11,154 @@
   ],
   "hook": [
     {
-      "character_id": "thay_giao_hung",
-      "text": "Lá rau thừa nuôi gà, phân ủ trồng rau, nước mưa tưới gốc cau.",
-      "pause_after_sec": 0.25,
-      "emotion": "happy",
+      "character_id": "ech_xanh_carbon",
+      "text": "Ủa? Máy đo carbon hư hay sao im ru?!",
+      "pause_after_sec": 1.0,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "đứng thẳng, nhìn thẳng người đối diện",
+      "action": "shakes a silent handheld carbon meter furiously near a vegetable bed",
       "beat": null,
-      "reactions": {
-        "ech_xanh_carbon": "quan sát hiện trường rồi mới giải thích kết quả. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "cu_ti": "ngừng tay, nhìn sang với vẻ châm biếm. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_na": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "vuon_rau_thay_hung",
-        "location_name": "Vườn Thầy Hùng",
-        "scene_master": "assets/scenes/vuon_rau_thay_hung.png",
-        "angle_asset": "assets/scenes/vuon_rau_thay_hung/side_left.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "quan sát hiện trường rồi mới giải thích kết quả. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng tay, nhìn sang với vẻ châm biếm. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "banter": [
     {
-      "character_id": "ech_xanh_carbon",
-      "text": "Ủa, các cụ làng ni làm kinh tế tuần hoàn từ đời mô rồi rứa?",
-      "pause_after_sec": 0.25,
-      "emotion": "shocked",
-      "vocal_fx": null,
-      "action": "đưa tay ra hiệu chờ số liệu ổn định",
-      "beat": null,
-      "reactions": {
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "cu_ti": "lắc đầu cười khô. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "vuon_rau_thay_hung",
-        "location_name": "Vườn Thầy Hùng",
-        "scene_master": "assets/scenes/vuon_rau_thay_hung.png",
-        "angle_asset": "assets/scenes/vuon_rau_thay_hung/side_left.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu chờ số liệu ổn định"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu cười khô. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu chờ số liệu ổn định. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "cu_ti",
-      "text": "Tui mới hàn lại máng gom nước mưa với thùng ủ cho đỡ hao.",
-      "pause_after_sec": 0.25,
-      "emotion": "normal",
-      "vocal_fx": null,
-      "action": "xua nhẹ một tay, dứt khoát bác bỏ",
-      "beat": null,
-      "reactions": {
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "ech_xanh_carbon": "quan sát hiện trường rồi mới giải thích kết quả. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_na": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "vuon_rau_thay_hung",
-        "location_name": "Vườn Thầy Hùng",
-        "scene_master": "assets/scenes/vuon_rau_thay_hung.png",
-        "angle_asset": "assets/scenes/vuon_rau_thay_hung/side_left.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cu_ti",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "xua nhẹ một tay, dứt khoát bác bỏ"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "quan sát hiện trường rồi mới giải thích kết quả. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: xua nhẹ một tay, dứt khoát bác bỏ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "be_na",
-      "text": "Em quay cảnh thật hết nghen, không dựng trò cây lớn sau một đêm!",
-      "pause_after_sec": 0.3,
-      "emotion": "happy",
-      "vocal_fx": null,
-      "action": "kiểm tra lại thiết bị rồi giải thích phạm vi đo",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "ech_xanh_carbon",
-      "text": "Đầu vào đầu ra rõ rệt. Để tui đo thêm cho có số liệu.",
-      "pause_after_sec": 0.3,
-      "emotion": "thinking",
-      "vocal_fx": null,
-      "action": "nghiêng đầu, quan sát phản ứng của mọi người",
-      "beat": null,
-      "reactions": {}
-    },
-    {
       "character_id": "thay_giao_hung",
-      "text": "Dân làm từ xưa cần chi giấy xanh, miễn đất tốt rau sạch.",
-      "pause_after_sec": 0.3,
-      "emotion": "wry",
-      "vocal_fx": null,
-      "action": "xua nhẹ một tay, dứt khoát bác bỏ",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "be_na",
-      "text": "Em quay clip hướng dẫn, nói rõ chỗ mô khó cho bà con biết.",
-      "pause_after_sec": 0.3,
-      "emotion": "normal",
-      "vocal_fx": null,
-      "action": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ",
-      "beat": null,
-      "reactions": {
-        "thay_giao_hung": "nhíu mày cân nhắc tính hợp lý. Mọi chú ý chuyển về micro và phản ứng trước máy quay.",
-        "ech_xanh_carbon": "nghiêng đầu kiểm tra chỉ số, giữ vẻ chuyên môn thận trọng. Mọi chú ý chuyển về micro và phản ứng trước máy quay.",
-        "cu_ti": "nhếch mép, khoanh tay trước ngực. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên."
-      },
-      "shot": {
-        "location_id": "vuon_rau_thay_hung",
-        "location_name": "Vườn Thầy Hùng",
-        "scene_master": "assets/scenes/vuon_rau_thay_hung.png",
-        "angle_asset": "assets/scenes/vuon_rau_thay_hung/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_na",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhíu mày cân nhắc tính hợp lý. Mọi chú ý chuyển về micro và phản ứng trước máy quay."
-          },
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu kiểm tra chỉ số, giữ vẻ chuyên môn thận trọng. Mọi chú ý chuyển về micro và phản ứng trước máy quay."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép, khoanh tay trước ngực. Khoảnh khắc ngập ngừng khiến không khí mất tự nhiên."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giữ ánh mắt thẳng, bình tĩnh nói rõ suy nghĩ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "cu_ti",
-      "text": "Nhà nào cần máng gom nước mưa, ghé xưởng tui hàn cho.",
-      "pause_after_sec": 0.4,
+      "text": "Rau thừa nuôi gà. Phân ủ trồng rau!",
+      "pause_after_sec": 0.9,
       "emotion": "smug",
       "vocal_fx": null,
-      "action": null,
+      "action": "tosses a handful of green cabbage leaves into a chicken coop",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Nước mưa tui hàn máng tưới gốc cau.",
+      "pause_after_sec": 0.9,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "taps a freshly welded metal rainwater gutter with a wrench",
       "beat": null,
       "reactions": {},
       "angle": null
     },
     {
       "character_id": "ech_xanh_carbon",
-      "text": "Hèn chi máy đo nãy giờ im ru, không kêu tiếng bíp mô!",
-      "pause_after_sec": 0.4,
+      "text": "Các cụ làm tuần hoàn từ đời mô rứa?",
+      "pause_after_sec": 0.9,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "stares wide-eyed at the dripping gutter and lush green garden",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_na",
+      "text": "Quay thật hết nghen! Không dựng cây giả!",
+      "pause_after_sec": 0.9,
       "emotion": "happy",
       "vocal_fx": null,
-      "action": null,
+      "action": "pans a ring-light smartphone across the muddy garden rows",
       "beat": null,
       "reactions": {},
       "angle": null
     },
     {
       "character_id": "thay_giao_hung",
-      "text": "Sống xanh thật là rứa đó, cần chi dán nhãn rùm beng.",
-      "pause_after_sec": 0.4,
+      "text": "Chuẩn Circular Economy! Cần chi giấy xanh!",
+      "pause_after_sec": 1.0,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "pushes glasses up proudly while holding a basket of fresh greens",
+      "beat": {
+        "description": "A chicken pecks happily at a cabbage leaf while the carbon meter screen displays a flat zero with no blinking lights.",
+        "seconds": 4.0,
+        "angle": "close_detail"
+      },
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ech_xanh_carbon",
+      "text": "Không khói, không nhựa... số liệu đẹp quá!",
+      "pause_after_sec": 0.9,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": "scribbles rapid notes onto a clipboard in awe",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_na",
+      "text": "Chỗ mô khó em quay luôn cho thật!",
+      "pause_after_sec": 0.9,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "zooms the phone camera right into a steaming compost bin",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cu_ti",
+      "text": "Ai cần máng nước, ghé xưởng tui hàn!",
+      "pause_after_sec": 0.9,
       "emotion": "normal",
       "vocal_fx": null,
-      "action": null,
+      "action": "wipes grease from hands onto a denim work apron",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ech_xanh_carbon",
+      "text": "Nãy giờ không kêu tiếng bíp mô luôn!",
+      "pause_after_sec": 0.9,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "holds the quiet meter up to one ear to double-check",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Đỡ dán nhãn Net Zero rùm beng hỉ?",
+      "pause_after_sec": 1.0,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "plucks a shiny green radish straight from the dark soil",
+      "beat": {
+        "description": "Floating red heart icons explode across the livestream phone screen as viewers flood the comments.",
+        "seconds": 4.0,
+        "angle": "reverse"
+      },
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ech_xanh_carbon",
+      "text": "Tui cất mác xanh. Để đất tự nói!",
+      "pause_after_sec": 0.9,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "tucks a roll of Net Zero stickers back into a vest pocket",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_na",
+      "text": "Trời ơi! Clip vườn sạch lên nghìn tim!",
+      "pause_after_sec": 0.9,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "jumps excitedly waving the glowing phone screen",
       "beat": null,
       "reactions": {},
       "angle": null
@@ -293,118 +166,34 @@
   ],
   "twist": [
     {
-      "character_id": "ech_xanh_carbon",
-      "text": "Tui ghi sổ theo dõi thêm, chưa vội gắn mác Net Zero đâu.",
-      "pause_after_sec": 0.3,
-      "emotion": "normal",
+      "character_id": "be_na",
+      "text": "Chốt đơn rau sạch luôn nha cả nhà!",
+      "pause_after_sec": 0.9,
+      "emotion": "happy",
       "vocal_fx": null,
-      "action": "kiểm tra lại thiết bị rồi giải thích phạm vi đo",
+      "action": "holds a bunch of spinach right up to the ring light",
       "beat": null,
-      "reactions": {
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "cu_ti": "nhếch mép, khoanh tay trước ngực. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "be_na": "giữ im lặng, quan sát phản ứng xung quanh. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-      },
-      "shot": {
-        "location_id": "vuon_rau_thay_hung",
-        "location_name": "Vườn Thầy Hùng",
-        "scene_master": "assets/scenes/vuon_rau_thay_hung.png",
-        "angle_asset": "assets/scenes/vuon_rau_thay_hung/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "kiểm tra lại thiết bị rồi giải thích phạm vi đo"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép, khoanh tay trước ngực. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Cử chỉ nhỏ cho thấy họ đang cân nhắc cái giá của câu chuyện."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: kiểm tra lại thiết bị rồi giải thích phạm vi đo. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "thay_giao_hung",
-      "text": "Cứ làm đều tay đi, đất vườn ni tự nó trả lời cho mình.",
-      "pause_after_sec": 0.3,
-      "emotion": "happy",
-      "vocal_fx": null,
-      "action": "nghiêng đầu, quan sát phản ứng của mọi người",
-      "beat": null,
-      "reactions": {
-        "ech_xanh_carbon": "nghiêng đầu kiểm tra chỉ số, giữ vẻ chuyên môn thận trọng. Sự chú ý dồn vào người đang nắm thông tin.",
-        "cu_ti": "nhếch mép, khoanh tay trước ngực. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân.",
-        "be_na": "giữ im lặng, quan sát phản ứng xung quanh. Sự chú ý dồn vào người đang nắm thông tin."
-      },
-      "shot": {
-        "location_id": "vuon_rau_thay_hung",
-        "location_name": "Vườn Thầy Hùng",
-        "scene_master": "assets/scenes/vuon_rau_thay_hung.png",
-        "angle_asset": "assets/scenes/vuon_rau_thay_hung/medium.png",
-        "background": "Hai khu vực nằm sát nhau cuối xóm: một bên là xưởng hàn tia lửa điện, một bên là vườn rau thủy canh của Thầy Giáo Hùng. Nơi tâm sự của những người lao động chân chính.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu, quan sát phản ứng của mọi người"
-          },
-          {
-            "character_id": "ech_xanh_carbon",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu kiểm tra chỉ số, giữ vẻ chuyên môn thận trọng. Sự chú ý dồn vào người đang nắm thông tin."
-          },
-          {
-            "character_id": "cu_ti",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch mép, khoanh tay trước ngực. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          },
-          {
-            "character_id": "be_na",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Sự chú ý dồn vào người đang nắm thông tin."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu, quan sát phản ứng của mọi người. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "be_na",
-      "text": "Trời ơi, clip vườn sạch mới đăng đã nghìn tim, sướng ghê!",
-      "pause_after_sec": 0.4,
+      "text": "Khoan! Chưa thu hoạch mà chốt chi sớm?!",
+      "pause_after_sec": 0.9,
       "emotion": "shocked",
       "vocal_fx": null,
-      "action": null,
+      "action": "waves both paws frantically behind the camera",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ech_xanh_carbon",
+      "text": "Chừ tới lượt vườn ni quá tải đơn!",
+      "pause_after_sec": 1.0,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": "chuckles and checks off the last box on the clipboard",
       "beat": null,
       "reactions": {},
       "angle": null
@@ -413,13 +202,29 @@
   "post_credit": [
     {
       "character_id": "cu_ti",
-      "text": "Bé Na tắt máy phụ tui khiêng thùng phân đi, nặng quá!",
-      "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "text": "Tắt máy phụ tui khiêng thùng phân đi!",
+      "pause_after_sec": 1.0,
+      "emotion": "angry",
       "vocal_fx": null,
-      "action": "holds on the final visual beat",
+      "action": "struggles to lift a heavy brimming compost barrel",
+      "beat": {
+        "description": "The livestream camera tilts sideways onto the grass, accidentally broadcasting a frantic tug-of-war over the heavy compost barrel.",
+        "seconds": 4.5,
+        "angle": "low_angle"
+      },
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_na",
+      "text": "Ủa alo? Đang livestream! Đừng réo tên em!",
+      "pause_after_sec": 0.9,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "dives to grab the fallen phone off the dirt",
       "beat": null,
-      "reactions": {}
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

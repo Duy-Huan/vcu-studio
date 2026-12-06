@@ -12,291 +12,149 @@
   "hook": [
     {
       "character_id": "tam_coi",
-      "text": "Tui xin giấy mở tiệm nhỏ. Có chạy năm cửa như xưa không?",
-      "pause_after_sec": 0.25,
-      "emotion": "thinking",
+      "text": "Mười phút xong giấy?! Hộp cơm chưa mở!",
+      "pause_after_sec": 0.8,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "đứng thẳng, nhìn thẳng người đối diện",
+      "action": "freezes mid-motion holding an unopened plastic lunchbox and thermos",
       "beat": null,
-      "reactions": {
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "khi_kinh_can": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "cu_ho_gia": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "khu_hanh_chinh_do_thi",
-        "location_name": "Khu Hành Chính Đô Thị",
-        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
-        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/side_left.png",
-        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tam_coi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "cu_ho_gia",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "banter": [
     {
-      "character_id": "khi_kinh_can",
-      "text": "Đủ giấy rồi, tui nhận tại chỗ! Bỏ khâu trung gian rồi.",
-      "pause_after_sec": 0.25,
-      "emotion": "happy",
-      "vocal_fx": null,
-      "action": "đưa tay chỉ vào phần cần đánh giá, sau đó lắng nghe",
-      "beat": null,
-      "reactions": {
-        "tam_coi": "khẽ nhíu mày, chăm chú theo dõi. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "cu_ho_gia": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "khu_hanh_chinh_do_thi",
-        "location_name": "Khu Hành Chính Đô Thị",
-        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
-        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/side_left.png",
-        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay chỉ vào phần cần đánh giá, sau đó lắng nghe"
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "cu_ho_gia",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay chỉ vào phần cần đánh giá, sau đó lắng nghe. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
       "character_id": "bay_lanh",
-      "text": "Mười phút xong thiệt hả? Lát có đòi thêm giấy vô hình không?",
-      "pause_after_sec": 0.25,
-      "emotion": "shocked",
-      "vocal_fx": null,
-      "action": "khoanh tay, nhếch môi chờ câu trả lời",
-      "beat": null,
-      "reactions": {
-        "tam_coi": "khẽ nhíu mày, chăm chú theo dõi. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "khi_kinh_can": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "cu_ho_gia": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "khu_hanh_chinh_do_thi",
-        "location_name": "Khu Hành Chính Đô Thị",
-        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
-        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/side_left.png",
-        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "khoanh tay, nhếch môi chờ câu trả lời"
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "cu_ho_gia",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: khoanh tay, nhếch môi chờ câu trả lời. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "cu_ho_gia",
-      "text": "Tui canh đây. Thiếu chi nói một lần, cấm bắt dân đoán.",
-      "pause_after_sec": 0.3,
-      "emotion": "normal",
-      "vocal_fx": null,
-      "action": "đẩy kính lên, rà lại từng đầu việc rồi nhìn sang người đối diện",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "tam_coi",
-      "text": "Trời ơi, hộp cơm nguội tui mang còn chưa kịp mở nắp!",
-      "pause_after_sec": 0.3,
-      "emotion": "shocked",
-      "vocal_fx": null,
-      "action": "nghiêng đầu, quan sát phản ứng của mọi người",
-      "beat": null,
-      "reactions": {
-        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "khi_kinh_can": "đẩy kính lên, chăm chú rà soát thông tin. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "cu_ho_gia": "khẽ nhíu mày, chăm chú theo dõi. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-      },
-      "shot": {
-        "location_id": "khu_hanh_chinh_do_thi",
-        "location_name": "Khu Hành Chính Đô Thị",
-        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
-        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/medium.png",
-        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tam_coi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu, quan sát phản ứng của mọi người"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, chăm chú rà soát thông tin. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "cu_ho_gia",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu, quan sát phản ứng của mọi người. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "khi_kinh_can",
-      "text": "Chuẩn một cửa rồi. Biên nhận ghi rõ giờ trả, khỏi chờ.",
-      "pause_after_sec": 0.3,
-      "emotion": "smug",
-      "vocal_fx": null,
-      "action": "khoanh tay, nhếch môi chờ câu trả lời",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "bay_lanh",
-      "text": "Phô mai miễn phí hay nằm trên bẫy chuột, mà hôm ni thiệt hỉ!",
-      "pause_after_sec": 0.3,
+      "text": "Bỏ khâu trung gian rồi. Tin nổi không chừ?",
+      "pause_after_sec": 0.8,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "giữ tư thế vững, nhìn thẳng người đối diện",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "cu_ho_gia",
-      "text": "Tinh gọn là bỏ bước thừa, chứ không phải bỏ trách nhiệm nghen.",
-      "pause_after_sec": 0.4,
-      "emotion": "normal",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
-    },
-    {
-      "character_id": "tam_coi",
-      "text": "Răng sướng rứa! Xưa đi làm giấy mất đứt hai ngày công.",
-      "pause_after_sec": 0.4,
-      "emotion": "happy",
-      "vocal_fx": null,
-      "action": null,
-      "beat": null,
-      "reactions": {},
-      "angle": null
-    },
-    {
-      "character_id": "bay_lanh",
-      "text": "Lần mô cũng gọn như ri thì dân đỡ khổ biết mấy.",
-      "pause_after_sec": 0.4,
-      "emotion": "happy",
-      "vocal_fx": null,
-      "action": null,
+      "action": "squints suspiciously at the empty glass service counter",
       "beat": null,
       "reactions": {},
       "angle": null
     },
     {
       "character_id": "khi_kinh_can",
-      "text": "Cô chú cứ góp ý thẳng, tui ghi vô sổ sửa liền.",
-      "pause_after_sec": 0.4,
+      "text": "Chuẩn slide ba! Một cửa, khỏi chạy năm phòng!",
+      "pause_after_sec": 0.8,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "pushes square glasses up and taps a glowing tablet screen",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Lát đòi thêm giấy vô hình thì răng?",
+      "pause_after_sec": 0.8,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "slams a thick plastic folder of photocopies onto the counter",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cu_ho_gia",
+      "text": "Tui đứng đây. Thiếu chi nói một lần!",
+      "pause_after_sec": 0.8,
       "emotion": "normal",
       "vocal_fx": null,
-      "action": null,
+      "action": "clears throat loudly while resting a heavy stopwatch on the desk",
+      "beat": {
+        "description": "The old tiger clears his throat once; the bespectacled monkey jolts upright, slamming his PowerPoint binder shut and typing at lightning speed",
+        "seconds": 3.5,
+        "angle": "reverse"
+      },
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "khi_kinh_can",
+      "text": "Đủ hết rồi! Đang in biên nhận liền!",
+      "pause_after_sec": 0.8,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "mashes keyboard keys furiously while sweating behind square glasses",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "tam_coi",
+      "text": "Ủa alo? Khỏi chờ hai ngày công hỉ?",
+      "pause_after_sec": 0.8,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "checks a battered wristwatch and stares at the ticking wall clock",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Phô mai miễn phí toàn trên bẫy chuột nghen!",
+      "pause_after_sec": 0.8,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "sniffs the printed receipt suspiciously under the bright ceiling light",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "khi_kinh_can",
+      "text": "Ghi rõ giờ trả. Trễ phút mô trừ điểm!",
+      "pause_after_sec": 0.8,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "points at a bold red timestamp stamped on the receipt",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cu_ho_gia",
+      "text": "Còn ba phút. Đừng để tui hắng giọng!",
+      "pause_after_sec": 0.8,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "taps the stopwatch glass slowly with a scarred knuckle",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "tam_coi",
+      "text": "Cán bộ chạy deadline còn nhanh hơn tui!",
+      "pause_after_sec": 0.8,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": "leans over the counter watching papers fly out of the printer",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Rứa mới sướng! Xưa đi mòn dép luôn!",
+      "pause_after_sec": 0.8,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "lifts one worn-out rubber sandal to show the thin sole",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "khi_kinh_can",
+      "text": "Cộp! Xong giấy phép! Đúng chín phút rưỡi!",
+      "pause_after_sec": 0.8,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "slams a red rubber stamp down and slides the crisp permit forward",
       "beat": null,
       "reactions": {},
       "angle": null
@@ -305,74 +163,48 @@
   "twist": [
     {
       "character_id": "tam_coi",
-      "text": "Xong thiệt rồi! Lần đầu đi làm giấy mà còn kịp xe về.",
-      "pause_after_sec": 0.3,
-      "emotion": "happy",
+      "text": "Xong thiệt rồi! Kịp chuyến xe đò luôn!",
+      "pause_after_sec": 0.8,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "đứng thẳng, nhìn thẳng người đối diện",
-      "beat": null,
-      "reactions": {
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "khi_kinh_can": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "cu_ho_gia": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
+      "action": "waves the freshly stamped business permit high like a trophy",
+      "beat": {
+        "description": "Close-up of the bright red stamp on the permit next to the stopwatch stopped at 09:30, while the plastic lunchbox sits untouched and cold",
+        "seconds": 3.5,
+        "angle": "close_detail"
       },
-      "shot": {
-        "location_id": "khu_hanh_chinh_do_thi",
-        "location_name": "Khu Hành Chính Đô Thị",
-        "scene_master": "assets/scenes/khu_hanh_chinh_do_thi.png",
-        "angle_asset": "assets/scenes/khu_hanh_chinh_do_thi/medium.png",
-        "background": "Hành lang lát đá cẩm thạch sáng bóng, những cánh cửa gỗ nặng treo biển phòng ban ẩn dụ, chồng hồ sơ cao ngất dưới ánh đèn huỳnh quang lạnh.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tam_coi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "cu_ho_gia",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "cu_ho_gia",
-      "text": "Giữ nếp ni mà làm nghen Khỉ! Làm ẩu tui phạt đó.",
-      "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "text": "Giữ nếp ni nghen! Làm ẩu tui phạt!",
+      "pause_after_sec": 0.8,
+      "emotion": "normal",
       "vocal_fx": null,
-      "action": "đưa tay chỉ vào phần cần đánh giá, sau đó lắng nghe",
+      "action": "slips the stopwatch into a coat pocket with a stern glare",
       "beat": null,
-      "reactions": {}
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "khi_kinh_can",
-      "text": "Cụ Hổ đứng hắng giọng sau lưng, đố ai dám làm ẩu!",
-      "pause_after_sec": 0.4,
-      "emotion": "shocked",
+      "text": "Cụ đứng sau lưng, ai dám kéo giờ!",
+      "pause_after_sec": 0.8,
+      "emotion": "wry",
       "vocal_fx": null,
-      "action": null,
+      "action": "wipes forehead with a handkerchief while eyeing the stern shadow",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Bữa mô Cụ nghỉ phép chắc lại chờ hỉ?",
+      "pause_after_sec": 0.8,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "raises one eyebrow and smirks toward the counter",
       "beat": null,
       "reactions": {},
       "angle": null
@@ -380,14 +212,30 @@
   ],
   "post_credit": [
     {
-      "character_id": "bay_lanh",
-      "text": "Về thôi ông Tám! Hộp cơm nguội chừ đem về cho gà ăn!",
-      "pause_after_sec": 0.3,
+      "character_id": "tam_coi",
+      "text": "Hộp cơm nguội ni chừ tính răng bà?",
+      "pause_after_sec": 0.8,
       "emotion": "laughing",
       "vocal_fx": null,
-      "action": "holds on the final visual beat",
+      "action": "shakes the unopened lunchbox dramatically near the exit door",
       "beat": null,
-      "reactions": {}
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Đem về cho gà! Về mở tiệm lẹ!",
+      "pause_after_sec": 0.8,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "hooks arm around the partner and marches briskly out the glass door",
+      "beat": {
+        "description": "Wide shot of the dachshund and calico cat trotting happily out the automatic doors with their stamped permit while the monkey collapses over his keyboard",
+        "seconds": 3.5,
+        "angle": "wide_dolly"
+      },
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

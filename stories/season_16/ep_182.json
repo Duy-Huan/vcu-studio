@@ -12,194 +12,149 @@
   "hook": [
     {
       "character_id": "meo_muop",
-      "text": "Trạm nhắn đòi hai trăm nghìn mở chữ ký số nè!",
-      "pause_after_sec": 0.25,
-      "emotion": "happy",
+      "text": "Còn ba giây! Chuyển hai trăm gấp!",
+      "pause_after_sec": 1.0,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "khoanh tay, nhướng mày đầy nghi ngờ",
+      "action": "waves a glowing smartphone with a flashing red countdown timer in panic",
       "beat": null,
-      "reactions": {
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "be_bi": "đổi tư thế, nhìn thẳng người vừa phát biểu. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "ong_bec_gie_nghiem": "khẽ nhíu mày, chăm chú theo dõi. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/side_left.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "meo_muop",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "khoanh tay, nhướng mày đầy nghi ngờ"
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "ong_bec_gie_nghiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: khoanh tay, nhướng mày đầy nghi ngờ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "banter": [
     {
       "character_id": "ba_tam",
-      "text": "Đưa máy đây coi! Răng tên trạm viết sai dấu tùm lum rứa?",
-      "pause_after_sec": 0.25,
+      "text": "Đưa máy đây! Chữ chi sai dấu rứa?",
+      "pause_after_sec": 0.8,
       "emotion": "angry",
       "vocal_fx": null,
-      "action": "đưa tay ra hiệu dừng lại",
+      "action": "leans over the wooden shop counter, squinting sharply at the glowing screen",
       "beat": null,
-      "reactions": {
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "be_bi": "giữ im lặng, quan sát phản ứng xung quanh. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "ong_bec_gie_nghiem": "đổi tư thế, nhìn thẳng người vừa phát biểu. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/side_left.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu dừng lại"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "ong_bec_gie_nghiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu dừng lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "meo_muop",
-      "text": "Nó dọa không bấm hôm nay là khóa tài khoản, để tui bấm lẹ!",
-      "pause_after_sec": 0.25,
+      "text": "Trạm xã đòi phí! Khóa nick chừ!",
+      "pause_after_sec": 0.8,
       "emotion": "shocked",
       "vocal_fx": null,
-      "action": "đưa hai bàn tay ra trước như muốn giải thích điều đơn giản",
+      "action": "clutches the smartphone tightly, thumb hovering nervously over a bright red button",
       "beat": null,
       "reactions": {},
-      "angle": "side_left"
+      "angle": null
     },
     {
       "character_id": "ba_tam",
-      "text": "Giật lại liền! Đứa mô dọa gấp là y như rằng có mùi lừa.",
-      "pause_after_sec": 0.3,
-      "emotion": "angry",
+      "text": "Trạm mô sai chính tả?",
+      "pause_after_sec": 0.9,
+      "emotion": "wry",
       "vocal_fx": null,
-      "action": "khoanh tay, nhướng mày đầy nghi ngờ",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "be_bi",
-      "text": "Ủa sao kỳ vậy chú? Trạm xã có thu tiền qua link lạ đâu.",
-      "pause_after_sec": 0.3,
-      "emotion": "normal",
-      "vocal_fx": null,
-      "action": "đưa tay ra hiệu dừng lại",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "ong_bec_gie_nghiem",
-      "text": "Chuyện chi mà ồn ào? Cho tui nhấp ngụm trà rồi kể nghe coi.",
-      "pause_after_sec": 0.3,
-      "emotion": "thinking",
-      "vocal_fx": null,
-      "action": "đưa hai bàn tay ra trước như muốn giải thích điều đơn giản",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "ba_tam",
-      "text": "Mướp suýt mất hai trăm nghìn vì cái link giả mạo ni đó ông.",
-      "pause_after_sec": 0.3,
-      "emotion": "normal",
-      "vocal_fx": null,
-      "action": "đứng thẳng, nhìn thẳng người đối diện",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "ong_bec_gie_nghiem",
-      "text": "Khoan xóa tin nhắn, giữ lại bằng chứng để tui báo bên kiểm tra.",
-      "pause_after_sec": 0.4,
-      "emotion": "normal",
-      "vocal_fx": null,
-      "action": null,
+      "action": "taps a stubby paw aggressively on the misspelled header on the phone screen",
       "beat": null,
       "reactions": {},
       "angle": null
     },
     {
       "character_id": "meo_muop",
-      "text": "Hú hồn! Tưởng rẻ, ai dè đụng ngay bọn lừa đảo.",
-      "pause_after_sec": 0.4,
+      "text": "Kệ dấu! Sợ mất acc săn sale!",
+      "pause_after_sec": 1.0,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "pulls the phone back toward the chest, sweating over the flashing countdown timer",
+      "beat": {
+        "description": "Chubby Corgi lunges across the cluttered grocery counter and snatches the glowing smartphone mid-air just millimeters from the tabby cat's trembling paw",
+        "seconds": 4.0,
+        "angle": "side_left"
+      },
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_bi",
+      "text": "Ủa sao kỳ vậy chú? Trạm thu tiền?",
+      "pause_after_sec": 0.9,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": "peers up from behind a stack of noodle boxes, pointing innocently at the phone",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ong_bec_gie_nghiem",
+      "text": "Chuyện chi la làng? Khoan, nhấp miếng trà.",
+      "pause_after_sec": 0.9,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "steps into the shop carrying a tin mug of hot tea, taking a slow sip",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Mướp suýt cúng hai trăm cho link lừa!",
+      "pause_after_sec": 0.8,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "shoves the confiscated smartphone right under the officer's nose",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Logo xịn lắm mà!",
+      "pause_after_sec": 0.8,
       "emotion": "sad",
       "vocal_fx": null,
-      "action": null,
+      "action": "reaches out weakly, pointing at the pixelated badge on the screen",
       "beat": null,
       "reactions": {},
       "angle": null
     },
     {
       "character_id": "be_bi",
-      "text": "Chú Mướp nhớ nghen, cần làm giấy thì mở app thiệt, cấm bấm link.",
-      "pause_after_sec": 0.4,
-      "emotion": "happy",
+      "text": "Logo dán đè, đuôi chấm 'lừa' kìa!",
+      "pause_after_sec": 0.9,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": null,
+      "action": "zooms in on the URL bar with a tiny paw, exposing the crooked domain name",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ong_bec_gie_nghiem",
+      "text": "Khoan xóa! Giữ bằng chứng!",
+      "pause_after_sec": 0.9,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "sets the tin mug down firmly and holds the phone up to inspect the message",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Ủa alo? Tưởng săn sale chữ ký!",
+      "pause_after_sec": 0.8,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "slaps both paws onto the cheeks in sudden horror",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Bấm cái là bay luôn sổ tiết kiệm!",
+      "pause_after_sec": 0.9,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "shakes a rolled-up newspaper threateningly in the air",
       "beat": null,
       "reactions": {},
       "angle": null
@@ -208,74 +163,37 @@
   "twist": [
     {
       "character_id": "ong_bec_gie_nghiem",
-      "text": "Đừng bấm, đừng chuyển tiền, đừng đưa mã. Chừ tui gom vụ ni đi xử.",
-      "pause_after_sec": 0.3,
+      "text": "Hỏi ngược nè: ai thu phí qua link?",
+      "pause_after_sec": 0.9,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "khoanh tay, nhướng mày đầy nghi ngờ",
+      "action": "takes another calm sip of tea and raises one thick eyebrow",
       "beat": null,
-      "reactions": {}
+      "reactions": {},
+      "angle": null
     },
     {
-      "character_id": "ba_tam",
-      "text": "Học phí hai trăm nghìn hôm nay miễn phí, vì tui giật kịp tay mày.",
-      "pause_after_sec": 0.3,
-      "emotion": "smug",
+      "character_id": "be_bi",
+      "text": "Chỉ có bọn lừa thôi!",
+      "pause_after_sec": 0.9,
+      "emotion": "happy",
       "vocal_fx": null,
-      "action": "đưa tay ra hiệu dừng lại",
-      "beat": null,
-      "reactions": {
-        "meo_muop": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_bi": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "ong_bec_gie_nghiem": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
+      "action": "shrugs innocently while munching a crunchy rice cracker",
+      "beat": {
+        "description": "Phone screen flashes a crude red 'URGENT! SEND 200K NOW' popup while the square-faced German Shepherd snaps evidence photos with a chunky walkie-talkie camera",
+        "seconds": 4.0,
+        "angle": "close_detail"
       },
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/medium.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu dừng lại"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nheo mắt, đuôi khẽ quẫy. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "ong_bec_gie_nghiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu dừng lại. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "meo_muop",
-      "text": "Thôi từ nay tin nhắn lạ tới là tui quăng máy cho bà Tám đọc.",
-      "pause_after_sec": 0.4,
+      "text": "Từ nay tin lạ quăng bà Tám đọc!",
+      "pause_after_sec": 0.9,
       "emotion": "sad",
       "vocal_fx": null,
-      "action": null,
+      "action": "slides the smartphone nervously across the counter toward the shopkeeper",
       "beat": null,
       "reactions": {},
       "angle": null
@@ -284,56 +202,29 @@
   "post_credit": [
     {
       "character_id": "ba_tam",
-      "text": "Đọc giùm thì trả công ly trà đá, chớ không có miễn phí mô!",
-      "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "text": "Đọc giùm hai chục, không miễn phí mô!",
+      "pause_after_sec": 0.9,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "holds on the final visual beat",
+      "action": "holds out a palm beside the QR payment speaker with a razor-sharp smile",
       "beat": null,
-      "reactions": {
-        "meo_muop": "reacts to the closing beat of Bẫy Link Giả Mạo \"Hỗ Trợ Chữ Ký Số\"",
-        "be_bi": "reacts to the closing beat of Bẫy Link Giả Mạo \"Hỗ Trợ Chữ Ký Số\"",
-        "ong_bec_gie_nghiem": "reacts to the closing beat of Bẫy Link Giả Mạo \"Hỗ Trợ Chữ Ký Số\""
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "meo_muop",
+      "text": "Ủa? Đắt hơn phí mạng?!",
+      "pause_after_sec": 1.0,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "jaw drops while clutching an empty coin pouch upside down",
+      "beat": {
+        "description": "The shop's QR payment speaker chimes 'ting-ting' as the Corgi flips open her thick debt ledger and writes '20k link-reading fee' in bold red marker",
+        "seconds": 4.5,
+        "angle": "reverse"
       },
-      "shot": {
-        "location_id": "tap_hoa_ba_tam",
-        "location_name": "Tạp Hóa Bà Tám (Ngã Ba Làng)",
-        "scene_master": "assets/scenes/tap_hoa_ba_tam.png",
-        "angle_asset": "assets/scenes/tap_hoa_ba_tam/medium.png",
-        "background": "Cửa hàng tạp hóa truyền thống treo đầy dây bim bim, dầu gội, thùng mì tôm và chiếc bàn gỗ đặt cuốn sổ nợ quyền lực. Nơi diễn ra các màn mặc cả và đòi nợ hài hước.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "holds on the final visual beat"
-          },
-          {
-            "character_id": "meo_muop",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Bẫy Link Giả Mạo \"Hỗ Trợ Chữ Ký Số\""
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Bẫy Link Giả Mạo \"Hỗ Trợ Chữ Ký Số\""
-          },
-          {
-            "character_id": "ong_bec_gie_nghiem",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Bẫy Link Giả Mạo \"Hỗ Trợ Chữ Ký Số\""
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: holds on the final visual beat. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [
