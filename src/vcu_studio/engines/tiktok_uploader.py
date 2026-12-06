@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import importlib
-import inspect
 import json
 import urllib.request
 from collections.abc import Callable
@@ -101,30 +99,6 @@ def write_diagnostic(root: Path, exc: Exception, screenshotter: Callable[[Path],
     if screenshotter is not None:
         screenshotter(folder / f"tiktok_error_{stamp}.png")
     return path
-
-
-class TiktokUploaderLib:
-    """Wraps the `tiktok-uploader` package (Playwright); passes only kwargs its version supports."""
-
-    def __init__(self, loader: Callable[[str], Any] = importlib.import_module) -> None:
-        self.loader = loader
-
-    def upload(self, job: UploadJob) -> None:
-        try:
-            module = self.loader("tiktok_uploader.upload")
-        except ImportError as exc:
-            raise UploadError("tiktok-uploader is not installed (pip install 'vcu-studio[gpu]')") from exc
-        params = inspect.signature(module.upload_video).parameters
-        candidates: dict[str, Any] = {
-            "filename": str(job.video),
-            "description": job.description,
-            "cookies": str(job.cookies),
-            "headless": True,
-            "visibility": job.visibility,
-            "schedule": job.schedule,
-            "ai_generated": job.ai_generated,
-        }
-        module.upload_video(**{k: v for k, v in candidates.items() if k in params})
 
 
 API_BASE = "https://open.tiktokapis.com/v2/post/publish"

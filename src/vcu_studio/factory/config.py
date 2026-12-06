@@ -47,5 +47,9 @@ class FactoryConfig(BaseModel):
         40.0, ge=0
     )  # below this many compute units the Colab lane stops and the session is closed
     keepalive_sec: float = 240.0
+    tiktok_auto: bool = False  # post every committed episode to TikTok (in story order), caption taken from its script
+    tiktok_public: bool = False  # explicit: post public; False = private. The AI-generated label is always on
+    tiktok_from: int = Field(1, ge=1)  # first episode to post
+    tiktok_daily_max: int = Field(3, ge=1)  # posts per 24 hours (a flood of posts gets an account limited)
     qc_max_problem_clips: int = Field(0, ge=0)  # clips QC marks as broken; more than this holds the episode
     qc_max_warning_clips: int = Field(3, ge=0)  # clips QC wants a person to open; more than this holds the episode

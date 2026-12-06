@@ -25,9 +25,9 @@ from vcu_studio.engines.script_builder import (
     script_to_commit,
     validate_and_save_script,
 )
+from vcu_studio.engines.tiktok_studio import TiktokStudioBrowser
 from vcu_studio.engines.tiktok_uploader import (
     TiktokApiBackend,
-    TiktokUploaderLib,
     UploaderBackend,
     UploadRequest,
     upload_to_tiktok,
@@ -70,7 +70,7 @@ class StudioService:
         self.root = root or project_root()
         self.runner = runner or SubprocessRunner()
         self.uploader = uploader or (
-            TiktokApiBackend(self.root) if load_config(self.root).tiktok_backend == "api" else TiktokUploaderLib()
+            TiktokApiBackend(self.root) if load_config(self.root).tiktok_backend == "api" else TiktokStudioBrowser()
         )
         self.fetcher = fetcher or news_scraper.default_fetcher()
         self.now = now

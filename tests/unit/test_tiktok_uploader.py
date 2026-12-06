@@ -1,7 +1,6 @@
 import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -10,7 +9,6 @@ from vcu_studio.config import StudioConfig
 from vcu_studio.core.runner import CommandError
 from vcu_studio.engines.tiktok_uploader import (
     TiktokApiBackend,
-    TiktokUploaderLib,
     UploadError,
     UploadJob,
     UploadRequest,
@@ -168,40 +166,6 @@ def test_backend_failure_writes_diagnostic(root: Path, video: Path) -> None:
 def test_write_diagnostic_without_screenshotter(root: Path) -> None:
     path = write_diagnostic(root, RuntimeError("x"), None, NOW)
     assert path.exists()
-
-
-def test_lib_backend_filters_kwargs(tmp_path: Path) -> None:
-    seen: dict[str, Any] = {}
-
-    def upload_video(
-        filename: str, description: str, cookies: str, headless: bool, schedule: Any = None, visibility: str = "private"
-    ) -> None:
-        seen.update(
-            filename=filename, description=description, cookies=cookies, schedule=schedule, visibility=visibility
-        )
-
-    b = TiktokUploaderLib(lambda n: SimpleNamespace(upload_video=upload_video))
-    b.upload(
-        UploadJob(
-            video=tmp_path / "v.mp4",
-            description="d",
-            cookies=tmp_path / "c.txt",
-            visibility="private",
-            schedule=NOW,
-            ai_generated=True,
-        )
-    )
-    assert seen["filename"].endswith("v.mp4") and seen["visibility"] == "private" and seen["schedule"] == NOW
-
-    def missing(n: str) -> object:
-        raise ImportError(n)
-
-    with pytest.raises(UploadError, match="tiktok-uploader"):
-        TiktokUploaderLib(missing).upload(
-            UploadJob(
-                video=tmp_path, description="", cookies=tmp_path, visibility="private", schedule=None, ai_generated=True
-            )
-        )
 
 
 class Http:

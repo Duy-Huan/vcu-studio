@@ -19,7 +19,7 @@ from vcu_studio.core.atomic import atomic_write_text
 from vcu_studio.core.duration_policy import DurationPolicy
 from vcu_studio.core.runner import CommandError, Runner
 from vcu_studio.engines import comfy_memory
-from vcu_studio.factory import colab, orders, preflight, quality, settings
+from vcu_studio.factory import colab, orders, preflight, publish, quality, settings
 from vcu_studio.factory.alerts import Alerts
 from vcu_studio.factory.config import FactoryConfig
 from vcu_studio.factory.drive import drive_status
@@ -112,6 +112,7 @@ class Factory:
     stories_head: str | None = None
     colab_paused: bool = False
     last_keepalive: float = 0.0
+    post_retry_at: float = 0.0
 
     # ------------------------------------------------------------------ helpers
     def say(self, text: str) -> None:
@@ -181,7 +182,7 @@ class Factory:
         return ["vcu", "farm", out, "--mode", "gpu"], env
 
     def start(self, device: Device, task: Task) -> None:
-        if task.kind == "board" and not has_shots(self.root, task.episode):
+        if not has_shots(self.root, task.episode):  # also a render: the script of a drawn board may have been dropped
             try:
                 built = self.prepare(task.episode)
             except Exception as exc:  # noqa: BLE001 - one bad story must never stop the factory
@@ -376,9 +377,14 @@ class Factory:
         except CommandError:
             return
         if self.stories_head is not None and head != self.stories_head:
-            stale = [e.number for e in self.statuses() if e.stage == "scripted"]
+            # not yet rendered and not being worked on: its script (and a board drawn from the old dialogue) is stale. Pictures of
+            # unchanged shots are kept (they are named by what they show), so only what changed is drawn again.
+            stale = [e.number for e in self.statuses() if e.stage in ("scripted", "boarded") and not e.claims]
             for number in stale:
-                (episode_dir(self.root, number) / "script.json").unlink(missing_ok=True)
+                folder = episode_dir(self.root, number)
+                (folder / "script.json").unlink(missing_ok=True)
+                (folder / "storyboard" / "storyboard.png").unlink(missing_ok=True)
+                (folder / ".approved").unlink(missing_ok=True)
             self.say(f"stories branch updated ({head[:7]}): {len(stale)} built script(s) will be built again from it")
             self.check_due = True  # new dialogue: look at the next episodes again
         self.stories_head = head
@@ -517,6 +523,35 @@ class Factory:
             except CommandError as exc:
                 self.say(f"could not renew the old colab session: {exc}")
 
+    def post_pending(self) -> None:
+        """Post committed episodes to TikTok in story order (a few a day); a failed post is alerted and tried again later."""
+        cfg = self.cfg
+        if not cfg.tiktok_auto or self.now() < self.post_retry_at:
+            return
+        done = publish.posted(self.root)
+        for episode in range(cfg.tiktok_from, committed_count(self.root) + 1):
+            if episode in done:
+                continue
+            if publish.posted_today(self.root, self.now()) >= cfg.tiktok_daily_max:
+                return
+            video = final_video(self.root, episode)
+            if not video.exists():
+                continue
+            script_file = episode_dir(self.root, episode) / "script.json"
+            script = json.loads(script_file.read_text(encoding="utf-8")) if script_file.exists() else {}
+            caption, tags = publish.caption_for(script, episode)
+            cmd = ["vcu", "tiktok", "upload", "--video", str(video), "--caption", caption, "--hashtags", tags]
+            try:
+                self.runner.run([*cmd, "--public"] if cfg.tiktok_public else cmd)
+            except CommandError as exc:
+                self.post_retry_at = self.now() + 3600
+                self.say(f"post ep{episode} failed: {exc}")
+                self.alert("tiktok", f"Could not post ep{episode} to TikTok: {exc}", key="tiktok")
+                return
+            publish.record(self.root, episode, self.now())
+            self.say(f"posted ep{episode} to TikTok ({'public' if cfg.tiktok_public else 'private'})")
+            return  # one post per tick: an upload takes about half a minute and must not stall the lanes
+
     def check_posters(self) -> None:
         """A finished season wants its intro posters (`vcu poster`, GPU): tell a person once, and what is missing."""
         done = committed_count(self.root)
@@ -588,6 +623,7 @@ class Factory:
         self.renew_old_session()
         self.check_drive()
         self.check_posters()
+        self.post_pending()
         self.save()
 
     def save(self) -> None:

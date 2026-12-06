@@ -1,5 +1,10 @@
 # Changelog
 ## [Chưa phát hành]
+## [1.13.0] - 2026-12-06
+- **Đăng TikTok qua TikTok Studio:** luồng mới điều khiển trang Studio hiện tại bằng cookie (`engines/tiktok_studio.py`, Playwright chromium): chọn file, chờ tải xong, chèn mô tả một lần và đọc lại, chọn chế độ hiển thị, bật công tắc "AI-generated content" trong "Show more", bấm Post, chờ Studio chuyển về danh sách bài. Mọi bước lỗi đều báo lỗi thật (thư viện `tiktok-uploader` cũ nuốt lỗi nên báo thành công giả; đã bỏ).
+- **Nhà máy tự đăng:** mỗi tick đăng một tập đã chốt theo thứ tự (`tiktok_auto`, `tiktok_public`, `tiktok_from`, `tiktok_daily_max`; mặc định tắt), caption và hashtag lấy từ kịch bản (không có thì `[Hồi NN] [Tập N] Tiêu đề`), luôn bật nhãn AI.
+- **Thoại mới từ `stories`:** khi nhánh `stories` có commit mới, tập chưa render và chưa chạy dở bị dựng lại script và vẽ lại storyboard từ thoại mới (ảnh shot không đổi được giữ); render tự dựng lại script nếu bị mất (lỗi làm tập 39, 74, 76 hỏng).
+- **Tự đăng TikTok:** nhà máy đăng tập đã chốt theo thứ tự (`tiktok_auto`, từ `tiktok_from`, tối đa `tiktok_daily_max` mỗi 24 giờ), caption/hashtag lấy từ kịch bản (không có thì dùng tiêu đề + hashtag kênh), luôn bật nhãn AI; chỉ đăng công khai khi `tiktok_public` bật rõ ràng; đăng lỗi thì cảnh báo và thử lại sau 1 giờ. Mặc định tắt.
 
 ## [1.12.1] - 2026-12-05
 - **TikTok API chính thức:** `tiktok_backend: api` trong `config.yaml` dùng Content Posting API (`data/tiktok_api.json` chứa `access_token`; ứng dụng chưa được TikTok duyệt chỉ đăng riêng tư). Vẫn mặc định riêng tư, nhãn AI, cổng > 61s, `--dry-run`; backend cookie không đổi.
