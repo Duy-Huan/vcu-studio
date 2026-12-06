@@ -509,10 +509,10 @@ def test_a_new_commit_on_the_stories_branch_rebuilds_the_scripts_not_yet_drawn(r
     assert factory.stories_head == "aaaaaaa1"
     factory.clock["t"] += 60  # type: ignore[attr-defined]
     factory.tick()  # the branch moved
-    assert (
-        not (ep.episode_dir(root, 12) / "script.json").exists() and (ep.episode_dir(root, 13) / "script.json").exists()
-    )
-    assert any("stories branch updated (bbbbbbb)" in e and "1 built script" in e for e in factory.events)
+    assert not (ep.episode_dir(root, 12) / "script.json").exists()
+    assert not (ep.episode_dir(root, 13) / "script.json").exists()  # drawn from the old dialogue: drawn again
+    assert not (ep.episode_dir(root, 13) / "storyboard" / "storyboard.png").exists()
+    assert any("stories branch updated (bbbbbbb)" in e and "2 built script" in e for e in factory.events)
     updates = sum("stories branch updated" in e for e in factory.events)
     factory.clock["t"] += 100  # type: ignore[attr-defined]
     factory.tick()  # unchanged head: nothing is dropped
@@ -761,3 +761,13 @@ def test_an_episode_without_a_video_is_not_posted(root: Path) -> None:
     ep.final_video(root, 12).unlink()
     factory.post_pending()
     assert [c[c.index("--caption") + 1] for c in runner.calls if c[:3] == ["vcu", "tiktok", "upload"]] == ["cap13"]
+
+
+def test_a_script_that_already_has_its_shots_is_not_built_again(root: Path) -> None:
+    factory, launcher, _ = _factory(root, last=12, local=True, colab=False)
+    built: list[int] = []
+    factory.prepare = lambda n: built.append(n) or True  # type: ignore[assignment,func-returns-value]
+    line = {"shot": {"characters": ["a"]}}
+    _touch(ep.episode_dir(root, 12) / "script.json", json.dumps({"hook": [line], "banter": [line]}))
+    factory.tick()
+    assert built == [] and launcher.started

@@ -182,7 +182,7 @@ class Factory:
         return ["vcu", "farm", out, "--mode", "gpu"], env
 
     def start(self, device: Device, task: Task) -> None:
-        if task.kind == "board" and not has_shots(self.root, task.episode):
+        if not has_shots(self.root, task.episode):  # also a render: the script of a drawn board may have been dropped
             try:
                 built = self.prepare(task.episode)
             except Exception as exc:  # noqa: BLE001 - one bad story must never stop the factory
@@ -377,9 +377,14 @@ class Factory:
         except CommandError:
             return
         if self.stories_head is not None and head != self.stories_head:
-            stale = [e.number for e in self.statuses() if e.stage == "scripted"]
+            # not yet rendered and not being worked on: its script (and a board drawn from the old dialogue) is stale. Pictures of
+            # unchanged shots are kept (they are named by what they show), so only what changed is drawn again.
+            stale = [e.number for e in self.statuses() if e.stage in ("scripted", "boarded") and not e.claims]
             for number in stale:
-                (episode_dir(self.root, number) / "script.json").unlink(missing_ok=True)
+                folder = episode_dir(self.root, number)
+                (folder / "script.json").unlink(missing_ok=True)
+                (folder / "storyboard" / "storyboard.png").unlink(missing_ok=True)
+                (folder / ".approved").unlink(missing_ok=True)
             self.say(f"stories branch updated ({head[:7]}): {len(stale)} built script(s) will be built again from it")
             self.check_due = True  # new dialogue: look at the next episodes again
         self.stories_head = head

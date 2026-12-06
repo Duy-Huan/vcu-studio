@@ -295,7 +295,7 @@ Colab. AI **không có** công cụ đăng TikTok, khóa/mở khóa nhân vật,
   `@reboot /đường/dẫn/scripts/factory-up.sh --web`.
 - **Giới hạn cần biết:** nhà máy không có người trong vòng lặp, nên lỗi lạ (ví dụ model vẽ nhân vật sai hình mà QC không bắt được)
   vẫn lọt qua; cần xem lướt các tập trên dashboard. Colab tự cắt phiên sau khoảng 24 giờ và có lúc từ chối cấp GPU (503); khi hết
-  đơn vị chỉ còn GPU máy. Nhà máy không tự đăng TikTok.
+  đơn vị chỉ còn GPU máy. Nhà máy tự đăng TikTok khi bật `tiktok_auto` (cần `data/tiktok_cookies.txt`; mặc định riêng tư, công khai khi bật `tiktok_public`; luôn bật nhãn AI).
 
 ### Phim cốt truyện: storyboard trước, render sau, soát lỗi
 
