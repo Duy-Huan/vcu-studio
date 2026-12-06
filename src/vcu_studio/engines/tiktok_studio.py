@@ -83,7 +83,7 @@ class TiktokStudioBrowser:
             raise UploadError("TikTok shows the login page: export the cookies again")
         page.set_input_files("input[type=file]", str(job.video))
         page.locator("text=/^Uploaded/").wait_for(timeout=UPLOAD_WAIT_MS)
-        click_if_visible(page.get_by_role("button", name="Got it"))
+        click_if_visible(page.get_by_role("button", name="Got it"), 10_000)  # the tutorial overlay blocks every click
         self.describe(page, job.description)
         self.pick_visibility(page, job.visibility)
         page.get_by_text("Show more").click(timeout=STEP_WAIT_MS)
@@ -99,6 +99,7 @@ class TiktokStudioBrowser:
         """Type the description and check it: the editor sometimes swallows the first characters, so the text is read back."""
         editor = page.locator(".public-DraftEditor-content")
         for _ in range(3):
+            click_if_visible(page.get_by_role("button", name="Got it"), 500)
             editor.click(timeout=STEP_WAIT_MS)
             page.keyboard.press("Control+A")
             page.keyboard.press("Backspace")
