@@ -174,10 +174,21 @@ def test_lib_backend_filters_kwargs(tmp_path: Path) -> None:
     seen: dict[str, Any] = {}
 
     def upload_video(
-        filename: str, description: str, cookies: str, headless: bool, schedule: Any = None, visibility: str = "private"
+        filename: str,
+        description: str,
+        cookies: str,
+        headless: bool,
+        schedule: Any = None,
+        visibility: str = "everyone",
+        browser: str = "chrome",
     ) -> None:
         seen.update(
-            filename=filename, description=description, cookies=cookies, schedule=schedule, visibility=visibility
+            filename=filename,
+            description=description,
+            cookies=cookies,
+            schedule=schedule,
+            visibility=visibility,
+            browser=browser,
         )
 
     b = TiktokUploaderLib(lambda n: SimpleNamespace(upload_video=upload_video))
@@ -191,7 +202,8 @@ def test_lib_backend_filters_kwargs(tmp_path: Path) -> None:
             ai_generated=True,
         )
     )
-    assert seen["filename"].endswith("v.mp4") and seen["visibility"] == "private" and seen["schedule"] == NOW
+    assert seen["filename"].endswith("v.mp4") and seen["visibility"] == "only_you" and seen["schedule"] == NOW
+    assert seen["browser"] == "chromium"
 
     def missing(n: str) -> object:
         raise ImportError(n)

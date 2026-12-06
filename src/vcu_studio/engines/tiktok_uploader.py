@@ -103,6 +103,9 @@ def write_diagnostic(root: Path, exc: Exception, screenshotter: Callable[[Path],
     return path
 
 
+LIB_VISIBILITY = {"private": "only_you", "public": "everyone"}  # the words tiktok-uploader 1.x uses
+
+
 class TiktokUploaderLib:
     """Wraps the `tiktok-uploader` package (Playwright); passes only kwargs its version supports."""
 
@@ -120,7 +123,8 @@ class TiktokUploaderLib:
             "description": job.description,
             "cookies": str(job.cookies),
             "headless": True,
-            "visibility": job.visibility,
+            "visibility": LIB_VISIBILITY[job.visibility],
+            "browser": "chromium",  # the container has Playwright's chromium, not Google Chrome
             "schedule": job.schedule,
             "ai_generated": job.ai_generated,
         }
