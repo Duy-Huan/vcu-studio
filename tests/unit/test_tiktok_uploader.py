@@ -205,6 +205,13 @@ def test_lib_backend_filters_kwargs(tmp_path: Path) -> None:
     assert seen["filename"].endswith("v.mp4") and seen["visibility"] == "only_you" and seen["schedule"] == NOW
     assert seen["browser"] == "chromium"
 
+    with pytest.raises(UploadError, match="did not accept"):
+        TiktokUploaderLib(lambda n: SimpleNamespace(upload_video=lambda **k: [k])).upload(
+            UploadJob(
+                video=tmp_path, description="", cookies=tmp_path, visibility="public", schedule=None, ai_generated=True
+            )
+        )
+
     def missing(n: str) -> object:
         raise ImportError(n)
 

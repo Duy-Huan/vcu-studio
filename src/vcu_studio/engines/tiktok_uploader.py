@@ -128,7 +128,9 @@ class TiktokUploaderLib:
             "schedule": job.schedule,
             "ai_generated": job.ai_generated,
         }
-        module.upload_video(**{k: v for k, v in candidates.items() if k in params})
+        failed = module.upload_video(**{k: v for k, v in candidates.items() if k in params})
+        if failed:  # the library swallows its errors and returns the videos it could not post
+            raise UploadError("TikTok did not accept the upload (the page flow failed; see the diagnostic)")
 
 
 API_BASE = "https://open.tiktokapis.com/v2/post/publish"
