@@ -105,7 +105,8 @@ class TiktokStudioBrowser:
             page.keyboard.press("Backspace")
             page.wait_for_timeout(700)
             page.keyboard.type(description + " ", delay=15)
-            if editor.inner_text().strip() == description.strip():
+            page.wait_for_timeout(800)  # let the editor settle (hashtag suggestions) before reading it back
+            if " ".join(editor.inner_text().split()) == " ".join(description.split()):
                 return
         raise UploadError("the description did not come out as typed")
 
