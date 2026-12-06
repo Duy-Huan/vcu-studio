@@ -7,609 +7,224 @@
     "thay_giao_hung",
     "chi_dau",
     "be_bi",
-    "bac_truong_thon",
-    "cau_vang"
+    "bac_truong_thon"
   ],
   "hook": [
     {
       "character_id": "bac_truong_thon",
-      "text": "Năm nay phấn đấu 100% cháu ngoan xuất sắc. Giấy khen in sẵn cho đồng bộ.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "text": "Một trăm phần trăm xuất sắc! In sẵn!",
+      "pause_after_sec": 0.9,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "đứng thẳng, nhìn thẳng người đối diện",
+      "action": "slams a towering stack of gold-bordered certificates onto the courtyard table",
       "beat": null,
-      "reactions": {
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "chi_dau": "nhướng mày, siết bàn tay. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "be_bi": "giữ im lặng, quan sát phản ứng xung quanh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/side_left.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "banter": [
     {
       "character_id": "be_bi",
-      "text": "Ai cũng xuất sắc hết thì bạn học thật giỏi khác gì bạn ngủ gật hả bác?",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
+      "text": "Ủa sao kỳ vậy bác? Chưa thi mà!",
+      "pause_after_sec": 0.8,
+      "emotion": "thinking",
       "vocal_fx": null,
-      "action": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện",
+      "action": "tilts head and pokes the towering pile of blank certificates",
       "beat": null,
-      "reactions": {
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "chi_dau": "nhướng mày, siết bàn tay. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "bac_truong_thon": "đưa tay ra hiệu mọi người bình tĩnh. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/side_left.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người bình tĩnh. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "chi_dau",
-      "text": "Thành tích phải phản ánh kết quả thật, không thể lấy số giấy khen làm chất lượng.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa một tay ra để nhấn mạnh ý kiến",
-      "beat": null,
-      "reactions": {
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "be_bi": "khẽ nhíu mày, chăm chú theo dõi. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "bac_truong_thon": "đưa tay ra hiệu mọi người bình tĩnh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/side_left.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chi_dau",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa một tay ra để nhấn mạnh ý kiến"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người bình tĩnh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa một tay ra để nhấn mạnh ý kiến. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "thay_giao_hung",
-      "text": "Không phải đứa trẻ nào cũng giỏi cùng một kiểu.",
-      "pause_after_sec": 0.25,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đứng điềm tĩnh, gật đầu rồi mới lên tiếng",
-      "beat": null,
-      "reactions": {
-        "chi_dau": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "be_bi": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "bac_truong_thon": "ngồi thẳng lưng, giữ thái độ ôn tồn nhưng cứng rắn. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/side_left.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng điềm tĩnh, gật đầu rồi mới lên tiếng"
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngồi thẳng lưng, giữ thái độ ôn tồn nhưng cứng rắn. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng điềm tĩnh, gật đầu rồi mới lên tiếng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "bac_truong_thon",
-      "text": "Báo cáo cần con số đẹp. Năm nào cũng có chỉ tiêu.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "text": "Thi sau, ký trước cho kịp deadline!",
+      "pause_after_sec": 0.8,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "đứng thẳng, nhìn thẳng người đối diện",
+      "action": "waves a red ink stamp briskly in the air like a baton",
       "beat": null,
-      "reactions": {
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "chi_dau": "nhướng mày, siết bàn tay. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_bi": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/medium.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "thay_giao_hung",
-      "text": "Tôi từng bỏ phố vì cuối kỳ phải biến mọi đứa trẻ thành học sinh xuất sắc trên giấy.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa một tay ra giải thích chậm rãi",
-      "beat": null,
-      "reactions": {
-        "chi_dau": "chống nạnh, nhìn thẳng người đang quanh co. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "be_bi": "khẽ nhíu mày, chăm chú theo dõi. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "bac_truong_thon": "đưa tay ra hiệu mọi người bình tĩnh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-      },
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/medium.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa một tay ra giải thích chậm rãi"
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, nhìn thẳng người đang quanh co. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đưa tay ra hiệu mọi người bình tĩnh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa một tay ra giải thích chậm rãi. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "be_bi",
-      "text": "Con muốn được góp ý chỗ chưa tốt để sửa, không cần tờ giấy nói con giỏi hết.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa hai bàn tay ra trước như muốn giải thích điều đơn giản",
-      "beat": null,
-      "reactions": {
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "chi_dau": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "bac_truong_thon": "thở dài, nhìn từng người với vẻ không hài lòng. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-      },
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/medium.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa hai bàn tay ra trước như muốn giải thích điều đơn giản"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "thở dài, nhìn từng người với vẻ không hài lòng. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa hai bàn tay ra trước như muốn giải thích điều đơn giản. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "chi_dau",
-      "text": "Khen đúng việc, đúng nỗ lực. Trẻ cần phản hồi thật hơn huy chương đại trà.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "text": "Cả xóm xuất sắc luôn hả bác?",
+      "pause_after_sec": 0.8,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "đứng thẳng, nhìn thẳng người đối diện",
+      "action": "flips through the stack rapidly, eyebrows shooting up in disbelief",
       "beat": null,
-      "reactions": {
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "be_bi": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "bac_truong_thon": "thở dài, nhìn từng người với vẻ không hài lòng. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bac_truong_thon",
+      "text": "Báo cáo huyện phải đẹp rứa mới đạt!",
+      "pause_after_sec": 0.8,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "adjusts a formal sash and taps a clipboard with a pen",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_bi",
+      "text": "Rứa bạn ngủ gật cũng xuất sắc?",
+      "pause_after_sec": 0.9,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "mimes snoring with both paws under one cheek, eyes wide open",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bac_truong_thon",
+      "text": "Xuất sắc... khoản giữ trật tự lớp học!",
+      "pause_after_sec": 0.9,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": "clears throat awkwardly and straightens the crooked pile of papers",
+      "beat": {
+        "description": "Close-up of a gold-bordered certificate reading Xuat Sac Toan Dien with a blank name line and a fresh red stamp already dried on it",
+        "seconds": 4.0,
+        "angle": "close_detail"
       },
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/medium.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chi_dau",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "thở dài, nhìn từng người với vẻ không hài lòng. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Lạm phát bằng khen rồi! Y hồi phố!",
+      "pause_after_sec": 0.8,
+      "emotion": "sad",
+      "vocal_fx": null,
+      "action": "rubs temples and holds up a blank certificate toward the sky",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Tên chưa điền mà dấu đóng đỏ chót!",
+      "pause_after_sec": 0.8,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "points a sharp finger at the empty name line above the red seal",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bac_truong_thon",
+      "text": "Gọi là quy hoạch thành tích đồng bộ!",
+      "pause_after_sec": 0.8,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "spreads both arms grandly over the courtyard table",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_bi",
+      "text": "Con ngủ gật luôn khỏi học nghen?",
+      "pause_after_sec": 0.8,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": "hugs a backpack and pretends to doze off right beside the table",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Flex số ảo ri học chi nữa!",
+      "pause_after_sec": 0.8,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "shakes head and taps a chalk stick against a small wooden clipboard",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Đoàn huyện tới check var là lộ liền!",
+      "pause_after_sec": 0.9,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "holds up a phone showing a message notification and steps closer",
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
       "character_id": "bac_truong_thon",
-      "text": "Tôi thu hồi lô giấy khen in sẵn. Ai ký thì ký lại theo kết quả thực tế.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "text": "Huyện về đột xuất?! Giấu xấp giấy mau!",
+      "pause_after_sec": 0.9,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "đứng thẳng, nhìn thẳng người đối diện",
-      "beat": null,
-      "reactions": {
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "chi_dau": "nhướng mày, siết bàn tay. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "be_bi": "giữ im lặng, quan sát phản ứng xung quanh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
+      "action": "sweats profusely and scrambles to grab the giant stack of papers",
+      "beat": {
+        "description": "The village chief frantically stuffs the towering stack of gold certificates under the tablecloth as several sheets slide onto the stone yard",
+        "seconds": 4.0,
+        "angle": "wide_dolly"
       },
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/medium.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
-      "character_id": "cau_vang",
-      "text": "Tiếc quá, tôi vừa đặt khung ảnh cho bằng khen của mình.",
-      "pause_after_sec": 0.3,
-      "emotion": "expressive",
+      "character_id": "be_bi",
+      "text": "Bác ơi, rớt tờ 'Xuất Sắc Ngủ Gật'!",
+      "pause_after_sec": 0.8,
+      "emotion": "laughing",
       "vocal_fx": null,
-      "action": "xòe hai tay, nói với vẻ khoe khoang",
+      "action": "picks up a stray sheet from the floor and holds it up innocently",
       "beat": null,
-      "reactions": {
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "chi_dau": "nhướng mày, siết bàn tay. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "be_bi": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bac_truong_thon": "thở dài, nhìn từng người với vẻ không hài lòng. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/medium.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vang",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "xòe hai tay, nói với vẻ khoe khoang"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "thở dài, nhìn từng người với vẻ không hài lòng. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: xòe hai tay, nói với vẻ khoe khoang. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Tự ký rồi tự thu hồi luôn hỉ?",
+      "pause_after_sec": 0.9,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "chuckles softly while jotting a note on the margin of a notebook",
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
-      "character_id": "thay_giao_hung",
-      "text": "Bác Trưởng Thôn định phát giấy khen xuất sắc cho 100% trẻ để lấy thành tích; Bé Bi hỏi học sinh ngủ gật khác gì học sinh giỏi.",
-      "pause_after_sec": 0.3,
+      "character_id": "chi_dau",
+      "text": "Đem lô giấy ni gói xôi sáng!",
+      "pause_after_sec": 0.9,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "holds on the final visual beat",
-      "beat": null,
-      "reactions": {
-        "chi_dau": "reacts to the closing beat of Lạm Phát Bằng Khen — Cả Lớp 100% Xuất Sắc",
-        "be_bi": "reacts to the closing beat of Lạm Phát Bằng Khen — Cả Lớp 100% Xuất Sắc",
-        "bac_truong_thon": "reacts to the closing beat of Lạm Phát Bằng Khen — Cả Lớp 100% Xuất Sắc"
+      "action": "scoops up a handful of blank certificates and folds one neatly in half",
+      "beat": {
+        "description": "A gold-bordered certificate is folded neatly around a steaming sticky rice bundle and tied with a red rubber band",
+        "seconds": 3.5,
+        "angle": "close_detail"
       },
-      "shot": {
-        "location_id": "san_dinh_lang",
-        "location_name": "Sân Đình Làng",
-        "scene_master": "assets/scenes/san_dinh_lang.png",
-        "angle_asset": "assets/scenes/san_dinh_lang/medium.png",
-        "background": "Sân gạch trước đình làng cổ mái ngói rêu phong, cột cờ, sân bóng chuyền căng lưới. Nơi tổ chức họp xóm, lễ hội và giải bóng chuyền giao hữu với Xóm Trên.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "holds on the final visual beat"
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Lạm Phát Bằng Khen — Cả Lớp 100% Xuất Sắc"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Lạm Phát Bằng Khen — Cả Lớp 100% Xuất Sắc"
-          },
-          {
-            "character_id": "bac_truong_thon",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Lạm Phát Bằng Khen — Cả Lớp 100% Xuất Sắc"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: holds on the final visual beat. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bac_truong_thon",
+      "text": "Khoan! Đừng lấy tờ có chữ ký tui!",
+      "pause_after_sec": 0.8,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "lunges forward waving both paws wildly toward the wrapped bundle",
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

@@ -7,609 +7,224 @@
     "be_bi",
     "tam_coi",
     "bay_lanh",
-    "thay_giao_hung",
-    "ong_cu_meo"
+    "thay_giao_hung"
   ],
   "hook": [
     {
       "character_id": "be_bi",
-      "text": "Mẹ ơi… con đỗ rồi. Điểm của con đứng đầu danh sách.",
-      "pause_after_sec": 0.45,
-      "emotion": "expressive",
+      "text": "Ba ơi! Con đứng đầu trường chuyên!",
+      "pause_after_sec": 0.9,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò",
+      "action": "waves a glowing tablet showing the top-ranked exam result list",
       "beat": null,
-      "reactions": {
-        "tam_coi": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/side_left.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò"
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: ngẩng đầu nhìn người lớn, hỏi bằng vẻ tò mò. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "tam_coi",
-      "text": "Thiệt hả con? Đưa mẹ xem lại, mẹ run tới mức đọc không ra chữ.",
-      "pause_after_sec": 0.45,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "nghiêng đầu, quan sát phản ứng của mọi người",
-      "beat": null,
-      "reactions": {
-        "be_bi": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/side_left.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tam_coi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu, quan sát phản ứng của mọi người"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu, quan sát phản ứng của mọi người. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "banter": [
     {
-      "character_id": "bay_lanh",
-      "text": "Con làm được rồi. Không phải vì ai mở cửa, mà vì con tự bước tới.",
-      "pause_after_sec": 0.45,
-      "emotion": "expressive",
+      "character_id": "tam_coi",
+      "text": "Ủa alo? Link lừa đảo hả con?",
+      "pause_after_sec": 0.8,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "khoanh tay, nhếch môi chờ câu trả lời",
+      "action": "squints nervously at the tablet, pulling reading glasses down",
       "beat": null,
-      "reactions": {
-        "be_bi": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "tam_coi": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/side_left.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "khoanh tay, nhếch môi chờ câu trả lời"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: khoanh tay, nhếch môi chờ câu trả lời. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
-      "character_id": "thay_giao_hung",
-      "text": "Thầy tự hào vì cách em học, sửa sai và không bỏ cuộc.",
-      "pause_after_sec": 0.45,
-      "emotion": "expressive",
+      "character_id": "bay_lanh",
+      "text": "Thiệt đó ông! Thủ khoa luôn ni!",
+      "pause_after_sec": 0.8,
+      "emotion": "happy",
       "vocal_fx": null,
-      "action": "đứng điềm tĩnh, gật đầu rồi mới lên tiếng",
+      "action": "snatches the tablet and holds it right under the dad's nose",
       "beat": null,
-      "reactions": {
-        "be_bi": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "tam_coi": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/side_left.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng điềm tĩnh, gật đầu rồi mới lên tiếng"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng điềm tĩnh, gật đầu rồi mới lên tiếng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "tam_coi",
-      "text": "Mẹ không biết nói chi. Mẹ chỉ muốn ôm con một cái.",
-      "pause_after_sec": 0.5,
-      "emotion": "expressive",
+      "text": "Trời ơi! Tay ba run rớt đũa rồi!",
+      "pause_after_sec": 0.8,
+      "emotion": "laughing",
       "vocal_fx": null,
-      "action": "đứng thẳng, nhìn thẳng người đối diện",
+      "action": "drops a pair of bamboo chopsticks clattering onto the tin table",
       "beat": null,
-      "reactions": {
-        "be_bi": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bay_lanh": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/medium.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "tam_coi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu, vẻ châm biếm hiện rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "be_bi",
-      "text": "Con cảm ơn ba mẹ, thầy Hùng, Cu Tí, Bé Na và cả xóm.",
-      "pause_after_sec": 0.5,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện",
-      "beat": null,
-      "reactions": {
-        "tam_coi": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "thay_giao_hung": "nhíu mày cân nhắc tính hợp lý. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/medium.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện"
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhíu mày cân nhắc tính hợp lý. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: nghiêng đầu suy nghĩ rồi nhìn thẳng đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "bay_lanh",
-      "text": "Đừng để một danh hiệu làm con nghĩ mình phải luôn đứng đầu.",
-      "pause_after_sec": 0.5,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "khoanh tay, nhếch môi chờ câu trả lời",
-      "beat": null,
-      "reactions": {
-        "be_bi": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "tam_coi": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/medium.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "khoanh tay, nhếch môi chờ câu trả lời"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: khoanh tay, nhếch môi chờ câu trả lời. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "thay_giao_hung",
-      "text": "Năng lực thật cần được nuôi dưỡng lâu dài, không đóng khung trong tờ giấy.",
-      "pause_after_sec": 0.5,
-      "emotion": "expressive",
+      "text": "Chuẩn! Nhờ giáo trình Mindset bốn chấm không!",
+      "pause_after_sec": 0.9,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "đứng điềm tĩnh, gật đầu rồi mới lên tiếng",
+      "action": "adjusts spectacles smugly and holds up a thick English binder",
       "beat": null,
-      "reactions": {
-        "be_bi": "giữ im lặng, quan sát phản ứng xung quanh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng.",
-        "tam_coi": "đổi tư thế, nhìn thẳng người vừa phát biểu. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý.",
-        "bay_lanh": "chống nạnh, chờ câu trả lời. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_bi",
+      "text": "Ủa? App thầy sập từ tuần trước mà?",
+      "pause_after_sec": 0.9,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "tilts head innocently and taps a frozen error screen on the tablet",
+      "beat": {
+        "description": "Close-up of the tablet showing a crashed study app with a giant red '404 Error' icon next to a neat handwritten notebook full of solved math problems; the Siamese cat's smug smile instantly freezes.",
+        "seconds": 3.5,
+        "angle": "close_detail"
       },
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/medium.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng điềm tĩnh, gật đầu rồi mới lên tiếng"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Không khí chùng xuống khi chuyện thủ tục được nói thẳng."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, chờ câu trả lời. Sự chú ý dồn vào giấy tờ và người đang giữ quyền xử lý."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng điềm tĩnh, gật đầu rồi mới lên tiếng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Khụ… là thầy test khả năng tự học!",
+      "pause_after_sec": 0.8,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "hastily hides the thick binder behind his back, sweating",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Tự cày đêm chớ chờ thầy chắc rớt!",
+      "pause_after_sec": 0.8,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "pats the puppy's head while eyeing the teacher sideways",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "tam_coi",
+      "text": "Bữa ni ăn lẩu! Khoan… còn tiền mô?",
+      "pause_after_sec": 0.9,
+      "emotion": "happy",
+      "vocal_fx": null,
+      "action": "pulls out a thin wallet and shakes out two wrinkled bills",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "be_bi",
+      "text": "Ủa? Ai đứng rình ngoài ngõ tê?",
+      "pause_after_sec": 0.8,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": "points a small paw toward the narrow alley entrance",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "bay_lanh",
+      "text": "Ông Cú Mèo! Cầm phong bì chi rứa?",
+      "pause_after_sec": 0.8,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "narrows eyes and steps forward holding a broomstick",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Chắc tính chào gói đường tắt VIP đó!",
+      "pause_after_sec": 0.8,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "peeks over the fence with binoculars made from rolled paper",
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "ong_cu_meo",
-      "text": "Cháu giỏi thật. Tôi đã nghĩ có thể giúp cháu đi đường tắt.",
-      "pause_after_sec": 0.5,
-      "emotion": "expressive",
+      "character_id": "be_bi",
+      "text": "Chú ơi! Con đỗ rồi, khỏi đường tắt nghen!",
+      "pause_after_sec": 0.9,
+      "emotion": "happy",
       "vocal_fx": null,
-      "action": "đứng thẳng, nhìn thẳng người đối diện",
-      "beat": null,
-      "reactions": {
-        "be_bi": "khẽ nhíu mày, chăm chú theo dõi. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "tam_coi": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "bay_lanh": "nhếch môi cười, nhìn người đang bị hỏi. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
+      "action": "waves the printed score sheet cheerfully toward the alley gate",
+      "beat": {
+        "description": "At the alley entrance, a shadowy owl in a dark coat holding a thick gold-stamped folder freezes, hastily stuffs the folder into his coat, and backs awkwardly into the bushes.",
+        "seconds": 4.0,
+        "angle": "wide_dolly"
       },
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/medium.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_cu_meo",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhếch môi cười, nhìn người đang bị hỏi. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "bay_lanh",
-      "text": "Đường thẳng của con bé đủ tốt rồi. Mong bác đừng mở đường tắt cho đứa khác nữa.",
-      "pause_after_sec": 0.5,
-      "emotion": "expressive",
+      "text": "Phô mai miễn phí nằm trên bẫy chuột đó!",
+      "pause_after_sec": 0.8,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "đưa tay ra hiệu người kia nói cho rõ",
+      "action": "shakes the broomstick once toward the empty alley entrance",
       "beat": null,
-      "reactions": {
-        "be_bi": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "tam_coi": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/medium.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay ra hiệu người kia nói cho rõ"
-          },
-          {
-            "character_id": "be_bi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khẽ nhíu mày, chăm chú theo dõi. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ im lặng, quan sát phản ứng xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay ra hiệu người kia nói cho rõ. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "tam_coi",
+      "text": "Khỏi tốn phong bì! Lời nguyên nồi lẩu!",
+      "pause_after_sec": 0.8,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": "pumps both paws in the air and hugs the puppy",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Khoan! Loa phường hú chi ngoài tê hỉ?",
+      "pause_after_sec": 0.9,
+      "emotion": "thinking",
+      "vocal_fx": null,
+      "action": "cups a paw behind one ear as a loudspeaker crackles overhead",
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "be_bi",
-      "text": "Bé Bi đỗ trường chuyên với điểm cao bằng thực lực; cả xóm chúc mừng, Cú Mèo đứng ngoài đầu ngõ.",
-      "pause_after_sec": 0.5,
-      "emotion": "wry",
+      "text": "Hợp nhất Phố Biển với Nam Sông kìa!",
+      "pause_after_sec": 0.9,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "holds on the final visual beat",
+      "action": "points excitedly up at the rusty tin loudspeaker on the pole",
       "beat": null,
-      "reactions": {
-        "tam_coi": "reacts to the closing beat of Bé Bi Đỗ Thủ Khoa Bằng Thực Lực",
-        "bay_lanh": "reacts to the closing beat of Bé Bi Đỗ Thủ Khoa Bằng Thực Lực",
-        "thay_giao_hung": "reacts to the closing beat of Bé Bi Đỗ Thủ Khoa Bằng Thực Lực"
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "tam_coi",
+      "text": "Lên phố rồi! Tiền trọ có tăng không?",
+      "pause_after_sec": 0.9,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "clutches the thin wallet to his chest in pure panic",
+      "beat": {
+        "description": "The rusty village loudspeaker blasts static while a flyer reading 'Hợp Nhất Siêu Đô Thị' flutters down and lands squarely on the Dachshund's panicked face.",
+        "seconds": 3.5,
+        "angle": "low_angle"
       },
-      "shot": {
-        "location_id": "nha_tro_tam_bay",
-        "location_name": "Nhà Trọ Gia Đình Nhập Cư",
-        "scene_master": "assets/scenes/nha_tro_tam_bay.png",
-        "angle_asset": "assets/scenes/nha_tro_tam_bay/medium.png",
-        "background": "Căn nhà trọ mái tôn giản dị trong con hẻm nhỏ Vườn Cừa: giàn bầu xanh mát, xe máy cũ, ánh đèn vàng ấm áp. Mỏ neo sự thật của gia đình anh Tám Còi – chị Bảy Lanh – bé Bi.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "be_bi",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "holds on the final visual beat"
-          },
-          {
-            "character_id": "tam_coi",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Bé Bi Đỗ Thủ Khoa Bằng Thực Lực"
-          },
-          {
-            "character_id": "bay_lanh",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Bé Bi Đỗ Thủ Khoa Bằng Thực Lực"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "reacts to the closing beat of Bé Bi Đỗ Thủ Khoa Bằng Thực Lực"
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: holds on the final visual beat. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [

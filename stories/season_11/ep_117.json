@@ -7,609 +7,224 @@
     "khi_kinh_can",
     "thay_giao_hung",
     "chi_dau",
-    "ba_tam",
-    "cau_vu"
+    "ba_tam"
   ],
   "hook": [
     {
       "character_id": "khi_kinh_can",
-      "text": "Mẹt rau phải thẳng hàng, góc 90 độ, khoảng cách tối thiểu 60 centimet.",
-      "pause_after_sec": 0.29,
-      "emotion": "expressive",
+      "text": "Mẹt rau phải vuông chín mươi độ!",
+      "pause_after_sec": 0.8,
+      "emotion": "normal",
       "vocal_fx": null,
-      "action": "đẩy kính lên, nhìn dọc con hẻm như đang rà từng hạng mục",
+      "action": "places a large metal L-square ruler against a leafy vegetable basket",
       "beat": null,
-      "reactions": {
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "chi_dau": "nhướng mày, siết bàn tay. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/side_left.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy kính lên, nhìn dọc con hẻm như đang rà từng hạng mục"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy kính lên, nhìn dọc con hẻm như đang rà từng hạng mục. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     }
   ],
   "banter": [
     {
       "character_id": "thay_giao_hung",
-      "text": "Rau mới cắt còn dính đất, chú bắt tui dùng thước đo từng bó à?",
-      "pause_after_sec": 0.29,
-      "emotion": "expressive",
+      "text": "Ủa alo? Rau organic mà đo millimet?!",
+      "pause_after_sec": 0.7,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": "đưa một tay ra giải thích chậm rãi",
+      "action": "holds up a muddy bunch of morning glory in disbelief",
       "beat": null,
-      "reactions": {
-        "khi_kinh_can": "đẩy kính lên, chăm chú rà soát không gian xung quanh. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân.",
-        "chi_dau": "nhướng mày, siết bàn tay. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân.",
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/side_left.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa một tay ra giải thích chậm rãi"
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, chăm chú rà soát không gian xung quanh. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Ánh mắt dừng ở chuyện đất đai và quyền lợi người dân."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa một tay ra giải thích chậm rãi. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "ba_tam",
-      "text": "Cái bảng quy định bay vô rổ cá rồi. Cá nhà tui cũng phải xếp vuông góc hả?",
-      "pause_after_sec": 0.29,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "khoanh tay, giữ vẻ cứng rắn",
-      "beat": null,
-      "reactions": {
-        "khi_kinh_can": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "chi_dau": "nhướng mày, siết bàn tay. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/side_left.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "khoanh tay, giữ vẻ cứng rắn"
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "giữ vẻ nghiêm túc, chờ người khác trình bày hết. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: khoanh tay, giữ vẻ cứng rắn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "chi_dau",
-      "text": "Trước khi áp dụng, cần xác định lối đi và điều kiện thực tế.",
-      "pause_after_sec": 0.29,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đứng thẳng, nhìn thẳng người đối diện",
-      "beat": null,
-      "reactions": {
-        "khi_kinh_can": "nghiêng đầu, quan sát từng người như đang đối chiếu tiêu chuẩn. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "thay_giao_hung": "nhíu mày cân nhắc tính hợp lý. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/side_left.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chi_dau",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng thẳng, nhìn thẳng người đối diện"
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nghiêng đầu, quan sát từng người như đang đối chiếu tiêu chuẩn. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhíu mày cân nhắc tính hợp lý. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng thẳng, nhìn thẳng người đối diện. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "khi_kinh_can",
-      "text": "Nếu không thống nhất thì khó quản lý mỹ quan.",
-      "pause_after_sec": 0.34,
-      "emotion": "expressive",
+      "text": "Cách nhau sáu mươi phân. Đúng chuẩn!",
+      "pause_after_sec": 0.7,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "đẩy kính lên, nhìn dọc con hẻm như đang rà từng hạng mục",
+      "action": "snaps a chalk line across the wet market tiles",
       "beat": null,
-      "reactions": {
-        "thay_giao_hung": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "chi_dau": "nhướng mày, siết bàn tay. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/medium.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đẩy kính lên, nhìn dọc con hẻm như đang rà từng hạng mục"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên sống mũi, quan sát điềm tĩnh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đẩy kính lên, nhìn dọc con hẻm như đang rà từng hạng mục. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "thay_giao_hung",
-      "text": "Chợ cần sạch, có lối đi, không lấn chiếm. Nhưng không phải mọi mẹt rau đều giống nhau.",
-      "pause_after_sec": 0.34,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa một tay ra giải thích chậm rãi",
-      "beat": null,
-      "reactions": {
-        "khi_kinh_can": "đẩy kính lên, chăm chú rà soát không gian xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "chi_dau": "nhướng mày, siết bàn tay. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/medium.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa một tay ra giải thích chậm rãi"
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, chăm chú rà soát không gian xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa một tay ra giải thích chậm rãi. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "chi_dau",
-      "text": "Ta có thể kẻ thử khu vực, lấy ý kiến tiểu thương, rồi điều chỉnh.",
-      "pause_after_sec": 0.34,
-      "emotion": "expressive",
-      "vocal_fx": null,
-      "action": "đưa một tay ra để nhấn mạnh ý kiến",
-      "beat": null,
-      "reactions": {
-        "khi_kinh_can": "đẩy kính lên, chăm chú rà soát không gian xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-      },
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/medium.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "chi_dau",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa một tay ra để nhấn mạnh ý kiến"
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, chăm chú rà soát không gian xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa một tay ra để nhấn mạnh ý kiến. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "ba_tam",
-      "text": "Chú cứ đứng đây từ bốn giờ sáng một tuần, chú sẽ biết mẹt rau nào cần dịch chỗ nào.",
-      "pause_after_sec": 0.34,
-      "emotion": "expressive",
+      "text": "Chợ sáng bán rau chớ xếp gạch mô!",
+      "pause_after_sec": 0.8,
+      "emotion": "angry",
       "vocal_fx": null,
-      "action": "chống nạnh, nhìn từng người một",
+      "action": "slides a plastic fish basin slightly over the chalk line",
       "beat": null,
-      "reactions": {
-        "khi_kinh_can": "đẩy kính lên, chăm chú rà soát không gian xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh.",
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "chi_dau": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Đo chi cũng phải chừa lối đi thực tế!",
+      "pause_after_sec": 0.7,
+      "emotion": "normal",
+      "vocal_fx": null,
+      "action": "points a clipboard down the bustling narrow market aisle",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "khi_kinh_can",
+      "text": "Lệch hai ly là phá vỡ mỹ quan!",
+      "pause_after_sec": 0.8,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "props a laminated ruleboard upright beside the fish basket",
+      "beat": {
+        "description": "A strong morning gust knocks the laminated ruleboard straight into a splashing fish basin, soaking the '90-Degree Standard' chart.",
+        "seconds": 3.8,
+        "angle": "close_detail"
       },
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/medium.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ba_tam",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "chống nạnh, nhìn từng người một"
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, chăm chú rà soát không gian xung quanh. Người đó im lặng một nhịp, quan sát phản ứng xung quanh."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: chống nạnh, nhìn từng người một. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Bảng quy định nhảy vô rổ cá kìa!",
+      "pause_after_sec": 0.8,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": "laughs loudly pointing at a flapping fish on the ruleboard",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Đo luôn góc bơi của con cá đi!",
+      "pause_after_sec": 0.7,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "adjusts glasses with a smirk while gesturing at the splashing basin",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Kẻ thử rồi hỏi tiểu thương. Đừng ép!",
+      "pause_after_sec": 0.7,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "shakes head while jotting notes onto a clipboard",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Ra đứng bốn giờ sáng một tuần coi!",
+      "pause_after_sec": 0.8,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "shakes a wet scale hook toward the laminated chart",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "khi_kinh_can",
+      "text": "Bảng ướt mùi cá rồi! Chừ sao ni?!",
+      "pause_after_sec": 0.7,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "fishes the dripping ruleboard out with two fingers grimacing",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "thay_giao_hung",
+      "text": "Mùi thị trường thực tế đó chú hỉ!",
+      "pause_after_sec": 0.7,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "hands over a crumpled tissue with a dry grin",
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "twist": [
     {
-      "character_id": "cau_vu",
-      "text": "Một quy định dọn được quầy nhỏ sẽ mở ra mặt bằng đẹp cho phố đi bộ. Tôi muốn gặp cậu Khỉ.",
-      "pause_after_sec": 0.34,
-      "emotion": "expressive",
+      "character_id": "khi_kinh_can",
+      "text": "Khoan! Cậu Vũ nhắn tin hẹn gặp liền!",
+      "pause_after_sec": 0.8,
+      "emotion": "happy",
       "vocal_fx": null,
-      "action": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc",
-      "beat": null,
-      "reactions": {
-        "khi_kinh_can": "đẩy kính lên, chăm chú rà soát không gian xung quanh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm.",
-        "thay_giao_hung": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "chi_dau": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm.",
-        "ba_tam": "đặt tay lên sổ nợ, ánh mắt sắc lại. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
+      "action": "checks a buzzing phone screen lighting up with a VIP message",
+      "beat": {
+        "description": "On the phone screen, a message reads: 'Dọn quầy nhỏ mở mặt bằng phố đi bộ — gặp riêng tôi nhé!', while a shadowy suited figure smirks from the market gate.",
+        "seconds": 4.0,
+        "angle": "close_detail"
       },
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/medium.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc"
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, chăm chú rà soát không gian xung quanh. Ánh mắt giữ ở người vừa phát biểu, chờ câu trả lời có trách nhiệm."
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gật nhẹ rồi nhìn thẳng người vừa phát biểu. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "lắc đầu ngắn, vẻ bực nhưng kiềm chế. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên phải",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đặt tay lên sổ nợ, ánh mắt sắc lại. Phản ứng cho thấy lời nói vừa rồi đã chạm đúng điểm nhạy cảm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: giữ nụ cười vừa đủ, nghiêng đầu như đang cân nhắc. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "chi_dau",
+      "text": "Cậu Vũ? Lại tính gom mặt bằng rứa?!",
+      "pause_after_sec": 0.7,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "narrows eyes glancing sharply toward the distant market gate",
+      "beat": null,
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "khi_kinh_can",
-      "text": "Tôi đang lập phương án chỉnh trang.",
-      "pause_after_sec": 0.34,
-      "emotion": "expressive",
+      "text": "Ảnh khen tui làm gắt. Hợp chuẩn lắm!",
+      "pause_after_sec": 0.8,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "đưa tay chỉ vị trí cần xem xét rồi quay sang lắng nghe",
+      "action": "wipes the fishy ruleboard proudly and tucks it under one arm",
       "beat": null,
-      "reactions": {
-        "thay_giao_hung": "nhíu mày cân nhắc tính hợp lý. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "chi_dau": "chống nạnh, nhìn thẳng người đang quanh co. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ba_tam": "ngừng cử động để nghe cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-      },
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/medium.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đưa tay chỉ vị trí cần xem xét rồi quay sang lắng nghe"
-          },
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhíu mày cân nhắc tính hợp lý. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "chống nạnh, nhìn thẳng người đang quanh co. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "ngừng cử động để nghe cho rõ. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đưa tay chỉ vị trí cần xem xét rồi quay sang lắng nghe. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Thước đo rau hay dọn đường cho ai nghen?",
+      "pause_after_sec": 0.7,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "slams a wet fish onto the scale with a loud splat",
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "post_credit": [
     {
       "character_id": "thay_giao_hung",
-      "text": "Thước đo được mẹt rau. Chưa chắc đo được nỗi lo của người bán.",
-      "pause_after_sec": 0.34,
-      "emotion": "expressive",
+      "text": "Thước đo được rau. Mắt không thấy bẫy!",
+      "pause_after_sec": 0.7,
+      "emotion": "wry",
       "vocal_fx": null,
-      "action": "đứng điềm tĩnh, gật đầu rồi mới lên tiếng",
-      "beat": null,
-      "reactions": {
-        "khi_kinh_can": "đẩy kính lên, chăm chú rà soát không gian xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "chi_dau": "nhướng mày, siết bàn tay. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua.",
-        "ba_tam": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
+      "action": "watches the hurried footsteps disappear toward the market gate",
+      "beat": {
+        "description": "A live fish flips out of the basin and lands squarely on the forgotten metal L-square ruler, slapping its tail in rhythm.",
+        "seconds": 3.5,
+        "angle": "low_angle"
       },
-      "shot": {
-        "location_id": "cho_sang_huong_tra",
-        "location_name": "Chợ Sáng Hương Trà",
-        "scene_master": "assets/scenes/cho_sang_huong_tra.png",
-        "angle_asset": "assets/scenes/cho_sang_huong_tra/medium.png",
-        "background": "Chợ quê họp sáng sớm ven đường làng: sạp rau, cá tươi từ sông, gánh bún, nón lá, xe máy chở hàng. Nơi lan truyền mọi tin đồn nhanh hơn loa phường.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "medium",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "thay_giao_hung",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đứng điềm tĩnh, gật đầu rồi mới lên tiếng"
-          },
-          {
-            "character_id": "khi_kinh_can",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đẩy kính lên, chăm chú rà soát không gian xung quanh. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "chi_dau",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhướng mày, siết bàn tay. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          },
-          {
-            "character_id": "ba_tam",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "khoanh tay, nhìn người vừa nói đầy nghi ngại. Ánh mắt vẫn bám theo người nói, không để câu chuyện trôi qua."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đứng điềm tĩnh, gật đầu rồi mới lên tiếng. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ba_tam",
+      "text": "Con cá nằm đúng góc chín mươi độ!",
+      "pause_after_sec": 0.8,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": "points chuckling at the fish aligned perfectly on the ruler",
+      "beat": null,
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [
