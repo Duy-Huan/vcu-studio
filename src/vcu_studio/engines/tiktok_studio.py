@@ -96,11 +96,17 @@ class TiktokStudioBrowser:
         )  # Studio shows the post list once it took it
 
     def describe(self, page: Any, description: str) -> None:
+        """Type the description and check it: the editor sometimes swallows the first characters, so the text is read back."""
         editor = page.locator(".public-DraftEditor-content")
-        editor.click(timeout=STEP_WAIT_MS)
-        page.keyboard.press("Control+A")
-        page.keyboard.press("Backspace")
-        page.keyboard.type(description + " ", delay=15)
+        for _ in range(3):
+            editor.click(timeout=STEP_WAIT_MS)
+            page.keyboard.press("Control+A")
+            page.keyboard.press("Backspace")
+            page.wait_for_timeout(700)
+            page.keyboard.type(description + " ", delay=15)
+            if editor.inner_text().strip() == description.strip():
+                return
+        raise UploadError("the description did not come out as typed")
 
     def pick_visibility(self, page: Any, visibility: str) -> None:
         if visibility == "public":
