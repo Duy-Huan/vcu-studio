@@ -53,7 +53,7 @@ def test_a_private_post_fills_the_form_and_switches_the_ai_label_on(tmp_path: Pa
     page = make_page()
     ts.TiktokStudioBrowser().post(page, job(tmp_path))
     page.set_input_files.assert_called_once_with("input[type=file]", str(tmp_path / "v.mp4"))
-    page.keyboard.type.assert_called_with("d #a ", delay=15)
+    page.keyboard.insert_text.assert_called_with("d #a ")
     texts = [c.args[0] for c in page.get_by_text.call_args_list]
     assert texts == ["Everyone", "Only you", "Show more"]
     page.wait_for_url.assert_called_once()
@@ -115,7 +115,7 @@ def test_the_description_is_read_back_and_retyped_when_the_editor_ate_characters
     editor = page.locator.return_value
     editor.inner_text.side_effect = ["ed #a"] * 10 + ["d #a "]
     ts.TiktokStudioBrowser().describe(page, "d #a")
-    assert page.keyboard.type.call_count == 2
+    assert page.keyboard.insert_text.call_count == 2
     editor.inner_text.side_effect = None
     editor.inner_text.return_value = "x"
     with pytest.raises(UploadError, match="did not come out"):

@@ -104,7 +104,9 @@ class TiktokStudioBrowser:
             page.keyboard.press("Control+A")
             page.keyboard.press("Backspace")
             page.wait_for_timeout(700)
-            page.keyboard.type(description + " ", delay=15)
+            page.keyboard.insert_text(
+                description + " "
+            )  # one insert: typing key by key let the caret jump and scramble the text
             for _ in range(10):  # a busy machine makes the editor slow: give it up to 5 s to show the text
                 page.wait_for_timeout(500)
                 got = " ".join(editor.inner_text().split())
