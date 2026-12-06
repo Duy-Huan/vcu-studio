@@ -534,7 +534,7 @@ class Factory:
                 continue
             script_file = episode_dir(self.root, episode) / "script.json"
             script = json.loads(script_file.read_text(encoding="utf-8")) if script_file.exists() else {}
-            caption, tags = publish.caption_for(script)
+            caption, tags = publish.caption_for(script, episode)
             cmd = ["vcu", "tiktok", "upload", "--video", str(video), "--caption", caption, "--hashtags", tags]
             try:
                 self.runner.run([*cmd, "--public"] if cfg.tiktok_public else cmd)

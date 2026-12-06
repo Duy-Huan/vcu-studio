@@ -10,6 +10,8 @@ def test_caption_comes_from_the_script_or_falls_back_to_its_title() -> None:
     plain = {"title": "Chiếc Ghế", "summary": "x" * 400}
     caption, tags = publish.caption_for(plain)
     assert caption == "Chiếc Ghế" and tags == " ".join(publish.TAGS)
+    assert publish.caption_for(plain, 21)[0] == "[Hồi 03] [Tập 21] Chiếc Ghế"
+    assert publish.caption_for(own, 21)[0] == "Câu chốt nè"
     assert publish.caption_for({}) == ("Anh em Vườn Cừa", " ".join(publish.TAGS))
     long = {"caption": "y" * 500}
     assert len(publish.caption_for(long)[0]) == publish.MAX_CAPTION

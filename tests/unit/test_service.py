@@ -225,8 +225,9 @@ def test_review_and_actions(svc: StudioService, sample_script: dict[str, Any]) -
 
 
 def test_the_tiktok_backend_follows_the_config(root: Path) -> None:
-    from vcu_studio.engines.tiktok_uploader import TiktokApiBackend, TiktokUploaderLib
+    from vcu_studio.engines.tiktok_studio import TiktokStudioBrowser
+    from vcu_studio.engines.tiktok_uploader import TiktokApiBackend
 
-    assert isinstance(StudioService(root).uploader, TiktokUploaderLib)
+    assert isinstance(StudioService(root).uploader, TiktokStudioBrowser)
     (root / "config.yaml").write_text("tiktok_backend: api\n", encoding="utf-8")
     assert isinstance(StudioService(root).uploader, TiktokApiBackend)
