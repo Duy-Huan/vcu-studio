@@ -12,205 +12,149 @@
   "hook": [
     {
       "character_id": "lao_hac_den",
-      "text": "Tao không mua từng nhà nữa. Tao mua sạch giấy nợ dân!",
-      "pause_after_sec": 0.25,
+      "text": "Hai xóm ni thanh lý nửa giá!",
+      "pause_after_sec": 0.9,
       "emotion": "smug",
       "vocal_fx": null,
-      "action": "đứng trước màn hình hiển thị danh sách khoản nợ",
+      "action": "slams a red clearance price tag onto a glowing land map",
       "beat": null,
       "reactions": {},
-      "angle": "side_left"
+      "angle": null
     }
   ],
   "banter": [
     {
       "character_id": "cau_vu",
-      "text": "Sư phụ? Nhóm tài phiệt ngoài tỉnh đứng sau là ông hả?",
-      "pause_after_sec": 0.25,
+      "text": "Sư phụ? Tài phiệt ngoài tỉnh là ông?",
+      "pause_after_sec": 0.8,
       "emotion": "shocked",
       "vocal_fx": null,
-      "action": "đặt bản hợp đồng chuyển nhượng nợ lên bàn",
-      "beat": null,
-      "reactions": {
-        "lao_hac_den": "nhấc nhẹ cằm, nở nụ cười lạnh rồi im lặng quan sát. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "ong_quan": "nhíu mày, giữ giọng điềm tĩnh nhưng không nhượng bộ. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng.",
-        "lao_luong": "đổi tư thế, nhìn thẳng người vừa phát biểu. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "trung_tam_tai_chinh",
-        "location_name": "Sảnh Trung Tâm Tài Chính Quốc Tế",
-        "scene_master": "assets/scenes/trung_tam_tai_chinh.png",
-        "angle_asset": "assets/scenes/trung_tam_tai_chinh/side_left.png",
-        "background": "Sảnh tòa tháp kính tương lai nhìn ra biển, bảng điện tử chứng khoán chạy liên tục, nội thất tối giản đối lập cực đại với làng quê Vườn Cừa.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "cau_vu",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "đặt bản hợp đồng chuyển nhượng nợ lên bàn"
-          },
-          {
-            "character_id": "lao_hac_den",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhấc nhẹ cằm, nở nụ cười lạnh rồi im lặng quan sát. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "ong_quan",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "nhíu mày, giữ giọng điềm tĩnh nhưng không nhượng bộ. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Cử chỉ cho thấy họ đang cân nhắc lợi ích của cả cộng đồng."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: đặt bản hợp đồng chuyển nhượng nợ lên bàn. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "ong_quan",
-      "text": "Lão Hạc Đen, hai khối phố ni không phải hàng thanh lý!",
-      "pause_after_sec": 0.25,
-      "emotion": "angry",
-      "vocal_fx": null,
-      "action": "gõ đầu gậy xuống nền, mắt nhìn thẳng đối phương",
-      "beat": null,
-      "reactions": {
-        "cau_vu": "vuốt nhẹ ve áo, quan sát phản ứng đối diện. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "lao_hac_den": "gõ đầu gậy xuống sàn một nhịp, không rời mắt khỏi người đối diện. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới.",
-        "lao_luong": "đổi tư thế, nhìn thẳng người vừa phát biểu. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-      },
-      "angle": "side_left",
-      "shot": {
-        "location_id": "trung_tam_tai_chinh",
-        "location_name": "Sảnh Trung Tâm Tài Chính Quốc Tế",
-        "scene_master": "assets/scenes/trung_tam_tai_chinh.png",
-        "angle_asset": "assets/scenes/trung_tam_tai_chinh/side_left.png",
-        "background": "Sảnh tòa tháp kính tương lai nhìn ra biển, bảng điện tử chứng khoán chạy liên tục, nội thất tối giản đối lập cực đại với làng quê Vườn Cừa.",
-        "framing": "medium-wide, giữ người phát thoại và các phản ứng trong cùng trục cảnh",
-        "camera_angle": "side_left",
-        "composition": "Người phát thoại ở trung tâm tiền cảnh; các nhân vật phản ứng bố trí lệch trái/phải hoặc hậu cảnh, không che người nói. Giữ nguyên trục nhìn và hướng không gian của scene master.",
-        "subjects": [
-          {
-            "character_id": "ong_quan",
-            "screen_position": "trung tâm tiền cảnh, là điểm nét chính",
-            "function_in_shot": "nhân vật phát thoại / điểm nhìn chính",
-            "blocking": "gõ đầu gậy xuống nền, mắt nhìn thẳng đối phương"
-          },
-          {
-            "character_id": "cau_vu",
-            "screen_position": "lệch trái trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "vuốt nhẹ ve áo, quan sát phản ứng đối diện. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "lao_hac_den",
-            "screen_position": "lệch phải trung cảnh",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "gõ đầu gậy xuống sàn một nhịp, không rời mắt khỏi người đối diện. Ánh mắt thoáng chuyển về khoản tiền vừa được nhắc tới."
-          },
-          {
-            "character_id": "lao_luong",
-            "screen_position": "hậu cảnh bên trái",
-            "function_in_shot": "nhân vật phản ứng",
-            "blocking": "đổi tư thế, nhìn thẳng người vừa phát biểu. Cử chỉ nhỏ cho thấy họ đang cân nhắc chi phí và trách nhiệm."
-          }
-        ],
-        "focus": "Thể hiện đúng hành động của người phát thoại: gõ đầu gậy xuống nền, mắt nhìn thẳng đối phương. Đồng thời giữ các phản ứng đã ghi của từng nhân vật trong cùng bối cảnh.",
-        "continuity": "Use only the visible set dressing and fixed layout in the approved scene master. Do not add new furniture, signage, vehicles, weather effects, architecture, or hand-held props unless an existing episode asset or prop reference explicitly confirms them. Giữ nhất quán screen direction, vị trí tương đối và hướng nhìn giữa các shot liên tiếp.",
-        "asset_constraints": "Chỉ dùng scene master và angle asset được liệt kê trong location bible. Không tự tạo hoặc thêm kiến trúc, đồ đạc, biển hiệu, phương tiện, thời tiết, đạo cụ hay nhân vật ngoài dữ liệu/asset đã duyệt."
-      }
-    },
-    {
-      "character_id": "lao_hac_den",
-      "text": "Trên bàn tiệc, không thấy mồi mô thì tụi bây là khai vị!",
-      "pause_after_sec": 0.3,
-      "emotion": "wry",
-      "vocal_fx": null,
-      "action": "đứng trước màn hình hiển thị danh sách khoản nợ",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "lao_luong",
-      "text": "Mua nợ thì đưa giấy ra, đừng cho người gõ cửa đêm.",
-      "pause_after_sec": 0.3,
-      "emotion": "normal",
-      "vocal_fx": null,
-      "action": "đặt bản hợp đồng chuyển nhượng nợ lên bàn",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "lao_hac_den",
-      "text": "Tới hạn không trả, đất ven sông tự chảy về tay tao.",
-      "pause_after_sec": 0.3,
-      "emotion": "smug",
-      "vocal_fx": null,
-      "action": "gõ đầu gậy xuống nền, mắt nhìn thẳng đối phương",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "cau_vu",
-      "text": "Ông dạy tui bán giấc mơ, chừ siết luôn sân nhà rứa?",
-      "pause_after_sec": 0.3,
-      "emotion": "angry",
-      "vocal_fx": null,
-      "action": "đẩy bản đồ ven sông về giữa bàn",
-      "beat": null,
-      "reactions": {}
-    },
-    {
-      "character_id": "ong_quan",
-      "text": "Hồng Lư có luật riêng. Nuốt bến bãi tao không dễ mô.",
-      "pause_after_sec": 0.4,
-      "emotion": "wry",
-      "vocal_fx": null,
-      "action": null,
+      "action": "drops his sunglasses onto the glass conference table",
       "beat": null,
       "reactions": {},
       "angle": null
     },
     {
       "character_id": "lao_hac_den",
-      "text": "Hai đứa cứ giữ tiếng đi. Tiền tao đủ gom sạch nợ xấu.",
-      "pause_after_sec": 0.4,
+      "text": "Ủa alo? Bất ngờ chi rứa?",
+      "pause_after_sec": 0.8,
       "emotion": "laughing",
       "vocal_fx": null,
-      "action": null,
+      "action": "taps a dragon-head cane against a towering stack of debt slips",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ong_quan",
+      "text": "Hồng Lư không phải hàng xả kho!",
+      "pause_after_sec": 0.9,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "snaps his prayer beads loudly onto the mahogany desk",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "lao_hac_den",
+      "text": "Không thấy mồi mô, tụi bây là mồi.",
+      "pause_after_sec": 1.0,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "stamps a giant red FORECLOSED seal across both neighborhood maps",
       "beat": null,
       "reactions": {},
       "angle": null
     },
     {
       "character_id": "lao_luong",
-      "text": "Ông Quân, dòng tiền bị khóa rồi. Đánh nhau nữa là kiệt sức.",
-      "pause_after_sec": 0.4,
+      "text": "Mua nợ thì xòe giấy gốc ra!",
+      "pause_after_sec": 0.8,
       "emotion": "thinking",
       "vocal_fx": null,
-      "action": null,
+      "action": "pushes spectacles up and slides an empty legal folder forward",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "lao_hac_den",
+      "text": "Quét mã đi, full giấy nợ dân!",
+      "pause_after_sec": 1.0,
+      "emotion": "smug",
+      "vocal_fx": null,
+      "action": "waves a handheld barcode scanner over a bundle of IOUs",
+      "beat": {
+        "description": "A handheld scanner beeps wildly as dozens of red debt receipts shoot out of a thermal printer onto the floor, burying the shiny shoes of both tycoons.",
+        "seconds": 4.0,
+        "angle": "close_detail"
+      },
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Ông dạy bán giấc mơ, chừ siết sân?",
+      "pause_after_sec": 0.9,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "kicks a tangled ribbon of paper receipts away from his loafers",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ong_quan",
+      "text": "Nuốt bến bãi tao không dễ mô!",
+      "pause_after_sec": 0.8,
+      "emotion": "angry",
+      "vocal_fx": null,
+      "action": "points a trembling finger at the wall-mounted financial screen",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "lao_luong",
+      "text": "Chủ tịch, tài khoản bị khóa sạch!",
+      "pause_after_sec": 1.0,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "spins a glowing tablet showing a bright red zero balance",
       "beat": null,
       "reactions": {},
       "angle": null
     },
     {
       "character_id": "cau_vu",
-      "text": "Đúng rứa. Mình cắn nhau, ông Hạc chỉ ngồi rung đùi hốt trọn.",
-      "pause_after_sec": 0.4,
-      "emotion": "thinking",
+      "text": "Ủa? App tui cũng đỏ lòm rồi!",
+      "pause_after_sec": 0.9,
+      "emotion": "shocked",
       "vocal_fx": null,
-      "action": null,
+      "action": "stares blankly at his buzzing smartphone screen",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "lao_hac_den",
+      "text": "Cứ giữ sĩ diện, tao hốt đất!",
+      "pause_after_sec": 0.9,
+      "emotion": "laughing",
+      "vocal_fx": null,
+      "action": "sips espresso calmly while swinging his feet off the chair",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "cau_vu",
+      "text": "Mình cắn nhau, ổng rung đùi chốt đơn!",
+      "pause_after_sec": 0.9,
+      "emotion": "wry",
+      "vocal_fx": null,
+      "action": "glances sideways across the table with a tight smirk",
       "beat": null,
       "reactions": {},
       "angle": null
@@ -219,32 +163,38 @@
   "twist": [
     {
       "character_id": "ong_quan",
-      "text": "Tối nay qua Hồng Lư gặp tao, đi một mình nghen Vũ.",
-      "pause_after_sec": 0.3,
+      "text": "Tối ni qua Hồng Lư, đi mình nghen.",
+      "pause_after_sec": 1.0,
       "emotion": "normal",
       "vocal_fx": null,
-      "action": "đứng trước màn hình hiển thị danh sách khoản nợ",
+      "action": "slides a brass estate keycard across the polished table",
       "beat": null,
-      "reactions": {}
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "cau_vu",
-      "text": "Lần đầu Ông Quân mời trà. Chắc gió ven sông đổi chiều rồi.",
-      "pause_after_sec": 0.3,
-      "emotion": "wry",
+      "text": "Ông Quân mời trà? Gió đổi chiều rồi!",
+      "pause_after_sec": 0.9,
+      "emotion": "smug",
       "vocal_fx": null,
-      "action": "đặt bản hợp đồng chuyển nhượng nợ lên bàn",
+      "action": "catches the keycard between two fingers and flips it",
       "beat": null,
-      "reactions": {}
+      "reactions": {},
+      "angle": null
     },
     {
       "character_id": "lao_hac_den",
-      "text": "Hạn ba ngày: giao dự án ven sông, không tao siết sạch!",
-      "pause_after_sec": 0.4,
-      "emotion": "smug",
+      "text": "Deadline ba ngày! Giao đất hay siết sạch?",
+      "pause_after_sec": 1.0,
+      "emotion": "angry",
       "vocal_fx": null,
-      "action": null,
-      "beat": null,
+      "action": "slams a buzzing red kitchen timer onto the conference table",
+      "beat": {
+        "description": "The red kitchen timer ticks loudly in dead silence while a tiny toy gavel drops beside it and rolls right off the table edge.",
+        "seconds": 3.5,
+        "angle": "low_angle"
+      },
       "reactions": {},
       "angle": null
     }
@@ -252,13 +202,29 @@
   "post_credit": [
     {
       "character_id": "lao_luong",
-      "text": "Ông Quân ơi, Cậu Vũ tự lái xe chạy thẳng sang đây rồi!",
-      "pause_after_sec": 0.3,
+      "text": "Chết rồi! Cậu Vũ tự lái xe tới!",
+      "pause_after_sec": 1.0,
+      "emotion": "shocked",
+      "vocal_fx": null,
+      "action": "peeks frantically through venetian blinds toward the front gate",
+      "beat": null,
+      "reactions": {},
+      "angle": null
+    },
+    {
+      "character_id": "ong_quan",
+      "text": "Chắc hết tiền thuê tài xế rồi hỉ?",
+      "pause_after_sec": 1.0,
       "emotion": "wry",
       "vocal_fx": null,
-      "action": "gõ đầu gậy xuống nền, mắt nhìn thẳng đối phương",
-      "beat": null,
-      "reactions": {}
+      "action": "pours lukewarm tea into a chipped ceramic cup",
+      "beat": {
+        "description": "Through the security monitor, a flashy sports car screeches into the mansion driveway with a bright yellow parking boot still clanking on one wheel.",
+        "seconds": 4.0,
+        "angle": "wide_dolly"
+      },
+      "reactions": {},
+      "angle": null
     }
   ],
   "easter_eggs": [
