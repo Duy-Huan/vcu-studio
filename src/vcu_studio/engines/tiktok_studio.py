@@ -105,10 +105,12 @@ class TiktokStudioBrowser:
             page.keyboard.press("Backspace")
             page.wait_for_timeout(700)
             page.keyboard.type(description + " ", delay=15)
-            page.wait_for_timeout(800)  # let the editor settle (hashtag suggestions) before reading it back
-            if " ".join(editor.inner_text().split()) == " ".join(description.split()):
-                return
-        raise UploadError("the description did not come out as typed")
+            for _ in range(10):  # a busy machine makes the editor slow: give it up to 5 s to show the text
+                page.wait_for_timeout(500)
+                got = " ".join(editor.inner_text().split())
+                if got == " ".join(description.split()):
+                    return
+        raise UploadError(f"the description did not come out as typed: wanted {description!r}, the editor has {got!r}")
 
     def pick_visibility(self, page: Any, visibility: str) -> None:
         if visibility == "public":

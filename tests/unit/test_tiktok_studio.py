@@ -113,9 +113,10 @@ def test_an_already_switched_on_label_is_left_alone() -> None:
 def test_the_description_is_read_back_and_retyped_when_the_editor_ate_characters() -> None:
     page = MagicMock()
     editor = page.locator.return_value
-    editor.inner_text.side_effect = ["ed #a", "d #a "]
+    editor.inner_text.side_effect = ["ed #a"] * 10 + ["d #a "]
     ts.TiktokStudioBrowser().describe(page, "d #a")
     assert page.keyboard.type.call_count == 2
-    editor.inner_text.side_effect = ["x", "x", "x"]
+    editor.inner_text.side_effect = None
+    editor.inner_text.return_value = "x"
     with pytest.raises(UploadError, match="did not come out"):
         ts.TiktokStudioBrowser().describe(page, "d #a")
